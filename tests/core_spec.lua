@@ -22,6 +22,18 @@ describe("the core", function()
         assert.is_table(Saved())
     end)
 
+    it("keeps its files' namespace private: the public addon object leads no way back to it", function()
+        local client = NewClient():login()
+        assert.are.equal(client.addon, LibStub("AceAddon-3.0"):GetAddon("BattleCry"))
+        assert.are_not.equal(client.ns, client.addon)
+        assert.are.equal(client.addon, client.ns.BC)
+        assert.is_function(client.ns.data.Trigger)
+        for _, value in pairs(client.addon) do
+            assert.are_not.equal(client.ns, value)
+            assert.are_not.equal(client.ns.data, value)
+        end
+    end)
+
     it("runs a module unless it says otherwise", function()
         local client = withModule()
         assert.is_true(client.addon:GetModule("Test"):IsEnabled())

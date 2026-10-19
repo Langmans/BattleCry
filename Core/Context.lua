@@ -4,7 +4,7 @@ local _, ns = ...
 -- talent tree with the most points and the group role. One table, refilled on each call.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 -- More trees than any class has; the client answers 0 points for one that does not exist.
 local MAX_TREES = 4

@@ -7,7 +7,7 @@ local addonName, ns = ...
 -- normal + metrics (the default), detailed. Without OAP Debug nothing is sent.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 local SOURCE = "BattleCry"
 local ICON = "Interface\\Icons\\Spell_Holy_RighteousFury"

@@ -11,5 +11,6 @@
 
 embeds.xml
 Core\Core.xml
+Data\Helpers.lua
 Data\Paladin.lua
 Modules\Modules.xml

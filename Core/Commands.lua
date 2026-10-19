@@ -4,7 +4,7 @@ local _, ns = ...
 -- rest of the line; anything else lists the commands.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 ---Command word -> { help, run }, and the words in the order they were added.
 ---@type table<string, { help: string, run: fun(rest: string) }>

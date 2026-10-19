@@ -54,6 +54,42 @@ first time; your changes stay there.
 
 ## Development
 
+### Two namespaces
+
+- **Public**: the addon object, `LibStub("AceAddon-3.0"):GetAddon("BattleCry")`
+  for other addons, `ns.BC` inside: settings, modules, the enums
+  (`channels`, `places`, `roles`, `castOn`) and `classDefaults`.
+- **Private**: `ns`, the table the client hands only to BattleCry's own files
+  (`local _, ns = ...`). It holds `ns.BC` and what only those files share.
+  Nothing on the addon object leads back to it.
+
+### Adding a class
+
+Create `Data\<Class>.lua`, list it in the .toc after `Data\Helpers.lua`, and
+build the set with the helpers in `ns.data`:
+
+```lua
+local _, ns = ...
+local BC, D = ns.BC, ns.data
+local C = BC.channels
+
+BC.classDefaults.WARRIOR = {
+    triggers = {
+        D.Trigger(100, "Charge", D.SOMETIMES, D.SOMETIMES_CD, {
+            D.Line("Charge!", C.yell, D.SOLO),
+            D.Line("Here I come, {target}!", C.say, D.ROLEPLAY, D.OTHER),
+            D.Line("lowers their shoulder and runs at {target}.", C.emote, D.ROLEPLAY),
+        }),
+    },
+}
+```
+
+`ns.data` also has the places (`ROLEPLAY`, `SOLO`, `CALLOUT`), the chance
+tiers (`OFTEN`, `SOMETIMES`, `SELDOM`, each with its `_CD`) and the
+conditions `OTHER` and `SELF`. Every trigger needs at least three roleplay
+lines (a spec checks it); give callouts only to spells the group needs to
+know about.
+
 ### OAP Debug
 
 With [OAP Debug](https://www.curseforge.com/wow/addons/oap-debug) installed

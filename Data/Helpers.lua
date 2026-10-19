@@ -1,0 +1,49 @@
+local _, ns = ...
+
+-- What every class's data file builds its set with, in the private namespace (ns.data) so other
+-- addons do not see it: Trigger and Line, where a line may go, how often a spell speaks, and the
+-- "on myself / on someone else" conditions. Loaded before the class files.
+
+---@type BattleCry
+local BC = ns.BC
+local ON = BC.castOn
+
+---@type BattleCryDataHelpers
+local data = {}
+ns.data = data
+
+---A trigger's table.
+---@param spell number any rank's spell ID
+---@param name string the English name, for a client that does not know the ID
+---@param chance number percent, for roleplay lines
+---@param cooldown number seconds between this trigger's roleplay lines
+---@param lines BattleCryLine[]
+---@return BattleCryTrigger
+function data.Trigger(spell, name, chance, cooldown, lines)
+    return { spell = spell, name = name, chance = chance, cooldown = cooldown, lines = lines }
+end
+
+---A roleplay or callout line.
+---@param text string may hold {target}
+---@param channel BattleCryChannel
+---@param where table<BattleCryPlace, boolean>
+---@param conditions BattleCryConditions?
+---@return BattleCryLine
+function data.Line(text, channel, where, conditions)
+    return { text = text, channel = channel, where = where, conditions = conditions }
+end
+
+-- Where lines may go: roleplay alone and in groups, a yell only alone, callouts in groups and
+-- instances.
+data.ROLEPLAY = { solo = true, group = true }
+data.SOLO = { solo = true }
+data.CALLOUT = { group = true, instance = true }
+
+-- Chance and cooldown for a spell cast all the time, now and then, or seldom.
+data.OFTEN, data.OFTEN_CD = 5, 90
+data.SOMETIMES, data.SOMETIMES_CD = 30, 30
+data.SELDOM, data.SELDOM_CD = 100, 0
+
+-- Conditions on whom the cast went to.
+data.OTHER = { on = { ON.other } }
+data.SELF = { on = { ON.self } }

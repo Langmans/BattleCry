@@ -4,8 +4,8 @@
 ---Any value the game hands over, before the addon checks its type.
 ---@alias GameValue string|number|boolean|table|nil
 
----The addon object, which is also the files' namespace (`local _, ns = ...`). Methods defined in
----one core file and called from another are listed here, so every file knows them.
+---The public addon object (ns.BC; LibStub("AceAddon-3.0"):GetAddon("BattleCry")). Methods
+---defined in one core file and called from another are listed here, so every file knows them.
 ---@class BattleCry: AceAddon, AceConsole-3.0, AceEvent-3.0
 ---@field db AceDBObject-3.0 BattleCryDB; profile.modules[name] holds each module's switch
 ---@field modules table<string, BattleCryModule> AceAddon's own module table, by name
@@ -23,6 +23,27 @@
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field paladinTrees table<string, number> Data\Paladin.lua: talent tree indexes by name
 ---@field Context fun(): BattleCryContext Core\Context.lua
+
+---The private namespace the client hands only to BattleCry's files (`local _, ns = ...`).
+---@class BattleCryPrivate
+---@field BC BattleCry the public addon object
+---@field data BattleCryDataHelpers Data\Helpers.lua
+
+---What class data files build their sets with (Data\Helpers.lua).
+---@class BattleCryDataHelpers
+---@field Trigger fun(spell: number, name: string, chance: number, cooldown: number, lines: BattleCryLine[]): BattleCryTrigger
+---@field Line fun(text: string, channel: BattleCryChannel, where: table<BattleCryPlace, boolean>, conditions: BattleCryConditions?): BattleCryLine
+---@field ROLEPLAY table<BattleCryPlace, boolean> solo and group
+---@field SOLO table<BattleCryPlace, boolean>
+---@field CALLOUT table<BattleCryPlace, boolean> group and instance
+---@field OFTEN number
+---@field OFTEN_CD number
+---@field SOMETIMES number
+---@field SOMETIMES_CD number
+---@field SELDOM number
+---@field SELDOM_CD number
+---@field OTHER BattleCryConditions the cast went on someone else
+---@field SELF BattleCryConditions the cast went on the player
 
 ---Where a line goes: say, yell or emote (roleplay) or the group's chat (a callout).
 ---@alias BattleCryChannel "say"|"yell"|"emote"|"group"

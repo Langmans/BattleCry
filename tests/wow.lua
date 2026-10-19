@@ -441,8 +441,10 @@ function NewClient(opts)
     for _, file in ipairs(TOC_FILES) do
         Chunk(file, opts.dev == true)("BattleCry", ns)
     end
-    client.addon = ns
-    if opts.modules then opts.modules(ns) end
+    -- client.ns: the namespace the client hands only to BattleCry's files; client.addon: the
+    -- public addon object, as other addons reach it through AceAddon.
+    client.ns, client.addon = ns, ns.BC
+    if opts.modules then opts.modules(client.addon) end
 
     ---Delivers an event to every frame registered for it; a unit event only to frames registered
     ---for its unit (the first argument).

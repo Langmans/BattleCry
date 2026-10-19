@@ -8,7 +8,7 @@ local _, ns = ...
 -- Between fitting lines a line that went out recently waits until the others had their turn.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
 
 local C = BC.channels

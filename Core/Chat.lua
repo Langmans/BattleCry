@@ -6,7 +6,7 @@ local _, ns = ...
 -- that addon does the waiting.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 local MAX_WAIT = 10 -- seconds
 local MAX_LINES = 3

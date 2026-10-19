@@ -15,7 +15,7 @@ local addonName, ns = ...
 -- straight from the repository has it. Off until switched on: /battlecry probe on.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 ---@type BattleCryDevProbe
 local M = BC:NewModule("DevProbe")

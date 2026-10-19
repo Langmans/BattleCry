@@ -4,7 +4,7 @@ local _, ns = ...
 -- bare strings. Constants only.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 -- Where a line goes: say, yell or emote are roleplay; group is a callout to the group's chat.
 BC.channels = { say = "say", yell = "yell", emote = "emote", group = "group" }

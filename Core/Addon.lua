@@ -2,12 +2,18 @@ local addonName, ns = ...
 
 -- The addon object, its saved settings and the module switches.
 --
+-- Two namespaces. The addon object (BC) is public: other addons reach it through
+-- LibStub("AceAddon-3.0"):GetAddon("BattleCry"). `ns`, the table the client hands only to
+-- BattleCry's own files, is private: it holds BC (ns.BC) and what only those files share, such as
+-- the class data helpers (ns.data, Data\Helpers.lua). Nothing on BC leads back to ns.
+--
 -- Every feature is an AceAddon module (NewModule). The core owns the switch: profile.modules[name]
 -- says whether a module runs, and SetModuleOn is the one way to change it. A module never enables
 -- itself, and its OnDisable must undo what its OnEnable did.
 
 ---@type BattleCry
-local BC = LibStub("AceAddon-3.0"):NewAddon(ns, addonName, "AceConsole-3.0", "AceEvent-3.0")
+local BC = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceConsole-3.0", "AceEvent-3.0")
+ns.BC = BC
 
 -- Every module can register events; anything else it embeds it lists itself.
 BC:SetDefaultModuleLibraries("AceEvent-3.0")

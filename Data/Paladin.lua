@@ -8,45 +8,19 @@ local _, ns = ...
 -- stun, a rez. What a paladin casts all the time has a low chance.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
+local D = ns.data
 
-local C, R, ON = BC.channels, BC.roles, BC.castOn
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local OTHER, SELF = D.OTHER, D.SELF
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
-
--- Where lines may go: roleplay alone and in groups, callouts in groups and instances.
-local ROLEPLAY = { solo = true, group = true }
-local SOLO = { solo = true }
-local CALLOUT = { group = true, instance = true }
-
--- Chance and cooldown: cast all the time, now and then, or seldom.
-local OFTEN, OFTEN_CD = 5, 90
-local SOMETIMES, SOMETIMES_CD = 30, 30
-local SELDOM, SELDOM_CD = 100, 0
-
----A trigger's table.
----@param spell number
----@param name string
----@param chance number
----@param cooldown number
----@param lines BattleCryLine[]
----@return BattleCryTrigger
-local function Trigger(spell, name, chance, cooldown, lines)
-    return { spell = spell, name = name, chance = chance, cooldown = cooldown, lines = lines }
-end
-
----A roleplay or callout line.
----@param text string
----@param channel BattleCryChannel
----@param where table<BattleCryPlace, boolean>
----@param conditions BattleCryConditions?
----@return BattleCryLine
-local function Line(text, channel, where, conditions)
-    return { text = text, channel = channel, where = where, conditions = conditions }
-end
-
-local OTHER, SELF = { on = { ON.other } }, { on = { ON.self } }
 
 BC.classDefaults.PALADIN = {
     triggers = {

@@ -5,7 +5,7 @@ local _, ns = ...
 -- Data\<Class>.lua the first time; the player's changes stay there.
 
 ---@type BattleCry
-local BC = ns
+local BC = ns.BC
 
 ---@type BattleCrySayings
 local M = BC:NewModule("Sayings")
