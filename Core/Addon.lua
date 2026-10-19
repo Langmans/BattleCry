@@ -1,0 +1,58 @@
+local addonName, ns = ...
+
+-- The addon object, its saved settings and the module switches.
+--
+-- Every feature is an AceAddon module (NewModule). The core owns the switch: profile.modules[name]
+-- says whether a module runs, and SetModuleOn is the one way to change it. A module never enables
+-- itself, and its OnDisable must undo what its OnEnable did.
+
+---@type BattleCry
+local BC = LibStub("AceAddon-3.0"):NewAddon(ns, addonName, "AceConsole-3.0", "AceEvent-3.0")
+
+-- Every module can register events; anything else it embeds it lists itself.
+BC:SetDefaultModuleLibraries("AceEvent-3.0")
+
+function BC:OnInitialize()
+    -- A module is on unless it says otherwise; the saved file keeps only switches that differ.
+    ---@type table<string, boolean>
+    local switches = {}
+    for name, module in pairs(self.modules) do
+        switches[name] = module.enabledByDefault ~= false
+    end
+    self.db = LibStub("AceDB-3.0"):New("BattleCryDB", {
+        profile = {
+            modules = switches,
+            -- How much goes to OAP Debug when it is installed (Core\Debug.lua).
+            oapDebug = "metrics",
+        },
+    }, true)
+
+    for name, module in pairs(self.modules) do
+        if module.defaults then module.db = self.db:RegisterNamespace(name, module.defaults) end
+        module:SetEnabledState(self:IsModuleOn(name))
+    end
+
+    self:ApplyDebugLevel()
+    self:SetupCommands()
+end
+
+---Whether the current profile has this module switched on.
+---@param name string
+---@return boolean
+function BC:IsModuleOn(name)
+    return self.db.profile.modules[name] == true
+end
+
+---Switches a module on or off in the current profile and starts or stops it now.
+---@param name string
+---@param on boolean
+function BC:SetModuleOn(name, on)
+    self.db.profile.modules[name] = on
+    self:Log("info", on and "module {1} on" or "module {1} off", name)
+    local module = self.modules[name]
+    if on then
+        module:Enable()
+    else
+        module:Disable()
+    end
+end

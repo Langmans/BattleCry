@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: BattleCry
+## Category: Roleplay
+## Notes: Says a line in chat when you cast a spell, per class, with chances and cooldowns.
+## Author: Langmans
+## Version: @project-version@
+## SavedVariables: BattleCryDB
+## OptionalDeps: Ace3, LibStub, OAPDebug
+## IconTexture: Interface\Icons\Spell_Holy_RighteousFury
+## X-License: MIT
+
+embeds.xml
+Core\Core.xml
+Modules\Modules.xml

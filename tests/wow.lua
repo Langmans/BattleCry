@@ -1,0 +1,415 @@
+-- A simulated WoW client: the API BattleCry and the Ace3 libraries touch, with every value a
+-- test may want to vary exposed on the client object. NewClient() resets the globals and loads the
+-- .toc's files (Ace3 included) into a fresh namespace, so tests never share state. The load order
+-- and the .toc's metadata come from tests/helper.lua (TOC_FILES, TOC_METADATA, TOC_SAVED).
+
+-- What a hidden value looks like to the addon: only issecretvalue tells it apart.
+SECRET = setmetatable({}, {
+    __tostring = function()
+        return "<secret>"
+    end,
+})
+
+---A file's source as the client gets it: from a release, where the packager comments out every line
+---between `--@debug@` and `--@end-debug@`, unless `dev` (a copy straight from the repository).
+---The line count stays, so coverage still points at the right lines.
+---@type table<string, string>
+local packaged = {}
+---@param file string
+---@param dev boolean
+---@return string
+function AsPackaged(file, dev)
+    local key = (dev and "dev:" or "release:") .. file
+    if packaged[key] then return packaged[key] end
+    local handle = assert(io.open(file, "rb"))
+    local source = handle:read("*a")
+    handle:close()
+    if dev or not source:find("--@debug@", 1, true) then
+        packaged[key] = source
+        return source
+    end
+    local lines, inDebug = {}, false
+    for line in (source .. "\n"):gmatch("(.-)\r?\n") do
+        if line:match("^%s*%-%-@end%-debug@") then
+            inDebug = false
+        elseif inDebug then
+            line = "--" .. line
+        elseif line:match("^%s*%-%-@debug@") then
+            inDebug = true
+        end
+        lines[#lines + 1] = line
+    end
+    packaged[key] = table.concat(lines, "\n")
+    return packaged[key]
+end
+
+---Compiled once per run: a file's chunk runs again for every client, each time from the top.
+---@type table<string, function>
+local chunks = {}
+---@param file string
+---@param dev boolean
+---@return function
+function Chunk(file, dev)
+    local key = (dev and "dev:" or "release:") .. file
+    chunks[key] = chunks[key] or assert(loadstring(AsPackaged(file, dev), "@" .. file))
+    return chunks[key]
+end
+
+---Packs varargs with their count, nils included (Lua 5.1 has no table.pack).
+local function pack(...)
+    return { n = select("#", ...), ... }
+end
+
+-- WoW's Lua 5.1 passes xpcall's extra arguments on to the function, as Lua 5.2 does; plain 5.1
+-- drops them. Ace3 relies on it (AceAddon calls OnInitialize as xpcall(func, handler, addon)).
+local plainXpcall = xpcall
+function xpcall(func, handler, ...)
+    local args = pack(...)
+    return plainXpcall(function()
+        return func(unpack(args, 1, args.n))
+    end, handler)
+end
+
+---@class TestClientOptions
+---@field saved table? BattleCryDB as the saved file left it
+---@field modules fun(addon: BattleCry)? creates test modules after the files load, before login
+---@field dev boolean? a copy straight from the repository: `--@debug@` blocks run (the DevProbe)
+---@field oldChatAPI boolean? the global SendChatMessage instead of C_ChatInfo's
+
+-- The spells the simulated client knows: id -> name.
+local SPELLS = {
+    [20271] = "Judgement",
+    [635] = "Holy Light",
+    [642] = "Divine Shield",
+}
+
+---@param opts TestClientOptions?
+function NewClient(opts)
+    opts = opts or {}
+    local function noop() end
+    local client = {
+        time = 100,
+        serverTime = 1791374580,
+        frames = {},
+        printed = {},
+        errors = {},
+        loggedIn = false,
+        inCombat = false,
+    }
+
+    function GetLocale()
+        return "enUS"
+    end
+    function GetTime()
+        return client.time
+    end
+    function GetServerTime()
+        return client.serverTime
+    end
+    function IsLoggedIn()
+        return client.loggedIn
+    end
+    -- An error the addon or a library reports without raising is kept for the test to check.
+    function geterrorhandler()
+        return function(err)
+            client.errors[#client.errors + 1] = tostring(err)
+        end
+    end
+    function securecallfunction(func, ...)
+        return func(...)
+    end
+    function hooksecurefunc(target, name, hook)
+        if type(target) ~= "table" then
+            target, name, hook = _G, target, name
+        end
+        local original = target[name]
+        target[name] = function(...)
+            local results = pack(original(...))
+            hook(...)
+            return unpack(results, 1, results.n)
+        end
+    end
+    function InCombatLockdown()
+        return client.inCombat
+    end
+    C_EventUtils = {
+        IsEventValid = function()
+            return true
+        end,
+    }
+    function issecretvalue(value)
+        return value == SECRET
+    end
+    function canaccessvalue(value)
+        return not issecretvalue(value)
+    end
+
+    -- The player and the target: client.target is { name, creature }, nil without a target.
+    function UnitNameUnmodified(unit)
+        if unit == "player" then return "Langmans" end
+        if unit == "target" and client.target then return client.target.name end
+    end
+    UnitName = UnitNameUnmodified
+    function UnitCreatureType(unit)
+        if unit == "target" and client.target then return client.target.creature end
+    end
+    function UnitClass()
+        return "Paladin", "PALADIN"
+    end
+    function UnitRace()
+        return "Human", "Human", 1
+    end
+    function UnitFactionGroup()
+        return "Alliance", "Alliance"
+    end
+    function GetRealmName()
+        return "Doomhowl"
+    end
+    function GetCurrentRegion()
+        return 3
+    end
+    function GetCurrentRegionName()
+        return "EU"
+    end
+
+    C_Spell = {
+        GetSpellName = function(id)
+            return SPELLS[id]
+        end,
+    }
+    -- The action bars: client.actions[slot] = { kind, id } as GetActionInfo gives it. UseAction is
+    -- what Blizzard's secure action buttons call on a press (SecureTemplates.lua).
+    client.actions = {}
+    function GetActionInfo(slot)
+        local action = client.actions[slot]
+        if action then return action[1], action[2] end
+    end
+    UseAction = noop
+
+    -- WoW's string and table shorthands.
+    strmatch, strfind, strsub, strlower, strupper, strlen, format, gsub =
+        string.match, string.find, string.sub, string.lower, string.upper, string.len, string.format, string.gsub
+    tinsert, tremove, tconcat = table.insert, table.remove, table.concat
+    function strtrim(text, chars)
+        chars = chars or " \t\r\n"
+        local class = "[" .. chars:gsub("[%]%%%-%^]", "%%%0") .. "]"
+        return (text:gsub("^" .. class .. "+", ""):gsub(class .. "+$", ""))
+    end
+    function strsplit(sep, text, limit)
+        local parts, start = {}, 1
+        while true do
+            if limit and #parts == limit - 1 then break end
+            local at = text:find(sep, start, true)
+            if not at then break end
+            parts[#parts + 1] = text:sub(start, at - 1)
+            start = at + #sep
+        end
+        parts[#parts + 1] = text:sub(start)
+        return unpack(parts)
+    end
+    -- Characters, not bytes: every byte that does not continue a UTF-8 sequence starts one.
+    -- AceDB measures profile names with it.
+    function strlenutf8(text)
+        return select(2, text:gsub("[^\128-\191]", ""))
+    end
+    function strjoin(sep, ...)
+        return table.concat({ ... }, sep)
+    end
+    function wipe(tbl)
+        for key in pairs(tbl) do
+            tbl[key] = nil
+        end
+        return tbl
+    end
+    table.wipe = wipe
+    function tostringall(...)
+        local out = pack(...)
+        for i = 1, out.n do
+            out[i] = tostring(out[i])
+        end
+        return unpack(out, 1, out.n)
+    end
+
+    -- Frames: a frame keeps its events, scripts and shown state; any other capitalised method is a
+    -- no-op.
+    local Region = {}
+    Region.__index = function(_, key)
+        if Region[key] then return Region[key] end
+        if type(key) == "string" and key:match("^%u") then return noop end
+    end
+    function Region:Show()
+        self.shown = true
+    end
+    function Region:Hide()
+        self.shown = false
+    end
+    function Region:IsShown()
+        return self.shown
+    end
+    function Region:RegisterEvent(event)
+        self.events[event] = true
+    end
+    function Region:RegisterUnitEvent(event, unit)
+        self.events[event] = unit
+    end
+    function Region:UnregisterEvent(event)
+        self.events[event] = nil
+    end
+    function Region:UnregisterAllEvents()
+        self.events = {}
+    end
+    function Region:IsEventRegistered(event)
+        return self.events[event] ~= nil
+    end
+    function Region:SetScript(script, handler)
+        self.scripts[script] = handler
+    end
+    function Region:GetScript(script)
+        return self.scripts[script]
+    end
+    local function newRegion(fields)
+        fields = fields or {}
+        fields.shown = true
+        fields.events, fields.scripts = {}, {}
+        return setmetatable(fields, Region)
+    end
+    function CreateFrame(kind, name)
+        local frame = newRegion({ kind = kind, name = name })
+        client.frames[#client.frames + 1] = frame
+        if name then _G[name] = frame end
+        return frame
+    end
+    UIParent = newRegion()
+
+    -- client.timers: pending C_Timer callbacks; client:advance runs the ones that come due.
+    client.timers = {}
+    C_Timer = {
+        After = function(seconds, callback)
+            client.timers[#client.timers + 1] = { at = client.time + seconds, callback = callback }
+        end,
+    }
+
+    -- client.printed: every chat line, whether through print or the default chat frame.
+    DEFAULT_CHAT_FRAME = newRegion()
+    function DEFAULT_CHAT_FRAME:AddMessage(text)
+        client.printed[#client.printed + 1] = text
+    end
+    function print(...)
+        client.printed[#client.printed + 1] = table.concat({ tostringall(...) }, " ")
+    end
+
+    C_AddOns = {
+        GetAddOnMetadata = function(name, key)
+            if name == "BattleCry" then return TOC_METADATA[key] end
+        end,
+    }
+
+    -- Chat sent: client.chatSent records { text, kind }. client.chatError: the next send raises it,
+    -- as the client does for a blocked send. opts.oldChatAPI: the global SendChatMessage instead.
+    client.chatSent = {}
+    local function sendChat(text, kind)
+        if client.chatError then
+            local err = client.chatError
+            client.chatError = nil
+            error(err, 0)
+        end
+        client.chatSent[#client.chatSent + 1] = { text, kind }
+    end
+    C_ChatInfo = { SendChatMessage = not opts.oldChatAPI and sendChat or nil }
+    SendChatMessage = opts.oldChatAPI and sendChat or nil
+
+    SlashCmdList = {}
+    hash_SlashCmdList = {}
+    _G[TOC_SAVED] = opts.saved
+
+    -- LibStub keeps its libraries in a global; a fresh client starts without one.
+    LibStub = nil
+    local ns = {}
+    for _, file in ipairs(TOC_FILES) do
+        Chunk(file, opts.dev == true)("BattleCry", ns)
+    end
+    client.addon = ns
+    if opts.modules then opts.modules(ns) end
+
+    ---Delivers an event to every frame registered for it; a unit event only to frames registered
+    ---for its unit (the first argument).
+    function client:fire(event, ...)
+        local unit = ...
+        for _, frame in ipairs(self.frames) do
+            local registered = frame.events[event]
+            if registered and (registered == true or registered == unit) and frame.scripts.OnEvent then
+                frame.scripts.OnEvent(frame, event, ...)
+            end
+        end
+        return self
+    end
+
+    ---Moves the clock on and runs the C_Timer callbacks that came due.
+    function client:advance(seconds)
+        self.time = self.time + seconds
+        local due = {}
+        for i = #self.timers, 1, -1 do
+            if self.timers[i].at <= self.time then table.insert(due, 1, table.remove(self.timers, i)) end
+        end
+        for _, timer in ipairs(due) do
+            timer.callback()
+        end
+        return self
+    end
+
+    ---What the client does at login: ADDON_LOADED for each addon, then PLAYER_LOGIN.
+    function client:login()
+        self:fire("ADDON_LOADED", "SomeOtherAddon")
+        self:fire("ADDON_LOADED", "BattleCry")
+        self.loggedIn = true
+        self:fire("PLAYER_LOGIN")
+        return self
+    end
+
+    ---What the client does at logout: AceDB strips the defaults from the saved table.
+    function client:logout()
+        return self:fire("PLAYER_LOGOUT")
+    end
+
+    function client:enterCombat()
+        self.inCombat = true
+        return self:fire("PLAYER_REGEN_DISABLED")
+    end
+    function client:leaveCombat()
+        self.inCombat = false
+        return self:fire("PLAYER_REGEN_ENABLED")
+    end
+
+    ---A spell the player cast went through (or `event`, such as UNIT_SPELLCAST_FAILED).
+    ---@param spellID any a number, or SECRET
+    ---@param event string?
+    function client:cast(spellID, event)
+        return self:fire(event or "UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-3-1-1-1-" .. tostring(spellID), spellID)
+    end
+
+    ---An action button pressed: the call Blizzard's secure button makes.
+    ---@param slot number
+    function client:press(slot)
+        UseAction(slot, nil, "LeftButton", true)
+        return self
+    end
+
+    ---Runs a /battlecry line the way the chat box does.
+    function client:slash(message)
+        SlashCmdList.ACECONSOLE_BATTLECRY(message)
+        return self
+    end
+
+    function client:printedContains(text)
+        for _, line in ipairs(self.printed) do
+            if line:find(text, 1, true) then return true end
+        end
+        return false
+    end
+
+    return client
+end
+
+function Saved()
+    return _G[TOC_SAVED]
+end
