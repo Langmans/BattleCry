@@ -16,10 +16,10 @@
 ---@field AddCommand fun(self: BattleCry, word: string, help: string, run: fun(rest: string))
 ---@field SetupCommands fun(self: BattleCry)
 ---@field SendOnInput fun(self: BattleCry, text: string, kind: string)
----@field channels table<string, BattleCryChannel> Core\Enums.lua: channels.say is "say"
----@field places table<string, BattleCryPlace> Core\Enums.lua: places.solo is "solo"
+---@field channels BattleCryChannels Core\Enums.lua: channels.say is "say"
+---@field places BattleCryPlaces Core\Enums.lua: places.solo is "solo"
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
----@field castOn table<string, BattleCryCastOn> Core\Enums.lua: castOn.self is "self"
+---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field paladinTrees table<string, number> Data\Paladin.lua: talent tree indexes by name
 ---@field Context fun(): BattleCryContext Core\Context.lua
@@ -28,6 +28,25 @@
 ---@class BattleCryPrivate
 ---@field BC BattleCry the public addon object
 ---@field data BattleCryDataHelpers Data\Helpers.lua
+---@field SelfKeyedEnum fun(values: string[]): table<string, string> Core\Addon.lua
+
+---BC.channels, a SelfKeyedEnum.
+---@class BattleCryChannels
+---@field say BattleCryChannel
+---@field yell BattleCryChannel
+---@field emote BattleCryChannel
+---@field group BattleCryChannel
+
+---BC.places, a SelfKeyedEnum.
+---@class BattleCryPlaces
+---@field solo BattleCryPlace
+---@field group BattleCryPlace
+---@field instance BattleCryPlace
+
+---BC.castOn, a SelfKeyedEnum.
+---@class BattleCryCastOnValues
+---@field self BattleCryCastOn
+---@field other BattleCryCastOn
 
 ---What class data files build their sets with (Data\Helpers.lua).
 ---@class BattleCryDataHelpers

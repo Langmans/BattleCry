@@ -15,6 +15,18 @@ local addonName, ns = ...
 local BC = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceConsole-3.0", "AceEvent-3.0")
 ns.BC = BC
 
+---A string enum whose keys are its values: { "say", "yell" } gives { say = "say", yell = "yell" },
+---so each value is written once (Core\Enums.lua).
+---@param values string[]
+---@return table<string, string>
+function ns.SelfKeyedEnum(values)
+    local enum = {}
+    for _, value in ipairs(values) do
+        enum[value] = value
+    end
+    return enum
+end
+
 -- Every module can register events; anything else it embeds it lists itself.
 BC:SetDefaultModuleLibraries("AceEvent-3.0")
 

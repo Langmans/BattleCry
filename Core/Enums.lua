@@ -5,18 +5,19 @@ local _, ns = ...
 
 ---@type BattleCry
 local BC = ns.BC
+local SelfKeyedEnum = ns.SelfKeyedEnum
 
 -- Where a line goes: say, yell or emote are roleplay; group is a callout to the group's chat.
-BC.channels = { say = "say", yell = "yell", emote = "emote", group = "group" }
+BC.channels = SelfKeyedEnum({ "say", "yell", "emote", "group" }) --[[@as BattleCryChannels]]
 
 -- Where the player is.
-BC.places = { solo = "solo", group = "group", instance = "instance" }
+BC.places = SelfKeyedEnum({ "solo", "group", "instance" }) --[[@as BattleCryPlaces]]
 
 -- Group roles, as UnitGroupRolesAssigned names them.
 BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 
 -- Whom a cast went to.
-BC.castOn = { self = "self", other = "other" }
+BC.castOn = SelfKeyedEnum({ "self", "other" }) --[[@as BattleCryCastOnValues]]
 
 -- Each class's set of triggers, by class file; Data\<Class>.lua adds its own.
 BC.classDefaults = {}

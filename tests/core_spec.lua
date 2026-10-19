@@ -34,6 +34,15 @@ describe("the core", function()
         end
     end)
 
+    it("makes string enums whose keys are their values, in the private namespace", function()
+        local client = NewClient():login()
+        assert.are.same({ a = "a", bCd = "bCd" }, client.ns.SelfKeyedEnum({ "a", "bCd" }))
+        assert.is_nil(client.addon.SelfKeyedEnum)
+        assert.are.same({ say = "say", yell = "yell", emote = "emote", group = "group" }, client.addon.channels)
+        assert.are.same({ solo = "solo", group = "group", instance = "instance" }, client.addon.places)
+        assert.are.same({ self = "self", other = "other" }, client.addon.castOn)
+    end)
+
     it("runs a module unless it says otherwise", function()
         local client = withModule()
         assert.is_true(client.addon:GetModule("Test"):IsEnabled())
