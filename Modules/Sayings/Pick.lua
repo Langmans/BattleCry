@@ -139,13 +139,32 @@ local function Fill(text, target)
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end
 
----The context now, with the talent tree the player fixed for the active spec in place of the
----points' one.
+-- What a class without tree spells or roles gives.
+local NONE = {}
+
+---The tree the automatic choice finds: one whose own spell the player knows (the first in tree
+---order), else the one the group role means; nil for neither.
+---@param context BattleCryContext
+---@return number?
+local function AutoTree(context)
+    local class = M.PlayerClass()
+    for tree, spells in ipairs(BC.classTreeSpells[class] or NONE) do
+        if KnowsAny(spells) then return tree end
+    end
+    return context.role and (BC.classTreeRoles[class] or NONE)[context.role] or nil
+end
+
+---The context now, its talent tree decided as the player set it for the active spec: a fixed
+---tree, the points only, or auto (a tree's own spell, else the group role, else the points).
 ---@return BattleCryContext
 local function Now()
     local context = BC.Context()
-    local fixed = M.db.char.trees[M.SpecGroup()] --[[@as number?]]
-    if fixed then context.tree = fixed end
+    local setting = M.db.char.trees[M.SpecGroup()] --[[@as number|string|nil]]
+    if type(setting) == "number" then
+        context.tree = setting
+    elseif setting ~= "points" then
+        context.tree = AutoTree(context) or context.tree
+    end
     return context
 end
 

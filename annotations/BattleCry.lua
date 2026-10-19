@@ -23,6 +23,8 @@
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field classTrees table<string, table<string, number>> by class file: talent tree indexes by lower-case English name, from Data\
+---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
+---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
 ---@field Context fun(): BattleCryContext Core\Context.lua
 
 ---The private namespace the client hands only to BattleCry's files (`local _, ns = ...`).
@@ -118,6 +120,7 @@
 ---@field Rebuild fun(self: BattleCrySayings)
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
 ---@field SpecGroup fun(): number the active spec of a dual spec
+---@field PlayerClass fun(): string the player's class file
 ---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?)
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 

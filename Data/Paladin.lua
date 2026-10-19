@@ -230,3 +230,16 @@ BC.classDefaults.PALADIN = {
 }
 
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
+
+-- The automatic tree: a spell only that tree's talents give, else the group role. Light's Vigil
+-- (Holy) and Templar's Bulwark (Protection) join once their spell IDs on Forever are known.
+BC.classTreeSpells.PALADIN = {
+    [HOLY] = { 20473 }, -- Holy Shock
+    [PROTECTION] = { 20925 }, -- Holy Shield
+    [RETRIBUTION] = { 20375 }, -- Seal of Command
+}
+BC.classTreeRoles.PALADIN = {
+    [BC.roles.healer] = HOLY,
+    [BC.roles.tank] = PROTECTION,
+    [BC.roles.damager] = RETRIBUTION,
+}

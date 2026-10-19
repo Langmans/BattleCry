@@ -392,10 +392,40 @@ describe("the sayings", function()
             assert.are.equal(RETRIBUTION, sayings.db.char.trees[1])
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Retribution.", "SAY" } }, said(client))
-            client:slash("tree auto")
-            assert.is_true(client:printedContains("Talent tree of spec 1 from its talent points again."))
+            client:slash("tree points")
+            assert.is_true(client:printedContains("Talent tree of spec 1 from its talent points."))
+            assert.are.equal("points", sayings.db.char.trees[1])
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Holy.", "SAY" } }, said(client))
+        end)
+
+        it("talent tree: auto takes a tree's own spell, else the group role, else the points", function()
+            local client, sayings = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Protection.", channel = "say", where = ALL, conditions = { tree = { PROTECTION } } },
+                    { text = "Retribution.", channel = "say", where = ALL, conditions = { tree = { RETRIBUTION } } },
+                }),
+            })
+            client.talents = { 11, 0, 4 }
+            client:slash("tree retribution"):slash("tree auto")
+            assert.is_true(
+                client:printedContains(
+                    "Talent tree of spec 1: auto (a tree's own spell, else your role, else the points)."
+                )
+            )
+            assert.is_nil(sayings.db.char.trees[1], "auto is the default")
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "nothing else to go by: the points")
+            client.group, client.role = "party", "DAMAGER"
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Retribution.", "SAY" } }, said(client), "the group role")
+            client.known[HOLY_SHIELD] = true
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Protection.", "SAY" } }, said(client), "a tree's own spell goes first")
+            client:slash("tree points")
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "points: only the points")
         end)
 
         it("talent tree: each spec of a dual spec keeps its own", function()
@@ -418,7 +448,7 @@ describe("the sayings", function()
         it("talent tree: the command names the class's trees, or says it knows none", function()
             local client = with({})
             client:slash("tree shadow")
-            assert.is_true(client:printedContains("/battlecry tree auto | holy | protection | retribution"))
+            assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
             client = NewClient({ class = "WARRIOR" }):login()
             client:slash("tree arms")
             assert.is_true(client:printedContains("No talent trees known for your class."))
@@ -454,6 +484,8 @@ describe("the sayings", function()
                 }),
             })
             client.talents, client.role = { 0, 11, 0 }, "TANK"
+            -- The tree from the points only: auto would take it from the role as well.
+            client:slash("tree points")
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({}, said(client), "solo there is no role")
             client.group = "party"

@@ -15,11 +15,15 @@ to change them comes next.
   chat then.
 - `/battlecry roleplay off` keeps only the callouts, for raiding;
   `/battlecry roleplay on` brings the roleplay lines back.
-- `/battlecry tree retribution` fixes the talent tree of your active spec
-  for lines that ask for one; `/battlecry tree auto` lets the tree with the
-  most points decide again. Useful where the points say something else than
-  you play: a retribution paladin at level 20 has most of them in Holy. With
-  a dual spec, each spec keeps its own.
+- `/battlecry tree` decides your active spec's talent tree, for lines that
+  ask for one. With a dual spec, each spec keeps its own.
+  - `auto` (the default): a spell only one tree gives (Holy Shock, Holy
+    Shield, Seal of Command), else your group role (tank: Protection, healer:
+    Holy, damage: Retribution), else the tree with the most points;
+  - `points`: only the tree with the most points;
+  - a tree's name, such as `retribution`: that tree, whatever the rest says.
+    Useful where the points mislead: a retribution paladin at level 20 has
+    most of them in Holy.
 - `/battlecry` lists the commands.
 - `/battlecry list` shows your class's triggers and how many lines each has.
 - `/battlecry test <spell>` shows a line that fits where you are in your own
@@ -38,8 +42,8 @@ rank of the spell counts. Each **line** has:
   and **instance** go only to that chat, and the line only fits where it is
   there; instance only on a client with group finder groups;
 - **where** it may go out: solo, in a group, in an instance;
-- optional **conditions**: the talent tree (the one you fixed, else the one
-  with the most points), a spell you
+- optional **conditions**: the talent tree (as `/battlecry tree` decides it),
+  a spell you
   know, your group role (only in a group), or whether the cast went on
   yourself or someone else. Within one kind any value will do; every kind
   named must hold;
@@ -82,8 +86,11 @@ local _, ns = ...
 local BC, D = ns.BC, ns.data
 local C = BC.channels
 
--- Talent trees in the client's order, by lower-case English name.
+-- Talent trees in the client's order, by lower-case English name; for the
+-- automatic tree, the spells only one tree gives and the tree a role means.
 BC.classTrees.WARRIOR = { arms = 1, fury = 2, protection = 3 }
+BC.classTreeSpells.WARRIOR = { [1] = { 12294 }, [2] = { 23881 }, [3] = { 23922 } }
+BC.classTreeRoles.WARRIOR = { [BC.roles.tank] = 3, [BC.roles.damager] = 1 }
 
 BC.classDefaults.WARRIOR = {
     triggers = {
