@@ -231,8 +231,11 @@ BC.classDefaults.PALADIN = {
 
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
 
--- The automatic tree: a spell only that tree's talents give, else the group role. Light's Vigil
+-- The automatic tree: the game's chosen specialization (its ID as retail and LibSpecialization
+-- number it; a starter spec is not here), else a spell only that tree's talents give, else the
+-- group role. Light's Vigil
 -- (Holy) and Templar's Bulwark (Protection) join once their spell IDs on Forever are known.
+BC.classSpecTrees.PALADIN = { [65] = HOLY, [66] = PROTECTION, [70] = RETRIBUTION }
 BC.classTreeSpells.PALADIN = {
     [HOLY] = { 20473 }, -- Holy Shock
     [PROTECTION] = { 20925 }, -- Holy Shield

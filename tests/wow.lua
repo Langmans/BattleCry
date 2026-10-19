@@ -235,18 +235,26 @@ function NewClient(opts)
         return client.resting
     end
     -- client.talents: points per talent tree of the active spec, in the client's tree order
-    -- (paladin: Holy, Protection, Retribution); client.specGroup: the active spec of a dual spec;
-    -- client.known: the spell IDs the player knows.
-    client.talents, client.specGroup, client.known = { 0, 0, 0 }, 1, {}
+    -- (paladin: Holy, Protection, Retribution); client.specIDs: each specialization's ID, as
+    -- retail numbers them; client.chosenSpec: the specialization the game says the player has
+    -- (an index; 0 for none); client.starterSpec: a starter spec instead (its ID); client.specGroup:
+    -- the active spec of a dual spec; client.known: the spell IDs the player knows.
+    client.talents, client.specIDs, client.chosenSpec = { 0, 0, 0 }, { 65, 66, 70 }, 0
+    client.specGroup, client.known = 1, {}
     C_SpecializationInfo = {
         GetActiveSpecGroup = function()
             return client.specGroup
         end,
+        GetSpecialization = function()
+            if client.starterSpec then return 5 end
+            return client.chosenSpec
+        end,
         GetSpecializationInfo = function(index)
+            if index == 5 and client.starterSpec then return client.starterSpec, "Initiate", "", 0, "DAMAGER", 1, 0 end
             local points = client.talents[index]
             -- A tree the class does not have: every return at its default, as the client gives it.
             if not points then return 0, nil, nil, nil, nil, nil, 0 end
-            return 100 + index, "Tree " .. index, "", 0, "DAMAGER", 1, points
+            return client.specIDs[index], "Tree " .. index, "", 0, "DAMAGER", 1, points
         end,
     }
     C_SpellBook = {

@@ -422,10 +422,28 @@ describe("the sayings", function()
             assert.are.same({ { "Retribution.", "SAY" } }, said(client), "the group role")
             client.known[HOLY_SHIELD] = true
             client:castAt(JUDGEMENT, "Bob")
-            assert.are.same({ { "Protection.", "SAY" } }, said(client), "a tree's own spell goes first")
+            assert.are.same({ { "Protection.", "SAY" } }, said(client), "a tree's own spell goes before the role")
+            client.chosenSpec = RETRIBUTION
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Retribution.", "SAY" } }, said(client), "the game's chosen spec goes first")
             client:slash("tree points")
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Holy.", "SAY" } }, said(client), "points: only the points")
+        end)
+
+        it("talent tree: auto passes over a starter spec and a spec the class data does not know", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Protection.", channel = "say", where = ALL, conditions = { tree = { PROTECTION } } },
+                }),
+            })
+            client.talents, client.starterSpec = { 3, 0, 0 }, 1486
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "a starter spec: the points")
+            client.starterSpec, client.specIDs, client.chosenSpec = nil, { 65, 999, 70 }, PROTECTION
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "an unknown ID: the points")
         end)
 
         it("talent tree: each spec of a dual spec keeps its own", function()

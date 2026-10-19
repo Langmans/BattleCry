@@ -17,9 +17,10 @@ to change them comes next.
   `/battlecry roleplay on` brings the roleplay lines back.
 - `/battlecry tree` decides your active spec's talent tree, for lines that
   ask for one. With a dual spec, each spec keeps its own.
-  - `auto` (the default): a spell only one tree gives (Holy Shock, Holy
-    Shield, Seal of Command), else your group role (tank: Protection, healer:
-    Holy, damage: Retribution), else the tree with the most points;
+  - `auto` (the default): the specialization the game says you have (not a
+    starter spec), else a spell only one tree gives (Holy Shock, Holy
+    Shield, Seal of Command), else your group role (tank: Protection,
+    healer: Holy, damage: Retribution), else the tree with the most points;
   - `points`: only the tree with the most points;
   - a tree's name, such as `retribution`: that tree, whatever the rest says.
     Useful where the points mislead: a retribution paladin at level 20 has
@@ -89,6 +90,7 @@ local C = BC.channels
 -- Talent trees in the client's order, by lower-case English name; for the
 -- automatic tree, the spells only one tree gives and the tree a role means.
 BC.classTrees.WARRIOR = { arms = 1, fury = 2, protection = 3 }
+BC.classSpecTrees.WARRIOR = { [71] = 1, [72] = 2, [73] = 3 } -- the game's specialization IDs
 BC.classTreeSpells.WARRIOR = { [1] = { 12294 }, [2] = { 23881 }, [3] = { 23922 } }
 BC.classTreeRoles.WARRIOR = { [BC.roles.tank] = 3, [BC.roles.damager] = 1 }
 

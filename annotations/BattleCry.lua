@@ -23,6 +23,7 @@
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field classTrees table<string, table<string, number>> by class file: talent tree indexes by lower-case English name, from Data\
+---@field classSpecTrees table<string, table<number, number>> by class file: the tree each of the game's specialization IDs means
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
 ---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
 ---@field Context fun(): BattleCryContext Core\Context.lua
@@ -112,6 +113,7 @@
 ---@field resting boolean
 ---@field tree number? the talent tree with the most points; nil without points
 ---@field role string? the group role; nil solo or without one
+---@field specID number? the ID of the specialization the game says the player has; nil for none
 
 ---The sayings engine (Modules\Sayings).
 ---@class BattleCrySayings: BattleCryModule

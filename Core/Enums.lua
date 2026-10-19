@@ -24,9 +24,10 @@ BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 BC.castOn = SelfKeyedEnum({ "self", "other" }) --[[@as BattleCryCastOnValues]]
 
 -- Per class file, from Data\<Class>.lua: its set of triggers; its talent trees by name (index in
--- the client's order); per tree the spells only that tree gives, and per group role the tree it
--- means, for the automatic tree.
+-- the client's order); for the automatic tree, the tree each of the game's specialization IDs
+-- means, per tree the spells only that tree gives, and per group role the tree it means.
 BC.classDefaults = {}
 BC.classTrees = {}
+BC.classSpecTrees = {}
 BC.classTreeSpells = {}
 BC.classTreeRoles = {}

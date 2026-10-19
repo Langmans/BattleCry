@@ -139,15 +139,18 @@ local function Fill(text, target)
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end
 
--- What a class without tree spells or roles gives.
+-- What a class without spec IDs, tree spells or roles gives.
 local NONE = {}
 
----The tree the automatic choice finds: one whose own spell the player knows (the first in tree
----order), else the one the group role means; nil for neither.
+---The tree the automatic choice finds: the one the game's chosen specialization means (a starter
+---spec or an ID the class data lacks means none), else one whose own spell the player knows (the
+---first in tree order), else the one the group role means; nil for none of them.
 ---@param context BattleCryContext
 ---@return number?
 local function AutoTree(context)
     local class = M.PlayerClass()
+    local fromSpec = context.specID and (BC.classSpecTrees[class] or NONE)[context.specID]
+    if fromSpec then return fromSpec end
     for tree, spells in ipairs(BC.classTreeSpells[class] or NONE) do
         if KnowsAny(spells) then return tree end
     end
@@ -155,7 +158,8 @@ local function AutoTree(context)
 end
 
 ---The context now, its talent tree decided as the player set it for the active spec: a fixed
----tree, the points only, or auto (a tree's own spell, else the group role, else the points).
+---tree, the points only, or auto (the chosen spec, else a tree's own spell, else the group role,
+---else the points).
 ---@return BattleCryContext
 local function Now()
     local context = BC.Context()

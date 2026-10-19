@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- What decides which lines fit right now: where the player is, which group chats there are,
--- resting, the talent tree with the most points and the group role. One table, refilled on each
--- call.
+-- resting, the talent tree with the most points, the game's chosen specialization and the group
+-- role. One table, refilled on each call.
 --
 -- A player can be in two groups at once: their own (home) group, say with a friend elsewhere, and
 -- one the group finder made for a dungeon. The smart chat goes to the group finder's group first:
@@ -35,6 +35,17 @@ local function MostPoints()
     return best
 end
 
+---The ID of the specialization the game says the player has (a starter spec's too), nil for none
+---or on a client without them.
+---@return number?
+local function ChosenSpec()
+    local get = C_SpecializationInfo.GetSpecialization
+    local index = get and get()
+    if not index or index == 0 then return nil end
+    local specID = C_SpecializationInfo.GetSpecializationInfo(index)
+    return specID ~= 0 and specID or nil
+end
+
 ---Where the player is and who they are, right now.
 ---@return BattleCryContext
 function BC.Context()
@@ -54,5 +65,6 @@ function BC.Context()
     end
     context.resting = IsResting() == true
     context.tree = MostPoints()
+    context.specID = ChosenSpec()
     return context
 end
