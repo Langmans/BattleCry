@@ -65,8 +65,8 @@ first time; your changes stay there.
 
 ### Adding a class
 
-Create `Data\<Class>.lua`, list it in the .toc after `Data\Helpers.lua`, and
-build the set with the helpers in `ns.data`:
+Create `Data\<Class>.lua`, list it in `Data\Data.xml` after `Helpers.lua`,
+and build the set with the helpers in `ns.data`:
 
 ```lua
 local _, ns = ...
