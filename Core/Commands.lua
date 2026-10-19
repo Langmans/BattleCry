@@ -23,10 +23,6 @@ end
 
 ---Prints every command with what it does.
 local function Usage()
-    if #order == 0 then
-        BC:Print("No commands yet.")
-        return
-    end
     for _, word in ipairs(order) do
         BC:Print(("/battlecry %s - %s"):format(word, commands[word].help))
     end

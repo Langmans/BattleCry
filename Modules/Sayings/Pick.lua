@@ -1,0 +1,174 @@
+local _, ns = ...
+
+-- Choosing a trigger's line and sending it. A line fits when its place, channel, {target} and
+-- conditions allow it. Callouts (the group channel) always go out; roleplay lines go out when no
+-- cooldown holds them and the chance hits. Between fitting lines a line that went out recently
+-- waits until the others had their turn.
+
+---@type BattleCry
+local BC = ns
+local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
+
+local C = BC.channels
+local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE" }
+local LABELS = { [C.say] = "Say", [C.yell] = "Yell", [C.emote] = "Emote", [C.group] = "Group" }
+-- The {target} a test fills in.
+local TEST_TARGET = "Target Dummy"
+
+-- Reused lists of the indexes of fitting lines: callouts, roleplay lines, both, and the ones a
+-- pick may choose from.
+---@type number[], number[], number[], number[]
+local callouts, roleplay, both, candidates = {}, {}, {}, {}
+-- Per trigger: the lines that went out recently (indexes, oldest first) and when its last
+-- roleplay line went out. Weak keys: a replaced set's triggers go.
+---@type table<BattleCryTrigger, number[]>
+local recent = setmetatable({}, { __mode = "k" })
+---@type table<BattleCryTrigger, number>
+local lastSaid = setmetatable({}, { __mode = "k" })
+-- When the last roleplay line that counts for the global cooldown went out.
+local globalAt = -math.huge
+
+---Whether `list` holds `value`.
+---@param list GameValue[]
+---@param value GameValue
+---@return boolean
+local function Has(list, value)
+    for _, item in ipairs(list) do
+        if item == value then return true end
+    end
+    return false
+end
+
+---Whether the player knows any of these spells.
+---@param spells number[]
+---@return boolean
+local function KnowsAny(spells)
+    for _, spellID in ipairs(spells) do
+        if C_SpellBook.IsSpellKnown(spellID) then return true end
+    end
+    return false
+end
+
+---Whether a line's conditions hold: any value within a kind, every kind named.
+---@param conditions BattleCryConditions?
+---@param context BattleCryContext
+---@param castOn BattleCryCastOn?
+---@return boolean
+local function Holds(conditions, context, castOn)
+    if not conditions then return true end
+    if conditions.tree and not Has(conditions.tree, context.tree) then return false end
+    if conditions.spell and not KnowsAny(conditions.spell) then return false end
+    if conditions.role and not Has(conditions.role, context.role) then return false end
+    if conditions.on and not Has(conditions.on, castOn) then return false end
+    return true
+end
+
+---Whether a line may go out here and now.
+---@param line BattleCryLine
+---@param context BattleCryContext
+---@param target string?
+---@param castOn BattleCryCastOn?
+---@return boolean
+local function Fits(line, context, target, castOn)
+    if not line.where[context.place] then return false end
+    if line.channel == C.group and not context.groupChat then return false end
+    if not target and line.text:find("{target}", 1, true) then return false end
+    return Holds(line.conditions, context, castOn)
+end
+
+---Fills `callouts` and `roleplay` with the trigger's lines that fit.
+---@param trigger BattleCryTrigger
+---@param context BattleCryContext
+---@param target string?
+local function Sort(trigger, context, target)
+    wipe(callouts)
+    wipe(roleplay)
+    local castOn = target and (target == UnitName("player") and BC.castOn.self or BC.castOn.other) or nil
+    for index, line in ipairs(trigger.lines) do
+        if Fits(line, context, target, castOn) then
+            local list = line.channel == C.group and callouts or roleplay
+            list[#list + 1] = index
+        end
+    end
+end
+
+---Chooses one of `pool` (line indexes): one that has not gone out recently, else any but the
+---last, else the only one; remembers it.
+---@param trigger BattleCryTrigger
+---@param pool number[]
+---@return BattleCryLine
+local function Pick(trigger, pool)
+    local seen = recent[trigger]
+    if not seen then
+        seen = {}
+        recent[trigger] = seen
+    end
+    wipe(candidates)
+    for _, index in ipairs(pool) do
+        if not Has(seen, index) then candidates[#candidates + 1] = index end
+    end
+    if #candidates == 0 then
+        for _, index in ipairs(pool) do
+            if index ~= seen[#seen] then candidates[#candidates + 1] = index end
+        end
+    end
+    local chosen = #candidates > 0 and candidates[math.random(#candidates)] or pool[1]
+    seen[#seen + 1] = chosen
+    while #seen > 0 and #seen >= #trigger.lines do
+        table.remove(seen, 1)
+    end
+    return trigger.lines[chosen]
+end
+
+---The line's text with {target} filled in.
+---@param text string
+---@param target string?
+---@return string
+local function Fill(text, target)
+    if not target then return text end
+    return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
+end
+
+---Sends a trigger's line for a cast, if one fits and nothing holds it back.
+---@param trigger BattleCryTrigger
+---@param target string? the cast's target's name
+function M:Say(trigger, target)
+    local context = BC.Context()
+    Sort(trigger, context, target)
+    if #callouts > 0 then
+        BC:SendOnInput(Fill(Pick(trigger, callouts).text, target), context.groupChat --[[@as string]])
+        BC:Count("callout")
+    end
+    if #roleplay == 0 then return end
+    local settings = self.db.profile
+    if context.resting and settings.quietResting then return end
+    local now = GetTime()
+    if not trigger.ignoreGlobal and now - globalAt < settings.globalCooldown then return end
+    if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end
+    if math.random(100) > trigger.chance then return end
+    local line = Pick(trigger, roleplay)
+    BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel])
+    BC:Count("roleplay")
+    lastSaid[trigger] = now
+    if not trigger.ignoreGlobal then globalAt = now end
+end
+
+---Shows a line of the trigger that fits here in the player's own chat, sending nothing: chance and
+---cooldowns do not count, and {target} is a stand-in.
+---@param trigger BattleCryTrigger
+function M:Test(trigger)
+    Sort(trigger, BC.Context(), TEST_TARGET)
+    wipe(both)
+    for _, index in ipairs(callouts) do
+        both[#both + 1] = index
+    end
+    for _, index in ipairs(roleplay) do
+        both[#both + 1] = index
+    end
+    if #both == 0 then
+        BC:Print(("%s: no line fits here."):format(M.TriggerName(trigger)))
+        return
+    end
+    local line = Pick(trigger, both)
+    BC:Print(("[%s] %s"):format(LABELS[line.channel], Fill(line.text, TEST_TARGET)))
+end

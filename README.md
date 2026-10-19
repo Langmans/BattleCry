@@ -4,13 +4,45 @@ Says a line in chat when you cast a spell: a paladin's Judgement, Divine
 Shield, Lay on Hands. Per class a set of lines, with a chance and a cooldown
 per spell, so it stays fun instead of spam. Made for WoW: Forever.
 
-Early days: what is here now is the frame (settings, the `/battlecry`
-command, the bridge to OAP Debug) and a development probe. The sayings
-themselves come next.
+Early days: the sayings work with the paladin's starting set; an options page
+to change them comes next.
 
 ## Use
 
+- Cast a spell that has lines (Judgement, Lay on Hands, Redemption, Divine
+  Shield, your Hearthstone, ...) and BattleCry may say one. The line goes out
+  on your next key press or click: WoW: Forever only lets an addon chat then.
 - `/battlecry` lists the commands.
+- `/battlecry list` shows your class's triggers and how many lines each has.
+- `/battlecry test <spell>` shows a line that fits where you are in your own
+  chat only, for instance `/battlecry test judgement`.
+- `/battlecry reset` puts your class's triggers back to the defaults.
+
+## How a line is chosen
+
+Each spell is a **trigger** with its own chance, cooldown and lines; every
+rank of the spell counts. Each **line** has:
+
+- a **channel**: say, yell or emote for roleplay, or group for a callout.
+  A callout goes to instance chat in a group finder group, else to raid or
+  party chat;
+- **where** it may go out: solo, in a group, in an instance;
+- optional **conditions**: the talent tree with the most points, a spell you
+  know, your group role (only in a group), or whether the cast went on
+  yourself or someone else. Within one kind any value will do; every kind
+  named must hold;
+- `{target}` for the name of whom the spell went to. Without a target (or
+  one the client hides in combat) only lines without `{target}` fit.
+
+When you cast, one fitting **callout** goes out, always. A
+**roleplay** line goes out when the trigger's cooldown has passed, the global
+cooldown (20 s) has passed unless the trigger ignores it, the chance hits,
+and you are not resting in a city or inn (that can be switched off). A line
+that just went out waits until the trigger's other fitting lines had their
+turn.
+
+The class's set lives in your profile, copied from `Data\<Class>.lua` the
+first time; your changes stay there.
 
 ## Development
 

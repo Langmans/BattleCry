@@ -11,9 +11,70 @@
 ---@field modules table<string, BattleCryModule> AceAddon's own module table, by name
 ---@field SetModuleOn fun(self: BattleCry, name: string, on: boolean)
 ---@field Log fun(self: BattleCry, kind: "error"|"warn"|"info"|"debug", msg: string, ...: any)
+---@field Count fun(self: BattleCry, name: string)
 ---@field ApplyDebugLevel fun(self: BattleCry)
 ---@field AddCommand fun(self: BattleCry, word: string, help: string, run: fun(rest: string))
 ---@field SetupCommands fun(self: BattleCry)
+---@field SendOnInput fun(self: BattleCry, text: string, kind: string)
+---@field channels table<string, BattleCryChannel> Core\Enums.lua: channels.say is "say"
+---@field places table<string, BattleCryPlace> Core\Enums.lua: places.solo is "solo"
+---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
+---@field castOn table<string, BattleCryCastOn> Core\Enums.lua: castOn.self is "self"
+---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
+---@field paladinTrees table<string, number> Data\Paladin.lua: talent tree indexes by name
+---@field Context fun(): BattleCryContext Core\Context.lua
+
+---Where a line goes: say, yell or emote (roleplay) or the group's chat (a callout).
+---@alias BattleCryChannel "say"|"yell"|"emote"|"group"
+---Where the player is: alone, in a group in the open world, or in a group inside an instance.
+---@alias BattleCryPlace "solo"|"group"|"instance"
+---Whom a cast went to, for the "on" condition.
+---@alias BattleCryCastOn "self"|"other"
+
+---A line's conditions: within one kind any value will do, every kind named must hold.
+---@class BattleCryConditions
+---@field tree number[]? talent tree indexes; the tree with the most points must be one of them
+---@field spell number[]? spell IDs; the player must know one of them
+---@field role string[]? group roles (roles.tank, ...); the player's must be one of them
+---@field on BattleCryCastOn[]? whom the cast went to
+
+---One line a trigger may say.
+---@class BattleCryLine
+---@field text string may hold {target}
+---@field channel BattleCryChannel
+---@field where table<BattleCryPlace, boolean> the places it may go out
+---@field conditions BattleCryConditions?
+
+---A spell that makes the player say something, with its lines.
+---@class BattleCryTrigger
+---@field spell number a spell ID of it, any rank: every rank counts, matched by name
+---@field name string its English name, used when the client does not know the ID
+---@field chance number percent, for roleplay lines
+---@field cooldown number seconds between this trigger's roleplay lines
+---@field ignoreGlobal boolean? its roleplay lines neither wait for nor start the global cooldown
+---@field off boolean? switched off: it says nothing
+---@field lines BattleCryLine[]
+
+---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.
+---@class BattleCryClassSet
+---@field triggers BattleCryTrigger[]
+
+---What decides which lines fit right now (Core\Context.lua). One table, refilled on each call.
+---@class BattleCryContext
+---@field place BattleCryPlace
+---@field groupChat string? the chat type a callout goes to (PARTY, RAID, INSTANCE_CHAT); nil solo
+---@field resting boolean
+---@field tree number? the talent tree with the most points; nil without points
+---@field role string? the group role; nil solo or without one
+
+---The sayings engine (Modules\Sayings).
+---@class BattleCrySayings: BattleCryModule
+---@field ClassSet fun(self: BattleCrySayings): BattleCryClassSet
+---@field SetClassSet fun(self: BattleCrySayings, set: BattleCryClassSet)
+---@field Rebuild fun(self: BattleCrySayings)
+---@field TriggerName fun(trigger: BattleCryTrigger): string
+---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?)
+---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 
 ---What a module may declare, besides what AceAddon gives it.
 ---@class BattleCryModule: AceModule, AceEvent-3.0

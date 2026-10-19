@@ -1,0 +1,5 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- Sayings.lua makes the module; Pick.lua adds how a line is chosen. -->
+    <Script file="Sayings.lua"/>
+    <Script file="Pick.lua"/>
+</Ui>

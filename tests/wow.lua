@@ -75,12 +75,26 @@ end
 ---@field modules fun(addon: BattleCry)? creates test modules after the files load, before login
 ---@field dev boolean? a copy straight from the repository: `--@debug@` blocks run (the DevProbe)
 ---@field oldChatAPI boolean? the global SendChatMessage instead of C_ChatInfo's
+---@field class string? the player's class file, PALADIN by default
+---@field inCombat boolean? in combat from the start, as after a /reload mid-fight
+---@field messageQueue boolean? the MessageQueue addon loaded before BattleCry
 
--- The spells the simulated client knows: id -> name.
+-- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
     [20271] = "Judgement",
     [635] = "Holy Light",
+    [639] = "Holy Light", -- rank 2
     [642] = "Divine Shield",
+    [633] = "Lay on Hands",
+    [7328] = "Redemption",
+    [853] = "Hammer of Justice",
+    [879] = "Exorcism",
+    [20925] = "Holy Shield",
+    [20473] = "Holy Shock",
+    [21084] = "Seal of Righteousness",
+    [21082] = "Seal of the Crusader",
+    [498] = "Divine Protection",
+    [8690] = "Hearthstone",
 }
 
 ---@param opts TestClientOptions?
@@ -94,8 +108,17 @@ function NewClient(opts)
         printed = {},
         errors = {},
         loggedIn = false,
-        inCombat = false,
+        inCombat = opts.inCombat == true,
     }
+
+    -- math.random gives the numbers in client.rolls first, then the lowest it may: a chance
+    -- always hits and the first candidate is picked, unless a test says otherwise.
+    client.rolls = {}
+    function math.random(m, n)
+        if #client.rolls > 0 then return table.remove(client.rolls, 1) end
+        if not m then return 0 end
+        return n and m or 1
+    end
 
     function GetLocale()
         return "enUS"
@@ -154,8 +177,47 @@ function NewClient(opts)
         if unit == "target" and client.target then return client.target.creature end
     end
     function UnitClass()
-        return "Paladin", "PALADIN"
+        local classFile = opts.class or "PALADIN"
+        return classFile, classFile
     end
+
+    -- Where the player is. client.group: nil solo, "party" or "raid"; client.groupFinder: the group
+    -- came from the group finder (instance chat); client.instance: "none", "party" or "raid";
+    -- client.role as UnitGroupRolesAssigned gives it; client.resting: in a city or inn.
+    client.instance, client.role, client.resting = "none", "NONE", false
+    LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
+    function IsInGroup(category)
+        if category == LE_PARTY_CATEGORY_INSTANCE then return client.groupFinder == true end
+        return client.group ~= nil
+    end
+    function IsInRaid()
+        return client.group == "raid"
+    end
+    function IsInInstance()
+        return client.instance ~= "none", client.instance
+    end
+    function UnitGroupRolesAssigned()
+        return client.group and client.role or "NONE"
+    end
+    function IsResting()
+        return client.resting
+    end
+    -- client.talents: points per talent tree, in the client's tree order (paladin: Holy,
+    -- Protection, Retribution); client.known: the spell IDs the player knows.
+    client.talents, client.known = { 0, 0, 0 }, {}
+    C_SpecializationInfo = {
+        GetSpecializationInfo = function(index)
+            local points = client.talents[index]
+            -- A tree the class does not have: every return at its default, as the client gives it.
+            if not points then return 0, nil, nil, nil, nil, nil, 0 end
+            return 100 + index, "Tree " .. index, "", 0, "DAMAGER", 1, points
+        end,
+    }
+    C_SpellBook = {
+        IsSpellKnown = function(spellID)
+            return client.known[spellID] == true
+        end,
+    }
     function UnitRace()
         return "Human", "Human", 1
     end
@@ -267,10 +329,22 @@ function NewClient(opts)
     function Region:GetScript(script)
         return self.scripts[script]
     end
+    function Region:HookScript(script, handler)
+        self.hooks[script] = self.hooks[script] or {}
+        table.insert(self.hooks[script], handler)
+    end
+    function Region:EnableKeyboard(on)
+        self.keyboard = on
+    end
+    -- Passing keys on is restricted in combat, as on the client.
+    function Region:SetPropagateKeyboardInput(propagate)
+        assert(not client.inCombat, "SetPropagateKeyboardInput is restricted in combat")
+        self.propagate = propagate
+    end
     local function newRegion(fields)
         fields = fields or {}
         fields.shown = true
-        fields.events, fields.scripts = {}, {}
+        fields.events, fields.scripts, fields.hooks = {}, {}, {}
         return setmetatable(fields, Region)
     end
     function CreateFrame(kind, name)
@@ -280,6 +354,7 @@ function NewClient(opts)
         return frame
     end
     UIParent = newRegion()
+    WorldFrame = newRegion()
 
     -- client.timers: pending C_Timer callbacks; client:advance runs the ones that come due.
     client.timers = {}
@@ -315,8 +390,24 @@ function NewClient(opts)
         end
         client.chatSent[#client.chatSent + 1] = { text, kind }
     end
-    C_ChatInfo = { SendChatMessage = not opts.oldChatAPI and sendChat or nil }
+    -- client.chatLocked: the client blocks addon chat right now.
+    C_ChatInfo = {
+        SendChatMessage = not opts.oldChatAPI and sendChat or nil,
+        InChatMessagingLockdown = function()
+            return client.chatLocked == true
+        end,
+    }
     SendChatMessage = opts.oldChatAPI and sendChat or nil
+    -- MessageQueue, when opts.messageQueue says it is loaded: client.enqueued holds the functions
+    -- handed to its Enqueue, run by client:runMessageQueue on the next input.
+    MessageQueue, client.enqueued = nil, {}
+    if opts.messageQueue then
+        MessageQueue = {
+            Enqueue = function(fn)
+                client.enqueued[#client.enqueued + 1] = fn
+            end,
+        }
+    end
 
     SlashCmdList = {}
     hash_SlashCmdList = {}
@@ -385,6 +476,43 @@ function NewClient(opts)
     ---@param event string?
     function client:cast(spellID, event)
         return self:fire(event or "UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-3-1-1-1-" .. tostring(spellID), spellID)
+    end
+
+    ---The player casts a spell at `target` (a name, "" for none, or SECRET): UNIT_SPELLCAST_SENT
+    ---with the target's name, then UNIT_SPELLCAST_SUCCEEDED with the same cast GUID.
+    ---@param spellID any a number, or SECRET
+    ---@param target any?
+    function client:castAt(spellID, target)
+        self.castCount = (self.castCount or 0) + 1
+        local guid = "Cast-3-1-1-1-" .. self.castCount
+        self:fire("UNIT_SPELLCAST_SENT", "player", target or "", guid, spellID)
+        return self:fire("UNIT_SPELLCAST_SUCCEEDED", "player", guid, spellID)
+    end
+
+    ---A key pressed: every shown frame that takes the keyboard gets it.
+    function client:pressKey()
+        for _, frame in ipairs(self.frames) do
+            if frame.shown and frame.keyboard and frame.scripts.OnKeyDown then frame.scripts.OnKeyDown(frame, "A") end
+        end
+        return self
+    end
+
+    ---A click in the game world.
+    function client:clickWorld()
+        for _, hook in ipairs(WorldFrame.hooks.OnMouseDown or {}) do
+            hook(WorldFrame, "LeftButton")
+        end
+        return self
+    end
+
+    ---What MessageQueue does on the next input: runs what was handed to it.
+    function client:runMessageQueue()
+        local queued = self.enqueued
+        self.enqueued = {}
+        for _, fn in ipairs(queued) do
+            fn()
+        end
+        return self
     end
 
     ---An action button pressed: the call Blizzard's secure button makes.

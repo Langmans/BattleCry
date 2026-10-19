@@ -1,0 +1,146 @@
+local _, ns = ...
+
+-- The sayings engine: a spell the player casts finds its trigger by name (every rank counts), and
+-- Pick.lua chooses and sends a line. The class's set of triggers lives in the profile, copied from
+-- Data\<Class>.lua the first time; the player's changes stay there.
+
+---@type BattleCry
+local BC = ns
+
+---@type BattleCrySayings
+local M = BC:NewModule("Sayings")
+M.defaults = { profile = { globalCooldown = 20, quietResting = true, classes = {} } }
+
+-- The player's class file, known once the module runs.
+---@type string
+local playerClass
+-- The triggers by their spell's name in lower case, rebuilt when the set changes.
+---@type table<string, BattleCryTrigger>
+local byName = {}
+-- The last UNIT_SPELLCAST_SENT: its cast GUID and the target's name, for the cast that follows.
+---@type GameValue, GameValue
+local sentGUID, sentTarget
+
+---A deep copy of plain data.
+---@param value GameValue
+---@return GameValue
+local function Copy(value)
+    if type(value) ~= "table" then return value end
+    local source = value --[[@as table<GameValue, GameValue>]]
+    ---@type table<GameValue, GameValue>
+    local copy = {}
+    for key, item in pairs(source) do
+        copy[key] = Copy(item)
+    end
+    return copy
+end
+
+---The profile's sets of triggers, by class file.
+---@return table<string, BattleCryClassSet>
+local function Classes()
+    return M.db.profile.classes --[[@as table<string, BattleCryClassSet>]]
+end
+
+---This class's set of triggers in the profile, made from the class's defaults (none: empty) the
+---first time.
+---@return BattleCryClassSet
+function M:ClassSet()
+    local classes = Classes()
+    if not classes[playerClass] then
+        classes[playerClass] = Copy(BC.classDefaults[playerClass] or { triggers = {} }) --[[@as BattleCryClassSet]]
+    end
+    return classes[playerClass]
+end
+
+---Replaces this class's set with a copy of `set`.
+---@param set BattleCryClassSet
+function M:SetClassSet(set)
+    Classes()[playerClass] = Copy(set) --[[@as BattleCryClassSet]]
+    self:Rebuild()
+end
+
+---The trigger's spell name as the client gives it, or its English name.
+---@param trigger BattleCryTrigger
+---@return string
+function M.TriggerName(trigger)
+    return C_Spell.GetSpellName(trigger.spell) or trigger.name
+end
+local TriggerName = M.TriggerName
+
+---Rebuilds the lookup by spell name.
+function M:Rebuild()
+    wipe(byName)
+    for _, trigger in ipairs(self:ClassSet().triggers) do
+        byName[TriggerName(trigger):lower()] = trigger
+    end
+end
+
+---@param _ string the event
+---@param unit string
+---@param target GameValue the target's name, "" without one
+---@param castGUID GameValue
+function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID)
+    if unit ~= "player" then return end
+    sentGUID, sentTarget = castGUID, target
+end
+
+---The target of the cast with this GUID as UNIT_SPELLCAST_SENT gave it; nil without one or when the
+---client hides it.
+---@param castGUID GameValue
+---@return string?
+local function TargetOf(castGUID)
+    if issecretvalue(castGUID) or issecretvalue(sentGUID) or castGUID ~= sentGUID then return nil end
+    if issecretvalue(sentTarget) or sentTarget == "" then return nil end
+    return sentTarget --[[@as string]]
+end
+
+---@param _ string the event
+---@param unit string
+---@param castGUID GameValue
+---@param spellID GameValue
+function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
+    if unit ~= "player" or issecretvalue(spellID) then return end
+    local name = C_Spell.GetSpellName(spellID --[[@as number]])
+    local trigger = name and byName[name:lower()]
+    if trigger and not trigger.off then self:Say(trigger, TargetOf(castGUID)) end
+end
+
+function M:OnEnable()
+    playerClass = select(2, UnitClass("player"))
+    self:Rebuild()
+    self:RegisterEvent("UNIT_SPELLCAST_SENT")
+    self:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
+end
+
+---@param rest string a trigger's name
+local function OnTest(rest)
+    local trigger = byName[rest:lower()]
+    if trigger then
+        M:Test(trigger)
+    else
+        BC:Print(("No trigger named %s."):format(rest))
+    end
+end
+
+local function OnList()
+    for _, trigger in ipairs(M:ClassSet().triggers) do
+        local count = #trigger.lines
+        BC:Print(
+            ("%s: %d %s%s"):format(
+                TriggerName(trigger),
+                count,
+                count == 1 and "line" or "lines",
+                trigger.off and " (off)" or ""
+            )
+        )
+    end
+end
+
+local function OnReset()
+    M:SetClassSet(BC.classDefaults[playerClass] or { triggers = {} })
+    BC:Print("Back to the defaults.")
+end
+
+BC:AddCommand("test", "show a line of a trigger in your own chat only: /battlecry test Judgement", OnTest)
+BC:AddCommand("list", "list your class's triggers", OnList)
+BC:AddCommand("reset", "put your class's triggers back to the defaults", OnReset)
