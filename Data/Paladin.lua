@@ -21,6 +21,15 @@ local OTHER, SELF = D.OTHER, D.SELF
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
+local ON = BC.castOn
+
+---The conditions of a line for one talent tree, and if given whom the cast went to.
+---@param tree number
+---@param on BattleCryCastOn?
+---@return BattleCryConditions
+local function For(tree, on)
+    return { tree = { tree }, on = on and { on } or nil }
+end
 
 BC.classDefaults.PALADIN = {
     triggers = {
@@ -30,17 +39,28 @@ BC.classDefaults.PALADIN = {
             Line("The Light mends what is broken.", C.say, ROLEPLAY),
             Line("bathes {target} in holy light.", C.emote, ROLEPLAY, OTHER),
             Line("calls on the Light to close their own wounds.", C.emote, ROLEPLAY, SELF),
+            Line("Rest easy, {target}. I have you.", C.say, ROLEPLAY, For(HOLY, ON.other)),
+            Line("tends to {target} with patient light.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
+            Line("Just a scratch.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
+            Line("Fine. One heal. Then back to it.", C.say, ROLEPLAY, For(RETRIBUTION, ON.self)),
+            Line("Patch up, {target}. We are not done.", C.say, ROLEPLAY, For(RETRIBUTION, ON.other)),
         }),
         Trigger(19750, "Flash of Light", OFTEN, OFTEN_CD, {
             Line("Quickly now, {target}. The Light is with you.", C.say, ROLEPLAY, OTHER),
             Line("A flash of light, and the pain is gone.", C.say, ROLEPLAY),
             Line("flicks a quick blessing at {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("keeps the light flowing to {target} without missing a beat.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
+            Line("Still standing.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
+            Line("Light, keep me on my feet. I am not finished.", C.say, ROLEPLAY, For(RETRIBUTION, ON.self)),
         }),
         Trigger(633, "Lay on Hands", SELDOM, SELDOM_CD, {
             Line("Rise, {target}. Your time has not yet come.", C.say, ROLEPLAY, OTHER),
             Line("Not on my watch, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays hands on themself. The Light provides.", C.emote, ROLEPLAY, SELF),
             Line("The Light is not done with us yet.", C.say, ROLEPLAY),
+            Line("pours everything they have into {target}.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
+            Line("Last resort. The Light still answers.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
+            Line("Do not make me do that again, {target}.", C.say, ROLEPLAY, For(RETRIBUTION, ON.other)),
             Line("Lay on Hands on {target}", C.smart, CALLOUT),
         }),
         Trigger(1152, "Purify", SOMETIMES, SOMETIMES_CD, {
@@ -80,8 +100,9 @@ BC.classDefaults.PALADIN = {
             Line("points at {target}. Judged.", C.emote, ROLEPLAY),
             Line("For the Light, and for Lordaeron!", C.yell, SOLO),
             Line("I will do what must be done, {target}. Even this.", C.say, ROLEPLAY),
-            Line("holds the line and passes judgement on {target}.", C.emote, ROLEPLAY, { tree = { PROTECTION } }),
-            Line("Your sentence is carried out, {target}.", C.say, ROLEPLAY, { tree = { RETRIBUTION } }),
+            Line("holds the line and passes judgement on {target}.", C.emote, ROLEPLAY, For(PROTECTION)),
+            Line("Your sentence is carried out, {target}.", C.say, ROLEPLAY, For(RETRIBUTION)),
+            Line("Even mercy has its limits, {target}.", C.say, ROLEPLAY, For(HOLY)),
         }),
         Trigger(21084, "Seal of Righteousness", OFTEN, OFTEN_CD, {
             Line("Righteousness, guide my hand.", C.say, ROLEPLAY),
@@ -140,6 +161,9 @@ BC.classDefaults.PALADIN = {
             Line("This ground is hallowed.", C.say, ROLEPLAY),
             Line("drives the Light into the ground underfoot.", C.emote, ROLEPLAY),
             Line("Stand on holy ground, if you dare.", C.say, ROLEPLAY),
+            Line("Even a healer can set the ground alight.", C.say, ROLEPLAY, For(HOLY)),
+            Line("Stay on the holy ground. All of you.", C.say, ROLEPLAY, For(PROTECTION)),
+            Line("Burn.", C.say, ROLEPLAY, For(RETRIBUTION)),
         }),
         Trigger(25780, "Righteous Fury", SOMETIMES, 120, {
             Line("Come at me. All of you.", C.say, ROLEPLAY),
@@ -180,6 +204,9 @@ BC.classDefaults.PALADIN = {
             Line("You cannot touch me.", C.say, ROLEPLAY),
             Line("glows with holy light, untouchable.", C.emote, ROLEPLAY),
             Line("The Light will not let me fall here.", C.say, ROLEPLAY),
+            Line("I cannot heal you if I fall. Hold on.", C.say, ROLEPLAY, For(HOLY)),
+            Line("...that was a mistake, wasn't it.", C.say, ROLEPLAY, For(PROTECTION)),
+            Line("Bubble up. The hearthstone is already warm.", C.say, ROLEPLAY, For(RETRIBUTION)),
             Line("Divine Shield up", C.smart, CALLOUT),
         }),
         Trigger(1022, "Blessing of Protection", SELDOM, SELDOM_CD, {

@@ -606,4 +606,19 @@ describe("the paladin's defaults", function()
             assert.is_true(roleplay >= 3, t.name .. " has fewer than three roleplay lines")
         end
     end)
+
+    it("ask only for talent trees the class has", function()
+        local client = NewClient():login()
+        local trees = {}
+        for _, index in pairs(client.addon.classTrees.PALADIN) do
+            trees[index] = true
+        end
+        for _, t in ipairs(client.addon.classDefaults.PALADIN.triggers) do
+            for _, line in ipairs(t.lines) do
+                for _, tree in ipairs(line.conditions and line.conditions.tree or {}) do
+                    assert.is_true(trees[tree], line.text)
+                end
+            end
+        end
+    end)
 end)
