@@ -182,7 +182,7 @@ describe("the sayings", function()
         local function lay()
             return with({
                 trigger(LAY_ON_HANDS, "Lay on Hands", {
-                    { text = "Lay on Hands on {target}", channel = "group", where = GROUPS },
+                    { text = "Lay on Hands on {target}", channel = "smart", where = GROUPS },
                     { text = "Rise, {target}.", channel = "say", where = SOLO_GROUP },
                 }),
             })
@@ -197,7 +197,7 @@ describe("the sayings", function()
 
         it("go out whatever the chance and the trigger's cooldown", function()
             local client = with({
-                trigger(JUDGEMENT, "Judgement", { { text = "Judged {target}", channel = "group", where = GROUPS } }, {
+                trigger(JUDGEMENT, "Judgement", { { text = "Judged {target}", channel = "smart", where = GROUPS } }, {
                     chance = 0,
                     cooldown = 600,
                 }),
@@ -210,7 +210,7 @@ describe("the sayings", function()
         it("neither wait for the global cooldown nor start it", function()
             local client = with({
                 trigger(JUDGEMENT, "Judgement", { { text = "Judged", channel = "say", where = ALL } }),
-                trigger(EXORCISM, "Exorcism", { { text = "Exorcised", channel = "group", where = GROUPS } }),
+                trigger(EXORCISM, "Exorcism", { { text = "Exorcised", channel = "smart", where = GROUPS } }),
                 trigger(HOLY_LIGHT, "Holy Light", { { text = "Be healed.", channel = "say", where = ALL } }),
             })
             client.group = "party"
@@ -242,14 +242,59 @@ describe("the sayings", function()
             assert.are.same({ { "Lay on Hands on Bob", "PARTY" } }, said(client))
         end)
 
-        it("pick raid chat in a raid and instance chat in a group finder group", function()
+        it("smart: the group finder's group first, else the player's own raid or party", function()
             local client = lay()
             client.group, client.instance = "raid", "raid"
             client:castAt(LAY_ON_HANDS, "Bob")
             assert.are.same({ { "Lay on Hands on Bob", "RAID" } }, said(client))
-            client.group, client.groupFinder, client.instance = "party", true, "party"
+            client.group, client.instance = "party", "none"
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Lay on Hands on Bob", "PARTY" }, { "Rise, Bob.", "SAY" } }, said(client))
+            client.group, client.groupFinder, client.instance = nil, "party", "party"
             client:castAt(LAY_ON_HANDS, "Bob")
             assert.are.same({ { "Lay on Hands on Bob", "INSTANCE_CHAT" } }, said(client))
+            client.group = "party"
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same(
+                { { "Lay on Hands on Bob", "INSTANCE_CHAT" } },
+                said(client),
+                "in a group with a friend outside, the dungeon's group hears it"
+            )
+        end)
+
+        it("party, raid and instance: only where that chat is there", function()
+            local client = with({
+                trigger(LAY_ON_HANDS, "Lay on Hands", {
+                    { text = "To party", channel = "party", where = GROUPS },
+                    { text = "To raid", channel = "raid", where = GROUPS },
+                    { text = "To instance", channel = "instance", where = GROUPS },
+                }),
+            })
+            client.group = "party"
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "To party", "PARTY" } }, said(client))
+            client.group = "raid"
+            client:castAt(LAY_ON_HANDS, "Bob"):castAt(LAY_ON_HANDS, "Bob")
+            local sent = said(client)
+            table.sort(sent, function(a, b)
+                return a[1] < b[1]
+            end)
+            assert.are.same({ { "To party", "PARTY" }, { "To raid", "RAID" } }, sent)
+            client.group, client.groupFinder, client.instance = nil, "party", "party"
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "To instance", "INSTANCE_CHAT" } }, said(client))
+        end)
+
+        it("instance never fits on a client without group finder groups; smart uses the own group", function()
+            local client = with({
+                trigger(LAY_ON_HANDS, "Lay on Hands", {
+                    { text = "To instance", channel = "instance", where = GROUPS },
+                    { text = "Smart", channel = "smart", where = GROUPS },
+                }),
+            }, { noGroupFinder = true })
+            client.group, client.instance = "party", "party"
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Smart", "PARTY" } }, said(client))
         end)
 
         it("never go out solo", function()
@@ -416,17 +461,17 @@ describe("the sayings", function()
                 trigger(
                     LAY_ON_HANDS,
                     "Lay on Hands",
-                    { { text = "LoH on {target}", channel = "group", where = GROUPS } }
+                    { { text = "LoH on {target}", channel = "smart", where = GROUPS } }
                 ),
             })
             client.group = "party"
             client:slash("test lay on hands")
-            assert.is_true(client:printedContains("[Group] LoH on Target Dummy"))
+            assert.is_true(client:printedContains("[Smart] LoH on Target Dummy"))
         end)
 
         it("test says so when no line fits here", function()
             local client = with({
-                trigger(JUDGEMENT, "Judgement", { { text = "Raid only.", channel = "group", where = GROUPS } }),
+                trigger(JUDGEMENT, "Judgement", { { text = "Raid only.", channel = "smart", where = GROUPS } }),
             })
             client:slash("test Judgement")
             assert.is_true(client:printedContains("Judgement: no line fits here."))
@@ -461,7 +506,7 @@ describe("the paladin's defaults", function()
                 assert.is_truthy(client.addon.channels[line.channel], line.text)
                 -- The client puts the player's name and a space in front of an emote.
                 if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
-                if line.channel ~= "group" then roleplay = roleplay + 1 end
+                if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
             end
             assert.is_true(roleplay >= 3, t.name .. " has fewer than three roleplay lines")
         end

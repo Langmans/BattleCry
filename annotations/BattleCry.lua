@@ -20,6 +20,7 @@
 ---@field places BattleCryPlaces Core\Enums.lua: places.solo is "solo"
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
+---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field paladinTrees table<string, number> Data\Paladin.lua: talent tree indexes by name
 ---@field Context fun(): BattleCryContext Core\Context.lua
@@ -35,7 +36,10 @@
 ---@field say BattleCryChannel
 ---@field yell BattleCryChannel
 ---@field emote BattleCryChannel
----@field group BattleCryChannel
+---@field smart BattleCryChannel
+---@field party BattleCryChannel
+---@field raid BattleCryChannel
+---@field instance BattleCryChannel
 
 ---BC.places, a SelfKeyedEnum.
 ---@class BattleCryPlaces
@@ -64,8 +68,9 @@
 ---@field OTHER BattleCryConditions the cast went on someone else
 ---@field SELF BattleCryConditions the cast went on the player
 
----Where a line goes: say, yell or emote (roleplay) or the group's chat (a callout).
----@alias BattleCryChannel "say"|"yell"|"emote"|"group"
+---Where a line goes: say, yell or emote (roleplay), or a group's chat (a callout): smart picks it,
+---party, raid and instance are that chat only.
+---@alias BattleCryChannel "say"|"yell"|"emote"|"smart"|"party"|"raid"|"instance"
 ---Where the player is: alone, in a group in the open world, or in a group inside an instance.
 ---@alias BattleCryPlace "solo"|"group"|"instance"
 ---Whom a cast went to, for the "on" condition.
@@ -101,7 +106,7 @@
 ---What decides which lines fit right now (Core\Context.lua). One table, refilled on each call.
 ---@class BattleCryContext
 ---@field place BattleCryPlace
----@field groupChat string? the chat type a callout goes to (PARTY, RAID, INSTANCE_CHAT); nil solo
+---@field chats table<BattleCryChannel, string> per callout channel the chat type it goes to now (PARTY, RAID, INSTANCE_CHAT); nil where that chat is not there
 ---@field resting boolean
 ---@field tree number? the talent tree with the most points; nil without points
 ---@field role string? the group role; nil solo or without one

@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- Choosing a trigger's line and sending it. A line fits when its place, channel, {target} and
--- conditions allow it. A fitting callout (the group channel, for what the raid needs to know)
--- always goes out. A fitting roleplay line goes out when the player has roleplay on, neither the
+-- conditions allow it; a callout also needs its group chat to be there (the context's chats). A
+-- fitting callout (for what the raid needs to know) always goes out. A fitting roleplay line goes out when the player has roleplay on, neither the
 -- trigger's cooldown nor the global cooldown holds it, the chance hits, and the player is not
 -- resting while asking for quiet.
 -- Between fitting lines a line that went out recently waits until the others had their turn.
@@ -11,9 +11,17 @@ local _, ns = ...
 local BC = ns.BC
 local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
 
-local C = BC.channels
+local C, CALLOUTS = BC.channels, BC.callouts
 local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE" }
-local LABELS = { [C.say] = "Say", [C.yell] = "Yell", [C.emote] = "Emote", [C.group] = "Group" }
+local LABELS = {
+    [C.say] = "Say",
+    [C.yell] = "Yell",
+    [C.emote] = "Emote",
+    [C.smart] = "Smart",
+    [C.party] = "Party",
+    [C.raid] = "Raid",
+    [C.instance] = "Instance",
+}
 -- The {target} a test fills in.
 local TEST_TARGET = "Target Dummy"
 
@@ -73,7 +81,7 @@ end
 ---@return boolean
 local function Fits(line, context, target, castOn)
     if not line.where[context.place] then return false end
-    if line.channel == C.group and not context.groupChat then return false end
+    if CALLOUTS[line.channel] and not context.chats[line.channel] then return false end
     if not target and line.text:find("{target}", 1, true) then return false end
     return Holds(line.conditions, context, castOn)
 end
@@ -88,7 +96,7 @@ local function Sort(trigger, context, target)
     local castOn = target and (target == UnitName("player") and BC.castOn.self or BC.castOn.other) or nil
     for index, line in ipairs(trigger.lines) do
         if Fits(line, context, target, castOn) then
-            local list = line.channel == C.group and callouts or roleplay
+            local list = CALLOUTS[line.channel] and callouts or roleplay
             list[#list + 1] = index
         end
     end
@@ -138,7 +146,8 @@ function M:Say(trigger, target)
     local context = BC.Context()
     Sort(trigger, context, target)
     if #callouts > 0 then
-        BC:SendOnInput(Fill(Pick(trigger, callouts).text, target), context.groupChat --[[@as string]])
+        local callout = Pick(trigger, callouts)
+        BC:SendOnInput(Fill(callout.text, target), context.chats[callout.channel] --[[@as string]])
         BC:Count("callout")
     end
     if #roleplay == 0 then return end

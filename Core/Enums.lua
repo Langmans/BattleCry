@@ -7,8 +7,12 @@ local _, ns = ...
 local BC = ns.BC
 local SelfKeyedEnum = ns.SelfKeyedEnum
 
--- Where a line goes: say, yell or emote are roleplay; group is a callout to the group's chat.
-BC.channels = SelfKeyedEnum({ "say", "yell", "emote", "group" }) --[[@as BattleCryChannels]]
+-- Where a line goes: say, yell or emote are roleplay; the rest are callouts to a group's chat.
+-- smart picks the chat as the game's chat box does; party, raid and instance are that chat only.
+BC.channels = SelfKeyedEnum({ "say", "yell", "emote", "smart", "party", "raid", "instance" }) --[[@as BattleCryChannels]]
+
+-- The callout channels, as a set.
+BC.callouts = { smart = true, party = true, raid = true, instance = true }
 
 -- Where the player is.
 BC.places = SelfKeyedEnum({ "solo", "group", "instance" }) --[[@as BattleCryPlaces]]

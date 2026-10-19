@@ -41,7 +41,7 @@ BC.classDefaults.PALADIN = {
             Line("Not on my watch, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays hands on themself. The Light provides.", C.emote, ROLEPLAY, SELF),
             Line("The Light is not done with us yet.", C.say, ROLEPLAY),
-            Line("Lay on Hands on {target}", C.group, CALLOUT),
+            Line("Lay on Hands on {target}", C.smart, CALLOUT),
         }),
         Trigger(1152, "Purify", SOMETIMES, SOMETIMES_CD, {
             Line("Be cleansed, {target}.", C.say, ROLEPLAY, OTHER),
@@ -53,7 +53,7 @@ BC.classDefaults.PALADIN = {
             Line("The Light is not done with you, {target}.", C.say, ROLEPLAY),
             Line("Up you get, {target}. Walk it off.", C.say, ROLEPLAY),
             Line("The Light does not abandon its own, {target}.", C.say, ROLEPLAY),
-            Line("Rezzing {target}", C.group, CALLOUT),
+            Line("Rezzing {target}", C.smart, CALLOUT),
         }),
         Trigger(20216, "Divine Favor", SOMETIMES, SOMETIMES_CD, {
             Line("Light, lend me your favor.", C.say, ROLEPLAY),
@@ -104,7 +104,7 @@ BC.classDefaults.PALADIN = {
             Line("Hold still, {target}.", C.say, ROLEPLAY),
             Line("brings the hammer down on {target}.", C.emote, ROLEPLAY),
             Line("Justice is swift, {target}.", C.say, ROLEPLAY),
-            Line("Stunned {target}", C.group, CALLOUT),
+            Line("Stunned {target}", C.smart, CALLOUT),
         }),
         Trigger(879, "Exorcism", SOMETIMES, SOMETIMES_CD, {
             Line("Begone, foul thing!", C.yell, SOLO),
@@ -118,7 +118,7 @@ BC.classDefaults.PALADIN = {
             Line("Flee, {target}. Flee from the Light.", C.say, ROLEPLAY),
             Line("raises a holy symbol at {target}.", C.emote, ROLEPLAY),
             Line("The dead do not belong here.", C.say, ROLEPLAY),
-            Line("Turned {target}", C.group, CALLOUT),
+            Line("Turned {target}", C.smart, CALLOUT),
         }),
         Trigger(26573, "Consecration", OFTEN, OFTEN_CD, {
             Line("This ground is hallowed.", C.say, ROLEPLAY),
@@ -147,25 +147,25 @@ BC.classDefaults.PALADIN = {
             Line("You cannot touch me.", C.say, ROLEPLAY),
             Line("glows with holy light, untouchable.", C.emote, ROLEPLAY),
             Line("The Light will not let me fall here.", C.say, ROLEPLAY),
-            Line("Divine Shield up", C.group, CALLOUT),
+            Line("Divine Shield up", C.smart, CALLOUT),
         }),
         Trigger(1022, "Blessing of Protection", SELDOM, SELDOM_CD, {
             Line("Under my protection, {target}.", C.say, ROLEPLAY, OTHER),
             Line("No blade will touch you, {target}.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a shield of Light.", C.emote, ROLEPLAY, OTHER),
-            Line("BoP on {target}", C.group, CALLOUT, OTHER),
+            Line("BoP on {target}", C.smart, CALLOUT, OTHER),
         }),
         Trigger(1044, "Blessing of Freedom", SOMETIMES, SOMETIMES_CD, {
             Line("Go, {target}. Nothing holds you now.", C.say, ROLEPLAY, OTHER),
             Line("breaks the chains on {target}.", C.emote, ROLEPLAY, OTHER),
             Line("No snare can hold the faithful.", C.say, ROLEPLAY),
-            Line("Freedom on {target}", C.group, CALLOUT),
+            Line("Freedom on {target}", C.smart, CALLOUT),
         }),
         Trigger(19752, "Divine Intervention", SELDOM, SELDOM_CD, {
             Line("Go with the Light, {target}. I will hold here.", C.say, ROLEPLAY),
             Line("gives their life to the Light so {target} may live.", C.emote, ROLEPLAY),
             Line("Remember me, {target}.", C.say, ROLEPLAY),
-            Line("Divine Intervention on {target}, rez me after", C.group, CALLOUT),
+            Line("Divine Intervention on {target}, rez me after", C.smart, CALLOUT),
         }),
 
         -- Blessings.

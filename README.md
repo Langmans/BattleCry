@@ -26,9 +26,12 @@ to change them comes next.
 Each spell is a **trigger** with its own chance, cooldown and lines; every
 rank of the spell counts. Each **line** has:
 
-- a **channel**: say, yell or emote for roleplay, or group for a callout.
-  A callout goes to instance chat in a group finder group, else to raid or
-  party chat;
+- a **channel**: say, yell or emote for roleplay; smart, party, raid or
+  instance for a callout. **Smart** picks the chat: instance chat in a group
+  the group finder made (everyone you fight beside, also when you are in a
+  group with a friend elsewhere), else raid, else party. **Party**, **raid**
+  and **instance** go only to that chat, and the line only fits where it is
+  there; instance only on a client with group finder groups;
 - **where** it may go out: solo, in a group, in an instance;
 - optional **conditions**: the talent tree with the most points, a spell you
   know, your group role (only in a group), or whether the cast went on
@@ -58,7 +61,7 @@ first time; your changes stay there.
 
 - **Public**: the addon object, `LibStub("AceAddon-3.0"):GetAddon("BattleCry")`
   for other addons, `ns.BC` inside: settings, modules, the enums
-  (`channels`, `places`, `roles`, `castOn`) and `classDefaults`.
+  (`channels`, `callouts`, `places`, `roles`, `castOn`) and `classDefaults`.
 - **Private**: `ns`, the table the client hands only to BattleCry's own files
   (`local _, ns = ...`). It holds `ns.BC` and what only those files share.
   Nothing on the addon object leads back to it.

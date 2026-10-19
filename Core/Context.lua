@@ -1,16 +1,26 @@
 local _, ns = ...
 
--- What decides which lines fit right now: where the player is, the group's chat, resting, the
--- talent tree with the most points and the group role. One table, refilled on each call.
+-- What decides which lines fit right now: where the player is, which group chats there are,
+-- resting, the talent tree with the most points and the group role. One table, refilled on each
+-- call.
+--
+-- A player can be in two groups at once: their own (home) group, say with a friend elsewhere, and
+-- one the group finder made for a dungeon. The smart chat goes to the group finder's group first:
+-- that is everyone the player fights beside, a premade that queued together included. Otherwise
+-- the own group: raid, else party. (The game's chat box puts the own group first; for a callout
+-- that would reach the friend outside instead of the dungeon.) A client without group finder
+-- groups has no LE_PARTY_CATEGORY_INSTANCE and never instance chat.
 
 ---@type BattleCry
 local BC = ns.BC
+local C = BC.channels
 
 -- More trees than any class has; the client answers 0 points for one that does not exist.
 local MAX_TREES = 4
 
 ---@type BattleCryContext
-local context = { place = BC.places.solo, resting = false }
+local context = { place = BC.places.solo, resting = false, chats = {} }
+local chats = context.chats
 
 ---The talent tree with the most points, nil without points (a tie goes to the first).
 ---@return number?
@@ -28,18 +38,19 @@ end
 ---Where the player is and who they are, right now.
 ---@return BattleCryContext
 function BC.Context()
-    if IsInGroup() then
+    local home = IsInGroup(LE_PARTY_CATEGORY_HOME)
+    local finder = LE_PARTY_CATEGORY_INSTANCE ~= nil and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)
+    chats[C.party] = home and "PARTY" or nil
+    chats[C.raid] = home and IsInRaid(LE_PARTY_CATEGORY_HOME) and "RAID" or nil
+    chats[C.instance] = finder and "INSTANCE_CHAT" or nil
+    chats[C.smart] = chats[C.instance] or chats[C.raid] or chats[C.party]
+    if home or finder then
         local _, kind = IsInInstance()
         context.place = (kind == "party" or kind == "raid") and BC.places.instance or BC.places.group
-        if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
-            context.groupChat = "INSTANCE_CHAT"
-        else
-            context.groupChat = IsInRaid() and "RAID" or "PARTY"
-        end
         local role = UnitGroupRolesAssigned("player")
         context.role = role ~= "NONE" and role or nil
     else
-        context.place, context.groupChat, context.role = BC.places.solo, nil, nil
+        context.place, context.role = BC.places.solo, nil
     end
     context.resting = IsResting() == true
     context.tree = MostPoints()

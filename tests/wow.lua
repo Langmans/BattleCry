@@ -78,6 +78,7 @@ end
 ---@field class string? the player's class file, PALADIN by default
 ---@field inCombat boolean? in combat from the start, as after a /reload mid-fight
 ---@field messageQueue boolean? the MessageQueue addon loaded before BattleCry
+---@field noGroupFinder boolean? a client without group finder groups or instance chat
 
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
@@ -203,23 +204,32 @@ function NewClient(opts)
         return classFile, classFile
     end
 
-    -- Where the player is. client.group: nil solo, "party" or "raid"; client.groupFinder: the group
-    -- came from the group finder (instance chat); client.instance: "none", "party" or "raid";
-    -- client.role as UnitGroupRolesAssigned gives it; client.resting: in a city or inn.
+    -- Where the player is. Two groups, as on the client: client.group, the player's own (home)
+    -- group, and client.groupFinder, a group the group finder made; each nil, "party" or "raid".
+    -- client.instance: "none", "party" or "raid"; client.role as UnitGroupRolesAssigned gives it;
+    -- client.resting: in a city or inn. opts.noGroupFinder: a client without group finder groups
+    -- (no LE_PARTY_CATEGORY_INSTANCE).
     client.instance, client.role, client.resting = "none", "NONE", false
-    LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
-    function IsInGroup(category)
-        if category == LE_PARTY_CATEGORY_INSTANCE then return client.groupFinder == true end
-        return client.group ~= nil
+    LE_PARTY_CATEGORY_HOME = 1
+    LE_PARTY_CATEGORY_INSTANCE = not opts.noGroupFinder and 2 or nil
+    ---The group of a category; without one, either.
+    local function groupOf(category)
+        if category == LE_PARTY_CATEGORY_HOME then return client.group end
+        if category and category == LE_PARTY_CATEGORY_INSTANCE then return client.groupFinder end
+        return client.group or client.groupFinder
     end
-    function IsInRaid()
-        return client.group == "raid"
+    function IsInGroup(category)
+        return groupOf(category) ~= nil
+    end
+    function IsInRaid(category)
+        if category then return groupOf(category) == "raid" end
+        return client.group == "raid" or client.groupFinder == "raid"
     end
     function IsInInstance()
         return client.instance ~= "none", client.instance
     end
     function UnitGroupRolesAssigned()
-        return client.group and client.role or "NONE"
+        return IsInGroup() and client.role or "NONE"
     end
     function IsResting()
         return client.resting
