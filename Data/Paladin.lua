@@ -95,6 +95,7 @@ BC.classDefaults.PALADIN = {
                 { text = "The Light burns you, {target}.", channel = C.say, where = ROLEPLAY },
                 { text = "calls down holy fire on {target}.", channel = C.emote, where = ROLEPLAY },
                 { text = "Be cleansed of this darkness, {target}.", channel = C.say, where = ROLEPLAY },
+                { text = "The power of the Light compels you, {target}!", channel = C.say, where = ROLEPLAY },
             },
         },
         {
