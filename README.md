@@ -10,7 +10,8 @@ to change them comes next.
 ## Use
 
 - Cast a spell and BattleCry may say a line: the paladin's set covers every
-  spell up to level 30, plus Divine Shield and your Hearthstone. The line
+  trainer and talent spell as Classic has them, the mounts and your
+  Hearthstone. The line
   goes out on your next key press or click: WoW: Forever only lets an addon
   chat then.
 - `/battlecry roleplay off` keeps only the callouts, for raiding;
@@ -52,7 +53,8 @@ rank of the spell counts. Each **line** has:
   one the client hides in combat) only lines without `{target}` fit.
 
 Callouts are only on spells the group needs to know about: Lay on Hands,
-Blessing of Protection, Freedom, Divine Intervention, a stun, a rez. When
+Blessing of Protection, Freedom, Sacrifice, Divine Intervention, a stun or
+Repentance, a rez. When
 you cast one, a fitting **callout** goes out, always: no chance, no
 cooldown. A **roleplay** line goes out when roleplay is on, the trigger's
 cooldown and the global cooldown (20 s, for every trigger) have passed, the

@@ -8,6 +8,12 @@
   and variation; callouts to your group's chat; lines per place, talent tree,
   known spell, group role and target.
 - `/battlecry list`, `/battlecry test <spell>` and `/battlecry reset`.
-- Lines for every paladin spell up to level 30. Callouts only where the
-  group needs to know, and those always go out; roleplay lines follow the
-  global cooldown. `/battlecry roleplay off` keeps only the callouts.
+- Lines for every paladin spell, the mounts and the Hearthstone. Callouts
+  only where the group needs to know, and those always go out; roleplay
+  lines follow the global cooldown. `/battlecry roleplay off` keeps only the
+  callouts.
+- Callouts to smart, party, raid or instance chat; smart puts the group
+  finder's group first.
+- `/battlecry tree auto | points | <tree>` per spec of a dual spec; auto
+  asks the game's chosen spec, a tree's own spell, the group role, then the
+  points.

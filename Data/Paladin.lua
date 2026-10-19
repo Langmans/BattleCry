@@ -1,7 +1,7 @@
 local _, ns = ...
 
--- The paladin's starting set: every trainer spell and talent up to level 30, plus Divine Shield
--- and the Hearthstone. The player changes, removes and adds triggers and lines from here.
+-- The paladin's starting set: every trainer spell and talent spell (as Classic has them), the
+-- mounts and the Hearthstone. The player changes, removes and adds triggers and lines from here.
 -- Spell IDs are any rank's (every rank counts, matched by name); `name` is the English name, for a
 -- client that does not know the ID. Every trigger has at least three roleplay lines, so no line
 -- comes back too soon. Callouts only where the group needs to know: a cooldown spent on someone, a
@@ -60,6 +60,17 @@ BC.classDefaults.PALADIN = {
             Line("bows their head as the Light gathers in their hands.", C.emote, ROLEPLAY),
             Line("This one will count.", C.say, ROLEPLAY),
         }),
+        Trigger(20473, "Holy Shock", OFTEN, OFTEN_CD, {
+            Line("The Light strikes like lightning.", C.say, ROLEPLAY),
+            Line("snaps a bolt of holy light at {target}.", C.emote, ROLEPLAY),
+            Line("Quick as a prayer, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(4987, "Cleanse", OFTEN, OFTEN_CD, {
+            Line("Be cleansed, {target}. All of it.", C.say, ROLEPLAY, OTHER),
+            Line("washes the taint from {target} with clean light.", C.emote, ROLEPLAY, OTHER),
+            Line("Whatever clings to you, let it go.", C.say, ROLEPLAY),
+            Line("burns the sickness out of their own blood.", C.emote, ROLEPLAY, SELF),
+        }),
 
         -- Seals and Judgement.
         Trigger(20271, "Judgement", OFTEN, 60, {
@@ -98,6 +109,11 @@ BC.classDefaults.PALADIN = {
             Line("grips the weapon with both hands, eyes burning.", C.emote, ROLEPLAY),
             Line("Strike true. Strike hard.", C.say, ROLEPLAY),
         }),
+        Trigger(20166, "Seal of Wisdom", OFTEN, OFTEN_CD, {
+            Line("Wisdom in every blow.", C.say, ROLEPLAY),
+            Line("seals the blade with quiet wisdom.", C.emote, ROLEPLAY),
+            Line("Strike, and be renewed.", C.say, ROLEPLAY),
+        }),
 
         -- Combat.
         Trigger(853, "Hammer of Justice", SOMETIMES, SOMETIMES_CD, {
@@ -135,6 +151,23 @@ BC.classDefaults.PALADIN = {
             Line("sniffs the air. Something rotten walks here.", C.emote, ROLEPLAY),
             Line("The Light shows me where they hide.", C.say, ROLEPLAY),
         }),
+        Trigger(24275, "Hammer of Wrath", SOMETIMES, SOMETIMES_CD, {
+            Line("Your end has come, {target}.", C.say, ROLEPLAY),
+            Line("hurls a hammer of pure wrath at {target}.", C.emote, ROLEPLAY),
+            Line("Fall, {target}!", C.yell, SOLO),
+            Line("It is finished, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2812, "Holy Wrath", SOMETIMES, SOMETIMES_CD, {
+            Line("Feel the wrath of the Light!", C.yell, SOLO),
+            Line("Unclean things, burn!", C.say, ROLEPLAY),
+            Line("lets holy wrath roll out like thunder.", C.emote, ROLEPLAY),
+        }),
+        Trigger(20066, "Repentance", SOMETIMES, SOMETIMES_CD, {
+            Line("Repent, {target}.", C.say, ROLEPLAY),
+            Line("Kneel and think on what you have done, {target}.", C.say, ROLEPLAY),
+            Line("brings {target} to their knees in quiet repentance.", C.emote, ROLEPLAY),
+            Line("Repentance on {target}", C.smart, CALLOUT),
+        }),
 
         -- Protection.
         Trigger(498, "Divine Protection", 50, 60, {
@@ -167,6 +200,17 @@ BC.classDefaults.PALADIN = {
             Line("Remember me, {target}.", C.say, ROLEPLAY),
             Line("Divine Intervention on {target}, rez me after", C.smart, CALLOUT),
         }),
+        Trigger(20925, "Holy Shield", OFTEN, OFTEN_CD, {
+            Line("Break yourselves on this shield.", C.say, ROLEPLAY),
+            Line("raises a shield blazing with holy light.", C.emote, ROLEPLAY),
+            Line("The Light is my wall.", C.say, ROLEPLAY),
+        }),
+        Trigger(6940, "Blessing of Sacrifice", SELDOM, SELDOM_CD, {
+            Line("Your pain is mine, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("takes {target}'s wounds upon themself.", C.emote, ROLEPLAY, OTHER),
+            Line("Lean on me, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Sacrifice on {target}", C.smart, CALLOUT, OTHER),
+        }),
 
         -- Blessings.
         Trigger(19740, "Blessing of Might", OFTEN, 120, {
@@ -196,6 +240,41 @@ BC.classDefaults.PALADIN = {
             Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
             Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
         }),
+        Trigger(19977, "Blessing of Light", OFTEN, 120, {
+            Line("May the Light find you easily, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("blesses {target} with light.", C.emote, ROLEPLAY, OTHER),
+            Line("Let every heal land true on you, {target}.", C.say, ROLEPLAY, OTHER),
+        }),
+        Trigger(25782, "Greater Blessing of Might", OFTEN, 300, {
+            Line("Strength to all of you!", C.say, ROLEPLAY),
+            Line("raises a hand and blesses a whole company with might.", C.emote, ROLEPLAY),
+            Line("Might for everyone. Use it well.", C.say, ROLEPLAY),
+        }),
+        Trigger(25894, "Greater Blessing of Wisdom", OFTEN, 300, {
+            Line("Clear minds, all of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company with wisdom.", C.emote, ROLEPLAY),
+            Line("Wisdom for every caster here.", C.say, ROLEPLAY),
+        }),
+        Trigger(25898, "Greater Blessing of Kings", OFTEN, 300, {
+            Line("Stand tall, every one of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company in the name of the kings.", C.emote, ROLEPLAY),
+            Line("The kings of old march with us.", C.say, ROLEPLAY),
+        }),
+        Trigger(25895, "Greater Blessing of Salvation", OFTEN, 300, {
+            Line("Quiet now, all of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company with calm.", C.emote, ROLEPLAY),
+            Line("Let the tank keep their eyes.", C.say, ROLEPLAY),
+        }),
+        Trigger(25890, "Greater Blessing of Light", OFTEN, 300, {
+            Line("Light for every one of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company with light.", C.emote, ROLEPLAY),
+            Line("Healers, they are ready for you.", C.say, ROLEPLAY),
+        }),
+        Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
+            Line("Sanctuary for all of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
+            Line("Let them break on all of us.", C.say, ROLEPLAY),
+        }),
 
         -- Auras.
         Trigger(465, "Devotion Aura", 50, 60, {
@@ -218,8 +297,33 @@ BC.classDefaults.PALADIN = {
             Line("holds back the dark around them.", C.emote, ROLEPLAY),
             Line("Stay close. The dark is cold.", C.say, ROLEPLAY),
         }),
+        Trigger(19888, "Frost Resistance Aura", 50, 60, {
+            Line("The cold will not bite us.", C.say, ROLEPLAY),
+            Line("glows with a warmth that holds back the frost.", C.emote, ROLEPLAY),
+            Line("Keep your hands warm, friends.", C.say, ROLEPLAY),
+        }),
+        Trigger(19891, "Fire Resistance Aura", 50, 60, {
+            Line("The flames will not take us.", C.say, ROLEPLAY),
+            Line("glows with a cool light against the heat.", C.emote, ROLEPLAY),
+            Line("Walk through the fire. I have you.", C.say, ROLEPLAY),
+        }),
+        Trigger(20218, "Sanctity Aura", 50, 60, {
+            Line("Holy ground walks with me.", C.say, ROLEPLAY),
+            Line("radiates a fierce, sanctified light.", C.emote, ROLEPLAY),
+            Line("Strike with the Light behind you.", C.say, ROLEPLAY),
+        }),
 
         -- Away.
+        Trigger(13819, "Summon Warhorse", SOMETIMES, 300, {
+            Line("To me, old friend.", C.say, ROLEPLAY),
+            Line("whistles, and a warhorse answers.", C.emote, ROLEPLAY),
+            Line("Ride with me. The road is long.", C.say, ROLEPLAY),
+        }),
+        Trigger(23214, "Summon Charger", SOMETIMES, 300, {
+            Line("Rise, noble charger.", C.say, ROLEPLAY),
+            Line("calls a charger wreathed in holy light.", C.emote, ROLEPLAY),
+            Line("We ride for the Light.", C.say, ROLEPLAY),
+        }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to go home. The Light will keep.", C.say, ROLEPLAY),
             Line("rubs the hearthstone and thinks of a warm hearth.", C.emote, ROLEPLAY),
