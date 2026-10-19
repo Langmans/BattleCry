@@ -1,9 +1,11 @@
 local _, ns = ...
 
 -- Choosing a trigger's line and sending it. A line fits when its place, channel, {target} and
--- conditions allow it. Callouts (the group channel) always go out; roleplay lines go out when no
--- cooldown holds them and the chance hits. Between fitting lines a line that went out recently
--- waits until the others had their turn.
+-- conditions allow it. A fitting callout (the group channel, for what the raid needs to know)
+-- always goes out. A fitting roleplay line goes out when the player has roleplay on, neither the
+-- trigger's cooldown nor the global cooldown holds it, the chance hits, and the player is not
+-- resting while asking for quiet.
+-- Between fitting lines a line that went out recently waits until the others had their turn.
 
 ---@type BattleCry
 local BC = ns
@@ -141,16 +143,15 @@ function M:Say(trigger, target)
     end
     if #roleplay == 0 then return end
     local settings = self.db.profile
-    if context.resting and settings.quietResting then return end
+    if not settings.roleplay or (context.resting and settings.quietResting) then return end
     local now = GetTime()
-    if not trigger.ignoreGlobal and now - globalAt < settings.globalCooldown then return end
+    if now - globalAt < settings.globalCooldown then return end
     if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end
     if math.random(100) > trigger.chance then return end
     local line = Pick(trigger, roleplay)
     BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel])
     BC:Count("roleplay")
-    lastSaid[trigger] = now
-    if not trigger.ignoreGlobal then globalAt = now end
+    lastSaid[trigger], globalAt = now, now
 end
 
 ---Shows a line of the trigger that fits here in the player's own chat, sending nothing: chance and

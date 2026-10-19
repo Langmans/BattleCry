@@ -1,6 +1,7 @@
 -- The sayings engine (Modules\Sayings): a spell the player casts picks a line that fits where the
--- player is and who they are, and sends it on the next key press or click. Roleplay lines (say,
--- yell, emote) roll a chance and wait for cooldowns; callouts (the group channel) always go out.
+-- player is and who they are, and sends it on the next key press or click. A callout (the group
+-- channel, only on spells where the raid needs to know) always goes out; a roleplay line (say,
+-- yell, emote) rolls the trigger's chance and waits for the cooldowns.
 
 local JUDGEMENT, LAY_ON_HANDS, EXORCISM, HOLY_SHIELD, HOLY_SHOCK = 20271, 633, 879, 20925, 20473
 local HOLY_LIGHT, HOLY_LIGHT_2 = 635, 639
@@ -33,6 +34,16 @@ local function with(triggers, opts)
     local client = NewClient(opts):login()
     local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
     sayings:SetClassSet({ triggers = triggers })
+    return client, sayings
+end
+
+---As `with`, without a global cooldown: for tests that cast a roleplay line several times.
+---@param triggers table[]
+---@return table client
+---@return BattleCrySayings sayings
+local function withoutGlobal(triggers)
+    local client, sayings = with(triggers)
+    sayings.db.profile.globalCooldown = 0
     return client, sayings
 end
 
@@ -119,22 +130,17 @@ describe("the sayings", function()
             assert.are.equal(1, #said(client))
         end)
 
-        it("wait for the global cooldown, unless their trigger ignores it", function()
+        it("wait for the global cooldown, every trigger alike", function()
             local client = with({
                 trigger(JUDGEMENT, "Judgement", { { text = "Judged.", channel = "say", where = ALL } }),
-                trigger(EXORCISM, "Exorcism", { { text = "Begone!", channel = "say", where = ALL } }),
-                trigger(LAY_ON_HANDS, "Lay on Hands", { { text = "Rise.", channel = "say", where = ALL } }, {
-                    ignoreGlobal = true,
-                }),
+                trigger(LAY_ON_HANDS, "Lay on Hands", { { text = "Rise.", channel = "say", where = ALL } }),
             })
             client:castAt(JUDGEMENT, "Bob")
             assert.are.equal(1, #said(client))
-            client:advance(10):castAt(EXORCISM, "Bob")
+            client:advance(19):castAt(LAY_ON_HANDS, "Bob")
             assert.are.same({}, said(client), "global cooldown of 20 s")
-            client:castAt(LAY_ON_HANDS, "Bob")
-            assert.are.same({ { "Rise.", "SAY" } }, said(client), "ignores it")
-            client:advance(10):castAt(EXORCISM, "Bob")
-            assert.are.same({ { "Begone!", "SAY" } }, said(client), "Lay on Hands did not start it again")
+            client:advance(1):castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Rise.", "SAY" } }, said(client))
         end)
 
         it("stay quiet while resting when the player asks so", function()
@@ -178,15 +184,62 @@ describe("the sayings", function()
                 trigger(LAY_ON_HANDS, "Lay on Hands", {
                     { text = "Lay on Hands on {target}", channel = "group", where = GROUPS },
                     { text = "Rise, {target}.", channel = "say", where = SOLO_GROUP },
-                }, { chance = 0, cooldown = 600 }),
+                }),
             })
         end
 
-        it("go to the group's chat whatever the chance and cooldowns", function()
+        it("go to the group's chat, with a fitting roleplay line beside them", function()
             local client = lay()
             client.group = "party"
-            client:castAt(LAY_ON_HANDS, "Bob"):castAt(LAY_ON_HANDS, "Alice")
-            assert.are.same({ { "Lay on Hands on Bob", "PARTY" }, { "Lay on Hands on Alice", "PARTY" } }, said(client))
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Lay on Hands on Bob", "PARTY" }, { "Rise, Bob.", "SAY" } }, said(client))
+        end)
+
+        it("go out whatever the chance and the trigger's cooldown", function()
+            local client = with({
+                trigger(JUDGEMENT, "Judgement", { { text = "Judged {target}", channel = "group", where = GROUPS } }, {
+                    chance = 0,
+                    cooldown = 600,
+                }),
+            })
+            client.group = "party"
+            client:castAt(JUDGEMENT, "Bob"):castAt(JUDGEMENT, "Alice")
+            assert.are.same({ { "Judged Bob", "PARTY" }, { "Judged Alice", "PARTY" } }, said(client))
+        end)
+
+        it("neither wait for the global cooldown nor start it", function()
+            local client = with({
+                trigger(JUDGEMENT, "Judgement", { { text = "Judged", channel = "say", where = ALL } }),
+                trigger(EXORCISM, "Exorcism", { { text = "Exorcised", channel = "group", where = GROUPS } }),
+                trigger(HOLY_LIGHT, "Holy Light", { { text = "Be healed.", channel = "say", where = ALL } }),
+            })
+            client.group = "party"
+            client:castAt(JUDGEMENT, "Bob"):castAt(EXORCISM, "Bob")
+            assert.are.same({ { "Judged", "SAY" }, { "Exorcised", "PARTY" } }, said(client), "not held by it")
+            client:advance(20):castAt(EXORCISM, "Bob"):castAt(HOLY_LIGHT, "Bob")
+            assert.are.same({ { "Exorcised", "PARTY" }, { "Be healed.", "SAY" } }, said(client), "not started by it")
+        end)
+
+        it("go out alone when the player switches roleplay off", function()
+            local client = lay()
+            client.group = "party"
+            client:slash("roleplay off")
+            assert.is_true(client:printedContains("Roleplay lines off; callouts still go out."))
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Lay on Hands on Bob", "PARTY" } }, said(client))
+            client:slash("roleplay on")
+            assert.is_true(client:printedContains("Roleplay lines on."))
+            client:castAt(LAY_ON_HANDS, "Alice")
+            assert.are.same({ { "Lay on Hands on Alice", "PARTY" }, { "Rise, Alice.", "SAY" } }, said(client))
+            client:slash("roleplay")
+            assert.is_true(client:printedContains("/battlecry roleplay on | off"))
+        end)
+
+        it("still go out while resting; only roleplay lines stay quiet", function()
+            local client = lay()
+            client.group, client.resting = "party", true
+            client:castAt(LAY_ON_HANDS, "Bob")
+            assert.are.same({ { "Lay on Hands on Bob", "PARTY" } }, said(client))
         end)
 
         it("pick raid chat in a raid and instance chat in a group finder group", function()
@@ -202,18 +255,18 @@ describe("the sayings", function()
         it("never go out solo", function()
             local client = lay()
             client:castAt(LAY_ON_HANDS, "Bob")
-            assert.are.same({}, said(client))
+            assert.are.same({ { "Rise, Bob.", "SAY" } }, said(client))
         end)
     end)
 
     describe("where a line may go", function()
         it("follows the player: solo, in a group, in an instance", function()
-            local client = with({
+            local client = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {
                     { text = "Solo.", channel = "say", where = { solo = true } },
                     { text = "Group.", channel = "say", where = { group = true } },
                     { text = "Instance.", channel = "say", where = { instance = true } },
-                }, { ignoreGlobal = true }),
+                }),
             })
             client:castAt(JUDGEMENT, "Bob")
             client.group = "party"
@@ -226,11 +279,11 @@ describe("the sayings", function()
 
     describe("the target", function()
         local function rise()
-            return with({
+            return withoutGlobal({
                 trigger(LAY_ON_HANDS, "Lay on Hands", {
                     { text = "Rise, {target}.", channel = "say", where = ALL },
                     { text = "The Light provides.", channel = "say", where = ALL },
-                }, { ignoreGlobal = true }),
+                }),
             })
         end
 
@@ -250,7 +303,7 @@ describe("the sayings", function()
         end)
 
         it("on myself or on someone else, as a line asks", function()
-            local client = with({
+            local client = withoutGlobal({
                 trigger(LAY_ON_HANDS, "Lay on Hands", {
                     { text = "Rise, {target}.", channel = "say", where = ALL, conditions = { on = { "other" } } },
                     {
@@ -259,7 +312,7 @@ describe("the sayings", function()
                         where = ALL,
                         conditions = { on = { "self" } },
                     },
-                }, { ignoreGlobal = true }),
+                }),
             })
             client:castAt(LAY_ON_HANDS, "Langmans"):castAt(LAY_ON_HANDS, "Bob")
             assert.are.same({ { "lays hands on themself.", "EMOTE" }, { "Rise, Bob.", "SAY" } }, said(client))
@@ -272,7 +325,7 @@ describe("the sayings", function()
                 trigger(JUDGEMENT, "Judgement", {
                     { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
                     { text = "Protection.", channel = "say", where = ALL, conditions = { tree = { PROTECTION } } },
-                }, { ignoreGlobal = true }),
+                }),
             })
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({}, said(client), "no points, no tree")
@@ -300,7 +353,7 @@ describe("the sayings", function()
         end)
 
         it("group role: only in a group, and every kind named must hold", function()
-            local client = with({
+            local client = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {
                     {
                         text = "Tanking.",
@@ -308,7 +361,7 @@ describe("the sayings", function()
                         where = ALL,
                         conditions = { tree = { PROTECTION }, role = { "TANK" } },
                     },
-                }, { ignoreGlobal = true }),
+                }),
             })
             client.talents, client.role = { 0, 11, 0 }, "TANK"
             client:castAt(JUDGEMENT, "Bob")
@@ -406,6 +459,8 @@ describe("the paladin's defaults", function()
             local roleplay = 0
             for _, line in ipairs(t.lines) do
                 assert.is_truthy(client.addon.channels[line.channel], line.text)
+                -- The client puts the player's name and a space in front of an emote.
+                if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
                 if line.channel ~= "group" then roleplay = roleplay + 1 end
             end
             assert.is_true(roleplay >= 3, t.name .. " has fewer than three roleplay lines")

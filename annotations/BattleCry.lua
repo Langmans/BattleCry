@@ -51,7 +51,6 @@
 ---@field name string its English name, used when the client does not know the ID
 ---@field chance number percent, for roleplay lines
 ---@field cooldown number seconds between this trigger's roleplay lines
----@field ignoreGlobal boolean? its roleplay lines neither wait for nor start the global cooldown
 ---@field off boolean? switched off: it says nothing
 ---@field lines BattleCryLine[]
 

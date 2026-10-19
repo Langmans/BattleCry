@@ -9,9 +9,12 @@ to change them comes next.
 
 ## Use
 
-- Cast a spell that has lines (Judgement, Lay on Hands, Redemption, Divine
-  Shield, your Hearthstone, ...) and BattleCry may say one. The line goes out
-  on your next key press or click: WoW: Forever only lets an addon chat then.
+- Cast a spell and BattleCry may say a line: the paladin's set covers every
+  spell up to level 30, plus Divine Shield and your Hearthstone. The line
+  goes out on your next key press or click: WoW: Forever only lets an addon
+  chat then.
+- `/battlecry roleplay off` keeps only the callouts, for raiding;
+  `/battlecry roleplay on` brings the roleplay lines back.
 - `/battlecry` lists the commands.
 - `/battlecry list` shows your class's triggers and how many lines each has.
 - `/battlecry test <spell>` shows a line that fits where you are in your own
@@ -34,12 +37,17 @@ rank of the spell counts. Each **line** has:
 - `{target}` for the name of whom the spell went to. Without a target (or
   one the client hides in combat) only lines without `{target}` fit.
 
-When you cast, one fitting **callout** goes out, always. A
-**roleplay** line goes out when the trigger's cooldown has passed, the global
-cooldown (20 s) has passed unless the trigger ignores it, the chance hits,
-and you are not resting in a city or inn (that can be switched off). A line
-that just went out waits until the trigger's other fitting lines had their
-turn.
+Callouts are only on spells the group needs to know about: Lay on Hands,
+Blessing of Protection, Freedom, Divine Intervention, a stun, a rez. When
+you cast one, a fitting **callout** goes out, always: no chance, no
+cooldown. A **roleplay** line goes out when roleplay is on, the trigger's
+cooldown and the global cooldown (20 s, for every trigger) have passed, the
+chance hits, and you are not resting in a city or inn (that can be switched
+off). A spell can have both: in a group, Blessing of Protection always says
+"BoP on Bob" in group chat, and now and then a roleplay line too. What a
+paladin casts all the time (heals, seals, blessings) has a low chance. A
+line that just went out waits until the trigger's other fitting lines had
+their turn.
 
 The class's set lives in your profile, copied from `Data\<Class>.lua` the
 first time; your changes stay there.

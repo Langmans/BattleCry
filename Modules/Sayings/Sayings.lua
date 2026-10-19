@@ -9,7 +9,8 @@ local BC = ns
 
 ---@type BattleCrySayings
 local M = BC:NewModule("Sayings")
-M.defaults = { profile = { globalCooldown = 20, quietResting = true, classes = {} } }
+-- roleplay false: only callouts go out, for raiders who want nothing else.
+M.defaults = { profile = { roleplay = true, globalCooldown = 20, quietResting = true, classes = {} } }
 
 -- The player's class file, known once the module runs.
 ---@type string
@@ -141,6 +142,17 @@ local function OnReset()
     BC:Print("Back to the defaults.")
 end
 
+---@param rest string "on" or "off"
+local function OnRoleplay(rest)
+    if rest == "on" or rest == "off" then
+        M.db.profile.roleplay = rest == "on"
+        BC:Print(rest == "on" and "Roleplay lines on." or "Roleplay lines off; callouts still go out.")
+    else
+        BC:Print("/battlecry roleplay on | off")
+    end
+end
+
 BC:AddCommand("test", "show a line of a trigger in your own chat only: /battlecry test Judgement", OnTest)
 BC:AddCommand("list", "list your class's triggers", OnList)
 BC:AddCommand("reset", "put your class's triggers back to the defaults", OnReset)
+BC:AddCommand("roleplay", "switch every roleplay line on or off; callouts stay", OnRoleplay)
