@@ -139,11 +139,21 @@ local function Fill(text, target)
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end
 
+---The context now, with the talent tree the player fixed for the active spec in place of the
+---points' one.
+---@return BattleCryContext
+local function Now()
+    local context = BC.Context()
+    local fixed = M.db.char.trees[M.SpecGroup()] --[[@as number?]]
+    if fixed then context.tree = fixed end
+    return context
+end
+
 ---Sends a trigger's line for a cast, if one fits and nothing holds it back.
 ---@param trigger BattleCryTrigger
 ---@param target string? the cast's target's name
 function M:Say(trigger, target)
-    local context = BC.Context()
+    local context = Now()
     Sort(trigger, context, target)
     if #callouts > 0 then
         local callout = Pick(trigger, callouts)
@@ -167,7 +177,7 @@ end
 ---cooldowns do not count, and {target} is a stand-in.
 ---@param trigger BattleCryTrigger
 function M:Test(trigger)
-    Sort(trigger, BC.Context(), TEST_TARGET)
+    Sort(trigger, Now(), TEST_TARGET)
     wipe(both)
     for _, index in ipairs(callouts) do
         both[#both + 1] = index

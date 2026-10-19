@@ -5,7 +5,7 @@
 
 local JUDGEMENT, LAY_ON_HANDS, EXORCISM, HOLY_SHIELD, HOLY_SHOCK = 20271, 633, 879, 20925, 20473
 local HOLY_LIGHT, HOLY_LIGHT_2 = 635, 639
-local HOLY, PROTECTION = 1, 2
+local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
 
 local SOLO_GROUP = { solo = true, group = true }
 local ALL = { solo = true, group = true, instance = true }
@@ -377,6 +377,51 @@ describe("the sayings", function()
             client.talents = { 5, 11, 0 }
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Protection.", "SAY" } }, said(client))
+        end)
+
+        it("talent tree: one the player fixes for this spec goes before the points", function()
+            local client, sayings = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Retribution.", channel = "say", where = ALL, conditions = { tree = { RETRIBUTION } } },
+                }),
+            })
+            client.talents = { 11, 0, 4 } -- a retribution paladin at 20, its points in Holy
+            client:slash("tree Retribution")
+            assert.is_true(client:printedContains("Talent tree of spec 1 fixed to retribution."))
+            assert.are.equal(RETRIBUTION, sayings.db.char.trees[1])
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Retribution.", "SAY" } }, said(client))
+            client:slash("tree auto")
+            assert.is_true(client:printedContains("Talent tree of spec 1 from its talent points again."))
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client))
+        end)
+
+        it("talent tree: each spec of a dual spec keeps its own", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Retribution.", channel = "say", where = ALL, conditions = { tree = { RETRIBUTION } } },
+                }),
+            })
+            client.talents = { 11, 0, 4 }
+            client:slash("tree retribution")
+            client.specGroup = 2
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "spec 2 goes by its points")
+            client.specGroup = 1
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Retribution.", "SAY" } }, said(client))
+        end)
+
+        it("talent tree: the command names the class's trees, or says it knows none", function()
+            local client = with({})
+            client:slash("tree shadow")
+            assert.is_true(client:printedContains("/battlecry tree auto | holy | protection | retribution"))
+            client = NewClient({ class = "WARRIOR" }):login()
+            client:slash("tree arms")
+            assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
 
         it("known spell: any of them will do", function()

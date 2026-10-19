@@ -234,10 +234,14 @@ function NewClient(opts)
     function IsResting()
         return client.resting
     end
-    -- client.talents: points per talent tree, in the client's tree order (paladin: Holy,
-    -- Protection, Retribution); client.known: the spell IDs the player knows.
-    client.talents, client.known = { 0, 0, 0 }, {}
+    -- client.talents: points per talent tree of the active spec, in the client's tree order
+    -- (paladin: Holy, Protection, Retribution); client.specGroup: the active spec of a dual spec;
+    -- client.known: the spell IDs the player knows.
+    client.talents, client.specGroup, client.known = { 0, 0, 0 }, 1, {}
     C_SpecializationInfo = {
+        GetActiveSpecGroup = function()
+            return client.specGroup
+        end,
         GetSpecializationInfo = function(index)
             local points = client.talents[index]
             -- A tree the class does not have: every return at its default, as the client gives it.

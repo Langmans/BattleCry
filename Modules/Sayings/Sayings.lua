@@ -9,8 +9,20 @@ local BC = ns.BC
 
 ---@type BattleCrySayings
 local M = BC:NewModule("Sayings")
--- roleplay false: only callouts go out, for raiders who want nothing else.
-M.defaults = { profile = { roleplay = true, globalCooldown = 20, quietResting = true, classes = {} } }
+-- roleplay false: only callouts go out, for raiders who want nothing else. Per character, trees:
+-- per spec of a dual spec, the talent tree the player fixed (an index); none lets the points
+-- decide (a retribution paladin at level 20 has most of them in Holy).
+M.defaults = {
+    profile = { roleplay = true, globalCooldown = 20, quietResting = true, classes = {} },
+    char = { trees = {} },
+}
+
+---The active spec of a dual spec, 1 on a client without them.
+---@return number
+function M.SpecGroup()
+    local get = C_SpecializationInfo.GetActiveSpecGroup
+    return get and get() or 1
+end
 
 -- The player's class file, known once the module runs.
 ---@type string
@@ -152,7 +164,40 @@ local function OnRoleplay(rest)
     end
 end
 
+---@param rest string "auto" or a tree's name
+local function OnTree(rest)
+    local trees = BC.classTrees[playerClass]
+    if not trees then
+        BC:Print("No talent trees known for your class.")
+        return
+    end
+    local name, group = rest:lower(), M.SpecGroup()
+    if name == "auto" then
+        M.db.char.trees[group] = nil
+        BC:Print(("Talent tree of spec %d from its talent points again."):format(group))
+    elseif trees[name] then
+        M.db.char.trees[group] = trees[name]
+        BC:Print(("Talent tree of spec %d fixed to %s."):format(group, name))
+    else
+        ---@type string[]
+        local names = {}
+        for treeName in pairs(trees) do
+            names[#names + 1] = treeName
+        end
+        ---In the client's tree order.
+        ---@param a string
+        ---@param b string
+        ---@return boolean
+        local function ByIndex(a, b)
+            return trees[a] < trees[b]
+        end
+        table.sort(names, ByIndex)
+        BC:Print("/battlecry tree auto | " .. table.concat(names, " | "))
+    end
+end
+
 BC:AddCommand("test", "show a line of a trigger in your own chat only: /battlecry test Judgement", OnTest)
+BC:AddCommand("tree", "fix this spec's talent tree, or let the points decide: /battlecry tree auto", OnTree)
 BC:AddCommand("list", "list your class's triggers", OnList)
 BC:AddCommand("reset", "put your class's triggers back to the defaults", OnReset)
 BC:AddCommand("roleplay", "switch every roleplay line on or off; callouts stay", OnRoleplay)

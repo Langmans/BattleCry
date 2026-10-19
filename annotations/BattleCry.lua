@@ -22,7 +22,7 @@
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
----@field paladinTrees table<string, number> Data\Paladin.lua: talent tree indexes by name
+---@field classTrees table<string, table<string, number>> by class file: talent tree indexes by lower-case English name, from Data\
 ---@field Context fun(): BattleCryContext Core\Context.lua
 
 ---The private namespace the client hands only to BattleCry's files (`local _, ns = ...`).
@@ -117,6 +117,7 @@
 ---@field SetClassSet fun(self: BattleCrySayings, set: BattleCryClassSet)
 ---@field Rebuild fun(self: BattleCrySayings)
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
+---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?)
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 

@@ -229,5 +229,4 @@ BC.classDefaults.PALADIN = {
     },
 }
 
--- The trees by name, for the player's own lines.
-BC.paladinTrees = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
+BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
