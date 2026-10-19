@@ -31,8 +31,16 @@ local function For(tree, on)
     return { tree = { tree }, on = on and { on } or nil }
 end
 
--- While a bubble is up: Divine Protection (a full bubble in Classic) or Divine Shield, both ranks.
-local BUBBLED = { aura = { 498, 5573, 642, 1020 } }
+-- While a bubble is up: Divine Protection (a full bubble in Classic) or Divine Shield. Durations
+-- as Classic has them; a Hearthstone's 10 s cast outlasts most, hence the check at cast start.
+local BUBBLED = {
+    aura = {
+        498, -- Divine Protection rank 1, 6 s
+        5573, -- Divine Protection rank 2, 8 s
+        642, -- Divine Shield rank 1, 10 s
+        1020, -- Divine Shield rank 2, 12 s
+    },
+}
 
 BC.classDefaults.PALADIN = {
     triggers = {
