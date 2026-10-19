@@ -5,6 +5,7 @@
 
 local JUDGEMENT, LAY_ON_HANDS, EXORCISM, HOLY_SHIELD, HOLY_SHOCK = 20271, 633, 879, 20925, 20473
 local HOLY_LIGHT, HOLY_LIGHT_2 = 635, 639
+local HEARTHSTONE, DIVINE_SHIELD, DIVINE_PROTECTION = 8690, 642, 498
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
 
 local SOLO_GROUP = { solo = true, group = true }
@@ -470,6 +471,45 @@ describe("the sayings", function()
             client = NewClient({ class = "WARRIOR" }):login()
             client:slash("tree arms")
             assert.is_true(client:printedContains("No talent trees known for your class."))
+        end)
+
+        it("buff: any of them on the player, as the cast starts", function()
+            local client = withoutGlobal({
+                trigger(HEARTHSTONE, "Hearthstone", {
+                    {
+                        text = "Bubble, then home.",
+                        channel = "say",
+                        where = ALL,
+                        conditions = { aura = { DIVINE_SHIELD, DIVINE_PROTECTION } },
+                    },
+                    { text = "Home.", channel = "say", where = ALL },
+                }),
+            })
+            client:castAt(HEARTHSTONE, "")
+            assert.are.same({ { "Home.", "SAY" } }, said(client), "no buff")
+            client.auras[DIVINE_PROTECTION] = true
+            local guid = client:startCast(HEARTHSTONE, "")
+            client.auras[DIVINE_PROTECTION] = nil -- the shield runs out during the ten second cast
+            client:finishCast(guid, HEARTHSTONE)
+            assert.are.same({ { "Bubble, then home.", "SAY" } }, said(client))
+        end)
+
+        it("buff: a cast without its start seen takes the buffs at its end", function()
+            local client = withoutGlobal({
+                trigger(HEARTHSTONE, "Hearthstone", {
+                    {
+                        text = "Bubble, then home.",
+                        channel = "say",
+                        where = ALL,
+                        conditions = { aura = { DIVINE_SHIELD } },
+                    },
+                }),
+            })
+            client.auras[DIVINE_SHIELD] = true
+            client:finishCast("Cast-unseen", HEARTHSTONE)
+            assert.are.same({ { "Bubble, then home.", "SAY" } }, said(client))
+            client:slash("test hearthstone")
+            assert.is_true(client:printedContains("[Say] Bubble, then home."))
         end)
 
         it("known spell: any of them will do", function()

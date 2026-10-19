@@ -95,13 +95,35 @@ function M:Rebuild()
     end
 end
 
+---The switched-on trigger of a spell, nil for none or a hidden ID.
+---@param spellID GameValue
+---@return BattleCryTrigger?
+local function TriggerOf(spellID)
+    if issecretvalue(spellID) then return nil end
+    local name = C_Spell.GetSpellName(spellID --[[@as number]])
+    local trigger = name and byName[name:lower()]
+    if trigger and not trigger.off then return trigger end
+end
+
+---Whether this GUID is the cast UNIT_SPELLCAST_SENT last told of.
+---@param castGUID GameValue
+---@return boolean
+local function IsSentCast(castGUID)
+    return not issecretvalue(castGUID) and not issecretvalue(sentGUID) and castGUID == sentGUID
+end
+
+---A cast begins: its target, and the buffs its lines ask about as they are now (a cast time may
+---outlast them).
 ---@param _ string the event
 ---@param unit string
 ---@param target GameValue the target's name, "" without one
 ---@param castGUID GameValue
-function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID)
+---@param spellID GameValue
+function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID, spellID)
     if unit ~= "player" then return end
     sentGUID, sentTarget = castGUID, target
+    local trigger = TriggerOf(spellID)
+    if trigger then self:NoteAuras(trigger) end
 end
 
 ---The target of the cast with this GUID as UNIT_SPELLCAST_SENT gave it; nil without one or when the
@@ -109,7 +131,7 @@ end
 ---@param castGUID GameValue
 ---@return string?
 local function TargetOf(castGUID)
-    if issecretvalue(castGUID) or issecretvalue(sentGUID) or castGUID ~= sentGUID then return nil end
+    if not IsSentCast(castGUID) then return nil end
     if issecretvalue(sentTarget) or sentTarget == "" then return nil end
     return sentTarget --[[@as string]]
 end
@@ -119,10 +141,12 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
-    if unit ~= "player" or issecretvalue(spellID) then return end
-    local name = C_Spell.GetSpellName(spellID --[[@as number]])
-    local trigger = name and byName[name:lower()]
-    if trigger and not trigger.off then self:Say(trigger, TargetOf(castGUID)) end
+    if unit ~= "player" then return end
+    local trigger = TriggerOf(spellID)
+    if not trigger then return end
+    -- A cast whose start went unseen: its buffs as they are now.
+    if not IsSentCast(castGUID) then self:NoteAuras(trigger) end
+    self:Say(trigger, TargetOf(castGUID))
 end
 
 function M:OnEnable()

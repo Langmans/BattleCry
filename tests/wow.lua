@@ -259,6 +259,13 @@ function NewClient(opts)
     -- the active spec of a dual spec; client.known: the spell IDs the player knows.
     client.talents, client.specIDs, client.chosenSpec = { 0, 0, 0 }, { 65, 66, 70 }, 0
     client.specGroup, client.known = 1, {}
+    -- client.auras: the spell IDs of the buffs and debuffs on the player.
+    client.auras = {}
+    C_UnitAuras = {
+        GetPlayerAuraBySpellID = function(spellID)
+            if client.auras[spellID] then return { spellId = spellID } end
+        end,
+    }
     C_SpecializationInfo = {
         GetActiveSpecGroup = function()
             return client.specGroup
@@ -547,9 +554,24 @@ function NewClient(opts)
     ---@param spellID any a number, or SECRET
     ---@param target any?
     function client:castAt(spellID, target)
+        return self:finishCast(self:startCast(spellID, target), spellID)
+    end
+
+    ---A cast with a cast time begins: UNIT_SPELLCAST_SENT. Gives its cast GUID.
+    ---@param spellID any
+    ---@param target any?
+    ---@return string
+    function client:startCast(spellID, target)
         self.castCount = (self.castCount or 0) + 1
         local guid = "Cast-3-1-1-1-" .. self.castCount
         self:fire("UNIT_SPELLCAST_SENT", "player", target or "", guid, spellID)
+        return guid
+    end
+
+    ---The cast with this GUID goes through: UNIT_SPELLCAST_SUCCEEDED.
+    ---@param guid string
+    ---@param spellID any
+    function client:finishCast(guid, spellID)
         return self:fire("UNIT_SPELLCAST_SUCCEEDED", "player", guid, spellID)
     end
 

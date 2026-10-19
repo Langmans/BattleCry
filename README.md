@@ -46,8 +46,9 @@ rank of the spell counts. Each **line** has:
 - **where** it may go out: solo, in a group, in an instance;
 - optional **conditions**: the talent tree (as `/battlecry tree` decides it),
   a spell you
-  know, your group role (only in a group), or whether the cast went on
-  yourself or someone else. Within one kind any value will do; every kind
+  know, your group role (only in a group), whether the cast went on
+  yourself or someone else, or a buff on you as the cast starts (a bubble
+  still counts when it runs out during a Hearthstone's ten second cast). Within one kind any value will do; every kind
   named must hold;
 - `{target}` for the name of whom the spell went to. Without a target (or
   one the client hides in combat) only lines without `{target}` fit.

@@ -31,6 +31,9 @@ local function For(tree, on)
     return { tree = { tree }, on = on and { on } or nil }
 end
 
+-- While a bubble is up: Divine Protection (a full bubble in Classic) or Divine Shield, both ranks.
+local BUBBLED = { aura = { 498, 5573, 642, 1020 } }
+
 BC.classDefaults.PALADIN = {
     triggers = {
         -- Healing.
@@ -44,6 +47,7 @@ BC.classDefaults.PALADIN = {
             Line("Just a scratch.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
             Line("Fine. One heal. Then back to it.", C.say, ROLEPLAY, For(RETRIBUTION, ON.self)),
             Line("Patch up, {target}. We are not done.", C.say, ROLEPLAY, For(RETRIBUTION, ON.other)),
+            Line("Untouchable, and mending. Take your time.", C.say, ROLEPLAY, BUBBLED),
         }),
         Trigger(19750, "Flash of Light", OFTEN, OFTEN_CD, {
             Line("Quickly now, {target}. The Light is with you.", C.say, ROLEPLAY, OTHER),
@@ -103,6 +107,7 @@ BC.classDefaults.PALADIN = {
             Line("holds the line and passes judgement on {target}.", C.emote, ROLEPLAY, For(PROTECTION)),
             Line("Your sentence is carried out, {target}.", C.say, ROLEPLAY, For(RETRIBUTION)),
             Line("Even mercy has its limits, {target}.", C.say, ROLEPLAY, For(HOLY)),
+            Line("You cannot touch me, {target}. I can touch you.", C.say, ROLEPLAY, BUBBLED),
         }),
         Trigger(21084, "Seal of Righteousness", OFTEN, OFTEN_CD, {
             Line("Righteousness, guide my hand.", C.say, ROLEPLAY),
@@ -356,6 +361,9 @@ BC.classDefaults.PALADIN = {
             Line("rubs the hearthstone and thinks of a warm hearth.", C.emote, ROLEPLAY),
             Line("A strategic retreat. The Light understands.", C.say, SOLO),
             Line("Home, then. The Order can spare me for one night.", C.say, ROLEPLAY),
+            Line("Bubble, then home. The oldest trick in the Order.", C.say, SOLO, BUBBLED),
+            Line("glows golden and calmly reaches for the hearthstone.", C.emote, ROLEPLAY, BUBBLED),
+            Line("This is not running. This is a holy tactical withdrawal.", C.say, ROLEPLAY, BUBBLED),
         }),
     },
 }

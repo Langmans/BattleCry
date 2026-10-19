@@ -37,6 +37,12 @@ local recent = setmetatable({}, { __mode = "k" })
 local lastSaid = setmetatable({}, { __mode = "k" })
 -- When the last roleplay line that counts for the global cooldown went out.
 local globalAt = -math.huge
+-- The buffs the current cast's lines ask about that were on the player as it started, by spell ID.
+---@type table<number, true>
+local aurasAtStart = {}
+-- What a missing list gives: a line without buffs to ask about, a class without spec IDs, tree
+-- spells or roles.
+local NONE = {}
 
 ---Whether `list` holds `value`.
 ---@param list GameValue[]
@@ -59,6 +65,28 @@ local function KnowsAny(spells)
     return false
 end
 
+---Notes which of the buffs the trigger's lines ask about are on the player now: called as a cast
+---starts, so a buff that runs out during the cast time still counts.
+---@param trigger BattleCryTrigger
+function M:NoteAuras(trigger)
+    wipe(aurasAtStart)
+    for _, line in ipairs(trigger.lines) do
+        for _, spellID in ipairs(line.conditions and line.conditions.aura or NONE) do
+            if C_UnitAuras.GetPlayerAuraBySpellID(spellID) then aurasAtStart[spellID] = true end
+        end
+    end
+end
+
+---Whether any of these buffs was on the player as the cast started.
+---@param auras number[]
+---@return boolean
+local function HadAny(auras)
+    for _, spellID in ipairs(auras) do
+        if aurasAtStart[spellID] then return true end
+    end
+    return false
+end
+
 ---Whether a line's conditions hold: any value within a kind, every kind named.
 ---@param conditions BattleCryConditions?
 ---@param context BattleCryContext
@@ -70,6 +98,7 @@ local function Holds(conditions, context, castOn)
     if conditions.spell and not KnowsAny(conditions.spell) then return false end
     if conditions.role and not Has(conditions.role, context.role) then return false end
     if conditions.on and not Has(conditions.on, castOn) then return false end
+    if conditions.aura and not HadAny(conditions.aura) then return false end
     return true
 end
 
@@ -139,9 +168,6 @@ local function Fill(text, target)
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end
 
--- What a class without spec IDs, tree spells or roles gives.
-local NONE = {}
-
 ---The tree the automatic choice finds: the one the game's chosen specialization means (a starter
 ---spec or an ID the class data lacks means none), else one whose own spell the player knows (the
 ---first in tree order), else the one the group role means; nil for none of them.
@@ -200,6 +226,7 @@ end
 ---cooldowns do not count, and {target} is a stand-in.
 ---@param trigger BattleCryTrigger
 function M:Test(trigger)
+    self:NoteAuras(trigger)
     Sort(trigger, Now(), TEST_TARGET)
     wipe(both)
     for _, index in ipairs(callouts) do

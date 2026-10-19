@@ -85,6 +85,7 @@
 ---@field spell number[]? spell IDs; the player must know one of them
 ---@field role string[]? group roles (roles.tank, ...); the player's must be one of them
 ---@field on BattleCryCastOn[]? whom the cast went to
+---@field aura number[]? buff or debuff spell IDs; one of them must be on the player as the cast starts
 
 ---One line a trigger may say.
 ---@class BattleCryLine
@@ -125,6 +126,7 @@
 ---@field PlayerClass fun(): string the player's class file
 ---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?)
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
+---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 
 ---What a module may declare, besides what AceAddon gives it.
 ---@class BattleCryModule: AceModule, AceEvent-3.0
