@@ -112,9 +112,9 @@
 ---@field place BattleCryPlace
 ---@field chats table<BattleCryChannel, string> per callout channel the chat type it goes to now (PARTY, RAID, INSTANCE_CHAT); nil where that chat is not there
 ---@field resting boolean
----@field tree number? the talent tree with the most points; nil without points
----@field role string? the group role; nil solo or without one
----@field specID number? the ID of the specialization the game says the player has; nil for none
+---@field tree? number the talent tree with the most points; nil without points
+---@field role? string the group's role, else tank while a tank aura is on; nil for neither
+---@field specID? number the ID of the specialization the game says the player has; nil for none
 
 ---The sayings engine (Modules\Sayings).
 ---@class BattleCrySayings: BattleCryModule

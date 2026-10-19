@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- What decides which lines fit right now: where the player is, which group chats there are,
--- resting, the talent tree with the most points, the game's chosen specialization and the group
--- role. One table, refilled on each call.
+-- resting, the talent tree with the most points, the game's chosen specialization and the role
+-- (the group's, else tank while a tank aura is on). One table, refilled on each call.
 --
 -- A player can be in two groups at once: their own (home) group, say with a friend elsewhere, and
 -- one the group finder made for a dungeon. The smart chat goes to the group finder's group first:
@@ -17,6 +17,16 @@ local C = BC.channels
 
 -- More trees than any class has; the client answers 0 points for one that does not exist.
 local MAX_TREES = 4
+
+-- Auras that make the player a tank without a group role, besides what the client itself calls a
+-- tank aura (UnitHasEffectivelyTankAura, as Blizzard's PlayerUtil.IsPlayerEffectivelyTank asks
+-- first). Spell IDs as Classic has them.
+local TANK_AURAS = {
+    5487, -- Bear Form
+    9634, -- Dire Bear Form
+    25780, -- Righteous Fury
+    71, -- Defensive Stance
+}
 
 ---@type BattleCryContext
 local context = { place = BC.places.solo, resting = false, chats = {} }
@@ -36,14 +46,28 @@ local function MostPoints()
 end
 
 ---The ID of the specialization the game says the player has (a starter spec's too), nil for none
----or on a client without them.
+---or on a client whose system is talent tabs, as Classic's.
 ---@return number?
 local function ChosenSpec()
+    if not GetSpecializationSystem or GetSpecializationSystem() ~= Enum.SpecializationSystem.ChrSpecialization then
+        return nil
+    end
     local get = C_SpecializationInfo.GetSpecialization
     local index = get and get()
     if not index or index == 0 then return nil end
     local specID = C_SpecializationInfo.GetSpecializationInfo(index)
     return specID ~= 0 and specID or nil
+end
+
+---Whether a tank aura is on the player: one the client calls so, or Bear Form, Righteous Fury,
+---Defensive Stance.
+---@return boolean
+local function TankAura()
+    if UnitHasEffectivelyTankAura and UnitHasEffectivelyTankAura("player") then return true end
+    for _, spellID in ipairs(TANK_AURAS) do
+        if C_UnitAuras.GetPlayerAuraBySpellID(spellID) then return true end
+    end
+    return false
 end
 
 ---Where the player is and who they are, right now.
@@ -63,6 +87,8 @@ function BC.Context()
     else
         context.place, context.role = BC.places.solo, nil
     end
+    -- Without a role from the group, a tank aura makes a tank, solo too.
+    if not context.role and TankAura() then context.role = BC.roles.tank end
     context.resting = IsResting() == true
     context.tree = MostPoints()
     context.specID = ChosenSpec()

@@ -6,6 +6,7 @@
 local JUDGEMENT, LAY_ON_HANDS, EXORCISM, HOLY_SHIELD, HOLY_SHOCK = 20271, 633, 879, 20925, 20473
 local HOLY_LIGHT, HOLY_LIGHT_2 = 635, 639
 local HEARTHSTONE, DIVINE_SHIELD, DIVINE_PROTECTION = 8690, 642, 498
+local RIGHTEOUS_FURY, BEAR_FORM = 25780, 5487
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
 
 local SOLO_GROUP = { solo = true, group = true }
@@ -445,6 +446,45 @@ describe("the sayings", function()
             client.starterSpec, client.specIDs, client.chosenSpec = nil, { 65, 999, 70 }, PROTECTION
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Holy.", "SAY" } }, said(client), "an unknown ID: the points")
+        end)
+
+        it("talent tree: auto trusts a chosen spec only where the client has chosen specs", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Protection.", channel = "say", where = ALL, conditions = { tree = { PROTECTION } } },
+                }),
+            })
+            client.talents, client.chosenSpec = { 3, 0, 0 }, PROTECTION
+            client.specSystem = Enum.SpecializationSystem.TalentTab
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "talent tabs: the points")
+            client.specSystem = Enum.SpecializationSystem.ChrSpecialization
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Protection.", "SAY" } }, said(client))
+        end)
+
+        it("group role: tank from a tank aura, solo too, unless the group gave another role", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Tanking.", channel = "say", where = ALL, conditions = { role = { "TANK" } } },
+                    { text = "Hitting.", channel = "say", where = ALL, conditions = { role = { "DAMAGER" } } },
+                }),
+            })
+            client:slash("tree points")
+            client.auras[RIGHTEOUS_FURY] = true
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "Righteous Fury, solo")
+            client.auras[RIGHTEOUS_FURY], client.auras[BEAR_FORM] = nil, true
+            client.group = "party"
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "Bear Form, no role given")
+            client.role = "DAMAGER"
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client), "the group's role goes first")
+            client.group, client.auras[BEAR_FORM], client.effectivelyTank = nil, nil, true
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "an aura the client calls a tank aura")
         end)
 
         it("talent tree: each spec of a dual spec keeps its own", function()

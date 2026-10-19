@@ -259,8 +259,18 @@ function NewClient(opts)
     -- the active spec of a dual spec; client.known: the spell IDs the player knows.
     client.talents, client.specIDs, client.chosenSpec = { 0, 0, 0 }, { 65, 66, 70 }, 0
     client.specGroup, client.known = 1, {}
-    -- client.auras: the spell IDs of the buffs and debuffs on the player.
+    -- client.auras: the spell IDs of the buffs and debuffs on the player; client.effectivelyTank:
+    -- the client counts one of them as a tank aura (UnitHasEffectivelyTankAura).
     client.auras = {}
+    function UnitHasEffectivelyTankAura()
+        return client.effectivelyTank == true
+    end
+    -- client.specSystem: the client's specialization system, a chosen spec as retail has by default.
+    Enum = { SpecializationSystem = { TalentTab = 0, ChrSpecialization = 1 } }
+    client.specSystem = Enum.SpecializationSystem.ChrSpecialization
+    function GetSpecializationSystem()
+        return client.specSystem
+    end
     C_UnitAuras = {
         GetPlayerAuraBySpellID = function(spellID)
             if client.auras[spellID] then return { spellId = spellID } end

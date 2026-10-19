@@ -18,8 +18,9 @@ to change them comes next.
   `/battlecry roleplay on` brings the roleplay lines back.
 - `/battlecry tree` decides your active spec's talent tree, for lines that
   ask for one. With a dual spec, each spec keeps its own.
-  - `auto` (the default): the specialization the game says you have (not a
-    starter spec), else a spell only one tree gives (Holy Shock, Holy
+  - `auto` (the default): the specialization the game says you have (on a
+    client with chosen specs, `GetSpecializationSystem()`; not a starter
+    spec), else a spell only one tree gives (Holy Shock, Holy
     Shield, Seal of Command), else your group role (tank: Protection,
     healer: Holy, damage: Retribution), else the tree with the most points;
   - `points`: only the tree with the most points;
@@ -46,7 +47,9 @@ rank of the spell counts. Each **line** has:
 - **where** it may go out: solo, in a group, in an instance;
 - optional **conditions**: the talent tree (as `/battlecry tree` decides it),
   a spell you
-  know, your group role (only in a group), whether the cast went on
+  know, your role (the group's; without one, tank while Bear Form,
+  Righteous Fury, Defensive Stance or another tank aura is on, solo too),
+  whether the cast went on
   yourself or someone else, or a buff on you as the cast starts (a bubble
   still counts when it runs out during a Hearthstone's ten second cast). Within one kind any value will do; every kind
   named must hold;
