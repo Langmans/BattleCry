@@ -54,6 +54,15 @@ function BC:OnInitialize()
     self:ApplyDebugLevel()
     self:SetupCommands()
     self:SetupOptions()
+
+    -- Optional: VersionCheck-1.0 tells the player once when a guildmate runs a newer BattleCry. It
+    -- reads the version from the addon object; "@project-version@", a copy straight from the
+    -- repository, it takes for a development build and stays quiet about.
+    local versionCheck = LibStub("VersionCheck-1.0", true) --[[@as { Enable: fun(self: table, addon: BattleCry)? }?]]
+    if versionCheck and versionCheck.Enable then
+        self.Version = C_AddOns.GetAddOnMetadata(addonName, "Version")
+        versionCheck:Enable(self)
+    end
 end
 
 ---Whether the current profile has this module switched on.

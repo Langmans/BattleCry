@@ -22,6 +22,23 @@ describe("the core", function()
         assert.is_table(Saved())
     end)
 
+    it("signs up with VersionCheck-1.0 when it is installed, with its .toc version", function()
+        local enabled = {}
+        local client = NewClient({
+            modules = function()
+                local versionCheck = LibStub:NewLibrary("VersionCheck-1.0", 1)
+                function versionCheck:Enable(addon)
+                    enabled[#enabled + 1] = { addon:GetName(), addon.Version }
+                end
+            end,
+        }):login()
+        assert.are.same({ { "BattleCry", "@project-version@" } }, enabled)
+        assert.are.same({}, client.errors)
+        local plain = NewClient():login()
+        assert.is_nil(LibStub("VersionCheck-1.0", true), "not installed")
+        assert.are.same({}, plain.errors, "and fine without it")
+    end)
+
     it("keeps its files' namespace private: the public addon object leads no way back to it", function()
         local client = NewClient():login()
         assert.are.equal(client.addon, LibStub("AceAddon-3.0"):GetAddon("BattleCry"))

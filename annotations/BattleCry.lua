@@ -29,6 +29,7 @@
 ---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
 ---@field Context fun(): BattleCryContext Core\Context.lua
 ---@field L table<string, string> the client language's strings (Locales\)
+---@field Version string? the .toc's version, set for VersionCheck-1.0 when it is installed
 ---@field HasOAPDebug fun(): boolean
 ---@field SetDebugLevel fun(self: BattleCry, value: string)
 ---@field GetOptionsTable fun(self: BattleCry): AceConfig.OptionsTable Core\Options.lua
