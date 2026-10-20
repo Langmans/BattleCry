@@ -96,6 +96,13 @@ local function Remove(list, item)
     if index then table.remove(list, index) end
 end
 
+---What the player typed, trimmed; of a link, the name between its brackets.
+---@param text string
+---@return string
+local function Plain(text)
+    return strtrim(text:match("|h%[(.-)%]|h") or text)
+end
+
 ---The spell the player typed, by ID or name: its ID and the client's name for it. The client finds
 ---a name only for a spell the player knows; one not learned yet (or an item's, as the Hearthstone)
 ---is looked up by name in the class's own set.
@@ -103,7 +110,16 @@ end
 ---@return number? spellID
 ---@return string? name
 local function SpellOf(text)
-    text = strtrim(text)
+    -- A link: shift-clicked from the spellbook, or an item dragged in (AceGUI's edit box puts its
+    -- link in). An item stands for the spell it casts, as the Hearthstone.
+    local linkedSpell = text:match("|Hspell:(%d+)")
+    if linkedSpell then return SpellOf(linkedSpell) end
+    local linkedItem = text:match("|Hitem:(%d+)")
+    if linkedItem then
+        local _, itemSpell = C_Item.GetItemSpell(tonumber(linkedItem) --[[@as number]])
+        if itemSpell then return SpellOf(tostring(itemSpell)) end
+    end
+    text = Plain(text)
     local spellID = C_Spell.GetSpellIDForSpellIdentifier(tonumber(text) or text)
     if not spellID then
         local defaults = BC.classDefaults[M.PlayerClass()] or { triggers = {} }
@@ -571,7 +587,7 @@ function M.TriggerOptions()
             ---@return string|true
             validate = function(_, text)
                 local spellID, name = SpellOf(text)
-                if not spellID then return L.ADD_UNKNOWN:format(strtrim(text)) end
+                if not spellID then return L.ADD_UNKNOWN:format(Plain(text)) end
                 if
                     TriggerNamed(name --[[@as string]])
                 then

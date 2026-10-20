@@ -334,6 +334,12 @@ function NewClient(opts)
             return found
         end,
     }
+    -- The spell an item casts when used: the Hearthstone's; any other item has none.
+    C_Item = {
+        GetItemSpell = function(item)
+            if item == 6948 then return "Hearthstone", 8690 end
+        end,
+    }
     -- The player's cast in progress (client.casting, set by startCast): its times and cast GUID.
     function UnitCastingInfo(unit)
         local cast = client.casting

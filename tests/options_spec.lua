@@ -229,6 +229,20 @@ describe("the options", function()
             assert.are.equal("Exorcism", page().t2.name)
         end)
 
+        it("reads a spell's link (shift-click) and an item's (dragged from the bags) as their spell", function()
+            local add = page().add
+            local spellLink = "|cff71d5ff|Hspell:879:0|h[Exorcism]|h|r"
+            local itemLink = "|cffffffff|Hitem:6948::::::::10:::::|h[Hearthstone]|h|r"
+            assert.is_true(add.validate({}, spellLink))
+            add.set({}, spellLink)
+            add.set({}, itemLink)
+            local triggers = sayings:ClassSet().triggers
+            assert.are.same({ 879, "Exorcism" }, { triggers[2].spell, triggers[2].name })
+            assert.are.same({ 8690, "Hearthstone" }, { triggers[3].spell, triggers[3].name })
+            local noSpell = "|cffffffff|Hitem:2589::::::::10:::::|h[Linen Cloth]|h|r"
+            assert.are.equal("No spell called Linen Cloth. Type its ID, or learn it first.", add.validate({}, noSpell))
+        end)
+
         it("finds a spell not learned yet by name in the class's own set", function()
             local add = page().add
             assert.is_true(add.validate({}, "hearthstone"))
