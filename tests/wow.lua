@@ -318,6 +318,14 @@ function NewClient(opts)
             return SPELLS[id]
         end,
     }
+    -- The player's cast in progress (client.casting, set by startCast): its times and cast GUID.
+    function UnitCastingInfo(unit)
+        local cast = client.casting
+        if unit ~= "player" or not cast then return nil end
+        if cast.seconds == SECRET then return nil, nil, nil, SECRET, SECRET, false, cast.guid end
+        local start = cast.at * 1000
+        return nil, nil, nil, start, start + cast.seconds * 1000, false, cast.guid
+    end
     -- The action bars: client.actions[slot] = { kind, id } as GetActionInfo gives it. UseAction is
     -- what Blizzard's secure action buttons call on a press (SecureTemplates.lua).
     client.actions = {}
@@ -559,29 +567,51 @@ function NewClient(opts)
         return self:fire(event or "UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-3-1-1-1-" .. tostring(spellID), spellID)
     end
 
-    ---The player casts a spell at `target` (a name, "" for none, or SECRET): UNIT_SPELLCAST_SENT
-    ---with the target's name, then UNIT_SPELLCAST_SUCCEEDED with the same cast GUID.
-    ---@param spellID any a number, or SECRET
-    ---@param target any?
-    function client:castAt(spellID, target)
-        return self:finishCast(self:startCast(spellID, target), spellID)
-    end
-
-    ---A cast with a cast time begins: UNIT_SPELLCAST_SENT. Gives its cast GUID.
+    ---UNIT_SPELLCAST_SENT with the target's name; gives the new cast GUID.
     ---@param spellID any
     ---@param target any?
     ---@return string
-    function client:startCast(spellID, target)
+    function client:sendCast(spellID, target)
         self.castCount = (self.castCount or 0) + 1
         local guid = "Cast-3-1-1-1-" .. self.castCount
         self:fire("UNIT_SPELLCAST_SENT", "player", target or "", guid, spellID)
         return guid
     end
 
+    ---The player casts an instant spell at `target` (a name, "" for none, or SECRET):
+    ---UNIT_SPELLCAST_SENT with the target's name, then UNIT_SPELLCAST_SUCCEEDED with the same GUID.
+    ---@param spellID any a number, or SECRET
+    ---@param target any?
+    function client:castAt(spellID, target)
+        return self:finishCast(self:sendCast(spellID, target), spellID)
+    end
+
+    ---A cast with a cast time begins: UNIT_SPELLCAST_SENT, then UNIT_SPELLCAST_START, with
+    ---UnitCastingInfo giving its length. Gives its cast GUID.
+    ---@param spellID any
+    ---@param target any?
+    ---@param seconds any? the cast time, 2.5 when not given; SECRET for a hidden one
+    ---@return string
+    function client:startCast(spellID, target, seconds)
+        local guid = self:sendCast(spellID, target)
+        self.casting = { guid = guid, seconds = seconds or 2.5, at = self.time }
+        self:fire("UNIT_SPELLCAST_START", "player", guid, spellID)
+        return guid
+    end
+
+    ---The cast in progress stops before its end (a move, a stun): UNIT_SPELLCAST_INTERRUPTED.
+    ---@param spellID any
+    function client:interruptCast(spellID)
+        local cast = self.casting
+        self.casting = nil
+        return self:fire("UNIT_SPELLCAST_INTERRUPTED", "player", cast and cast.guid, spellID)
+    end
+
     ---The cast with this GUID goes through: UNIT_SPELLCAST_SUCCEEDED.
     ---@param guid string
     ---@param spellID any
     function client:finishCast(guid, spellID)
+        self.casting = nil
         return self:fire("UNIT_SPELLCAST_SUCCEEDED", "player", guid, spellID)
     end
 

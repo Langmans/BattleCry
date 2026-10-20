@@ -528,9 +528,10 @@ describe("the sayings", function()
             client:castAt(HEARTHSTONE, "")
             assert.are.same({ { "Home.", "SAY" } }, said(client), "no buff")
             client.auras[DIVINE_PROTECTION] = true
-            local guid = client:startCast(HEARTHSTONE, "")
+            client:startCast(HEARTHSTONE, "", 10)
+            client:advance(7)
             client.auras[DIVINE_PROTECTION] = nil -- the shield runs out during the ten second cast
-            client:finishCast(guid, HEARTHSTONE)
+            client:advance(1)
             assert.are.same({ { "Bubble, then home.", "SAY" } }, said(client))
         end)
 
@@ -592,6 +593,56 @@ describe("the sayings", function()
             client.talents = { 11, 0, 0 }
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({}, said(client), "role without the tree")
+        end)
+    end)
+
+    describe("a spell with a cast time", function()
+        local function holyLight()
+            return withoutGlobal({
+                trigger(HOLY_LIGHT, "Holy Light", {
+                    { text = "Light, mend {target}.", channel = "say", where = ALL },
+                }),
+            })
+        end
+
+        it("speaks two seconds before its end, so a key press while casting sends it", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(7.9)
+            assert.are.same({}, said(client), "not yet")
+            client:advance(0.1)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client), "two seconds before its end")
+            client:advance(2)
+            client:finishCast(guid, HOLY_LIGHT)
+            assert.are.same({}, said(client), "not again as it ends")
+        end)
+
+        it("stopped before then, says nothing", function()
+            local client = holyLight()
+            client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(5)
+            client:interruptCast(HOLY_LIGHT)
+            client:advance(5)
+            assert.are.same({}, said(client))
+        end)
+
+        it("ending sooner than its timer, speaks as it ends, once", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(3)
+            client:finishCast(guid, HOLY_LIGHT)
+            client:advance(7)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client))
+        end)
+
+        it("of two seconds or less, or of a hidden length, speaks as it starts", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 1.5)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client), "as it starts")
+            client:finishCast(guid, HOLY_LIGHT)
+            assert.are.same({}, said(client), "not again as it ends")
+            client:startCast(HOLY_LIGHT, "Bob", SECRET)
+            assert.are.equal(1, #said(client), "a hidden length")
         end)
     end)
 

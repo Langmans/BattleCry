@@ -13,7 +13,10 @@ to change them comes next.
   trainer and talent spell as Classic has them, the mounts and your
   Hearthstone. The line
   goes out on your next key press or click: WoW: Forever only lets an addon
-  chat then.
+  chat then. An instant spell speaks as it goes through; a spell with a cast
+  time two seconds before its end, so a key press while you still cast sends
+  it (a Hearthstone's line comes before the teleport). A cast you stop before
+  then says nothing; one of two seconds or less speaks as it starts.
 - `/battlecry roleplay off` keeps only the callouts, for raiding;
   `/battlecry roleplay on` brings the roleplay lines back.
 - `/battlecry tree` decides your active spec's talent tree, for lines that

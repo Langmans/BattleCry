@@ -136,6 +136,55 @@ local function TargetOf(castGUID)
     return sentTarget --[[@as string]]
 end
 
+-- A cast with a cast time speaks LEAD seconds before its end, while the player still casts: a line
+-- waits for the next key press (Core\Chat.lua), and after a Hearthstone that press would come after
+-- the teleport. One stopped before then says nothing. A cast of LEAD seconds or less, or of a
+-- hidden length, speaks as it starts. An instant speaks as it goes through.
+local LEAD = 2
+-- The cast that spoke last, so its UNIT_SPELLCAST_SUCCEEDED stays quiet.
+---@type GameValue
+local spokenGUID
+-- The cast waiting for its timer: its trigger, GUID and target.
+---@type BattleCryTrigger?, GameValue, string?
+local pendingTrigger, pendingGUID, pendingTarget
+
+---Says a line of `trigger` for the cast with this GUID, once.
+---@param trigger BattleCryTrigger
+---@param castGUID GameValue
+---@param target string?
+local function Speak(trigger, castGUID, target)
+    spokenGUID = not issecretvalue(castGUID) and castGUID or nil
+    M:Say(trigger, target)
+end
+
+---The timer of a cast came due: it speaks if it is still being cast and has not spoken yet.
+local function SpeakPending()
+    local castID = select(7, UnitCastingInfo("player"))
+    if issecretvalue(castID) or castID ~= pendingGUID or pendingGUID == spokenGUID then return end
+    Speak(pendingTrigger --[[@as BattleCryTrigger]], pendingGUID, pendingTarget)
+end
+
+---@param _ string the event
+---@param unit string
+---@param castGUID GameValue
+---@param spellID GameValue
+function M:UNIT_SPELLCAST_START(_, unit, castGUID, spellID)
+    if unit ~= "player" then return end
+    local trigger = TriggerOf(spellID)
+    if not trigger then return end
+    local _, _, _, startMs, endMs = UnitCastingInfo("player")
+    local wait = 0
+    if not issecretvalue(startMs) and not issecretvalue(endMs) and startMs and endMs then
+        wait = (endMs - startMs) / 1000 - LEAD
+    end
+    if wait <= 0 or issecretvalue(castGUID) then
+        Speak(trigger, castGUID, TargetOf(castGUID))
+        return
+    end
+    pendingTrigger, pendingGUID, pendingTarget = trigger, castGUID, TargetOf(castGUID)
+    C_Timer.After(wait, SpeakPending)
+end
+
 ---@param _ string the event
 ---@param unit string
 ---@param castGUID GameValue
@@ -144,15 +193,17 @@ function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
     if unit ~= "player" then return end
     local trigger = TriggerOf(spellID)
     if not trigger then return end
+    if not issecretvalue(castGUID) and castGUID == spokenGUID then return end
     -- A cast whose start went unseen: its buffs as they are now.
     if not IsSentCast(castGUID) then self:NoteAuras(trigger) end
-    self:Say(trigger, TargetOf(castGUID))
+    Speak(trigger, castGUID, TargetOf(castGUID))
 end
 
 function M:OnEnable()
     playerClass = select(2, UnitClass("player"))
     self:Rebuild()
     self:RegisterEvent("UNIT_SPELLCAST_SENT")
+    self:RegisterEvent("UNIT_SPELLCAST_START")
     self:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
 end
 

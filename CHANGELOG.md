@@ -17,3 +17,6 @@
 - `/battlecry tree auto | points | <tree>` per spec of a dual spec; auto
   asks the game's chosen spec, a tree's own spell, the group role, then the
   points.
+- A spell with a cast time speaks two seconds before its end, so the line
+  goes out on a key press while you still cast (a Hearthstone's before the
+  teleport); a cast stopped before then says nothing.
