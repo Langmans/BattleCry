@@ -5,6 +5,8 @@ local L = LibStub("AceLocale-3.0"):NewLocale("BattleCry", "enUS", true)
 -- One string per line, however long.
 -- stylua: ignore start
 
+-- Settings window, BattleCry's page: its title, under BattleCry's name.
+L.GENERAL = "General"
 -- Settings window, BattleCry's page: the text at the top.
 L.GENERAL_DESC = "BattleCry says a line in chat when you cast a spell. Callouts tell your group what it needs to know and always go out; roleplay lines come now and then."
 -- Settings window, BattleCry's page: the switch for every roleplay line (say, yell, emote).
@@ -48,7 +50,7 @@ L.ADD_SPELL = "Add a spell"
 L.ADD_SPELL_DESC = "Type a spell's name or ID."
 -- Settings window, the Triggers page: why a spell cannot be added. %s: the spell's name, or what was typed.
 L.ADD_THERE = "%s is there already."
-L.ADD_UNKNOWN = "No spell called %s."
+L.ADD_UNKNOWN = "No spell called %s. Type its ID, or learn it first."
 -- Settings window, the Triggers page: the button that puts the class's own triggers back, and its question.
 L.RESTORE = "Restore defaults"
 L.RESTORE_CONFIRM = "Put every trigger of your class back as BattleCry gives them? Your own changes are lost."

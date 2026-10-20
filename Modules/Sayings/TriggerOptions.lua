@@ -27,9 +27,12 @@ local CHANNELS = {
     [C.instance] = L.CHANNEL_INSTANCE,
 }
 local CHANNEL_ORDER = { C.say, C.yell, C.emote, C.smart, C.party, C.raid, C.instance }
--- Ticks (multiselect) come in the order of their text; AceConfig sorts them itself.
-local PLACES = { [P.solo] = L.PLACE_SOLO, [P.group] = L.PLACE_GROUP, [P.instance] = L.PLACE_INSTANCE }
-local ROLES = { [R.tank] = L.ROLE_TANK, [R.healer] = L.ROLE_HEALER, [R.damager] = L.ROLE_DAMAGER }
+-- The ticks of a row, in their order: { key, text }.
+local PLACES = { { P.solo, L.PLACE_SOLO }, { P.group, L.PLACE_GROUP }, { P.instance, L.PLACE_INSTANCE } }
+local ROLES = { { R.tank, L.ROLE_TANK }, { R.healer, L.ROLE_HEALER }, { R.damager, L.ROLE_DAMAGER } }
+-- AceConfig's widths are multiples of a normal control's 170 pixels. A tick or label is made as wide
+-- as its text needs, about this many pixels a character plus the box, but never narrower than MIN.
+local WIDTH_UNIT, PX_PER_CHAR, TICK_BOX, MIN_WIDTH = 170, 7, 30, 0.3
 -- "Cast on": anyone is no condition.
 local ANY = "any"
 local CAST_ON = { [ANY] = L.ON_ANY, [ON.self] = L.ON_SELF, [ON.other] = L.ON_OTHER }
@@ -58,13 +61,21 @@ local function Remove(list, item)
     if index then table.remove(list, index) end
 end
 
----The spell the player typed, by ID or name: its ID and the client's name for it.
+---The spell the player typed, by ID or name: its ID and the client's name for it. The client finds
+---a name only for a spell the player knows; one not learned yet (or an item's, as the Hearthstone)
+---is looked up by name in the class's own set.
 ---@param text string
 ---@return number? spellID
 ---@return string? name
 local function SpellOf(text)
     text = strtrim(text)
     local spellID = C_Spell.GetSpellIDForSpellIdentifier(tonumber(text) or text)
+    if not spellID then
+        local defaults = BC.classDefaults[M.PlayerClass()] or { triggers = {} }
+        for _, trigger in ipairs(defaults.triggers) do
+            if trigger.name:lower() == text:lower() then spellID = trigger.spell end
+        end
+    end
     if spellID then return spellID, C_Spell.GetSpellName(spellID) end
 end
 
@@ -184,39 +195,57 @@ local function IDList(line, kind, name, desc, order)
     }
 end
 
----A box of ticks for one kind of condition: tree, role.
----@param line BattleCryLine
----@param kind "tree"|"role"
----@param valueOf fun(key: string): GameValue what a tick's key stands for in the conditions
----@return fun(info: table, key: string): boolean get
----@return fun(info: table, key: string, on: boolean) set
-local function Ticks(line, kind, valueOf)
-    ---@param _ table AceConfig's info about the option
-    ---@param key string
-    ---@return boolean
-    local function get(_, key)
-        return HasCondition(line, kind, valueOf(key))
-    end
-    ---@param _ table AceConfig's info about the option
-    ---@param key string
-    ---@param on boolean
-    local function set(_, key, on)
-        SetCondition(line, kind, valueOf(key), on)
-    end
-    return get, set
+---The width of a tick or label with this text, in AceConfig's units.
+---@param text string
+---@return number
+local function Fit(text)
+    return math.max(MIN_WIDTH, (#text * PX_PER_CHAR + TICK_BOX) / WIDTH_UNIT)
 end
 
----The class's talent trees by lower-case name, and those names as the dropdown shows them.
----@return table<string, number> trees
----@return table<string, string> names
-local function TreeNames()
-    local trees = BC.classTrees[M.PlayerClass()] or {}
-    ---@type table<string, string>
-    local names = {}
-    for name in pairs(trees) do
-        names[name] = name:sub(1, 1):upper() .. name:sub(2)
+---A row of ticks: a short label, then one tick per entry, each as wide as its text, then the end of
+---the row. Added to `args` as <name>, <name>_<key> for each tick and <name>_end, from `order` on.
+---@param args table<string, AceConfig.OptionsTable>
+---@param name string
+---@param label string
+---@param desc string? the ticks' tooltip
+---@param order number
+---@param entries { [1]: string, [2]: string }[] key and text of each tick, in order
+---@param get fun(key: string): boolean
+---@param set fun(key: string, on: boolean)
+local function Row(args, name, label, desc, order, entries, get, set)
+    args[name] = { type = "description", name = label, fontSize = "medium", width = Fit(label), order = order }
+    for i, entry in ipairs(entries) do
+        local key, text = entry[1], entry[2]
+        args[name .. "_" .. key] = {
+            type = "toggle",
+            name = text,
+            desc = desc,
+            width = Fit(text),
+            order = order + i / 10,
+            get = function()
+                return get(key)
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                set(key, on)
+            end,
+        }
     end
-    return trees, names
+    args[name .. "_end"] = { type = "description", name = "", width = "full", order = order + 0.99 }
+end
+
+---The class's talent trees as row entries, in the client's order, and the index of each by name.
+---@return { [1]: string, [2]: string }[] entries
+---@return table<string, number> trees
+local function TreeEntries()
+    local trees = BC.classTrees[M.PlayerClass()] or {}
+    ---@type { [1]: string, [2]: string }[]
+    local entries = {}
+    for name, treeIndex in pairs(trees) do
+        entries[treeIndex] = { name, name:sub(1, 1):upper() .. name:sub(2) }
+    end
+    return entries, trees
 end
 
 ---The box of one line.
@@ -225,132 +254,119 @@ end
 ---@param index number
 ---@return AceConfig.OptionsTable
 local function LineBox(trigger, line, index)
-    local trees, treeNames = TreeNames()
-    ---A tree tick's key is the tree's name; the condition holds its index.
-    ---@param key string
-    ---@return number
-    local function TreeIndex(key)
-        return trees[key]
+    ---@type table<string, AceConfig.OptionsTable>
+    local args = {}
+    local treeEntries, trees = TreeEntries()
+
+    ---@param place string
+    ---@return boolean
+    local function GetPlace(place)
+        return line.where[place] == true
     end
-    ---A role tick's key is the role itself.
-    ---@param key string
-    ---@return string
-    local function Role(key)
-        return key
+    ---@param place string
+    ---@param on boolean
+    local function SetPlace(place, on)
+        line.where[place] = on or nil
     end
-    local treeGet, treeSet = Ticks(line, "tree", TreeIndex)
-    local roleGet, roleSet = Ticks(line, "role", Role)
-    return {
-        type = "group",
-        inline = true,
-        name = L.LINE:format(index),
-        order = 10 + index,
-        args = {
-            text = {
-                type = "input",
-                name = L.TEXT,
-                desc = L.TEXT_DESC,
-                width = "full",
-                order = 1,
-                get = function()
-                    return line.text
-                end,
-                ---@param _ table AceConfig's info about the option
-                ---@param text string
-                set = function(_, text)
-                    line.text = text
-                end,
-            },
-            channel = {
-                type = "select",
-                name = L.CHANNEL,
-                desc = L.CHANNEL_DESC,
-                order = 2,
-                values = CHANNELS,
-                sorting = CHANNEL_ORDER,
-                get = function()
-                    return line.channel
-                end,
-                ---@param _ table AceConfig's info about the option
-                ---@param channel BattleCryChannel
-                set = function(_, channel)
-                    line.channel = channel
-                end,
-            },
-            where = {
-                type = "multiselect",
-                name = L.WHERE,
-                order = 3,
-                values = PLACES,
-                ---@param _ table AceConfig's info about the option
-                ---@param place BattleCryPlace
-                ---@return boolean
-                get = function(_, place)
-                    return line.where[place] == true
-                end,
-                ---@param _ table AceConfig's info about the option
-                ---@param place BattleCryPlace
-                ---@param on boolean
-                set = function(_, place, on)
-                    line.where[place] = on or nil
-                end,
-            },
-            tree = {
-                type = "multiselect",
-                name = L.CONDITION_TREE,
-                desc = L.CONDITION_TREE_DESC,
-                order = 4,
-                values = treeNames,
-                hidden = next(trees) == nil,
-                get = treeGet,
-                set = treeSet,
-            },
-            role = {
-                type = "multiselect",
-                name = L.CONDITION_ROLE,
-                desc = L.CONDITION_ROLE_DESC,
-                order = 5,
-                values = ROLES,
-                get = roleGet,
-                set = roleSet,
-            },
-            on = {
-                type = "select",
-                name = L.CONDITION_ON,
-                order = 6,
-                values = CAST_ON,
-                sorting = CAST_ON_ORDER,
-                get = function()
-                    return line.conditions and line.conditions.on and line.conditions.on[1] or ANY
-                end,
-                ---@param _ table AceConfig's info about the option
-                ---@param value string
-                set = function(_, value)
-                    Conditions(line).on = value ~= ANY and { value } or nil
-                    Tidy(line)
-                end,
-            },
-            spell = IDList(line, "spell", L.CONDITION_SPELL, L.CONDITION_SPELL_DESC, 7),
-            aura = IDList(line, "aura", L.CONDITION_AURA, L.CONDITION_AURA_DESC, 8),
-            test = {
-                type = "execute",
-                name = L.TEST,
-                desc = L.TEST_DESC,
-                order = 9,
-                func = function()
-                    M:TestLine(line)
-                end,
-            },
-            remove = {
-                type = "execute",
-                name = L.REMOVE_LINE,
-                order = 10,
-                func = function()
-                    Remove(trigger.lines, line)
-                end,
-            },
+    ---@param name string a tree's lower-case name
+    ---@return boolean
+    local function GetTree(name)
+        return HasCondition(line, "tree", trees[name])
+    end
+    ---@param name string
+    ---@param on boolean
+    local function SetTree(name, on)
+        SetCondition(line, "tree", trees[name], on)
+    end
+    ---@param role string
+    ---@return boolean
+    local function GetRole(role)
+        return HasCondition(line, "role", role)
+    end
+    ---@param role string
+    ---@param on boolean
+    local function SetRole(role, on)
+        SetCondition(line, "role", role, on)
+    end
+
+    Row(args, "where", L.WHERE, nil, 10, PLACES, GetPlace, SetPlace)
+    if #treeEntries > 0 then
+        Row(args, "tree", L.CONDITION_TREE, L.CONDITION_TREE_DESC, 20, treeEntries, GetTree, SetTree)
+    end
+    Row(args, "role", L.CONDITION_ROLE, L.CONDITION_ROLE_DESC, 30, ROLES, GetRole, SetRole)
+    for key, option in pairs({
+        text = {
+            type = "input",
+            name = L.TEXT,
+            desc = L.TEXT_DESC,
+            width = "full",
+            order = 1,
+            get = function()
+                return line.text
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param text string
+            set = function(_, text)
+                line.text = text
+            end,
         },
-    }
+        channel = {
+            type = "select",
+            name = L.CHANNEL,
+            desc = L.CHANNEL_DESC,
+            order = 2,
+            values = CHANNELS,
+            sorting = CHANNEL_ORDER,
+            get = function()
+                return line.channel
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param channel BattleCryChannel
+            set = function(_, channel)
+                line.channel = channel
+            end,
+        },
+        on = {
+            type = "select",
+            name = L.CONDITION_ON,
+            order = 3,
+            values = CAST_ON,
+            sorting = CAST_ON_ORDER,
+            get = function()
+                return line.conditions and line.conditions.on and line.conditions.on[1] or ANY
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param value string
+            set = function(_, value)
+                Conditions(line).on = value ~= ANY and { value } or nil
+                Tidy(line)
+            end,
+        },
+        channelEnd = { type = "description", name = "", width = "full", order = 4 },
+        spell = IDList(line, "spell", L.CONDITION_SPELL, L.CONDITION_SPELL_DESC, 40),
+        aura = IDList(line, "aura", L.CONDITION_AURA, L.CONDITION_AURA_DESC, 41),
+        test = {
+            type = "execute",
+            name = L.TEST,
+            desc = L.TEST_DESC,
+            width = "half",
+            order = 42,
+            func = function()
+                M:TestLine(line)
+            end,
+        },
+        remove = {
+            type = "execute",
+            name = L.REMOVE_LINE,
+            order = 43,
+            func = function()
+                Remove(trigger.lines, line)
+            end,
+        },
+    }) do
+        args[key] = option
+    end
+    return { type = "group", inline = true, name = L.LINE:format(index), order = 10 + index, args = args }
 end
 
 ---The page of one trigger.

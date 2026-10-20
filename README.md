@@ -18,9 +18,11 @@ next.
   time two seconds before its end, so a key press while you still cast sends
   it (a Hearthstone's line comes before the teleport). A cast you stop before
   then says nothing; one of two seconds or less speaks as it starts.
-- `/battlecry options` opens BattleCry's page in the game's settings
-  (AddOns tab). On it: roleplay lines on or off, quiet while resting, the
-  global cooldown, the talent tree per spec, and OAP Debug. Under it:
+- `/battlecry options` opens the options in a window of their own, which you
+  can move and resize (and closes it again); the same pages are in the
+  game's settings, AddOns tab. General: roleplay lines on or off, quiet
+  while resting, the global cooldown, the talent tree per spec, and OAP
+  Debug. Then:
   - **Triggers**: a page per spell, with its switch, chance, cooldown and
     lines. Each line has its text, channel, where it may go, its conditions,
     a test button that shows it in your own chat only, and a remove button.

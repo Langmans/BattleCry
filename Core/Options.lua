@@ -94,7 +94,7 @@ function BC:GetOptionsTable()
         args = {
             general = {
                 type = "group",
-                name = addonName,
+                name = L.GENERAL,
                 order = 1,
                 args = { debug = DebugOptions() },
             },
@@ -107,9 +107,12 @@ function BC:GetOptionsTable()
     return options
 end
 
--- The settings window's ID of BattleCry's page, for Settings.OpenToCategory.
----@type string|number
-BC.optionsCategoryID = nil
+-- The size the options' own window opens at, the first time, and the least it can be dragged to:
+-- narrower and a line's rows of ticks would wrap. AceGUI's frames are shared between addons, so
+-- its own least size comes back when the window closes.
+local WINDOW_WIDTH, WINDOW_HEIGHT = 900, 680
+local MIN_WIDTH, MIN_HEIGHT = 760, 500
+local ACEGUI_MIN_WIDTH, ACEGUI_MIN_HEIGHT = 400, 200
 
 ---Registers the options with AceConfig and adds the pages to the settings window: the general page
 ---as BattleCry's own, every other page under it in its order.
@@ -118,10 +121,8 @@ function BC:SetupOptions()
         return self:GetOptionsTable()
     end)
     local dialog = LibStub("AceConfigDialog-3.0")
-    -- AddToBlizOptions returns the page's frame and the ID Settings.OpenToCategory takes.
-    ---@type table, string|number
-    local _, categoryID = dialog:AddToBlizOptions(addonName, addonName, nil, "general")
-    self.optionsCategoryID = categoryID
+    dialog:SetDefaultSize(addonName, WINDOW_WIDTH, WINDOW_HEIGHT)
+    dialog:AddToBlizOptions(addonName, addonName, nil, "general")
     -- Every page here has a string name and an order.
     local args = self:GetOptionsTable().args --[[@as table<string, {name: string, order: number}>]]
     ---@type string[]
@@ -142,9 +143,32 @@ function BC:SetupOptions()
     end
 end
 
----Opens the settings window on BattleCry's page.
+-- The AceGUI frames the window has been on, each hooked once.
+---@type table<Frame, true>
+local hookedFrames = {}
+
+---Gives a frame the window closed on back AceGUI's own least size.
+---@param frame Frame
+local function ResetBounds(frame)
+    frame:SetResizeBounds(ACEGUI_MIN_WIDTH, ACEGUI_MIN_HEIGHT)
+end
+
+---Opens the options in a window of their own (AceConfigDialog's, which the player can move and
+---resize), or closes it when it is open. The same pages stay in the game's settings window too.
 function BC:OpenOptions()
-    Settings.OpenToCategory(self.optionsCategoryID)
+    local dialog = LibStub("AceConfigDialog-3.0")
+    if dialog.OpenFrames[addonName] then
+        dialog:Close(addonName)
+        return
+    end
+    dialog:Open(addonName)
+    local frame = dialog.OpenFrames[addonName].frame --[[@as Frame]]
+    frame:SetResizeBounds(MIN_WIDTH, MIN_HEIGHT)
+    -- Once per frame: AceGUI hands the same frame out again.
+    if not hookedFrames[frame] then
+        hookedFrames[frame] = true
+        frame:HookScript("OnHide", ResetBounds)
+    end
 end
 
 BC:AddCommand("options", L.HELP_OPTIONS, function()

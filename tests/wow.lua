@@ -322,12 +322,14 @@ function NewClient(opts)
         GetSpellTexture = function(id)
             if SPELLS[id] then return 1000000 + id end
         end,
-        -- An ID as it is when the spell exists; a name, whatever its case, as its lowest rank's ID.
+        -- An ID as it is when the spell exists. A name, whatever its case, only for a spell the
+        -- player knows (client.known), as WoW: Forever finds it: its lowest known rank's ID.
         GetSpellIDForSpellIdentifier = function(identifier)
             if type(identifier) == "number" then return SPELLS[identifier] and identifier or nil end
             local found
             for id, name in pairs(SPELLS) do
-                if name:lower() == identifier:lower() and (not found or id < found) then found = id end
+                local match = name:lower() == identifier:lower() and client.known[id]
+                if match and (not found or id < found) then found = id end
             end
             return found
         end,
@@ -370,6 +372,8 @@ function NewClient(opts)
         parts[#parts + 1] = text:sub(start)
         return unpack(parts)
     end
+    -- As on the client, a string's split method: ("\001"):split(text) splits text at "\001".
+    string.split = strsplit
     -- Characters, not bytes: every byte that does not continue a UTF-8 sequence starts one.
     -- AceDB measures profile names with it.
     function strlenutf8(text)
@@ -403,8 +407,17 @@ function NewClient(opts)
     function Region:Show()
         self.shown = true
     end
+    -- Hiding a shown frame runs its OnHide script and hooks, as on the client.
     function Region:Hide()
+        if not self.shown then return end
         self.shown = false
+        if self.scripts.OnHide then self.scripts.OnHide(self) end
+        for _, hook in ipairs(self.hooks.OnHide or {}) do
+            hook(self)
+        end
+    end
+    function Region:SetResizeBounds(minWidth, minHeight)
+        self.resizeBounds = { minWidth, minHeight }
     end
     function Region:IsShown()
         return self.shown
@@ -680,6 +693,16 @@ function NewClient(opts)
         end
         for _, timer in ipairs(due) do
             timer.callback()
+        end
+        return self
+    end
+
+    ---The next frame drawn: every shown frame's OnUpdate runs (AceConfigDialog closes its window
+    ---there).
+    function client:nextFrame()
+        for _, frame in ipairs(self.frames) do
+            local onUpdate = frame.scripts.OnUpdate
+            if frame.shown and onUpdate then onUpdate(frame, 0.016) end
         end
         return self
     end

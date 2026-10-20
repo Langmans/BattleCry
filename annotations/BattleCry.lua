@@ -32,8 +32,7 @@
 ---@field SetDebugLevel fun(self: BattleCry, value: string)
 ---@field GetOptionsTable fun(self: BattleCry): AceConfig.OptionsTable Core\Options.lua
 ---@field SetupOptions fun(self: BattleCry)
----@field OpenOptions fun(self: BattleCry)
----@field optionsCategoryID string|number the settings window's ID of BattleCry's page
+---@field OpenOptions fun(self: BattleCry) opens or closes the options' own window
 
 ---The private namespace the client hands only to BattleCry's files (`local _, ns = ...`).
 ---@class BattleCryPrivate
