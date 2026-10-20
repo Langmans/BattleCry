@@ -14,6 +14,7 @@ local addonName, ns = ...
 ---@type BattleCry
 local BC = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceConsole-3.0", "AceEvent-3.0")
 ns.BC = BC
+BC.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 
 ---A string enum whose keys are its values: { "say", "yell" } gives { say = "say", yell = "yell" },
 ---so each value is written once (Core\Enums.lua).
@@ -52,6 +53,7 @@ function BC:OnInitialize()
 
     self:ApplyDebugLevel()
     self:SetupCommands()
+    self:SetupOptions()
 end
 
 ---Whether the current profile has this module switched on.

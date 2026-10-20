@@ -544,9 +544,10 @@ function NewClient(opts)
     WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC = 1, 2
     WOW_PROJECT_ID = WOW_PROJECT_CLASSIC
 
-    -- The settings window. client.categories: every page added, by ID; client.opened: the IDs
+    -- The settings window. client.categories: every page added, by ID; client.pageNames: their
+    -- names in the order they were added, as the window lists them; client.opened: the IDs
     -- opened. Forever has no C_SettingsUtil, so AceConfigDialog uses the page name as its ID there.
-    client.categories, client.opened = {}, {}
+    client.categories, client.pageNames, client.opened = {}, {}, {}
     local nextID = 1
     local function newCategory(frame, name, parent)
         local category = { frame = frame, name = name, parent = parent, ID = nextID }
@@ -561,10 +562,12 @@ function NewClient(opts)
         RegisterCanvasLayoutSubcategory = function(parent, frame, name)
             local category = newCategory(frame, name, parent)
             client.categories[category.ID] = category
+            client.pageNames[#client.pageNames + 1] = name
             return category
         end,
         RegisterAddOnCategory = function(category)
             client.categories[category.ID] = category
+            client.pageNames[#client.pageNames + 1] = category.name
         end,
         GetCategory = function(id)
             return client.categories[id]

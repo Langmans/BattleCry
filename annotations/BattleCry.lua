@@ -27,6 +27,13 @@
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
 ---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
 ---@field Context fun(): BattleCryContext Core\Context.lua
+---@field L table<string, string> the client language's strings (Locales\)
+---@field HasOAPDebug fun(): boolean
+---@field SetDebugLevel fun(self: BattleCry, value: string)
+---@field GetOptionsTable fun(self: BattleCry): AceConfig.OptionsTable Core\Options.lua
+---@field SetupOptions fun(self: BattleCry)
+---@field OpenOptions fun(self: BattleCry)
+---@field optionsCategoryID string|number the settings window's ID of BattleCry's page
 
 ---The private namespace the client hands only to BattleCry's files (`local _, ns = ...`).
 ---@class BattleCryPrivate
@@ -132,6 +139,7 @@
 ---@class BattleCryModule: AceModule, AceEvent-3.0
 ---@field enabledByDefault boolean? false: off until switched on
 ---@field defaults table? its AceDB namespace's defaults; db is that namespace
+---@field AddOptions fun(self: BattleCryModule, root: AceConfig.OptionsTable)? adds its entries to the general page (root.args.general.args) and its own pages to root.args
 ---@field db AceDBObject-3.0
 
 ---@class BattleCryDevProbe: BattleCryModule

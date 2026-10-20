@@ -10,6 +10,7 @@
 ## X-License: MIT
 
 embeds.xml
+Locales\Locales.xml
 Core\Core.xml
 Data\Data.xml
 Modules\Modules.xml
