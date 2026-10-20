@@ -429,20 +429,150 @@ function NewClient(opts)
         assert(not client.inCombat, "SetPropagateKeyboardInput is restricted in combat")
         self.propagate = propagate
     end
+    function Region:GetName()
+        return self.name
+    end
+    function Region:GetParent()
+        return self.parent
+    end
+    -- Sizes and positions: what was set, else a plausible number, so layout code that does
+    -- arithmetic on them (AceGUI's) runs.
+    function Region:SetWidth(width)
+        self.width = width
+    end
+    function Region:SetHeight(height)
+        self.height = height
+    end
+    function Region:SetSize(width, height)
+        self.width, self.height = width, height
+    end
+    function Region:GetWidth()
+        return self.width or 100
+    end
+    function Region:GetHeight()
+        return self.height or 20
+    end
+    function Region:GetSize()
+        return self:GetWidth(), self:GetHeight()
+    end
+    for _, getter in ipairs({
+        "GetTop",
+        "GetBottom",
+        "GetLeft",
+        "GetRight",
+        "GetStringWidth",
+        "GetStringHeight",
+        "GetFrameLevel",
+        "GetNumPoints",
+    }) do
+        Region[getter] = function()
+            return 0
+        end
+    end
+    function Region:GetEffectiveScale()
+        return 1
+    end
+    function Region:GetScale()
+        return 1
+    end
+    function Region:GetText()
+        return self.text
+    end
+    function Region:SetText(text)
+        self.text = text
+    end
+    function Region:SetTexture(texture)
+        self.texture = texture
+    end
+    function Region:GetPoint() end
     local function newRegion(fields)
         fields = fields or {}
         fields.shown = true
         fields.events, fields.scripts, fields.hooks = {}, {}, {}
         return setmetatable(fields, Region)
     end
-    function CreateFrame(kind, name)
-        local frame = newRegion({ kind = kind, name = name })
+    function Region:CreateTexture()
+        return newRegion({ parent = self })
+    end
+    function Region:CreateFontString()
+        return newRegion({ parent = self })
+    end
+    function Region:CreateAnimationGroup()
+        return newRegion()
+    end
+    function Region:CreateAnimation()
+        return newRegion()
+    end
+    -- A button's textures and label, made on first ask, as AceGUI's widgets style them.
+    for _, getter in ipairs({
+        "GetNormalTexture",
+        "GetPushedTexture",
+        "GetHighlightTexture",
+        "GetDisabledTexture",
+        "GetCheckedTexture",
+        "GetFontString",
+    }) do
+        Region[getter] = function(self)
+            local key = "_" .. getter
+            if not rawget(self, key) then rawset(self, key, newRegion()) end
+            return rawget(self, key)
+        end
+    end
+
+    -- The named children a template makes ($parentLeft and so on), for templates whose children
+    -- Ace3 looks up by global name.
+    local TEMPLATE_CHILDREN = {
+        UIDropDownMenuTemplate = { "Left", "Middle", "Right", "Button", "Text" },
+    }
+
+    function CreateFrame(kind, name, parent, template)
+        local frame = newRegion({ kind = kind, name = name, parent = parent, template = template })
         client.frames[#client.frames + 1] = frame
         if name then _G[name] = frame end
+        for _, suffix in ipairs(name and TEMPLATE_CHILDREN[template] or {}) do
+            _G[name .. suffix] = newRegion({ name = name .. suffix })
+        end
         return frame
     end
     UIParent = newRegion()
     WorldFrame = newRegion()
+
+    -- Global strings and constants the Ace3 GUI reads.
+    FONT_COLOR_CODE_CLOSE, NORMAL_FONT_COLOR_CODE = "|r", "|cffffd200"
+    NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
+    ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
+    WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC = 1, 2
+    WOW_PROJECT_ID = WOW_PROJECT_CLASSIC
+
+    -- The settings window. client.categories: every page added, by ID; client.opened: the IDs
+    -- opened. Forever has no C_SettingsUtil, so AceConfigDialog uses the page name as its ID there.
+    client.categories, client.opened = {}, {}
+    local nextID = 1
+    local function newCategory(frame, name, parent)
+        local category = { frame = frame, name = name, parent = parent, ID = nextID }
+        nextID = nextID + 1
+        function category:GetID()
+            return self.ID
+        end
+        return category
+    end
+    Settings = {
+        RegisterCanvasLayoutCategory = newCategory,
+        RegisterCanvasLayoutSubcategory = function(parent, frame, name)
+            local category = newCategory(frame, name, parent)
+            client.categories[category.ID] = category
+            return category
+        end,
+        RegisterAddOnCategory = function(category)
+            client.categories[category.ID] = category
+        end,
+        GetCategory = function(id)
+            return client.categories[id]
+        end,
+        OpenToCategory = function(id)
+            client.opened[#client.opened + 1] = id
+        end,
+    }
 
     -- client.timers: pending C_Timer callbacks; client:advance runs the ones that come due.
     client.timers = {}
