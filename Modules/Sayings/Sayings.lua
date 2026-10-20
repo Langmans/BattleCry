@@ -247,6 +247,16 @@ local function OnList()
     end
 end
 
+---Switches every roleplay line on or off (callouts stay), and tells the rest of BattleCry with the
+---message BATTLECRY_ROLEPLAY (on). `announce`: say so in chat, as the command and the broker do.
+---@param on boolean
+---@param announce boolean?
+function M:SetRoleplay(on, announce)
+    self.db.profile.roleplay = on
+    if announce then BC:Print(on and "Roleplay lines on." or "Roleplay lines off; callouts still go out.") end
+    BC:SendMessage("BATTLECRY_ROLEPLAY", on)
+end
+
 ---Puts this class's triggers back to the class's defaults.
 function M:Reset()
     self:SetClassSet(BC.classDefaults[playerClass] or { triggers = {} })
@@ -260,8 +270,7 @@ end
 ---@param rest string "on" or "off"
 local function OnRoleplay(rest)
     if rest == "on" or rest == "off" then
-        M.db.profile.roleplay = rest == "on"
-        BC:Print(rest == "on" and "Roleplay lines on." or "Roleplay lines off; callouts still go out.")
+        M:SetRoleplay(rest == "on", true)
     else
         BC:Print("/battlecry roleplay on | off")
     end

@@ -45,6 +45,16 @@ externals:
     url: https://github.com/WoWUIDev/Ace3.git
     commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
     path: AceConfig-3.0
+  # The data broker standard (Titan Panel, ChocolateBar, ElvUI datatexts read it); its last commit,
+  # it has no release tags. Pinned as Kennel pins it.
+  Libs/LibDataBroker-1.1:
+    url: https://github.com/tekkub/libdatabroker-1-1.git
+    commit: 1a63ede0248c11aa1ee415187c1f9c9489ce3e02
+  # The minimap button for the data object; it lives only in CurseForge's svn, pinned to a tag.
+  Libs/LibDBIcon-1.0:
+    url: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
+    tag: v12.1.1
+    type: svn
 
 # Release notes come from this file instead of the commit log.
 manual-changelog:

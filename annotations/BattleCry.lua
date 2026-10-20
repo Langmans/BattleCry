@@ -138,6 +138,7 @@
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat
+---@field SetRoleplay fun(self: BattleCrySayings, on: boolean, announce: boolean?) roleplay lines on or off; sends BATTLECRY_ROLEPLAY
 ---@field Reset fun(self: BattleCrySayings) the class's triggers back to its defaults
 ---@field TriggerOptions fun(): AceConfig.OptionsTable the Triggers page (TriggerOptions.lua)
 ---@field SpellSuggestions fun(text: string): string[] spells to suggest for what was typed (SpellBox.lua)
@@ -150,6 +151,11 @@
 ---@field db AceDBObject-3.0
 
 ---@class BattleCryDevProbe: BattleCryModule
+
+---The data broker launcher and minimap button (Modules\Broker).
+---@class BattleCryBroker: BattleCryModule, AceEvent-3.0
+---@field object table? its LibDataBroker data object, once made
+---@field ApplyMinimapButton fun(self: BattleCryBroker)
 
 ---The Dev Probe's findings (Modules\DevProbe).
 ---@class BattleCryProbeData

@@ -32,6 +32,10 @@ next.
     casts, as the Hearthstone), or shift-click a spell. Or put your class's
     defaults back;
   - **Profiles**, as every Ace3 addon has them.
+- The minimap button (or BattleCry in Titan Panel, ChocolateBar, ElvUI's
+  datatexts and other data broker displays): click for the options,
+  right-click to switch the roleplay lines; its icon greys while they are
+  off. The General page hides the minimap button.
 - `/battlecry roleplay off` keeps only the callouts, for raiding;
   `/battlecry roleplay on` brings the roleplay lines back.
 - `/battlecry tree` decides your active spec's talent tree, for lines that

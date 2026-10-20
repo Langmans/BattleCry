@@ -112,6 +112,15 @@ L.CONDITION_AURA_DESC = "Spell IDs of buffs, separated by commas: only when one 
 -- Settings window, a line's spell or buff box: what was typed is not a number. %s: that part.
 L.NOT_SPELL_ID = "Not a spell ID: %s."
 
+-- Data broker (a panel such as Titan Panel, or the minimap button): its tooltip. %d: seconds.
+L.BROKER_ROLEPLAY_ON = "Roleplay lines: on"
+L.BROKER_ROLEPLAY_OFF = "Roleplay lines: off (callouts only)"
+L.BROKER_COOLDOWN = "Global cooldown: %d s"
+L.BROKER_CLICK = "Click: options. Right-click: roleplay lines on or off."
+-- Settings window, BattleCry's page: the minimap button's switch.
+L.BROKER_MINIMAP = "Minimap button"
+L.BROKER_MINIMAP_DESC = "A button on the minimap: click for the options, right-click to switch the roleplay lines."
+
 -- Chat, /battlecry: what the options command does. "config" is typed as it is.
 L.HELP_OPTIONS = "open or close the options (or: config)"
 

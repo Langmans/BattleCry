@@ -33,3 +33,7 @@
   dragged onto it or a shift-clicked link.
 - With VersionCheck-1.0 installed, you hear once when a guildmate runs a
   newer BattleCry.
+- A minimap button and a data broker launcher: click for the options,
+  right-click to switch the roleplay lines.
+- A filter over the spell list; talent points per tree read from WoW:
+  Forever's talent tree.

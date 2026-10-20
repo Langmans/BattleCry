@@ -110,9 +110,21 @@ function M:AddOptions(root)
     pages.triggers = M.TriggerOptions()
     local args = pages.general.args --[[@as table<string, AceConfig.OptionsTable>]]
     args.intro = { type = "description", name = L.GENERAL_DESC, order = 0 }
-    local get, set = Setting("roleplay")
-    args.roleplay = { type = "toggle", name = L.ROLEPLAY, desc = L.ROLEPLAY_DESC, order = 1, get = get, set = set }
-    get, set = Setting("quietResting")
+    args.roleplay = {
+        type = "toggle",
+        name = L.ROLEPLAY,
+        desc = L.ROLEPLAY_DESC,
+        order = 1,
+        get = function()
+            return M.db.profile.roleplay --[[@as boolean]]
+        end,
+        ---@param _ table AceConfig's info about the option
+        ---@param on boolean
+        set = function(_, on)
+            M:SetRoleplay(on)
+        end,
+    }
+    local get, set = Setting("quietResting")
     args.quietResting = {
         type = "toggle",
         name = L.QUIET_RESTING,

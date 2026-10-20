@@ -635,8 +635,16 @@ function NewClient(opts)
     end
     UIParent = newRegion()
     WorldFrame = newRegion()
-    -- The game's tooltip, which AceGUI's tabs show their descriptions in.
+    -- The game's tooltip, which AceGUI's tabs show their descriptions in. client.tooltipLines: the
+    -- lines added to it, { text, r, g, b } each.
     GameTooltip = newRegion()
+    client.tooltipLines = {}
+    function GameTooltip:AddLine(text, r, g, b)
+        client.tooltipLines[#client.tooltipLines + 1] = { text = text, r = r, g = g, b = b }
+    end
+    -- LibDBIcon puts its buttons on the minimap and works out their spot from its size.
+    Minimap = newRegion()
+    Minimap:SetSize(140, 140)
 
     -- The chat's colours per chat type, as the client's defaults (ChatTypeInfo); this client has
     -- no group finder chat colour, so a test sees the fallback.
