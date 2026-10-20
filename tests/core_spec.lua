@@ -66,7 +66,7 @@ describe("the core", function()
         }, client.addon.channels)
         assert.are.same({ smart = true, party = true, raid = true, instance = true }, client.addon.callouts)
         assert.are.same({ solo = "solo", group = "group", instance = "instance" }, client.addon.places)
-        assert.are.same({ self = "self", other = "other" }, client.addon.castOn)
+        assert.are.same({ self = "self", other = "other", friend = "friend", enemy = "enemy" }, client.addon.castOn)
     end)
 
     it("runs a module unless it says otherwise", function()

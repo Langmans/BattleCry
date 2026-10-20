@@ -405,6 +405,43 @@ describe("the sayings", function()
             client:castAt(LAY_ON_HANDS, "Langmans"):castAt(LAY_ON_HANDS, "Bob")
             assert.are.same({ { "lays hands on themself.", "EMOTE" }, { "Rise, Bob.", "SAY" } }, said(client))
         end)
+
+        it("on a friend or an enemy, found by name: yourself, a group member, target, mouseover, focus", function()
+            local client = withoutGlobal({
+                trigger(HOLY_SHOCK, "Holy Shock", {
+                    { text = "Heal.", channel = "say", where = ALL, conditions = { on = { "friend" } } },
+                    { text = "Smite.", channel = "say", where = ALL, conditions = { on = { "enemy" } } },
+                }),
+            })
+            local function shock(target)
+                client:castAt(HOLY_SHOCK, target)
+                return said(client)[1]
+            end
+            assert.are.same({ "Heal.", "SAY" }, shock("Langmans"), "yourself")
+            client.members.Bob = true
+            assert.are.same({ "Heal.", "SAY" }, shock("Bob"), "a group member")
+            client.target = { name = "Defias Pillager", enemy = true }
+            assert.are.same({ "Smite.", "SAY" }, shock("Defias Pillager"), "an enemy target")
+            client.mouseover = { name = "Stormwind Guard", enemy = false }
+            assert.are.same({ "Heal.", "SAY" }, shock("Stormwind Guard"), "a friendly mouseover")
+            client.focus = { name = "Kobold Miner", enemy = true }
+            assert.is_nil(shock("Somebody Else"), "not found: neither")
+            assert.are.same({ "Smite.", "SAY" }, shock("Kobold Miner"), "an enemy focus")
+        end)
+
+        it("friend or enemy: as the cast started, though the target changes during it", function()
+            local client = withoutGlobal({
+                trigger(HOLY_SHOCK, "Holy Shock", {
+                    { text = "Smite.", channel = "say", where = ALL, conditions = { on = { "enemy" } } },
+                }),
+            })
+            client.target = { name = "Defias Pillager", enemy = true }
+            local guid = client:startCast(HOLY_SHOCK, "Defias Pillager", 10)
+            client.target = nil
+            client:advance(8)
+            assert.are.same({ { "Smite.", "SAY" } }, said(client))
+            client:finishCast(guid, HOLY_SHOCK)
+        end)
     end)
 
     describe("conditions", function()

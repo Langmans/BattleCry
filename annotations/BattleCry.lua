@@ -64,6 +64,8 @@
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
 ---@field other BattleCryCastOn
+---@field friend BattleCryCastOn
+---@field enemy BattleCryCastOn
 
 ---What class data files build their sets with (Data\Helpers.lua).
 ---@class BattleCryDataHelpers
@@ -86,8 +88,9 @@
 ---@alias BattleCryChannel "say"|"yell"|"emote"|"smart"|"party"|"raid"|"instance"
 ---Where the player is: alone, in a group in the open world, or in a group inside an instance.
 ---@alias BattleCryPlace "solo"|"group"|"instance"
----Whom a cast went to, for the "on" condition.
----@alias BattleCryCastOn "self"|"other"
+---Whom a cast went to, for the "on" condition: the player or someone else; a friend (the player
+---too) or an enemy.
+---@alias BattleCryCastOn "self"|"other"|"friend"|"enemy"
 
 ---A line's conditions: within one kind any value will do, every kind named must hold.
 ---@class BattleCryConditions
@@ -134,7 +137,7 @@
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
----@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?)
+---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?) reaction: friend, enemy, nil unknown
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat

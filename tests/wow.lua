@@ -211,12 +211,29 @@ function NewClient(opts)
         return not issecretvalue(value)
     end
 
-    -- The player and the target: client.target is { name, creature }, nil without a target.
+    -- The player and the target: client.target is { name, creature, enemy }, nil without a target;
+    -- client.mouseover and client.focus likewise. enemy: the player can attack it (UnitCanAttack).
+    -- client.members: the names of the player's group members (UnitInParty, UnitInRaid by name).
+    client.members = {}
+    local function unitOf(unit)
+        if unit == "target" or unit == "mouseover" or unit == "focus" then return client[unit] end
+    end
     function UnitNameUnmodified(unit)
         if unit == "player" then return "Langmans" end
-        if unit == "target" and client.target then return client.target.name end
+        local other = unitOf(unit)
+        if other then return other.name end
     end
     UnitName = UnitNameUnmodified
+    function UnitCanAttack(_, unit)
+        local other = unitOf(unit)
+        return other ~= nil and other.enemy == true
+    end
+    function UnitInParty(name)
+        return client.members[name] == true
+    end
+    function UnitInRaid(name)
+        return client.members[name] and 1 or nil
+    end
     function UnitCreatureType(unit)
         if unit == "target" and client.target then return client.target.creature end
     end

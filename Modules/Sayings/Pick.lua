@@ -90,17 +90,33 @@ local function HadAny(auras)
     return false
 end
 
+-- Whom the cast being sorted went to: the player (true), someone else (false), or no target (nil);
+-- and friend or enemy, nil when not known. A cast on the player is one on a friend too.
+---@type boolean?, BattleCryCastOn?
+local castOnSelf, castReaction
+
+---Whether the cast went to any of these: self, other, friend, enemy.
+---@param values BattleCryCastOn[]
+---@return boolean
+local function WentToAny(values)
+    for _, value in ipairs(values) do
+        if value == BC.castOn.self and castOnSelf then return true end
+        if value == BC.castOn.other and castOnSelf == false then return true end
+        if value == castReaction then return true end
+    end
+    return false
+end
+
 ---Whether a line's conditions hold: any value within a kind, every kind named.
 ---@param conditions BattleCryConditions?
 ---@param context BattleCryContext
----@param castOn BattleCryCastOn?
 ---@return boolean
-local function Holds(conditions, context, castOn)
+local function Holds(conditions, context)
     if not conditions then return true end
     if conditions.tree and not Has(conditions.tree, context.tree) then return false end
     if conditions.spell and not KnowsAny(conditions.spell) then return false end
     if conditions.role and not Has(conditions.role, context.role) then return false end
-    if conditions.on and not Has(conditions.on, castOn) then return false end
+    if conditions.on and not WentToAny(conditions.on) then return false end
     if conditions.aura and not HadAny(conditions.aura) then return false end
     return true
 end
@@ -109,25 +125,30 @@ end
 ---@param line BattleCryLine
 ---@param context BattleCryContext
 ---@param target string?
----@param castOn BattleCryCastOn?
 ---@return boolean
-local function Fits(line, context, target, castOn)
+local function Fits(line, context, target)
     if not line.where[context.place] then return false end
     if CALLOUTS[line.channel] and not context.chats[line.channel] then return false end
     if not target and line.text:find("{target}", 1, true) then return false end
-    return Holds(line.conditions, context, castOn)
+    return Holds(line.conditions, context)
 end
 
 ---Fills `callouts` and `roleplay` with the trigger's lines that fit.
 ---@param trigger BattleCryTrigger
 ---@param context BattleCryContext
 ---@param target string?
-local function Sort(trigger, context, target)
+---@param reaction BattleCryCastOn? friend or enemy, nil when not known
+local function Sort(trigger, context, target, reaction)
     wipe(callouts)
     wipe(roleplay)
-    local castOn = target and (target == UnitName("player") and BC.castOn.self or BC.castOn.other) or nil
+    if target then
+        castOnSelf = target == UnitName("player")
+    else
+        castOnSelf = nil
+    end
+    castReaction = reaction
     for index, line in ipairs(trigger.lines) do
-        if Fits(line, context, target, castOn) then
+        if Fits(line, context, target) then
             local list = CALLOUTS[line.channel] and callouts or roleplay
             list[#list + 1] = index
         end
@@ -202,9 +223,10 @@ end
 ---Sends a trigger's line for a cast, if one fits and nothing holds it back.
 ---@param trigger BattleCryTrigger
 ---@param target string? the cast's target's name
-function M:Say(trigger, target)
+---@param reaction BattleCryCastOn? whether that target is a friend or an enemy, nil when not known
+function M:Say(trigger, target, reaction)
     local context = Now()
-    Sort(trigger, context, target)
+    Sort(trigger, context, target, reaction)
     if #callouts > 0 then
         local callout = Pick(trigger, callouts)
         BC:SendOnInput(Fill(callout.text, target), context.chats[callout.channel] --[[@as string]])

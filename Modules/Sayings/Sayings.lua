@@ -38,9 +38,13 @@ end
 -- The triggers by their spell's name in lower case, rebuilt when the set changes.
 ---@type table<string, BattleCryTrigger>
 local byName = {}
--- The last UNIT_SPELLCAST_SENT: its cast GUID and the target's name, for the cast that follows.
----@type GameValue, GameValue
-local sentGUID, sentTarget
+-- The last UNIT_SPELLCAST_SENT: its cast GUID, the target's name, and whether that is a friend or
+-- an enemy (nil: not known), for the cast that follows.
+---@type GameValue, GameValue, BattleCryCastOn?
+local sentGUID, sentTarget, sentReaction
+-- Units whose name may be the cast's target, beyond the player and the group: friend or enemy is
+-- read from the one that has it.
+local NAMED_UNITS = { "target", "mouseover", "focus" }
 
 ---A deep copy of plain data.
 ---@param value GameValue
@@ -113,6 +117,24 @@ local function IsSentCast(castGUID)
     return not issecretvalue(castGUID) and not issecretvalue(sentGUID) and castGUID == sentGUID
 end
 
+---Whether the unit of this name is a friend or an enemy, as the cast starts. UNIT_SPELLCAST_SENT
+---names the target only, so the unit is found by name: the player and the group's members are
+---friends; else target, mouseover or focus, whichever has the name, by whether the player can
+---attack it. Nil when none has it or the client hides a name.
+---@param name GameValue
+---@return BattleCryCastOn?
+local function ReactionOf(name)
+    if issecretvalue(name) or name == "" then return nil end
+    local who = name --[[@as string]]
+    if who == UnitName("player") or UnitInParty(who) or UnitInRaid(who) then return BC.castOn.friend end
+    for _, unit in ipairs(NAMED_UNITS) do
+        local unitName = UnitName(unit)
+        if not issecretvalue(unitName) and unitName == who then
+            return UnitCanAttack("player", unit) and BC.castOn.enemy or BC.castOn.friend
+        end
+    end
+end
+
 ---A cast begins: its target, and the buffs its lines ask about as they are now (a cast time may
 ---outlast them).
 ---@param _ string the event
@@ -121,7 +143,7 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID, spellID)
-    sentGUID, sentTarget = castGUID, target
+    sentGUID, sentTarget, sentReaction = castGUID, target, ReactionOf(target)
     local trigger = TriggerOf(spellID)
     if trigger then self:NoteAuras(trigger) end
 end
@@ -136,6 +158,14 @@ local function TargetOf(castGUID)
     return sentTarget --[[@as string]]
 end
 
+---Whether the target of the cast with this GUID was a friend or an enemy as it started; nil when
+---not known.
+---@param castGUID GameValue
+---@return BattleCryCastOn?
+local function ReactionAt(castGUID)
+    return IsSentCast(castGUID) and sentReaction or nil
+end
+
 -- A cast with a cast time speaks LEAD seconds before its end, while the player still casts: a line
 -- waits for the next key press (Core\Chat.lua), and after a Hearthstone that press would come after
 -- the teleport. One stopped before then says nothing. A cast of LEAD seconds or less, or of a
@@ -144,24 +174,25 @@ local LEAD = 2
 -- The cast that spoke last, so its UNIT_SPELLCAST_SUCCEEDED stays quiet.
 ---@type GameValue
 local spokenGUID
--- The cast waiting for its timer: its trigger, GUID and target.
----@type BattleCryTrigger?, GameValue, string?
-local pendingTrigger, pendingGUID, pendingTarget
+-- The cast waiting for its timer: its trigger, GUID, target and the target's reaction.
+---@type BattleCryTrigger?, GameValue, string?, BattleCryCastOn?
+local pendingTrigger, pendingGUID, pendingTarget, pendingReaction
 
 ---Says a line of `trigger` for the cast with this GUID, once.
 ---@param trigger BattleCryTrigger
 ---@param castGUID GameValue
 ---@param target string?
-local function Speak(trigger, castGUID, target)
+---@param reaction BattleCryCastOn?
+local function Speak(trigger, castGUID, target, reaction)
     spokenGUID = not issecretvalue(castGUID) and castGUID or nil
-    M:Say(trigger, target)
+    M:Say(trigger, target, reaction)
 end
 
 ---The timer of a cast came due: it speaks if it is still being cast and has not spoken yet.
 local function SpeakPending()
     local castID = select(7, UnitCastingInfo("player"))
     if issecretvalue(castID) or castID ~= pendingGUID or pendingGUID == spokenGUID then return end
-    Speak(pendingTrigger --[[@as BattleCryTrigger]], pendingGUID, pendingTarget)
+    Speak(pendingTrigger --[[@as BattleCryTrigger]], pendingGUID, pendingTarget, pendingReaction)
 end
 
 ---@param _ string the event
@@ -177,10 +208,11 @@ function M:UNIT_SPELLCAST_START(_, unit, castGUID, spellID)
         wait = (endMs - startMs) / 1000 - LEAD
     end
     if wait <= 0 or issecretvalue(castGUID) then
-        Speak(trigger, castGUID, TargetOf(castGUID))
+        Speak(trigger, castGUID, TargetOf(castGUID), ReactionAt(castGUID))
         return
     end
-    pendingTrigger, pendingGUID, pendingTarget = trigger, castGUID, TargetOf(castGUID)
+    pendingTrigger, pendingGUID = trigger, castGUID
+    pendingTarget, pendingReaction = TargetOf(castGUID), ReactionAt(castGUID)
     C_Timer.After(wait, SpeakPending)
 end
 
@@ -194,7 +226,7 @@ function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
     if not issecretvalue(castGUID) and castGUID == spokenGUID then return end
     -- A cast whose start went unseen: its buffs as they are now.
     if not IsSentCast(castGUID) then self:NoteAuras(trigger) end
-    Speak(trigger, castGUID, TargetOf(castGUID))
+    Speak(trigger, castGUID, TargetOf(castGUID), ReactionAt(castGUID))
 end
 
 -- The cast events, for the player only: registered through a frame of its own, because AceEvent

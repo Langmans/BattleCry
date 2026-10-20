@@ -21,7 +21,7 @@ BC.places = SelfKeyedEnum({ "solo", "group", "instance" }) --[[@as BattleCryPlac
 BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 
 -- Whom a cast went to.
-BC.castOn = SelfKeyedEnum({ "self", "other" }) --[[@as BattleCryCastOnValues]]
+BC.castOn = SelfKeyedEnum({ "self", "other", "friend", "enemy" }) --[[@as BattleCryCastOnValues]]
 
 -- Per class file, from Data\<Class>.lua: its set of triggers; its talent trees by name (index in
 -- the client's order); for the automatic tree, the tree each of the game's specialization IDs

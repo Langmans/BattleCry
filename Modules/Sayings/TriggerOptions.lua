@@ -70,8 +70,14 @@ local ROLES = { { R.tank, L.ROLE_TANK }, { R.healer, L.ROLE_HEALER }, { R.damage
 local WIDTH_UNIT, PX_PER_CHAR, TICK_BOX, MIN_WIDTH = 170, 8, 36, 0.3
 -- "Cast on": anyone is no condition.
 local ANY = "any"
-local CAST_ON = { [ANY] = L.ON_ANY, [ON.self] = L.ON_SELF, [ON.other] = L.ON_OTHER }
-local CAST_ON_ORDER = { ANY, ON.self, ON.other }
+local CAST_ON = {
+    [ANY] = L.ON_ANY,
+    [ON.self] = L.ON_SELF,
+    [ON.other] = L.ON_OTHER,
+    [ON.friend] = L.ON_FRIEND,
+    [ON.enemy] = L.ON_ENEMY,
+}
+local CAST_ON_ORDER = { ANY, ON.self, ON.other, ON.friend, ON.enemy }
 
 ---@return BattleCryTrigger[]
 local function Triggers()
