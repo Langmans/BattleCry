@@ -79,6 +79,23 @@ describe("the sayings", function()
         assert.are.same({}, client.errors)
     end)
 
+    it("hears only the player's casts: the client never hands it another unit's", function()
+        local client = with({})
+        ---How each frame registered `event`: "player", true for every unit.
+        local function registrations(event)
+            local found = {}
+            for _, frame in ipairs(client.frames) do
+                if frame.events[event] then found[#found + 1] = frame.events[event] end
+            end
+            return found
+        end
+        for _, event in ipairs({ "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }) do
+            assert.are.same({ "player" }, registrations(event), event)
+        end
+        client.addon:SetModuleOn("Sayings", false)
+        assert.are.same({}, registrations("UNIT_SPELLCAST_SUCCEEDED"), "switched off")
+    end)
+
     it("takes every rank of a spell, matched by name", function()
         local client = with({
             trigger(HOLY_LIGHT, "Holy Light", { { text = "Be healed.", channel = "say", where = ALL } }),

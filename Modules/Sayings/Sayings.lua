@@ -120,7 +120,6 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID, spellID)
-    if unit ~= "player" then return end
     sentGUID, sentTarget = castGUID, target
     local trigger = TriggerOf(spellID)
     if trigger then self:NoteAuras(trigger) end
@@ -169,7 +168,6 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_START(_, unit, castGUID, spellID)
-    if unit ~= "player" then return end
     local trigger = TriggerOf(spellID)
     if not trigger then return end
     local _, _, _, startMs, endMs = UnitCastingInfo("player")
@@ -190,7 +188,6 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
-    if unit ~= "player" then return end
     local trigger = TriggerOf(spellID)
     if not trigger then return end
     if not issecretvalue(castGUID) and castGUID == spokenGUID then return end
@@ -199,12 +196,31 @@ function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
     Speak(trigger, castGUID, TargetOf(castGUID))
 end
 
+-- The cast events, for the player only: registered through a frame of its own, because AceEvent
+-- has no unit events, and the client would otherwise hand over every cast of every unit near by.
+local CAST_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }
+local casts = CreateFrame("Frame")
+
+---@param _ Frame
+---@param event string
+---@param ... GameValue the event's own arguments
+local function OnCastEvent(_, event, ...)
+    M[event](M, event, ...)
+end
+casts:SetScript("OnEvent", OnCastEvent)
+
 function M:OnEnable()
     playerClass = select(2, UnitClass("player"))
     self:Rebuild()
-    self:RegisterEvent("UNIT_SPELLCAST_SENT")
-    self:RegisterEvent("UNIT_SPELLCAST_START")
-    self:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
+    for _, event in ipairs(CAST_EVENTS) do
+        casts:RegisterUnitEvent(event, "player")
+    end
+end
+
+function M:OnDisable()
+    for _, event in ipairs(CAST_EVENTS) do
+        casts:UnregisterEvent(event)
+    end
 end
 
 ---@param rest string a trigger's name
