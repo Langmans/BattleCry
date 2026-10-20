@@ -36,6 +36,31 @@ local SHOWN_FOLDED = { summary = true }
 -- game's font has no arrows.
 local ICON_FOLDED = "|TInterface\\Buttons\\UI-PlusButton-Up:14|t"
 local ICON_OPEN = "|TInterface\\Buttons\\UI-MinusButton-Up:14|t"
+-- A summary's channel in the colour the player's chat gives it (ChatTypeInfo, which follows their
+-- chat colour settings): say, yell and emote for roleplay, the group's chats for callouts (smart
+-- as party).
+local CHAT_TYPES = {
+    [C.say] = "SAY",
+    [C.yell] = "YELL",
+    [C.emote] = "EMOTE",
+    [C.smart] = "PARTY",
+    [C.party] = "PARTY",
+    [C.raid] = "RAID",
+    [C.instance] = "INSTANCE_CHAT",
+}
+
+---The chat's colour of a channel, as a hex string; white for a chat type the client lacks.
+---@param channel BattleCryChannel
+---@return string
+local function ChannelColor(channel)
+    local info = ChatTypeInfo[CHAT_TYPES[channel]]
+    if not info then return "ffffff" end
+    return ("%02x%02x%02x"):format(info.r * 255 + 0.5, info.g * 255 + 0.5, info.b * 255 + 0.5)
+end
+-- A role condition's icon, as Blizzard's unit frames show a group role.
+local ROLE_ATLAS =
+    { [R.tank] = "roleicon-tiny-tank", [R.healer] = "roleicon-tiny-healer", [R.damager] = "roleicon-tiny-dps" }
+local ICON_SIZE = 14
 
 -- The ticks of a row, in their order: { key, text }.
 local PLACES = { { P.solo, L.PLACE_SOLO }, { P.group, L.PLACE_GROUP }, { P.instance, L.PLACE_INSTANCE } }
@@ -258,6 +283,36 @@ local function TreeEntries()
     return entries, trees
 end
 
+---A line in one row, like HTML's <summary>: plus or minus, its channel in the chat's colour (roleplay
+---ones marked RP), its text, then an icon per tree, role, known spell and buff it asks for.
+---@param line BattleCryLine
+---@return string
+local function Summary(line)
+    local tag = CHANNELS[line.channel]
+    if not BC.callouts[line.channel] then tag = L.RP .. " " .. tag end
+    local parts = {
+        open[line] and ICON_OPEN or ICON_FOLDED,
+        ("|cff%s[%s]|r"):format(ChannelColor(line.channel), tag),
+        line.text ~= "" and line.text or L.EMPTY_LINE,
+    }
+    local conditions = line.conditions or {}
+    local treeIcons = BC.classTreeIcons[M.PlayerClass()] or {}
+    for _, tree in ipairs(conditions.tree or {}) do
+        parts[#parts + 1] = ("|T%s:%d|t"):format(treeIcons[tree], ICON_SIZE)
+    end
+    for _, role in ipairs(conditions.role or {}) do
+        parts[#parts + 1] = ("|A:%s:%d:%d|a"):format(ROLE_ATLAS[role], ICON_SIZE, ICON_SIZE)
+    end
+    for _, kind in ipairs({ "spell", "aura" }) do
+        local ids = conditions[kind] or {} --[[@as number[] ]]
+        for _, id in ipairs(ids) do
+            local icon = C_Spell.GetSpellTexture(id)
+            if icon then parts[#parts + 1] = ("|T%s:%d|t"):format(icon, ICON_SIZE) end
+        end
+    end
+    return table.concat(parts, " ")
+end
+
 ---The box of one line.
 ---@param trigger BattleCryTrigger
 ---@param line BattleCryLine
@@ -378,8 +433,7 @@ local function LineBox(trigger, line, index)
             type = "execute",
             dialogControl = "InteractiveLabel",
             name = function()
-                local text = line.text ~= "" and line.text or L.EMPTY_LINE
-                return ("%s [%s] %s"):format(open[line] and ICON_OPEN or ICON_FOLDED, CHANNELS[line.channel], text)
+                return Summary(line)
             end,
             width = "full",
             order = 0,

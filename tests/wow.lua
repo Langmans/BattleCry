@@ -565,6 +565,16 @@ function NewClient(opts)
     -- The game's tooltip, which AceGUI's tabs show their descriptions in.
     GameTooltip = newRegion()
 
+    -- The chat's colours per chat type, as the client's defaults (ChatTypeInfo); this client has
+    -- no group finder chat colour, so a test sees the fallback.
+    ChatTypeInfo = {
+        SAY = { r = 1, g = 1, b = 1 },
+        YELL = { r = 1, g = 0.25, b = 0.25 },
+        EMOTE = { r = 1, g = 0.5, b = 0.25 },
+        PARTY = { r = 2 / 3, g = 2 / 3, b = 1 },
+        RAID = { r = 1, g = 0.5, b = 0 },
+    }
+
     -- Global strings and constants the Ace3 GUI reads.
     FONT_COLOR_CODE_CLOSE, NORMAL_FONT_COLOR_CODE = "|r", "|cffffd200"
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }

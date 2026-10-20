@@ -27,6 +27,7 @@
 ---@field classSpecTrees table<string, table<number, number>> by class file: the tree each of the game's specialization IDs means
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
 ---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
+---@field classTreeIcons table<string, table<number, string>> by class file, per tree index: its talent tab's icon
 ---@field Context fun(): BattleCryContext Core\Context.lua
 ---@field L table<string, string> the client language's strings (Locales\)
 ---@field Version string? the .toc's version, set for VersionCheck-1.0 when it is installed

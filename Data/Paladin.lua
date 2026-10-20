@@ -386,6 +386,12 @@ BC.classDefaults.PALADIN = {
 }
 
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.PALADIN = {
+    [HOLY] = "Interface\\Icons\\Spell_Holy_HolyBolt",
+    [PROTECTION] = "Interface\\Icons\\Spell_Holy_DevotionAura",
+    [RETRIBUTION] = "Interface\\Icons\\Spell_Holy_AuraOfLight",
+}
 
 -- The automatic tree: the game's chosen specialization (its ID as retail and LibSpecialization
 -- number it; a starter spec is not here), else a spell only that tree's talents give, else the

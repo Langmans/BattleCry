@@ -88,6 +88,8 @@ L.TEST_DESC = "Shows the line in your own chat only."
 L.REMOVE_LINE = "Remove line"
 -- Settings window, a line's folded summary, for a line without text yet.
 L.EMPTY_LINE = "(empty)"
+-- Settings window, a line's folded summary: the mark before a roleplay line's channel, as in "[RP Say]".
+L.RP = "RP"
 
 -- Settings window, a line's box: its conditions. Within one kind any ticked value will do; every kind set must hold.
 L.CONDITION_TREE = "Talent tree"
