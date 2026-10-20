@@ -92,6 +92,11 @@ L.REMOVE_LINE = "Remove line"
 L.EMPTY_LINE = "(empty)"
 -- Settings window, a line's folded summary: the mark before a roleplay line's channel, as in "[RP Say]".
 L.RP = "RP"
+-- Settings window, a line's summary tooltip: the kind a channel makes a line, after its name
+-- ("Emote (roleplay)"), and the hint at the bottom.
+L.KIND_ROLEPLAY = "roleplay"
+L.KIND_CALLOUT = "callout"
+L.SUMMARY_CLICK = "Click to open or fold."
 
 -- Settings window, a line's box: its conditions. Within one kind any ticked value will do; every kind set must hold.
 L.CONDITION_TREE = "Talent tree"

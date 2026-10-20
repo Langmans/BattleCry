@@ -97,6 +97,7 @@ local SPELLS = {
     [21084] = "Seal of Righteousness",
     [21082] = "Seal of the Crusader",
     [498] = "Divine Protection",
+    [5573] = "Divine Protection", -- rank 2
     [8690] = "Hearthstone",
     [19740] = "Blessing of Might",
     [19742] = "Blessing of Wisdom",
@@ -384,9 +385,16 @@ function NewClient(opts)
         GetSpellName = function(id)
             return SPELLS[id]
         end,
-        -- A made-up file ID per spell: 1000000 + its ID.
+        -- A made-up file ID per spell: 1000000 + its ID, the lowest rank's for every rank, as the
+        -- ranks of a spell share their icon.
         GetSpellTexture = function(id)
-            if SPELLS[id] then return 1000000 + id end
+            local name = SPELLS[id]
+            if not name then return nil end
+            local lowest = id
+            for other, otherName in pairs(SPELLS) do
+                if otherName == name and other < lowest then lowest = other end
+            end
+            return 1000000 + lowest
         end,
         -- An ID as it is when the spell exists. A name, whatever its case, only for a spell the
         -- player knows (client.known), as WoW: Forever finds it: its lowest known rank's ID.

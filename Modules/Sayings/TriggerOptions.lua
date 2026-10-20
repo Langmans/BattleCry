@@ -299,6 +299,21 @@ local function TreeEntries()
     return entries, trees
 end
 
+---A talent tree's icon as text markup: its tab's icon from the class data.
+---@param tree number
+---@return string
+local function TreeIcon(tree)
+    local icons = BC.classTreeIcons[M.PlayerClass()] or {}
+    return ("|T%s:%d|t"):format(icons[tree] or "", ICON_SIZE)
+end
+
+---A group role's icon as text markup, as Blizzard's unit frames show it.
+---@param role string
+---@return string
+local function RoleIcon(role)
+    return ("|A:%s:%d:%d|a"):format(ROLE_ATLAS[role], ICON_SIZE, ICON_SIZE)
+end
+
 ---A line in one row, like HTML's <summary>: its number in grey, plus or minus, its channel in the
 ---chat's colour (roleplay ones marked RP), its text, then an icon per tree, role, known spell and
 ---buff it asks for.
@@ -315,21 +330,96 @@ local function Summary(line, index)
         line.text ~= "" and line.text or L.EMPTY_LINE,
     }
     local conditions = line.conditions or {}
-    local treeIcons = BC.classTreeIcons[M.PlayerClass()] or {}
     for _, tree in ipairs(conditions.tree or {}) do
-        parts[#parts + 1] = ("|T%s:%d|t"):format(treeIcons[tree], ICON_SIZE)
+        parts[#parts + 1] = TreeIcon(tree)
     end
     for _, role in ipairs(conditions.role or {}) do
-        parts[#parts + 1] = ("|A:%s:%d:%d|a"):format(ROLE_ATLAS[role], ICON_SIZE, ICON_SIZE)
+        parts[#parts + 1] = RoleIcon(role)
     end
+    -- An icon once: the ranks of a spell share theirs.
+    ---@type table<string|number, true>
+    local shown = {}
     for _, kind in ipairs({ "spell", "aura" }) do
         local ids = conditions[kind] or {} --[[@as number[] ]]
         for _, id in ipairs(ids) do
             local icon = C_Spell.GetSpellTexture(id)
-            if icon then parts[#parts + 1] = ("|T%s:%d|t"):format(icon, ICON_SIZE) end
+            if icon and not shown[icon] then
+                shown[icon] = true
+                parts[#parts + 1] = ("|T%s:%d|t"):format(icon, ICON_SIZE)
+            end
         end
     end
     return table.concat(parts, " ")
+end
+
+-- An entry of a tooltip list: its icon's markup and its name.
+---@alias BattleCryTooltipItem { [1]: string, [2]: string }
+
+---These spells as tooltip entries, each once (the ranks of a spell share their name and icon).
+---@param ids number[]
+---@return BattleCryTooltipItem[]
+local function SpellItems(ids)
+    ---@type BattleCryTooltipItem[], table<string, true>
+    local items, seen = {}, {}
+    for _, id in ipairs(ids) do
+        local name = C_Spell.GetSpellName(id) or tostring(id)
+        if not seen[name] then
+            seen[name] = true
+            items[#items + 1] = { ("|T%s:%d|t"):format(C_Spell.GetSpellTexture(id) or "", ICON_SIZE), name }
+        end
+    end
+    return items
+end
+
+---A summary's tooltip: a row per setting the line has, label in gold. Trees, roles, spells and
+---buffs get a row each under their label, icon first, so the icons line up. Then how to open it.
+---@param line BattleCryLine
+---@return string
+local function Details(line)
+    ---@type string[]
+    local rows = {}
+    ---@param label string
+    ---@param value string
+    local function Row(label, value)
+        if value ~= "" then rows[#rows + 1] = ("|cffffd200%s:|r %s"):format(label, value) end
+    end
+    ---@param label string
+    ---@param items BattleCryTooltipItem[]
+    local function List(label, items)
+        if #items == 0 then return end
+        rows[#rows + 1] = ("|cffffd200%s:|r"):format(label)
+        for _, item in ipairs(items) do
+            rows[#rows + 1] = ("   %s %s"):format(item[1], item[2])
+        end
+    end
+    local kind = BC.callouts[line.channel] and L.KIND_CALLOUT or L.KIND_ROLEPLAY
+    Row(L.CHANNEL, ("%s (%s)"):format(CHANNELS[line.channel], kind))
+    ---@type string[]
+    local places = {}
+    for _, entry in ipairs(PLACES) do
+        if line.where[entry[1]] then places[#places + 1] = entry[2] end
+    end
+    Row(L.WHERE, table.concat(places, ", "))
+    local conditions = line.conditions or {}
+    Row(L.CONDITION_ON, conditions.on and CAST_ON[conditions.on[1]] or "")
+    local treeEntries, trees = TreeEntries()
+    ---@type BattleCryTooltipItem[]
+    local treeItems = {}
+    for _, entry in ipairs(treeEntries) do
+        local tree = trees[entry[1]]
+        if HasCondition(line, "tree", tree) then treeItems[#treeItems + 1] = { TreeIcon(tree), entry[2] } end
+    end
+    List(L.CONDITION_TREE, treeItems)
+    ---@type BattleCryTooltipItem[]
+    local roleItems = {}
+    for _, entry in ipairs(ROLES) do
+        if HasCondition(line, "role", entry[1]) then roleItems[#roleItems + 1] = { RoleIcon(entry[1]), entry[2] } end
+    end
+    List(L.CONDITION_ROLE, roleItems)
+    List(L.CONDITION_SPELL, SpellItems(conditions.spell or {}))
+    List(L.CONDITION_AURA, SpellItems(conditions.aura or {}))
+    rows[#rows + 1] = L.SUMMARY_CLICK
+    return table.concat(rows, "\n")
 end
 
 ---The box of one line.
@@ -453,6 +543,9 @@ local function LineBox(trigger, line, index)
             dialogControl = "InteractiveLabel",
             name = function()
                 return Summary(line, index)
+            end,
+            desc = function()
+                return Details(line)
             end,
             width = "full",
             order = 0,
