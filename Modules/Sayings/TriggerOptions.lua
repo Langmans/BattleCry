@@ -27,12 +27,18 @@ local CHANNELS = {
     [C.instance] = L.CHANNEL_INSTANCE,
 }
 local CHANNEL_ORDER = { C.say, C.yell, C.emote, C.smart, C.party, C.raid, C.instance }
+-- The lines shown open, with all their settings; any other is folded to SHOWN_FOLDED. Kept while
+-- the game runs. Weak keys: a removed line or replaced set goes.
+---@type table<BattleCryLine, true>
+local open = setmetatable({}, { __mode = "k" })
+local SHOWN_FOLDED = { text = true, channel = true, details = true }
+
 -- The ticks of a row, in their order: { key, text }.
 local PLACES = { { P.solo, L.PLACE_SOLO }, { P.group, L.PLACE_GROUP }, { P.instance, L.PLACE_INSTANCE } }
 local ROLES = { { R.tank, L.ROLE_TANK }, { R.healer, L.ROLE_HEALER }, { R.damager, L.ROLE_DAMAGER } }
 -- AceConfig's widths are multiples of a normal control's 170 pixels. A tick or label is made as wide
 -- as its text needs, about this many pixels a character plus the box, but never narrower than MIN.
-local WIDTH_UNIT, PX_PER_CHAR, TICK_BOX, MIN_WIDTH = 170, 7, 30, 0.3
+local WIDTH_UNIT, PX_PER_CHAR, TICK_BOX, MIN_WIDTH = 170, 8, 36, 0.3
 -- "Cast on": anyone is no condition.
 local ANY = "any"
 local CAST_ON = { [ANY] = L.ON_ANY, [ON.self] = L.ON_SELF, [ON.other] = L.ON_OTHER }
@@ -363,8 +369,30 @@ local function LineBox(trigger, line, index)
                 Remove(trigger.lines, line)
             end,
         },
+        details = {
+            type = "execute",
+            name = function()
+                return open[line] and L.LESS or L.DETAILS
+            end,
+            width = "half",
+            order = 2.5,
+            func = function()
+                open[line] = not open[line] or nil
+            end,
+        },
     }) do
         args[key] = option
+    end
+    ---@return boolean
+    local function Folded()
+        return not open[line]
+    end
+    ---@return boolean
+    local function Shown()
+        return false
+    end
+    for key, option in pairs(args) do
+        option.hidden = SHOWN_FOLDED[key] and Shown or Folded
     end
     return { type = "group", inline = true, name = L.LINE:format(index), order = 10 + index, args = args }
 end
@@ -428,9 +456,14 @@ local function TriggerPage(trigger, index)
             type = "execute",
             name = L.ADD_LINE,
             order = 4,
+            -- The new line opens, the trigger's others fold, so it is the one to fill in.
             func = function()
-                trigger.lines[#trigger.lines + 1] =
-                    { text = "", channel = C.say, where = { solo = true, group = true } }
+                for _, other in ipairs(trigger.lines) do
+                    open[other] = nil
+                end
+                local new = { text = "", channel = C.say, where = { solo = true, group = true } }
+                trigger.lines[#trigger.lines + 1] = new
+                open[new] = true
             end,
         },
         remove = {
