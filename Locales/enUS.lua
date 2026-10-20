@@ -66,9 +66,8 @@ L.COOLDOWN = "Cooldown"
 L.COOLDOWN_DESC = "Seconds before this spell says another roleplay line."
 L.REMOVE_TRIGGER = "Remove spell"
 L.REMOVE_TRIGGER_CONFIRM = "Remove this spell and its lines?"
--- Settings window, a trigger's page: the button adding an empty line, and each line's box. %d: the line's number.
+-- Settings window, a trigger's page: the button adding an empty line.
 L.ADD_LINE = "Add a line"
-L.LINE = "Line %d"
 
 -- Settings window, a line's box: its text, where it goes, and its buttons.
 L.TEXT = "Text"

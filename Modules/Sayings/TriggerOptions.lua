@@ -299,14 +299,17 @@ local function TreeEntries()
     return entries, trees
 end
 
----A line in one row, like HTML's <summary>: plus or minus, its channel in the chat's colour (roleplay
----ones marked RP), its text, then an icon per tree, role, known spell and buff it asks for.
+---A line in one row, like HTML's <summary>: its number in grey, plus or minus, its channel in the
+---chat's colour (roleplay ones marked RP), its text, then an icon per tree, role, known spell and
+---buff it asks for.
 ---@param line BattleCryLine
+---@param index number
 ---@return string
-local function Summary(line)
+local function Summary(line, index)
     local tag = CHANNELS[line.channel]
     if not BC.callouts[line.channel] then tag = L.RP .. " " .. tag end
     local parts = {
+        ("|cff808080%2d|r"):format(index),
         open[line] and ICON_OPEN or ICON_FOLDED,
         ("|cff%s[%s]|r"):format(ChannelColor(line.channel), tag),
         line.text ~= "" and line.text or L.EMPTY_LINE,
@@ -449,7 +452,7 @@ local function LineBox(trigger, line, index)
             type = "execute",
             dialogControl = "InteractiveLabel",
             name = function()
-                return Summary(line)
+                return Summary(line, index)
             end,
             width = "full",
             order = 0,
@@ -471,7 +474,8 @@ local function LineBox(trigger, line, index)
     for key, option in pairs(args) do
         option.hidden = SHOWN_FOLDED[key] and Shown or Folded
     end
-    return { type = "group", inline = true, name = L.LINE:format(index), order = 10 + index, args = args }
+    -- No title above the box: the summary numbers the line.
+    return { type = "group", inline = true, name = "", order = 10 + index, args = args }
 end
 
 -- What the spell list is filtered by, kept while the game runs; "" shows every spell.

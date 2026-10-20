@@ -360,6 +360,11 @@ describe("the options", function()
             assert.is_truthy(line(2).summary.name():find("|cffffffff[Instance]|r", 1, true), "no such chat: white")
         end)
 
+        it("numbers a line in grey before its summary, without a title above its box", function()
+            assert.are.equal("", judgement().l2.name)
+            assert.are.equal(1, line(2).summary.name():find("|cff808080 2|r", 1, true))
+        end)
+
         it("sums up an empty line as empty", function()
             sayings:ClassSet().triggers[1].lines[1].text = ""
             assert.is_truthy(line(1).summary.name():find("[RP Say]|r (empty)", 1, true))
