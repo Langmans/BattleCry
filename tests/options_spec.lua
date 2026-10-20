@@ -325,7 +325,7 @@ describe("the options", function()
         it("folds every line to a summary that opens it when clicked", function()
             local args = line(1)
             local summary = args.summary
-            assert.are.equal("InteractiveLabel", summary.dialogControl, "a clickable text, not a button")
+            assert.are.equal("BattleCry-Summary", summary.dialogControl, "a clickable text, not a button")
             assert.are.equal("full", summary.width)
             assert.is_truthy(summary.name():find("[RP Say]|r Judged, {target}!", 1, true))
             assert.is_truthy(summary.name():find("PlusButton", 1, true), "folded")
@@ -358,6 +358,24 @@ describe("the options", function()
             assert.is_truthy(line(2).summary.name():find("|cff00ff00[Smart]|r", 1, true), "the player's own colour")
             line(2).channel.set({}, "instance")
             assert.is_truthy(line(2).summary.name():find("|cffffffff[Instance]|r", 1, true), "no such chat: white")
+        end)
+
+        it("titles a summary's tooltip with the line's number, through a label of its own", function()
+            local summary = line(2).summary
+            assert.are.equal("BattleCry-Summary", summary.dialogControl)
+            assert.are.equal("custom", summary.descStyle, "AceConfigDialog leaves the tooltip to it")
+            assert.are.equal("Line 2", summary.desc():match("^[^\n]+"))
+            local dialog = LibStub("AceConfigDialog-3.0")
+            dialog.tooltip = GameTooltip
+            local label = LibStub("AceGUI-3.0"):Create("BattleCry-Summary")
+            label:SetUserData("option", summary)
+            client.tooltipLines = {}
+            for _, hook in ipairs(label.frame.hooks.OnEnter) do
+                hook(label.frame)
+            end
+            assert.are.equal("Line 2", GameTooltip.text, "the title")
+            assert.is_truthy(client.tooltipLines[1].text:find("Channel:", 1, true), "then the rows")
+            assert.is_true(GameTooltip.shown)
         end)
 
         it("lists a line's settings in its summary's tooltip, a row each", function()

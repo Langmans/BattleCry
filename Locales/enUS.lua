@@ -97,6 +97,8 @@ L.RP = "RP"
 L.KIND_ROLEPLAY = "roleplay"
 L.KIND_CALLOUT = "callout"
 L.SUMMARY_CLICK = "Click to open or fold."
+-- Settings window, a line's summary tooltip: its title. %d: the line's number.
+L.LINE_TITLE = "Line %d"
 
 -- Settings window, a line's box: its conditions. Within one kind any ticked value will do; every kind set must hold.
 L.CONDITION_TREE = "Talent tree"

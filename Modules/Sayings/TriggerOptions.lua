@@ -371,13 +371,15 @@ local function SpellItems(ids)
     return items
 end
 
----A summary's tooltip: a row per setting the line has, label in gold. Trees, roles, spells and
----buffs get a row each under their label, icon first, so the icons line up. Then how to open it.
+---A summary's tooltip: its title ("Line 2", the first row, which Summary.lua shows as the title),
+---then a row per setting the line has, label in gold. Trees, roles, spells and buffs get a row each
+---under their label, icon first, so the icons line up. Then how to open it.
 ---@param line BattleCryLine
+---@param index number
 ---@return string
-local function Details(line)
+local function Details(line, index)
     ---@type string[]
-    local rows = {}
+    local rows = { L.LINE_TITLE:format(index) }
     ---@param label string
     ---@param value string
     local function Row(label, value)
@@ -540,12 +542,14 @@ local function LineBox(trigger, line, index)
         -- Like HTML's <summary>: a clickable text, the line as it would go out, that opens or folds it.
         summary = {
             type = "execute",
-            dialogControl = "InteractiveLabel",
+            -- Summary.lua: a clickable label that titles its own tooltip (the desc's first line).
+            dialogControl = "BattleCry-Summary",
+            descStyle = "custom",
             name = function()
                 return Summary(line, index)
             end,
             desc = function()
-                return Details(line)
+                return Details(line, index)
             end,
             width = "full",
             order = 0,
