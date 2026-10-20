@@ -83,6 +83,7 @@ end
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
     [20271] = "Judgement",
+    [679] = "Holy Strike",
     [635] = "Holy Light",
     [639] = "Holy Light", -- rank 2
     [642] = "Divine Shield",

@@ -117,6 +117,15 @@ BC.classDefaults.PALADIN = {
             Line("Even mercy has its limits, {target}.", C.say, ROLEPLAY, For(HOLY)),
             Line("You cannot touch me, {target}. I can touch you.", C.say, ROLEPLAY, BUBBLED),
         }),
+        -- WoW: Forever's melee strike, the paladin's most cast spell: the lowest chance.
+        Trigger(679, "Holy Strike", OFTEN, OFTEN_CD, {
+            Line("Feel the Light, {target}!", C.say, ROLEPLAY),
+            Line("brings down a blow wreathed in holy light on {target}.", C.emote, ROLEPLAY),
+            Line("Light, lend weight to my arm.", C.say, ROLEPLAY),
+            Line("strikes {target} with a hammer's honest weight.", C.emote, ROLEPLAY),
+            Line("Stand down, {target}. This is your last warning.", C.say, ROLEPLAY, For(PROTECTION)),
+            Line("Every blow a prayer, {target}.", C.say, ROLEPLAY, For(RETRIBUTION)),
+        }),
         Trigger(21084, "Seal of Righteousness", OFTEN, OFTEN_CD, {
             Line("Righteousness, guide my hand.", C.say, ROLEPLAY),
             Line("raises a weapon glowing with steady holy light.", C.emote, ROLEPLAY),
