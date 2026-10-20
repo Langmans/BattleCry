@@ -37,7 +37,7 @@ local chats = context.chats
 local function MostPoints()
     local best, bestPoints = nil, 0
     for index = 1, MAX_TREES do
-        local points = select(7, C_SpecializationInfo.GetSpecializationInfo(index))
+        local points = BC.TreePoints(index)
         if points > bestPoints then
             best, bestPoints = index, points
         end

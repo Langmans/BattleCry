@@ -422,6 +422,36 @@ describe("the sayings", function()
             assert.are.same({ { "Protection.", "SAY" } }, said(client))
         end)
 
+        it("talent tree: on Forever, the points per block of columns of its one trait tree", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                    { text = "Retribution.", channel = "say", where = ALL, conditions = { tree = { RETRIBUTION } } },
+                }),
+            })
+            client.talents = { 0, 9, 0 } -- what the old per-tab answer would say; Forever's has none
+            client:spendTalents({ 3, 0, 5 })
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Retribution.", "SAY" } }, said(client))
+            client:spendTalents({ 8, 0, 5 })
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Holy.", "SAY" } }, said(client), "counted again when the talents change")
+        end)
+
+        it("talent tree: Forever's trait tree is counted when it changes, not on every cast", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Holy.", channel = "say", where = ALL, conditions = { tree = { HOLY } } },
+                }),
+            })
+            client:spendTalents({ 3, 0, 0 })
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.equal(1, #said(client))
+            local reads = client.nodeReads
+            client:castAt(JUDGEMENT, "Bob"):castAt(JUDGEMENT, "Bob")
+            assert.are.equal(reads, client.nodeReads, "not read again")
+        end)
+
         it("talent tree: one the player fixes for this spec goes before the points", function()
             local client, sayings = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {

@@ -298,6 +298,49 @@ function NewClient(opts)
             return client.specIDs[index], "Tree " .. index, "", 0, "DAMAGER", 1, points
         end,
     }
+    -- Talents as WoW: Forever keeps them (C_Traits): one trait tree whose nodes lie in three blocks
+    -- of four columns, a classic talent tree each (paladin: Holy, Protection, Retribution, left to
+    -- right; posX as Forever's tree 1100 has them). client.traits: nil until talents open, else the
+    -- nodes, { posX, ranksPurchased } each; client:spendTalents sets them. client.nodeReads counts
+    -- C_Traits.GetNodeInfo calls.
+    client.nodeReads = 0
+    C_ClassTalents = {
+        GetActiveConfigID = function()
+            return client.traits and 16639388 or nil
+        end,
+    }
+    C_Traits = {
+        GetConfigInfo = function(configID)
+            if configID == 16639388 then return { ID = configID, treeIDs = { 1100 } } end
+        end,
+        GetTreeNodes = function(treeID)
+            local ids = {}
+            for id in ipairs(treeID == 1100 and client.traits or {}) do
+                ids[#ids + 1] = id
+            end
+            return ids
+        end,
+        GetNodeInfo = function(_, nodeID)
+            client.nodeReads = client.nodeReads + 1
+            local node = client.traits[nodeID]
+            return { ID = nodeID, posX = node[1], posY = 2130, ranksPurchased = node[2] }
+        end,
+    }
+    local FOREVER_COLUMNS = { { 1020, 1620, 2220, 2820 }, { 5020, 5620, 6220, 6820 }, { 9080, 9680, 10280, 10880 } }
+
+    ---Spends talent points as Forever keeps them: `points` per tree, in the client's order, on that
+    ---tree's first column (the other columns get none), then TRAIT_CONFIG_UPDATED.
+    ---@param points number[]
+    function client:spendTalents(points)
+        self.traits = {}
+        for tree, columns in ipairs(FOREVER_COLUMNS) do
+            for column, posX in ipairs(columns) do
+                self.traits[#self.traits + 1] = { posX, column == 1 and points[tree] or 0 }
+            end
+        end
+        return self:fire("TRAIT_CONFIG_UPDATED", 16639388)
+    end
+
     -- The spellbook: client.spellbook lists the spell IDs in it, as one skill line.
     client.spellbook = {}
     C_SpellBook = {
