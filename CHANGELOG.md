@@ -26,3 +26,10 @@
 - An options page (`/battlecry options`): the general settings, the talent
   tree per spec, OAP Debug, a page per spell with its lines and their
   conditions, adding any spell by name or ID, and Profiles.
+- The options open in a window of their own (`/battlecry options` or
+  `config`), with tabs; each line folds to one coloured summary with icons
+  for its conditions.
+- Add a spell suggests spells as you type, and takes a spell or item
+  dragged onto it or a shift-clicked link.
+- With VersionCheck-1.0 installed, you hear once when a guildmate runs a
+  newer BattleCry.

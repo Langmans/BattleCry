@@ -3,6 +3,7 @@
          settings: TriggerOptions.lua the Triggers page, Options.lua the rest and both together. -->
     <Script file="Sayings.lua"/>
     <Script file="Pick.lua"/>
+    <Script file="SpellBox.lua"/>
     <Script file="TriggerOptions.lua"/>
     <Script file="Options.lua"/>
 </Ui>

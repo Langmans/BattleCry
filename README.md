@@ -26,7 +26,10 @@ next.
   - **Triggers**: a page per spell, with its switch, chance, cooldown and
     lines. Each line has its text, channel, where it may go, its conditions,
     a test button that shows it in your own chat only, and a remove button.
-    At the top, add any spell by its name or ID, or put your class's
+    At the top, add any spell: type its name (pick it from the list that
+    suggests spells from your spellbook and your class's set) or its ID,
+    drag a spell or item onto the box (an item counts as the spell it
+    casts, as the Hearthstone), or shift-click a spell. Or put your class's
     defaults back;
   - **Profiles**, as every Ace3 addon has them.
 - `/battlecry roleplay off` keeps only the callouts, for raiding;

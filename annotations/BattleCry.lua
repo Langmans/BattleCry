@@ -139,6 +139,7 @@
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat
 ---@field Reset fun(self: BattleCrySayings) the class's triggers back to its defaults
 ---@field TriggerOptions fun(): AceConfig.OptionsTable the Triggers page (TriggerOptions.lua)
+---@field SpellSuggestions fun(text: string): string[] spells to suggest for what was typed (SpellBox.lua)
 
 ---What a module may declare, besides what AceAddon gives it.
 ---@class BattleCryModule: AceModule, AceEvent-3.0

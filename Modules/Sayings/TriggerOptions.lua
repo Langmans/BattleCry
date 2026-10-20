@@ -579,6 +579,8 @@ function M.TriggerOptions()
             name = L.ADD_SPELL,
             desc = L.ADD_SPELL_DESC,
             order = 0.1,
+            -- SpellBox.lua: suggests spells as the player types.
+            dialogControl = "BattleCry-SpellBox",
             get = function()
                 return ""
             end,

@@ -47,7 +47,7 @@ L.TRIGGERS = "Triggers"
 L.TRIGGERS_DESC = "Each spell has its own chance, cooldown and lines. Every rank of a spell counts. Pick a spell on the left to change it."
 -- Settings window, the Triggers page: the box to type a spell into, to add it.
 L.ADD_SPELL = "Add a spell"
-L.ADD_SPELL_DESC = "Type a spell's name or ID."
+L.ADD_SPELL_DESC = "Type a spell's name or ID and pick it from the list, or drag a spell or item onto the box."
 -- Settings window, the Triggers page: why a spell cannot be added. %s: the spell's name, or what was typed.
 L.ADD_THERE = "%s is there already."
 L.ADD_UNKNOWN = "No spell called %s. Type its ID, or learn it first."

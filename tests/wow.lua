@@ -83,6 +83,7 @@ end
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
     [20271] = "Judgement",
+    [6603] = "Auto Attack",
     [679] = "Holy Strike",
     [635] = "Holy Light",
     [639] = "Holy Light", -- rank 2
@@ -267,7 +268,11 @@ function NewClient(opts)
         return client.effectivelyTank == true
     end
     -- client.specSystem: the client's specialization system, a chosen spec as retail has by default.
-    Enum = { SpecializationSystem = { TalentTab = 0, ChrSpecialization = 1 } }
+    Enum = {
+        SpecializationSystem = { TalentTab = 0, ChrSpecialization = 1 },
+        SpellBookSpellBank = { Player = 0, Pet = 1 },
+        SpellBookItemType = { None = 0, Spell = 1, FutureSpell = 2, PetAction = 3, Flyout = 4 },
+    }
     client.specSystem = Enum.SpecializationSystem.ChrSpecialization
     function GetSpecializationSystem()
         return client.specSystem
@@ -293,9 +298,27 @@ function NewClient(opts)
             return client.specIDs[index], "Tree " .. index, "", 0, "DAMAGER", 1, points
         end,
     }
+    -- The spellbook: client.spellbook lists the spell IDs in it, as one skill line.
+    client.spellbook = {}
     C_SpellBook = {
         IsSpellKnown = function(spellID)
             return client.known[spellID] == true
+        end,
+        GetNumSpellBookSkillLines = function()
+            return 1
+        end,
+        GetSpellBookSkillLineInfo = function()
+            return { itemIndexOffset = 0, numSpellBookItems = #client.spellbook }
+        end,
+        GetSpellBookItemInfo = function(slot, bank)
+            local spellID = client.spellbook[slot]
+            if bank ~= Enum.SpellBookSpellBank.Player or not spellID then return nil end
+            return {
+                name = SPELLS[spellID],
+                spellID = spellID,
+                itemType = Enum.SpellBookItemType.Spell,
+                isPassive = false,
+            }
         end,
     }
     function UnitRace()
@@ -361,6 +384,7 @@ function NewClient(opts)
     strmatch, strfind, strsub, strlower, strupper, strlen, format, gsub =
         string.match, string.find, string.sub, string.lower, string.upper, string.len, string.format, string.gsub
     tinsert, tremove, tconcat = table.insert, table.remove, table.concat
+    min, max = math.min, math.max
     function strtrim(text, chars)
         chars = chars or " \t\r\n"
         local class = "[" .. chars:gsub("[%]%%%-%^]", "%%%0") .. "]"
