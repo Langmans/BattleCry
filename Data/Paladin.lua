@@ -224,6 +224,8 @@ BC.classDefaults.PALADIN = {
         Trigger(642, "Divine Shield", SELDOM, SELDOM_CD, {
             Line("is wrapped in a golden bubble. Not today.", C.emote, ROLEPLAY),
             Line("You cannot touch me.", C.say, ROLEPLAY),
+            Line("Can't touch this.", C.say, ROLEPLAY),
+            Line("hums a familiar bassline inside the bubble.", C.emote, ROLEPLAY),
             Line("glows with holy light, untouchable.", C.emote, ROLEPLAY),
             Line("The Light will not let me fall here.", C.say, ROLEPLAY),
             Line("I cannot heal you if I fall. Hold on.", C.say, ROLEPLAY, For(HOLY)),
@@ -234,6 +236,7 @@ BC.classDefaults.PALADIN = {
         Trigger(1022, "Blessing of Protection", SELDOM, SELDOM_CD, {
             Line("Under my protection, {target}.", C.say, ROLEPLAY, OTHER),
             Line("No blade will touch you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("They can't touch this, {target}.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a shield of Light.", C.emote, ROLEPLAY, OTHER),
             Line("BoP on {target}", C.smart, CALLOUT, OTHER),
         }),
