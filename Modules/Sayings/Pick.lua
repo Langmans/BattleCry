@@ -5,7 +5,8 @@ local _, ns = ...
 -- fitting callout (for what the raid needs to know) always goes out. A fitting roleplay line goes out when the player has roleplay on, neither the
 -- trigger's cooldown nor the global cooldown holds it, the chance hits, and the player is not
 -- resting while asking for quiet.
--- Between fitting lines a line that went out recently waits until the others had their turn.
+-- Between fitting lines the pick goes in rounds: each line once, in a random order, then a new
+-- round in a new order that does not start with the line that went out last.
 
 ---@type BattleCry
 local BC = ns.BC
@@ -29,10 +30,12 @@ local TEST_TARGET = "Target Dummy"
 -- pick may choose from.
 ---@type number[], number[], number[], number[]
 local callouts, roleplay, both, candidates = {}, {}, {}, {}
--- Per trigger: the lines that went out recently (indexes, oldest first) and when its last
--- roleplay line went out. Weak keys: a replaced set's triggers go.
----@type table<BattleCryTrigger, number[]>
-local recent = setmetatable({}, { __mode = "k" })
+-- Per trigger: the lines that went out this round (index -> true), the line that went out last,
+-- and when its last roleplay line went out. Weak keys: a replaced set's triggers go.
+---@type table<BattleCryTrigger, table<number, true>>
+local round = setmetatable({}, { __mode = "k" })
+---@type table<BattleCryTrigger, number>
+local lastLine = setmetatable({}, { __mode = "k" })
 ---@type table<BattleCryTrigger, number>
 local lastSaid = setmetatable({}, { __mode = "k" })
 -- When the last roleplay line that counts for the global cooldown went out.
@@ -131,31 +134,29 @@ local function Sort(trigger, context, target)
     end
 end
 
----Chooses one of `pool` (line indexes): one that has not gone out recently, else any but the
----last, else the only one; remembers it.
+---Chooses one of `pool` (line indexes) at random among those that have not gone out this round.
+---When all have, a new round starts, without the last one first; the only one is the only choice.
 ---@param trigger BattleCryTrigger
 ---@param pool number[]
 ---@return BattleCryLine
 local function Pick(trigger, pool)
-    local seen = recent[trigger]
-    if not seen then
-        seen = {}
-        recent[trigger] = seen
+    local had = round[trigger]
+    if not had then
+        had = {}
+        round[trigger] = had
     end
     wipe(candidates)
     for _, index in ipairs(pool) do
-        if not Has(seen, index) then candidates[#candidates + 1] = index end
+        if not had[index] then candidates[#candidates + 1] = index end
     end
     if #candidates == 0 then
+        wipe(had)
         for _, index in ipairs(pool) do
-            if index ~= seen[#seen] then candidates[#candidates + 1] = index end
+            if index ~= lastLine[trigger] then candidates[#candidates + 1] = index end
         end
     end
     local chosen = #candidates > 0 and candidates[math.random(#candidates)] or pool[1]
-    seen[#seen + 1] = chosen
-    while #seen > 0 and #seen >= #trigger.lines do
-        table.remove(seen, 1)
-    end
+    had[chosen], lastLine[trigger] = true, chosen
     return trigger.lines[chosen]
 end
 

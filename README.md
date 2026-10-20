@@ -68,9 +68,9 @@ cooldown and the global cooldown (20 s, for every trigger) have passed, the
 chance hits, and you are not resting in a city or inn (that can be switched
 off). A spell can have both: in a group, Blessing of Protection always says
 "BoP on Bob" in group chat, and now and then a roleplay line too. What a
-paladin casts all the time (heals, seals, blessings) has a low chance. A
-line that just went out waits until the trigger's other fitting lines had
-their turn.
+paladin casts all the time (heals, seals, blessings) has a low chance. The
+lines go in rounds: each fitting line once, in a random order, then a new
+round in a new order, which never starts with the line that went out last.
 
 The class's set lives in your profile, copied from `Data\<Class>.lua` the
 first time; your changes stay there.

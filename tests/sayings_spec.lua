@@ -195,6 +195,30 @@ describe("the sayings", function()
             client:castAt(JUDGEMENT, "Bob")
             assert.are_not.equal(fourth, said(client)[1][1], "never the same line twice in a row")
         end)
+
+        it("go in rounds: every line once, then a new round in a new random order", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "One.", channel = "say", where = ALL },
+                    { text = "Two.", channel = "say", where = ALL },
+                    { text = "Three.", channel = "say", where = ALL },
+                }),
+            })
+            local function round(rolls)
+                local lines = {}
+                for i = 1, 3 do
+                    -- The chance's roll (always a hit), then the pick's.
+                    client.rolls = { 1, rolls[i] }
+                    client:castAt(JUDGEMENT, "Bob")
+                    lines[#lines + 1] = said(client)[1][1]
+                end
+                return lines
+            end
+            assert.are.same({ "One.", "Two.", "Three." }, round({ 1, 1, 1 }))
+            -- Not Three. first, the last one: of One. and Two., the second; then of One. and Three.
+            assert.are.same({ "Two.", "One.", "Three." }, round({ 2, 1, 1 }))
+            assert.are.same({ "Two.", "Three.", "One." }, round({ 2, 2, 1 }), "again not Three. first")
+        end)
     end)
 
     describe("callouts", function()
