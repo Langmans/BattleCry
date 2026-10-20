@@ -20,3 +20,9 @@
 - A spell with a cast time speaks two seconds before its end, so the line
   goes out on a key press while you still cast (a Hearthstone's before the
   teleport); a cast stopped before then says nothing.
+- Lines for Holy Strike, WoW: Forever's paladin strike.
+- The lines of a spell go in rounds: each once, in a random order, then a
+  new round in a new order.
+- An options page (`/battlecry options`): the general settings, the talent
+  tree per spec, OAP Debug, a page per spell with its lines and their
+  conditions, adding any spell by name or ID, and Profiles.

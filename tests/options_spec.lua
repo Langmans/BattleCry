@@ -263,9 +263,12 @@ describe("the options", function()
             assert.are.same({ text = "", channel = "say", where = { solo = true, group = true } }, added)
             line(1).test.func()
             assert.is_true(client:printedContains("[Say] Judged, Target Dummy!"))
-            line(1).remove.func()
+            local remove = line(1).remove.func
+            remove()
             assert.are.equal("Shocked.", sayings:ClassSet().triggers[1].lines[1].text)
             assert.are.equal(2, #sayings:ClassSet().triggers[1].lines)
+            remove() -- a button of a page not rebuilt yet
+            assert.are.equal(2, #sayings:ClassSet().triggers[1].lines, "the line is gone already")
         end)
     end)
 end)

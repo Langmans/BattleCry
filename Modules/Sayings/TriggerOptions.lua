@@ -50,6 +50,14 @@ local function IndexOf(list, value)
     end
 end
 
+---Takes `item` out of `list`; nothing when it is gone already (a button of a page not yet rebuilt).
+---@param list GameValue[]
+---@param item GameValue
+local function Remove(list, item)
+    local index = IndexOf(list, item)
+    if index then table.remove(list, index) end
+end
+
 ---The spell the player typed, by ID or name: its ID and the client's name for it.
 ---@param text string
 ---@return number? spellID
@@ -338,7 +346,7 @@ local function LineBox(trigger, line, index)
                 name = L.REMOVE_LINE,
                 order = 10,
                 func = function()
-                    table.remove(trigger.lines, IndexOf(trigger.lines, line))
+                    Remove(trigger.lines, line)
                 end,
             },
         },
@@ -416,8 +424,7 @@ local function TriggerPage(trigger, index)
             confirm = true,
             confirmText = L.REMOVE_TRIGGER_CONFIRM,
             func = function()
-                local triggers = Triggers()
-                table.remove(triggers, IndexOf(triggers, trigger))
+                Remove(Triggers(), trigger)
                 M:Rebuild()
             end,
         },
