@@ -13,7 +13,8 @@
 ---@field Log fun(self: BattleCry, kind: "error"|"warn"|"info"|"debug", msg: string, ...: any)
 ---@field Count fun(self: BattleCry, name: string)
 ---@field ApplyDebugLevel fun(self: BattleCry)
----@field AddCommand fun(self: BattleCry, word: string, help: string?, run: fun(rest: string)) help nil: an alias, left out of the list
+---@field AddCommand fun(self: BattleCry, word: string, help: string, run: fun(rest: string))
+---@field AddCommandAlias fun(self: BattleCry, alias: string, word: string) another word for a command, left out of the list
 ---@field SetupCommands fun(self: BattleCry)
 ---@field SendOnInput fun(self: BattleCry, text: string, kind: string)
 ---@field channels BattleCryChannels Core\Enums.lua: channels.say is "say"
