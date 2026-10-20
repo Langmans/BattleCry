@@ -86,9 +86,8 @@ L.PLACE_INSTANCE = "In an instance"
 L.TEST = "Test"
 L.TEST_DESC = "Shows the line in your own chat only."
 L.REMOVE_LINE = "Remove line"
--- Settings window, a line's box: the button showing all of a line's settings, and the one folding it back to its text and channel.
-L.DETAILS = "Details"
-L.LESS = "Less"
+-- Settings window, a line's folded summary, for a line without text yet.
+L.EMPTY_LINE = "(empty)"
 
 -- Settings window, a line's box: its conditions. Within one kind any ticked value will do; every kind set must hold.
 L.CONDITION_TREE = "Talent tree"

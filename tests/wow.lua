@@ -562,6 +562,8 @@ function NewClient(opts)
     end
     UIParent = newRegion()
     WorldFrame = newRegion()
+    -- The game's tooltip, which AceGUI's tabs show their descriptions in.
+    GameTooltip = newRegion()
 
     -- Global strings and constants the Ace3 GUI reads.
     FONT_COLOR_CODE_CLOSE, NORMAL_FONT_COLOR_CODE = "|r", "|cffffd200"

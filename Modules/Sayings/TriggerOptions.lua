@@ -27,11 +27,15 @@ local CHANNELS = {
     [C.instance] = L.CHANNEL_INSTANCE,
 }
 local CHANNEL_ORDER = { C.say, C.yell, C.emote, C.smart, C.party, C.raid, C.instance }
--- The lines shown open, with all their settings; any other is folded to SHOWN_FOLDED. Kept while
+-- The lines shown open, with all their settings; any other is folded to its summary. Kept while
 -- the game runs. Weak keys: a removed line or replaced set goes.
 ---@type table<BattleCryLine, true>
 local open = setmetatable({}, { __mode = "k" })
-local SHOWN_FOLDED = { text = true, channel = true, details = true }
+local SHOWN_FOLDED = { summary = true }
+-- Before a summary: plus while folded, minus while open. Blizzard's own button art, since the
+-- game's font has no arrows.
+local ICON_FOLDED = "|TInterface\\Buttons\\UI-PlusButton-Up:14|t"
+local ICON_OPEN = "|TInterface\\Buttons\\UI-MinusButton-Up:14|t"
 
 -- The ticks of a row, in their order: { key, text }.
 local PLACES = { { P.solo, L.PLACE_SOLO }, { P.group, L.PLACE_GROUP }, { P.instance, L.PLACE_INSTANCE } }
@@ -369,13 +373,16 @@ local function LineBox(trigger, line, index)
                 Remove(trigger.lines, line)
             end,
         },
-        details = {
+        -- Like HTML's <summary>: a clickable text, the line as it would go out, that opens or folds it.
+        summary = {
             type = "execute",
+            dialogControl = "InteractiveLabel",
             name = function()
-                return open[line] and L.LESS or L.DETAILS
+                local text = line.text ~= "" and line.text or L.EMPTY_LINE
+                return ("%s [%s] %s"):format(open[line] and ICON_OPEN or ICON_FOLDED, CHANNELS[line.channel], text)
             end,
-            width = "half",
-            order = 2.5,
+            width = "full",
+            order = 0,
             func = function()
                 open[line] = not open[line] or nil
             end,

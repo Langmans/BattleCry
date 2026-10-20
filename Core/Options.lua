@@ -91,6 +91,9 @@ function BC:GetOptionsTable()
     local options = {
         type = "group",
         name = addonName,
+        -- Tabs in the window: the Triggers tab then has a spell list of its own, with the spells on
+        -- its first level, which AceGUI draws in the normal font (deeper levels come out small).
+        childGroups = "tab",
         args = {
             general = {
                 type = "group",
@@ -113,6 +116,8 @@ end
 local WINDOW_WIDTH, WINDOW_HEIGHT = 900, 680
 local MIN_WIDTH, MIN_HEIGHT = 760, 500
 local ACEGUI_MIN_WIDTH, ACEGUI_MIN_HEIGHT = 400, 200
+-- The spell list's width: AceGUI's 175 cuts names such as Seal of Righteousness short.
+local TREE_WIDTH = 230
 
 ---Registers the options with AceConfig and adds the pages to the settings window: the general page
 ---as BattleCry's own, every other page under it in its order.
@@ -122,6 +127,12 @@ function BC:SetupOptions()
     end)
     local dialog = LibStub("AceConfigDialog-3.0")
     dialog:SetDefaultSize(addonName, WINDOW_WIDTH, WINDOW_HEIGHT)
+    -- The Triggers page's spell list, in the window and the game's settings alike. The player can
+    -- still drag it wider or narrower; AceConfigDialog keeps that. GetStatusTable is
+    -- AceConfigDialog's own, not in its published types.
+    local status = (dialog --[[@as table]]):GetStatusTable(addonName, { "triggers" }) --[[@as table]]
+    status.groups = status.groups or {}
+    status.groups.treewidth = status.groups.treewidth or TREE_WIDTH
     dialog:AddToBlizOptions(addonName, addonName, nil, "general")
     -- Every page here has a string name and an order.
     local args = self:GetOptionsTable().args --[[@as table<string, {name: string, order: number}>]]
