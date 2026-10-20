@@ -199,6 +199,23 @@ describe("the options", function()
             assert.are.equal(1, page().t1.order)
         end)
 
+        it("filters the spell list by a spell's name or its lines' text, beside Add a spell", function()
+            page().add.set({}, "879") -- Exorcism, no lines
+            local filter = page().filter
+            assert.are.equal("input", filter.type)
+            assert.is_true(filter.order < page().add.order, "first, Add a spell beside it")
+            assert.are.equal("", filter.get())
+            filter.set({}, "exo")
+            assert.are.equal("exo", page().filter.get())
+            assert.is_true(page().t1.hidden(), "Judgement does not match")
+            assert.is_false(page().t2.hidden(), "Exorcism does")
+            filter.set({}, "SHOCKED")
+            assert.is_false(page().t1.hidden(), "a line's text matches, whatever its case")
+            assert.is_true(page().t2.hidden())
+            filter.set({}, "")
+            assert.is_false(page().t2.hidden(), "empty: every spell")
+        end)
+
         it("switches a trigger, and sets its chance and cooldown", function()
             local args = judgement()
             assert.is_true(args.on.get())

@@ -45,6 +45,9 @@ L.DEBUG_DETAILED = "Detailed"
 -- and the text at the top.
 L.TRIGGERS = "Triggers"
 L.TRIGGERS_DESC = "Each spell has its own chance, cooldown and lines. Every rank of a spell counts. Pick a spell on the left to change it."
+-- Settings window, the Triggers page: the box that narrows the spell list.
+L.FILTER = "Filter"
+L.FILTER_DESC = "Shows only the spells whose name or lines hold this text."
 -- Settings window, the Triggers page: the box to type a spell into, to add it.
 L.ADD_SPELL = "Add a spell"
 L.ADD_SPELL_DESC = "Type a spell's name or ID and pick it from the list, or drag a spell or item onto the box."

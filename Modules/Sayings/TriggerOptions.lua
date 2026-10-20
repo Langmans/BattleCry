@@ -474,6 +474,23 @@ local function LineBox(trigger, line, index)
     return { type = "group", inline = true, name = L.LINE:format(index), order = 10 + index, args = args }
 end
 
+-- What the spell list is filtered by, kept while the game runs; "" shows every spell.
+local filter = ""
+
+---Whether a trigger passes the filter: its spell's name or one of its lines' text holds it,
+---whatever the case.
+---@param trigger BattleCryTrigger
+---@return boolean
+local function Matches(trigger)
+    if filter == "" then return true end
+    local wanted = filter:lower()
+    if M.TriggerName(trigger):lower():find(wanted, 1, true) then return true end
+    for _, line in ipairs(trigger.lines) do
+        if line.text:lower():find(wanted, 1, true) then return true end
+    end
+    return false
+end
+
 ---The page of one trigger.
 ---@param trigger BattleCryTrigger
 ---@param index number its place in the set
@@ -564,6 +581,9 @@ local function TriggerPage(trigger, index)
         -- A file ID: AceConfigDialog hands it to the tree's SetTexture, which takes one.
         icon = C_Spell.GetSpellTexture(trigger.spell) --[[@as string]],
         order = index,
+        hidden = function()
+            return not Matches(trigger)
+        end,
         args = args,
     }
 end
@@ -574,6 +594,20 @@ function M.TriggerOptions()
     ---@type table<string, AceConfig.OptionsTable>
     local args = {
         desc = { type = "description", name = L.TRIGGERS_DESC, order = 0 },
+        filter = {
+            type = "input",
+            name = L.FILTER,
+            desc = L.FILTER_DESC,
+            order = 0.05,
+            get = function()
+                return filter
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param text string
+            set = function(_, text)
+                filter = strtrim(text)
+            end,
+        },
         add = {
             type = "input",
             name = L.ADD_SPELL,
