@@ -91,4 +91,16 @@ describe("the core", function()
         client:slash("nonsense")
         assert.is_true(client:printedContains("/battlecry demo - show things"))
     end)
+
+    it("takes a command without help as an alias, left out of the list", function()
+        local client = withModule()
+        local heard = false
+        client.addon:AddCommand("dm", nil, function()
+            heard = true
+        end)
+        client:slash("dm")
+        assert.is_true(heard)
+        client:slash("")
+        assert.is_false(client:printedContains("/battlecry dm"))
+    end)
 end)

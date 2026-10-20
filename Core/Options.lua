@@ -171,6 +171,8 @@ function BC:OpenOptions()
     end
 end
 
-BC:AddCommand("options", L.HELP_OPTIONS, function()
+local function OnOptions()
     BC:OpenOptions()
-end)
+end
+BC:AddCommand("options", L.HELP_OPTIONS, OnOptions)
+BC:AddCommand("config", nil, OnOptions)

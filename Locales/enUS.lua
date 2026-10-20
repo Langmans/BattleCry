@@ -106,7 +106,7 @@ L.CONDITION_AURA_DESC = "Spell IDs of buffs, separated by commas: only when one 
 -- Settings window, a line's spell or buff box: what was typed is not a number. %s: that part.
 L.NOT_SPELL_ID = "Not a spell ID: %s."
 
--- Chat, /battlecry: what the options command does.
-L.HELP_OPTIONS = "open the options"
+-- Chat, /battlecry: what the options command does. "config" is typed as it is.
+L.HELP_OPTIONS = "open or close the options (or: config)"
 
 -- stylua: ignore end

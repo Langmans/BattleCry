@@ -18,7 +18,7 @@ next.
   time two seconds before its end, so a key press while you still cast sends
   it (a Hearthstone's line comes before the teleport). A cast you stop before
   then says nothing; one of two seconds or less speaks as it starts.
-- `/battlecry options` opens the options in a window of their own, which you
+- `/battlecry options` (or `/battlecry config`) opens the options in a window of their own, which you
   can move and resize (and closes it again); the same pages are in the
   game's settings, AddOns tab. General: roleplay lines on or off, quiet
   while resting, the global cooldown, the talent tree per spec, and OAP
