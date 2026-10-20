@@ -239,6 +239,11 @@ function M:Test(trigger)
         BC:Print(("%s: no line fits here."):format(M.TriggerName(trigger)))
         return
     end
-    local line = Pick(trigger, both)
+    self:TestLine(Pick(trigger, both))
+end
+
+---Shows this one line as it would go out, in the player's own chat only.
+---@param line BattleCryLine
+function M:TestLine(line)
     BC:Print(("[%s] %s"):format(LABELS[line.channel], Fill(line.text, TEST_TARGET)))
 end

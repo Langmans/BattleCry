@@ -318,6 +318,19 @@ function NewClient(opts)
         GetSpellName = function(id)
             return SPELLS[id]
         end,
+        -- A made-up file ID per spell: 1000000 + its ID.
+        GetSpellTexture = function(id)
+            if SPELLS[id] then return 1000000 + id end
+        end,
+        -- An ID as it is when the spell exists; a name, whatever its case, as its lowest rank's ID.
+        GetSpellIDForSpellIdentifier = function(identifier)
+            if type(identifier) == "number" then return SPELLS[identifier] and identifier or nil end
+            local found
+            for id, name in pairs(SPELLS) do
+                if name:lower() == identifier:lower() and (not found or id < found) then found = id end
+            end
+            return found
+        end,
     }
     -- The player's cast in progress (client.casting, set by startCast): its times and cast GUID.
     function UnitCastingInfo(unit)

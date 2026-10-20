@@ -105,7 +105,7 @@ describe("the options", function()
 
     describe("in the settings window", function()
         it("has BattleCry's page with its pages under it", function()
-            assert.are.same({ "BattleCry", "Profiles" }, client.pageNames)
+            assert.are.same({ "BattleCry", "Triggers", "Profiles" }, client.pageNames)
         end)
 
         it("puts a module's own pages under it in their order", function()
@@ -113,17 +113,159 @@ describe("the options", function()
                 modules = function(addon)
                     local module = addon:NewModule("Pages")
                     function module:AddOptions(root)
-                        root.args.second = { type = "group", name = "Second", order = 20, args = {} }
-                        root.args.first = { type = "group", name = "First", order = 10, args = {} }
+                        root.args.second = { type = "group", name = "Second", order = 30, args = {} }
+                        root.args.first = { type = "group", name = "First", order = 20, args = {} }
                     end
                 end,
             }):login()
-            assert.are.same({ "BattleCry", "First", "Second", "Profiles" }, client.pageNames)
+            assert.are.same({ "BattleCry", "Triggers", "First", "Second", "Profiles" }, client.pageNames)
         end)
 
         it("opens with /battlecry options", function()
             client:slash("options")
             assert.are.same({ client.addon.optionsCategoryID }, client.opened)
+        end)
+    end)
+
+    describe("Triggers page", function()
+        local JUDGEMENT, EXORCISM, HOLY_SHOCK, DIVINE_SHIELD = 20271, 879, 20473, 642
+        local ALL = { solo = true, group = true, instance = true }
+
+        before_each(function()
+            sayings:SetClassSet({
+                triggers = {
+                    {
+                        spell = JUDGEMENT,
+                        name = "Judgement",
+                        chance = 100,
+                        cooldown = 0,
+                        lines = {
+                            { text = "Judged, {target}!", channel = "say", where = { solo = true } },
+                            {
+                                text = "Shocked.",
+                                channel = "emote",
+                                where = ALL,
+                                conditions = { tree = { 1 }, role = { "TANK" }, on = { "other" } },
+                            },
+                        },
+                    },
+                },
+            })
+            sayings.db.profile.globalCooldown = 0
+        end)
+
+        local function page()
+            return optionsOf(client).args.triggers.args
+        end
+        local function judgement()
+            return page().t1.args
+        end
+        local function line(index)
+            return judgement()["l" .. index].args
+        end
+        ---What a cast of Judgement at Bob says on the next key press.
+        local function judge()
+            client:castAt(JUDGEMENT, "Bob"):pressKey()
+            local sent = client.chatSent
+            client.chatSent = {}
+            return sent
+        end
+
+        it("lists every trigger as a page named after its spell, with its icon", function()
+            assert.are.equal("Triggers", optionsOf(client).args.triggers.name)
+            assert.are.equal("Judgement", page().t1.name)
+            assert.are.equal(1000000 + JUDGEMENT, page().t1.icon)
+            assert.are.equal(1, page().t1.order)
+        end)
+
+        it("switches a trigger, and sets its chance and cooldown", function()
+            local args = judgement()
+            assert.is_true(args.on.get())
+            args.on.set({}, false)
+            assert.are.same({}, judge(), "switched off")
+            args.on.set({}, true)
+            args.chance.set({}, 40)
+            args.cooldown.set({}, 90)
+            local trigger = sayings:ClassSet().triggers[1]
+            assert.are.same({ 40, 90 }, { trigger.chance, trigger.cooldown })
+            assert.are.same({ 40, 90 }, { args.chance.get(), args.cooldown.get() })
+        end)
+
+        it("adds a spell by its ID or name, and says why it cannot", function()
+            local add = page().add
+            assert.are.equal("", add.get(), "the box starts empty")
+            assert.are.equal("Judgement is there already.", add.validate({}, "judgement"))
+            assert.are.equal("No spell called Nonsense.", add.validate({}, "Nonsense"))
+            assert.is_true(add.validate({}, "879"))
+            add.set({}, "879")
+            add.set({}, "Holy Shock")
+            local triggers = sayings:ClassSet().triggers
+            assert.are.same({ EXORCISM, "Exorcism" }, { triggers[2].spell, triggers[2].name })
+            assert.are.same({ HOLY_SHOCK, "Holy Shock" }, { triggers[3].spell, triggers[3].name })
+            assert.are.same({}, triggers[3].lines, "no lines yet")
+            assert.are.equal("Exorcism", page().t2.name)
+        end)
+
+        it("removes a trigger, and puts the class's defaults back", function()
+            judgement().remove.func()
+            assert.is_nil(page().t1)
+            assert.are.same({}, judge(), "its casts say nothing")
+            page().restore.func()
+            assert.are.equal(#client.addon.classDefaults.PALADIN.triggers, #sayings:ClassSet().triggers)
+        end)
+
+        it("edits a line's text and channel", function()
+            line(1).text.set({}, "Down, {target}.")
+            line(1).channel.set({}, "yell")
+            assert.are.same({ "Down, {target}.", "yell" }, { line(1).text.get(), line(1).channel.get() })
+            assert.are.same({ { "Down, Bob.", "YELL" } }, judge())
+            assert.are.equal("Yell", line(1).channel.values.yell)
+        end)
+
+        it("ticks where a line may go", function()
+            local where = line(1).where
+            assert.is_true(where.get({}, "solo"))
+            assert.is_false(where.get({}, "group"))
+            where.set({}, "solo", false)
+            assert.are.same({}, judge(), "not solo any more")
+        end)
+
+        it("sets a line's conditions, and drops a kind left empty", function()
+            local args = line(2)
+            assert.is_true(args.tree.get({}, "holy"))
+            assert.is_false(args.tree.get({}, "retribution"))
+            assert.is_true(args.role.get({}, "TANK"))
+            assert.are.equal("other", args.on.get())
+            args.tree.set({}, "holy", false)
+            args.role.set({}, "TANK", false)
+            args.on.set({}, "any")
+            assert.is_nil(sayings:ClassSet().triggers[1].lines[2].conditions, "no condition left")
+            args.spell.set({}, "20473, 20925")
+            args.aura.set({}, tostring(DIVINE_SHIELD))
+            local conditions = sayings:ClassSet().triggers[1].lines[2].conditions
+            assert.are.same({ { 20473, 20925 }, { DIVINE_SHIELD } }, { conditions.spell, conditions.aura })
+            assert.are.equal("20473, 20925", args.spell.get())
+            assert.are.equal("Holy Shock, Holy Shield", args.spell.desc())
+            args.spell.set({}, "")
+            args.on.set({}, "self")
+            assert.is_nil(conditions.spell)
+            assert.are.same({ "self" }, conditions.on)
+        end)
+
+        it("checks the spells of a condition", function()
+            assert.are.equal("Not a spell ID: Smite.", line(2).spell.validate({}, "20473, Smite"))
+            assert.is_true(line(2).aura.validate({}, ""))
+        end)
+
+        it("adds, tests and removes lines", function()
+            judgement().addLine.func()
+            local added = sayings:ClassSet().triggers[1].lines[3]
+            assert.are.same({ text = "", channel = "say", where = { solo = true, group = true } }, added)
+            line(1).test.func()
+            assert.is_true(client:printedContains("[Say] Judged, Target Dummy!"))
+            line(1).remove.func()
+            assert.are.equal("Shocked.", sayings:ClassSet().triggers[1].lines[1].text)
+            assert.are.equal(2, #sayings:ClassSet().triggers[1].lines)
         end)
     end)
 end)

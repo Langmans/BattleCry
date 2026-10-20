@@ -39,6 +39,71 @@ L.DEBUG_NORMAL = "Normal"
 L.DEBUG_METRICS = "Normal and metrics"
 L.DEBUG_DETAILED = "Detailed"
 
+-- Settings window, the Triggers page (a trigger: a spell that makes you say something): its title
+-- and the text at the top.
+L.TRIGGERS = "Triggers"
+L.TRIGGERS_DESC = "Each spell has its own chance, cooldown and lines. Every rank of a spell counts. Pick a spell on the left to change it."
+-- Settings window, the Triggers page: the box to type a spell into, to add it.
+L.ADD_SPELL = "Add a spell"
+L.ADD_SPELL_DESC = "Type a spell's name or ID."
+-- Settings window, the Triggers page: why a spell cannot be added. %s: the spell's name, or what was typed.
+L.ADD_THERE = "%s is there already."
+L.ADD_UNKNOWN = "No spell called %s."
+-- Settings window, the Triggers page: the button that puts the class's own triggers back, and its question.
+L.RESTORE = "Restore defaults"
+L.RESTORE_CONFIRM = "Put every trigger of your class back as BattleCry gives them? Your own changes are lost."
+
+-- Settings window, a trigger's page: its switch, chance, cooldown and the button removing it.
+L.TRIGGER_ON = "On"
+L.CHANCE = "Chance"
+L.CHANCE_DESC = "Percent of the casts that say a roleplay line. Callouts always go out."
+L.COOLDOWN = "Cooldown"
+L.COOLDOWN_DESC = "Seconds before this spell says another roleplay line."
+L.REMOVE_TRIGGER = "Remove spell"
+L.REMOVE_TRIGGER_CONFIRM = "Remove this spell and its lines?"
+-- Settings window, a trigger's page: the button adding an empty line, and each line's box. %d: the line's number.
+L.ADD_LINE = "Add a line"
+L.LINE = "Line %d"
+
+-- Settings window, a line's box: its text, where it goes, and its buttons.
+L.TEXT = "Text"
+L.TEXT_DESC = "{target} becomes the name of whom the spell went to. An emote starts after your name: \"raises a shield.\""
+L.CHANNEL = "Channel"
+L.CHANNEL_DESC = "Say, yell or emote: a roleplay line. Smart, party, raid or instance: a callout to your group, which always goes out. Smart picks the group finder's group first, then raid, then party."
+L.CHANNEL_SAY = "Say"
+L.CHANNEL_YELL = "Yell"
+L.CHANNEL_EMOTE = "Emote"
+L.CHANNEL_SMART = "Smart"
+L.CHANNEL_PARTY = "Party"
+L.CHANNEL_RAID = "Raid"
+L.CHANNEL_INSTANCE = "Instance"
+L.WHERE = "Where"
+L.PLACE_SOLO = "Solo"
+L.PLACE_GROUP = "In a group"
+L.PLACE_INSTANCE = "In an instance"
+L.TEST = "Test"
+L.TEST_DESC = "Shows the line in your own chat only."
+L.REMOVE_LINE = "Remove line"
+
+-- Settings window, a line's box: its conditions. Within one kind any ticked value will do; every kind set must hold.
+L.CONDITION_TREE = "Talent tree"
+L.CONDITION_TREE_DESC = "Only for these trees, as BattleCry's page decides your tree. None ticked: any."
+L.CONDITION_ROLE = "Role"
+L.CONDITION_ROLE_DESC = "Only in these roles: your group's, or tank while a tank aura such as Righteous Fury is on. None ticked: any."
+L.ROLE_TANK = "Tank"
+L.ROLE_HEALER = "Healer"
+L.ROLE_DAMAGER = "Damage"
+L.CONDITION_ON = "Cast on"
+L.ON_ANY = "Anyone"
+L.ON_SELF = "Yourself"
+L.ON_OTHER = "Someone else"
+L.CONDITION_SPELL = "Known spell"
+L.CONDITION_SPELL_DESC = "Spell IDs, separated by commas: only when you know one of them."
+L.CONDITION_AURA = "Buff"
+L.CONDITION_AURA_DESC = "Spell IDs of buffs, separated by commas: only when one of them is on you as the cast starts."
+-- Settings window, a line's spell or buff box: what was typed is not a number. %s: that part.
+L.NOT_SPELL_ID = "Not a spell ID: %s."
+
 -- Chat, /battlecry: what the options command does.
 L.HELP_OPTIONS = "open the options"
 

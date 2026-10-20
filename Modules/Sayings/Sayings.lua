@@ -25,9 +25,10 @@ function M.SpecGroup()
     return get and get() or 1
 end
 
--- The player's class file, known once the module runs.
+-- The player's class file. The client knows it as the addon loads, and the options page asks for
+-- the class's set before the module runs.
 ---@type string
-local playerClass
+local playerClass = select(2, UnitClass("player"))
 
 ---The player's class file.
 ---@return string
@@ -210,7 +211,6 @@ end
 casts:SetScript("OnEvent", OnCastEvent)
 
 function M:OnEnable()
-    playerClass = select(2, UnitClass("player"))
     self:Rebuild()
     for _, event in ipairs(CAST_EVENTS) do
         casts:RegisterUnitEvent(event, "player")
@@ -247,8 +247,13 @@ local function OnList()
     end
 end
 
+---Puts this class's triggers back to the class's defaults.
+function M:Reset()
+    self:SetClassSet(BC.classDefaults[playerClass] or { triggers = {} })
+end
+
 local function OnReset()
-    M:SetClassSet(BC.classDefaults[playerClass] or { triggers = {} })
+    M:Reset()
     BC:Print("Back to the defaults.")
 end
 

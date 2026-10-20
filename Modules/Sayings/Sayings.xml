@@ -1,6 +1,8 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-    <!-- Sayings.lua makes the module; Pick.lua adds how a line is chosen, Options.lua its settings. -->
+    <!-- Sayings.lua makes the module; Pick.lua adds how a line is chosen, the options files its
+         settings: TriggerOptions.lua the Triggers page, Options.lua the rest and both together. -->
     <Script file="Sayings.lua"/>
     <Script file="Pick.lua"/>
+    <Script file="TriggerOptions.lua"/>
     <Script file="Options.lua"/>
 </Ui>

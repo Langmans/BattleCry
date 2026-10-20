@@ -1,7 +1,8 @@
 local _, ns = ...
 
 -- The sayings' settings on BattleCry's general page: roleplay on or off, quiet while resting, the
--- global cooldown, and per spec of a dual spec how its talent tree is decided.
+-- global cooldown, and per spec of a dual spec how its talent tree is decided. The Triggers page
+-- comes from TriggerOptions.lua.
 
 ---@type BattleCry
 local BC = ns.BC
@@ -101,11 +102,12 @@ local function Setting(key)
     return get, set
 end
 
----Adds the sayings' settings to BattleCry's general page.
+---Adds the sayings' settings to BattleCry's general page, and the Triggers page.
 ---@param root AceConfig.OptionsTable
 function M:AddOptions(root)
     -- GetOptionsTable always makes the general page with its args.
     local pages = root.args --[[@as table<string, AceConfig.OptionsTable>]]
+    pages.triggers = M.TriggerOptions()
     local args = pages.general.args --[[@as table<string, AceConfig.OptionsTable>]]
     args.intro = { type = "description", name = L.GENERAL_DESC, order = 0 }
     local get, set = Setting("roleplay")
