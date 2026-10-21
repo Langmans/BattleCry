@@ -1,0 +1,262 @@
+local _, ns = ...
+
+-- The warrior's starting set: every trainer spell and talent spell (as Classic has them) and the
+-- Hearthstone. Spell IDs are any rank's (every rank counts, matched by name). Every trigger has at
+-- least three roleplay lines. Callouts only where the group needs to know: a tank's cooldowns
+-- (Shield Wall, Last Stand, Challenging Shout) and a fear that scatters the pull. What a warrior
+-- does all the time (strikes, shouts, stances) has a low chance.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local For = D.For
+
+-- Talent trees in the client's order.
+local ARMS, FURY, PROTECTION = 1, 2, 3
+
+BC.classDefaults.WARRIOR = {
+    triggers = {
+        -- Stances.
+        Trigger(2457, "Battle Stance", OFTEN, OFTEN_CD, {
+            Line("squares up for battle.", C.emote, ROLEPLAY),
+            Line("Right. Let's do this.", C.say, ROLEPLAY),
+            Line("rolls their shoulders.", C.emote, ROLEPLAY),
+        }),
+        Trigger(71, "Defensive Stance", OFTEN, OFTEN_CD, {
+            Line("raises their shield and plants their feet.", C.emote, ROLEPLAY),
+            Line("Behind me.", C.say, ROLEPLAY),
+            Line("Nothing gets past.", C.say, ROLEPLAY, For(PROTECTION)),
+        }),
+        Trigger(2458, "Berserker Stance", OFTEN, OFTEN_CD, {
+            Line("lets the fury take over.", C.emote, ROLEPLAY),
+            Line("No more holding back.", C.say, ROLEPLAY),
+            Line("bares their teeth.", C.emote, ROLEPLAY, For(FURY)),
+        }),
+
+        -- Getting there.
+        Trigger(100, "Charge", SOMETIMES, SOMETIMES_CD, {
+            Line("Charge!", C.yell, SOLO),
+            Line("Here I come, {target}!", C.say, ROLEPLAY),
+            Line("lowers their shoulder and runs at {target}.", C.emote, ROLEPLAY),
+            Line("For glory!", C.yell, SOLO),
+        }),
+        Trigger(20252, "Intercept", SOMETIMES, SOMETIMES_CD, {
+            Line("Going somewhere, {target}?", C.say, ROLEPLAY),
+            Line("cuts {target} off.", C.emote, ROLEPLAY),
+            Line("Not so fast!", C.yell, SOLO),
+        }),
+
+        -- Strikes.
+        Trigger(78, "Heroic Strike", OFTEN, OFTEN_CD, {
+            Line("puts their whole weight into the swing.", C.emote, ROLEPLAY),
+            Line("Have at you, {target}!", C.say, ROLEPLAY),
+            Line("Hah!", C.say, ROLEPLAY),
+        }),
+        Trigger(845, "Cleave", OFTEN, OFTEN_CD, {
+            Line("swings wide through the lot of them.", C.emote, ROLEPLAY),
+            Line("Two for one.", C.say, ROLEPLAY),
+            Line("Line up, please.", C.say, ROLEPLAY),
+        }),
+        Trigger(772, "Rend", OFTEN, OFTEN_CD, {
+            Line("opens a deep gash in {target}.", C.emote, ROLEPLAY),
+            Line("Bleed for me, {target}.", C.say, ROLEPLAY),
+            Line("That one will sting.", C.say, ROLEPLAY),
+        }),
+        Trigger(1715, "Hamstring", OFTEN, OFTEN_CD, {
+            Line("cuts at {target}'s legs.", C.emote, ROLEPLAY),
+            Line("You are not running, {target}.", C.say, ROLEPLAY),
+            Line("Stay.", C.say, ROLEPLAY),
+        }),
+        Trigger(7384, "Overpower", SOMETIMES, SOMETIMES_CD, {
+            Line("Dodge that, {target}.", C.say, ROLEPLAY),
+            Line("punishes {target} for dodging.", C.emote, ROLEPLAY),
+            Line("Too slow.", C.say, ROLEPLAY),
+        }),
+        Trigger(5308, "Execute", SOMETIMES, SOMETIMES_CD, {
+            Line("Finish it!", C.yell, SOLO),
+            Line("brings the blade down on {target}. It is over.", C.emote, ROLEPLAY),
+            Line("Your time is up, {target}.", C.say, ROLEPLAY),
+            Line("It ends here.", C.say, ROLEPLAY, For(ARMS)),
+        }),
+        Trigger(1464, "Slam", OFTEN, OFTEN_CD, {
+            Line("slams their weapon into {target}.", C.emote, ROLEPLAY),
+            Line("Down you go, {target}.", C.say, ROLEPLAY),
+            Line("Heavy, isn't it?", C.say, ROLEPLAY),
+        }),
+        Trigger(6343, "Thunder Clap", SOMETIMES, SOMETIMES_CD, {
+            Line("brings their weapon down with a thunderous crack.", C.emote, ROLEPLAY),
+            Line("Feel that?", C.say, ROLEPLAY),
+            Line("Everyone, slow down.", C.say, ROLEPLAY),
+        }),
+        Trigger(1680, "Whirlwind", SOMETIMES, SOMETIMES_CD, {
+            Line("spins into a whirl of steel.", C.emote, ROLEPLAY),
+            Line("Come closer. All of you.", C.say, ROLEPLAY),
+            Line("Round and round!", C.yell, SOLO),
+        }),
+        Trigger(12294, "Mortal Strike", SOMETIMES, SOMETIMES_CD, {
+            Line("No healing that, {target}.", C.say, ROLEPLAY),
+            Line("lands a crippling blow on {target}.", C.emote, ROLEPLAY),
+            Line("That will leave a mark.", C.say, ROLEPLAY),
+        }),
+        Trigger(23881, "Bloodthirst", SOMETIMES, SOMETIMES_CD, {
+            Line("More!", C.yell, SOLO),
+            Line("drinks deep of the fight.", C.emote, ROLEPLAY),
+            Line("I thirst for this.", C.say, ROLEPLAY),
+        }),
+        Trigger(12809, "Concussion Blow", SELDOM, SELDOM_CD, {
+            Line("cracks {target} across the head.", C.emote, ROLEPLAY),
+            Line("Seeing stars, {target}?", C.say, ROLEPLAY),
+            Line("Sit down, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Tanking.
+        Trigger(355, "Taunt", OFTEN, OFTEN_CD, {
+            Line("Hey, {target}! Over here!", C.yell, SOLO),
+            Line("I am the one you want, {target}.", C.say, ROLEPLAY),
+            Line("bangs their shield at {target}.", C.emote, ROLEPLAY),
+        }),
+        Trigger(694, "Mocking Blow", SOMETIMES, SOMETIMES_CD, {
+            Line("Is that all, {target}?", C.say, ROLEPLAY),
+            Line("laughs at {target}.", C.emote, ROLEPLAY),
+            Line("My grandmother hits harder, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(7386, "Sunder Armor", OFTEN, OFTEN_CD, {
+            Line("hacks a hole in {target}'s armor.", C.emote, ROLEPLAY),
+            Line("Let's see what is under there.", C.say, ROLEPLAY),
+            Line("Crack that shell.", C.say, ROLEPLAY),
+        }),
+        Trigger(6572, "Revenge", OFTEN, OFTEN_CD, {
+            Line("My turn, {target}.", C.say, ROLEPLAY),
+            Line("answers {target}'s blow with one of their own.", C.emote, ROLEPLAY),
+            Line("You missed. I won't.", C.say, ROLEPLAY),
+        }),
+        Trigger(72, "Shield Bash", SOMETIMES, SOMETIMES_CD, {
+            Line("No spells, {target}.", C.say, ROLEPLAY),
+            Line("smashes {target} in the face with a shield.", C.emote, ROLEPLAY),
+            Line("Quiet, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2565, "Shield Block", OFTEN, OFTEN_CD, {
+            Line("braces behind the shield.", C.emote, ROLEPLAY),
+            Line("Hit the shield, not me.", C.say, ROLEPLAY),
+            Line("Blocked.", C.say, ROLEPLAY),
+        }),
+        Trigger(23922, "Shield Slam", SOMETIMES, SOMETIMES_CD, {
+            Line("slams the shield into {target}.", C.emote, ROLEPLAY),
+            Line("Shields are for hitting too, {target}.", C.say, ROLEPLAY),
+            Line("Ha! Take that!", C.yell, SOLO),
+        }),
+        Trigger(871, "Shield Wall", SELDOM, SELDOM_CD, {
+            Line("becomes a wall of steel.", C.emote, ROLEPLAY),
+            Line("They shall not pass!", C.yell, SOLO),
+            Line("Hold. Hold!", C.say, ROLEPLAY),
+            Line("Shield Wall up", C.smart, CALLOUT),
+        }),
+        Trigger(12975, "Last Stand", SELDOM, SELDOM_CD, {
+            Line("refuses to fall.", C.emote, ROLEPLAY),
+            Line("Not yet. Not today.", C.say, ROLEPLAY),
+            Line("I have more in me!", C.yell, SOLO),
+            Line("Last Stand up, heal me", C.smart, CALLOUT),
+        }),
+        Trigger(1161, "Challenging Shout", SELDOM, SELDOM_CD, {
+            Line("Face me! All of you!", C.yell, SOLO),
+            Line("roars a challenge at every enemy in sight.", C.emote, ROLEPLAY),
+            Line("Come on, then!", C.say, ROLEPLAY),
+            Line("Challenging Shout: all on me", C.smart, CALLOUT),
+        }),
+        Trigger(676, "Disarm", SOMETIMES, SOMETIMES_CD, {
+            Line("I'll take that, {target}.", C.say, ROLEPLAY),
+            Line("knocks the weapon from {target}'s hands.", C.emote, ROLEPLAY),
+            Line("Looking for this, {target}?", C.say, ROLEPLAY),
+        }),
+
+        -- Shouts and rage.
+        Trigger(6673, "Battle Shout", OFTEN, OFTEN_CD, {
+            Line("For the fight!", C.yell, SOLO),
+            Line("lets out a rousing battle cry.", C.emote, ROLEPLAY),
+            Line("On your feet! Swing hard!", C.say, ROLEPLAY),
+        }),
+        Trigger(1160, "Demoralizing Shout", OFTEN, OFTEN_CD, {
+            Line("bellows until the enemy flinches.", C.emote, ROLEPLAY),
+            Line("You are all going to lose.", C.say, ROLEPLAY),
+            Line("Look at you. Pathetic.", C.say, ROLEPLAY),
+        }),
+        Trigger(5246, "Intimidating Shout", SELDOM, SELDOM_CD, {
+            Line("Run!", C.yell, SOLO),
+            Line("roars so loud the enemies scatter.", C.emote, ROLEPLAY),
+            Line("BOO.", C.yell, SOLO),
+            Line("Fearing, mind the adds", C.smart, CALLOUT),
+        }),
+        Trigger(12323, "Piercing Howl", SOMETIMES, SOMETIMES_CD, {
+            Line("howls until their ears ring.", C.emote, ROLEPLAY),
+            Line("Slow down, all of you.", C.say, ROLEPLAY),
+            Line("AAAARGH!", C.yell, SOLO),
+        }),
+        Trigger(6552, "Pummel", SOMETIMES, SOMETIMES_CD, {
+            Line("No you don't, {target}.", C.say, ROLEPLAY),
+            Line("punches {target} mid-spell.", C.emote, ROLEPLAY),
+            Line("Shut it, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2687, "Bloodrage", OFTEN, OFTEN_CD, {
+            Line("works themself into a rage.", C.emote, ROLEPLAY),
+            Line("Getting angry now.", C.say, ROLEPLAY),
+            Line("grits their teeth.", C.emote, ROLEPLAY),
+        }),
+        Trigger(18499, "Berserker Rage", SOMETIMES, SOMETIMES_CD, {
+            Line("is far too angry to be afraid.", C.emote, ROLEPLAY),
+            Line("Scared? Me? Hah!", C.say, ROLEPLAY),
+            Line("RAAAH!", C.yell, SOLO),
+        }),
+        Trigger(1719, "Recklessness", SELDOM, SELDOM_CD, {
+            Line("throws all caution away.", C.emote, ROLEPLAY),
+            Line("Defense is for the weak!", C.yell, SOLO),
+            Line("All in.", C.say, ROLEPLAY),
+        }),
+        Trigger(20230, "Retaliation", SELDOM, SELDOM_CD, {
+            Line("Hit me. I dare you.", C.say, ROLEPLAY),
+            Line("answers every blow with another.", C.emote, ROLEPLAY),
+            Line("Every hit comes back to you.", C.say, ROLEPLAY),
+        }),
+        Trigger(12292, "Sweeping Strikes", SOMETIMES, SOMETIMES_CD, {
+            Line("sweeps the blade wide.", C.emote, ROLEPLAY),
+            Line("Plenty to go around.", C.say, ROLEPLAY),
+            Line("Who's next?", C.say, ROLEPLAY),
+        }),
+        Trigger(12328, "Death Wish", SELDOM, SELDOM_CD, {
+            Line("fights like there is no tomorrow.", C.emote, ROLEPLAY),
+            Line("If I go, I go swinging!", C.yell, SOLO),
+            Line("Today is a good day to die.", C.say, ROLEPLAY),
+        }),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("Time for an ale. Or five.", C.say, ROLEPLAY),
+            Line("wipes the blade clean and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("Done fighting. For today.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.WARRIOR = { arms = ARMS, fury = FURY, protection = PROTECTION }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.WARRIOR = {
+    [ARMS] = "Interface\\Icons\\Ability_Warrior_SavageBlow",
+    [FURY] = "Interface\\Icons\\Ability_Warrior_InnerRage",
+    [PROTECTION] = "Interface\\Icons\\Ability_Warrior_DefensiveStance",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give, else the group role (only a tank tells: Arms and Fury both deal
+-- damage).
+BC.classSpecTrees.WARRIOR = { [71] = ARMS, [72] = FURY, [73] = PROTECTION }
+BC.classTreeSpells.WARRIOR = {
+    [ARMS] = { 12294, 12292 }, -- Mortal Strike, Sweeping Strikes
+    [FURY] = { 23881, 12328 }, -- Bloodthirst, Death Wish
+    [PROTECTION] = { 23922, 12809, 12975 }, -- Shield Slam, Concussion Blow, Last Stand
+}
+BC.classTreeRoles.WARRIOR = { [BC.roles.tank] = PROTECTION }

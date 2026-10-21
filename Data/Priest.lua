@@ -1,0 +1,311 @@
+local _, ns = ...
+
+-- The priest's starting set: every trainer spell and talent spell (as Classic has them, the racial
+-- priest spells too) and the Hearthstone. Spell IDs are any rank's (every rank counts, matched by
+-- name). Every trigger has at least three roleplay lines. Callouts only where the group needs to
+-- know: a rez, Power Infusion, Fear Ward, a Lightwell, crowd control (Mind Control, Shackle,
+-- Silence) and a fear that scatters the pull. What a priest casts all the time (heals, shields,
+-- buffs) has a low chance.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local OTHER, SELF = D.OTHER, D.SELF
+local For = D.For
+local ON = BC.castOn
+
+-- Talent trees in the client's order.
+local DISCIPLINE, HOLY, SHADOW = 1, 2, 3
+
+BC.classDefaults.PRIEST = {
+    triggers = {
+        -- Healing.
+        Trigger(2050, "Lesser Heal", OFTEN, OFTEN_CD, {
+            Line("Hold still, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("touches {target}'s wound with gentle light.", C.emote, ROLEPLAY, OTHER),
+            Line("A little light goes a long way.", C.say, ROLEPLAY),
+        }),
+        Trigger(2054, "Heal", OFTEN, OFTEN_CD, {
+            Line("Be whole, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("lays a glowing hand on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("The Light provides.", C.say, ROLEPLAY),
+            Line("mends their own wounds with a quiet prayer.", C.emote, ROLEPLAY, SELF),
+        }),
+        Trigger(2060, "Greater Heal", OFTEN, OFTEN_CD, {
+            Line("By the Light, rise and fight, {target}!", C.say, ROLEPLAY, OTHER),
+            Line("pours holy light into {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Hold on. This one takes a moment.", C.say, ROLEPLAY),
+            Line("I have you, {target}. Breathe.", C.say, ROLEPLAY, For(HOLY, ON.other)),
+        }),
+        Trigger(2061, "Flash Heal", OFTEN, OFTEN_CD, {
+            Line("Quick, {target}!", C.say, ROLEPLAY, OTHER),
+            Line("flashes light at {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Fast as I can.", C.say, ROLEPLAY),
+        }),
+        Trigger(139, "Renew", OFTEN, OFTEN_CD, {
+            Line("Be renewed, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("leaves a soft glow on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("It will keep you going.", C.say, ROLEPLAY),
+        }),
+        Trigger(596, "Prayer of Healing", OFTEN, OFTEN_CD, {
+            Line("Light, heal us all.", C.say, ROLEPLAY),
+            Line("raises both hands and prays for the whole group.", C.emote, ROLEPLAY),
+            Line("Everyone, close to me.", C.say, ROLEPLAY),
+        }),
+        Trigger(15237, "Holy Nova", SOMETIMES, SOMETIMES_CD, {
+            Line("bursts with holy light.", C.emote, ROLEPLAY),
+            Line("Light, shine!", C.yell, SOLO),
+            Line("Everyone gets some.", C.say, ROLEPLAY),
+        }),
+        Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
+            Line("Light, please!", C.yell, SOLO),
+            Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
+            Line("Not like this.", C.say, ROLEPLAY),
+        }),
+        Trigger(724, "Lightwell", SELDOM, SELDOM_CD, {
+            Line("calls a well of light up out of the ground.", C.emote, ROLEPLAY),
+            Line("Drink from the Light, everyone.", C.say, ROLEPLAY),
+            Line("Click the well. Please. Anyone.", C.say, ROLEPLAY),
+            Line("Lightwell down, click it", C.smart, CALLOUT),
+        }),
+        Trigger(2006, "Resurrection", SELDOM, SELDOM_CD, {
+            Line("Come back to us, {target}.", C.say, ROLEPLAY),
+            Line("kneels by {target} and prays.", C.emote, ROLEPLAY),
+            Line("Your work is not done, {target}.", C.say, ROLEPLAY),
+            Line("Rezzing {target}", C.smart, CALLOUT),
+        }),
+
+        -- Shields and buffs.
+        Trigger(17, "Power Word: Shield", OFTEN, OFTEN_CD, {
+            Line("Shielded, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("wraps {target} in a shimmering shield.", C.emote, ROLEPLAY, OTHER),
+            Line("Nothing gets through this.", C.say, ROLEPLAY),
+            Line("covers themself in a shield of light.", C.emote, ROLEPLAY, SELF),
+        }),
+        Trigger(1243, "Power Word: Fortitude", OFTEN, OFTEN_CD, {
+            Line("Stand strong, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("blesses {target} with fortitude.", C.emote, ROLEPLAY, OTHER),
+            Line("Endure.", C.say, ROLEPLAY),
+        }),
+        Trigger(21562, "Prayer of Fortitude", SOMETIMES, SOMETIMES_CD, {
+            Line("Stand strong, all of you.", C.say, ROLEPLAY),
+            Line("blesses the whole group with fortitude.", C.emote, ROLEPLAY),
+            Line("Buffs up. Do not die now.", C.say, ROLEPLAY),
+        }),
+        Trigger(14752, "Divine Spirit", OFTEN, OFTEN_CD, {
+            Line("Clear your mind, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("touches {target}'s brow with light.", C.emote, ROLEPLAY, OTHER),
+            Line("Spirit, rise.", C.say, ROLEPLAY),
+        }),
+        Trigger(27681, "Prayer of Spirit", SOMETIMES, SOMETIMES_CD, {
+            Line("Clear minds, all.", C.say, ROLEPLAY),
+            Line("lifts the whole group's spirit.", C.emote, ROLEPLAY),
+            Line("Think clearly now.", C.say, ROLEPLAY),
+        }),
+        Trigger(976, "Shadow Protection", OFTEN, OFTEN_CD, {
+            Line("Shadow will not touch you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("draws a ward against shadow on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Darkness, keep away.", C.say, ROLEPLAY),
+        }),
+        Trigger(27683, "Prayer of Shadow Protection", SOMETIMES, SOMETIMES_CD, {
+            Line("Shadow will not touch any of you.", C.say, ROLEPLAY),
+            Line("wards the whole group against shadow.", C.emote, ROLEPLAY),
+            Line("Keep the dark at bay.", C.say, ROLEPLAY),
+        }),
+        Trigger(588, "Inner Fire", OFTEN, OFTEN_CD, {
+            Line("glows with an inner fire.", C.emote, ROLEPLAY),
+            Line("Faith is armor.", C.say, ROLEPLAY),
+            Line("The Light burns within.", C.say, ROLEPLAY),
+        }),
+        Trigger(6346, "Fear Ward", SELDOM, SELDOM_CD, {
+            Line("Fear has no hold on you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("wards {target} against fear.", C.emote, ROLEPLAY, OTHER),
+            Line("Be brave. The Light is with you.", C.say, ROLEPLAY),
+            Line("Fear Ward on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(10060, "Power Infusion", SELDOM, SELDOM_CD, {
+            Line("Go, {target}! Burn bright!", C.say, ROLEPLAY, OTHER),
+            Line("floods {target} with power.", C.emote, ROLEPLAY, OTHER),
+            Line("Make it count, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("PI on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(14751, "Inner Focus", SOMETIMES, SOMETIMES_CD, {
+            Line("closes their eyes and focuses.", C.emote, ROLEPLAY),
+            Line("Quiet. I need to think.", C.say, ROLEPLAY),
+            Line("breathes in slowly.", C.emote, ROLEPLAY),
+        }),
+        Trigger(1706, "Levitate", SOMETIMES, SOMETIMES_CD, {
+            Line("Look, no feet.", C.say, ROLEPLAY),
+            Line("floats gently off the ground.", C.emote, ROLEPLAY),
+            Line("Mind the drop, {target}.", C.say, ROLEPLAY, OTHER),
+        }),
+        Trigger(2651, "Elune's Grace", SOMETIMES, SOMETIMES_CD, {
+            Line("Elune, guide my steps.", C.say, ROLEPLAY),
+            Line("shimmers in silver moonlight.", C.emote, ROLEPLAY),
+            Line("The moon watches over me.", C.say, ROLEPLAY),
+        }),
+        Trigger(13896, "Feedback", SOMETIMES, SOMETIMES_CD, {
+            Line("Your magic will burn you.", C.say, ROLEPLAY),
+            Line("hums with a strange feedback.", C.emote, ROLEPLAY),
+            Line("Try it. See what happens.", C.say, ROLEPLAY),
+        }),
+        Trigger(18137, "Shadowguard", SOMETIMES, SOMETIMES_CD, {
+            Line("is wreathed in whispering shadows.", C.emote, ROLEPLAY),
+            Line("The shadows guard me.", C.say, ROLEPLAY),
+            Line("Touch me and regret it.", C.say, ROLEPLAY),
+        }),
+        Trigger(2652, "Touch of Weakness", SOMETIMES, SOMETIMES_CD, {
+            Line("Strike me. You will weaken.", C.say, ROLEPLAY),
+            Line("trails a cold, sapping darkness.", C.emote, ROLEPLAY),
+            Line("Go on. Hit me.", C.say, ROLEPLAY),
+        }),
+
+        -- Dispels.
+        Trigger(527, "Dispel Magic", OFTEN, OFTEN_CD, {
+            Line("Begone, foul magic.", C.say, ROLEPLAY),
+            Line("unravels the magic on {target}.", C.emote, ROLEPLAY),
+            Line("Let me get that off you, {target}.", C.say, ROLEPLAY, OTHER),
+        }),
+        Trigger(528, "Cure Disease", OFTEN, OFTEN_CD, {
+            Line("Be clean, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("burns the sickness out of {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Plague has no place here.", C.say, ROLEPLAY),
+        }),
+        Trigger(552, "Abolish Disease", OFTEN, OFTEN_CD, {
+            Line("The sickness will pass, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("lays a cleansing prayer on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("No plague survives the Light.", C.say, ROLEPLAY),
+        }),
+
+        -- Holy and Discipline damage.
+        Trigger(585, "Smite", OFTEN, OFTEN_CD, {
+            Line("Smite!", C.yell, SOLO),
+            Line("calls down holy wrath on {target}.", C.emote, ROLEPLAY),
+            Line("The Light judges you, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(14914, "Holy Fire", SOMETIMES, SOMETIMES_CD, {
+            Line("Burn, {target}.", C.say, ROLEPLAY),
+            Line("sets {target} ablaze with holy fire.", C.emote, ROLEPLAY),
+            Line("Holy fire cleanses all.", C.say, ROLEPLAY),
+        }),
+        Trigger(10797, "Starshards", SOMETIMES, SOMETIMES_CD, {
+            Line("calls the stars down on {target}.", C.emote, ROLEPLAY),
+            Line("Elune's wrath, {target}.", C.say, ROLEPLAY),
+            Line("Look up, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(8129, "Mana Burn", SOMETIMES, SOMETIMES_CD, {
+            Line("Your power is mine to burn, {target}.", C.say, ROLEPLAY),
+            Line("burns away {target}'s mana.", C.emote, ROLEPLAY),
+            Line("Out of mana already, {target}?", C.say, ROLEPLAY),
+        }),
+
+        -- Shadow.
+        Trigger(589, "Shadow Word: Pain", OFTEN, OFTEN_CD, {
+            Line("Suffer, {target}.", C.say, ROLEPLAY),
+            Line("whispers a word of pain at {target}.", C.emote, ROLEPLAY),
+            Line("It hurts, doesn't it?", C.say, ROLEPLAY, For(SHADOW)),
+        }),
+        Trigger(8092, "Mind Blast", OFTEN, OFTEN_CD, {
+            Line("Your mind is mine, {target}.", C.say, ROLEPLAY),
+            Line("lashes {target}'s mind.", C.emote, ROLEPLAY),
+            Line("Think about this, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(15407, "Mind Flay", OFTEN, OFTEN_CD, {
+            Line("flays {target}'s mind slowly.", C.emote, ROLEPLAY),
+            Line("Shh. Let it happen.", C.say, ROLEPLAY),
+            Line("The whispers are louder now, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2944, "Devouring Plague", SOMETIMES, SOMETIMES_CD, {
+            Line("Rot, {target}.", C.say, ROLEPLAY),
+            Line("breathes a sickly plague onto {target}.", C.emote, ROLEPLAY),
+            Line("Your life feeds mine.", C.say, ROLEPLAY),
+        }),
+        Trigger(9035, "Hex of Weakness", SOMETIMES, SOMETIMES_CD, {
+            Line("hexes {target} with a curse of weakness.", C.emote, ROLEPLAY),
+            Line("Feel your strength go, {target}.", C.say, ROLEPLAY),
+            Line("Weak. So weak.", C.say, ROLEPLAY),
+        }),
+        Trigger(15286, "Vampiric Embrace", SOMETIMES, SOMETIMES_CD, {
+            Line("Your pain feeds us, {target}.", C.say, ROLEPLAY),
+            Line("drinks {target}'s suffering.", C.emote, ROLEPLAY),
+            Line("Share the pain.", C.say, ROLEPLAY),
+        }),
+        Trigger(15473, "Shadowform", SELDOM, SELDOM_CD, {
+            Line("melts into living shadow.", C.emote, ROLEPLAY),
+            Line("Embrace the shadow.", C.say, ROLEPLAY),
+            Line("The Light? It's overrated.", C.say, ROLEPLAY),
+        }),
+        Trigger(586, "Fade", OFTEN, OFTEN_CD, {
+            Line("fades into the background.", C.emote, ROLEPLAY),
+            Line("You did not see me.", C.say, ROLEPLAY),
+            Line("Nothing to see here.", C.say, ROLEPLAY),
+        }),
+
+        -- Control.
+        Trigger(8122, "Psychic Scream", SELDOM, SELDOM_CD, {
+            Line("screams a scream that is not quite sound.", C.emote, ROLEPLAY),
+            Line("Get away from me!", C.yell, SOLO),
+            Line("Run. All of you.", C.say, ROLEPLAY),
+            Line("Fearing, mind the adds", C.smart, CALLOUT),
+        }),
+        Trigger(605, "Mind Control", SELDOM, SELDOM_CD, {
+            Line("You belong to me now, {target}.", C.say, ROLEPLAY),
+            Line("takes hold of {target}'s mind.", C.emote, ROLEPLAY),
+            Line("Dance for me, {target}.", C.say, ROLEPLAY),
+            Line("MC on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(15487, "Silence", SELDOM, SELDOM_CD, {
+            Line("Hush, {target}.", C.say, ROLEPLAY),
+            Line("presses a finger to their lips at {target}.", C.emote, ROLEPLAY),
+            Line("Not another word, {target}.", C.say, ROLEPLAY),
+            Line("Silenced {target}", C.smart, CALLOUT),
+        }),
+        Trigger(9484, "Shackle Undead", SELDOM, SELDOM_CD, {
+            Line("Be still, {target}.", C.say, ROLEPLAY),
+            Line("binds {target} in chains of light.", C.emote, ROLEPLAY),
+            Line("Rest. You have walked enough, {target}.", C.say, ROLEPLAY),
+            Line("Shackled {target}", C.smart, CALLOUT),
+        }),
+        Trigger(453, "Mind Soothe", SOMETIMES, SOMETIMES_CD, {
+            Line("Calm, {target}. Calm.", C.say, ROLEPLAY),
+            Line("soothes {target}'s mind.", C.emote, ROLEPLAY),
+            Line("Nothing to fight about here, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2096, "Mind Vision", SOMETIMES, SOMETIMES_CD, {
+            Line("looks through {target}'s eyes.", C.emote, ROLEPLAY),
+            Line("Let me see what you see, {target}.", C.say, ROLEPLAY),
+            Line("goes still, eyes far away.", C.emote, ROLEPLAY),
+        }),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),
+            Line("bows their head and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("May the Light keep you all until next time.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.PRIEST = { discipline = DISCIPLINE, holy = HOLY, shadow = SHADOW }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.PRIEST = {
+    [DISCIPLINE] = "Interface\\Icons\\Spell_Holy_WordFortitude",
+    [HOLY] = "Interface\\Icons\\Spell_Holy_HolyBolt",
+    [SHADOW] = "Interface\\Icons\\Spell_Shadow_ShadowWordPain",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give, else the group role (a healer Holy, damage Shadow).
+BC.classSpecTrees.PRIEST = { [256] = DISCIPLINE, [257] = HOLY, [258] = SHADOW }
+BC.classTreeSpells.PRIEST = {
+    [DISCIPLINE] = { 10060, 14751, 14752 }, -- Power Infusion, Inner Focus, Divine Spirit
+    [HOLY] = { 724, 15237 }, -- Lightwell, Holy Nova
+    [SHADOW] = { 15473, 15286, 15487, 15407 }, -- Shadowform, Vampiric Embrace, Silence, Mind Flay
+}
+BC.classTreeRoles.PRIEST = { [BC.roles.healer] = HOLY, [BC.roles.damager] = SHADOW }

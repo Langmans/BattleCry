@@ -616,8 +616,8 @@ describe("the sayings", function()
             local client = with({})
             client:slash("tree shadow")
             assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
-            client = NewClient({ class = "WARRIOR" }):login()
-            client:slash("tree arms")
+            client = NewClient({ class = "ROGUE" }):login()
+            client:slash("tree combat")
             assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
 
@@ -768,7 +768,7 @@ describe("the sayings", function()
         end)
 
         it("is empty for a class without defaults", function()
-            local client = NewClient({ class = "WARRIOR" }):login()
+            local client = NewClient({ class = "ROGUE" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             assert.are.same({}, sayings:ClassSet().triggers)
             client:castAt(JUDGEMENT, "Bob")
@@ -831,10 +831,17 @@ describe("the sayings", function()
 end)
 
 describe("every class's defaults", function()
-    it("are there for the paladin and the hunter", function()
+    it("are there for the paladin, hunter, warrior and priest", function()
         local client = NewClient():login()
-        assert.is_table(client.addon.classDefaults.PALADIN)
-        assert.is_table(client.addon.classDefaults.HUNTER)
+        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST" }) do
+            assert.is_table(client.addon.classDefaults[class], class)
+        end
+    end)
+
+    it("give the warrior's and priest's tree by group role", function()
+        local addon = NewClient():login().addon
+        assert.are.same({ TANK = 3 }, addon.classTreeRoles.WARRIOR)
+        assert.are.same({ HEALER = 2, DAMAGER = 3 }, addon.classTreeRoles.PRIEST)
     end)
 
     it("name each spell as the client does, once, and give every trigger room to vary", function()

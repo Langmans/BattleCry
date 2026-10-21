@@ -3,4 +3,6 @@
     <Script file="Helpers.lua"/>
     <Script file="Paladin.lua"/>
     <Script file="Hunter.lua"/>
+    <Script file="Warrior.lua"/>
+    <Script file="Priest.lua"/>
 </Ui>
