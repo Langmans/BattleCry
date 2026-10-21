@@ -82,21 +82,30 @@ rank of the spell counts. Each **line** has:
   and **instance** go only to that chat, and the line only fits where it is
   there; instance only on a client with group finder groups;
 - **where** it may go out: solo, in a group, in an instance;
-- optional **conditions**: the talent tree (as `/battlecry tree` decides it),
-  a spell you
-  know, your role (the group's; without one, tank while Bear Form,
-  Righteous Fury, Defensive Stance or another tank aura is on, solo too),
-  whether the cast went on
-  yourself or someone else, or a buff on you as the cast starts (a bubble
-  still counts when it runs out during a Hearthstone's ten second cast). Within one kind any value will do; every kind
-  named must hold;
-- `{faction}` for your faction, Horde or Alliance;
+- optional **conditions**. Within one kind any value will do; every kind
+  named must hold:
+  - **talent tree**: as `/battlecry tree` decides it;
+  - **known spell**: you know one of these spells;
+  - **role**: the group's; without one, tank while Bear Form, Righteous
+    Fury, Defensive Stance or another tank aura is on, solo too;
+  - **cast on**: yourself, someone else, a friend (yourself too), an enemy,
+    or your duel opponent (a player of your own faction you can attack,
+    outside a battleground or arena). Friend or enemy is read as the cast
+    starts, from the group, your target, mouseover or focus by name;
+  - **buff**: one of these is on you as the cast starts (a bubble still
+    counts when it runs out during a Hearthstone's ten second cast);
+- **Also when hidden**: it goes out even where other roleplay lines keep
+  quiet (see below);
+- `{faction}` for your faction, Horde or Alliance (in a game emote the
+  English name, as `/forthe{faction}` needs);
 - `{target}` for the name of whom the spell went to. Without a target (or
-  one the client hides in combat) only lines without `{target}` fit.
+  one the client hides in combat) only lines without `{target}` fit. A game
+  emote goes at the target by itself ("You point at Defias Pillager.").
 
-Callouts are only on spells the group needs to know about: Lay on Hands,
-Blessing of Protection, Freedom, Sacrifice, Divine Intervention, a stun or
-Repentance, a rez. When
+Callouts are only on spells the group needs to know about: a cooldown spent
+on someone (Lay on Hands, Blessing of Protection, Power Infusion, Fear
+Ward), crowd control (a trap, a sting, Sap, Blind, Mind Control, Shackle),
+a stun, a rez, a tank's last resort (Shield Wall, Last Stand). When
 you cast one, a fitting **callout** goes out, always: no chance, no
 cooldown. A **roleplay** line goes out when roleplay is on, the trigger's
 cooldown and the global cooldown (20 s, for every trigger) have passed, the
@@ -138,29 +147,55 @@ local _, ns = ...
 local BC, D = ns.BC, ns.data
 local C = BC.channels
 
--- Talent trees in the client's order, by lower-case English name; for the
--- automatic tree, the spells only one tree gives and the tree a role means.
-BC.classTrees.WARRIOR = { arms = 1, fury = 2, protection = 3 }
-BC.classSpecTrees.WARRIOR = { [71] = 1, [72] = 2, [73] = 3 } -- the game's specialization IDs
-BC.classTreeSpells.WARRIOR = { [1] = { 12294 }, [2] = { 23881 }, [3] = { 23922 } }
-BC.classTreeRoles.WARRIOR = { [BC.roles.tank] = 3, [BC.roles.damager] = 1 }
+-- Talent trees in the client's order, by lower-case English name; their
+-- tab icons; for the automatic tree, the game's specialization IDs, the
+-- spells only one tree gives, and the tree a group role means.
+local ARCANE, FIRE, FROST = 1, 2, 3
+BC.classTrees.MAGE = { arcane = ARCANE, fire = FIRE, frost = FROST }
+BC.classTreeIcons.MAGE = {
+    [ARCANE] = "Interface\\Icons\\Spell_Holy_MagicalSentry",
+    [FIRE] = "Interface\\Icons\\Spell_Fire_FireBolt02",
+    [FROST] = "Interface\\Icons\\Spell_Frost_FrostBolt02",
+}
+BC.classSpecTrees.MAGE = { [62] = ARCANE, [63] = FIRE, [64] = FROST }
+BC.classTreeSpells.MAGE = { [ARCANE] = { 12042 }, [FIRE] = { 11129 }, [FROST] = { 11426 } }
 
-BC.classDefaults.WARRIOR = {
+BC.classDefaults.MAGE = {
     triggers = {
-        D.Trigger(100, "Charge", D.SOMETIMES, D.SOMETIMES_CD, {
-            D.Line("Charge!", C.yell, D.SOLO),
-            D.Line("Here I come, {target}!", C.say, D.ROLEPLAY, D.OTHER),
-            D.Line("lowers their shoulder and runs at {target}.", C.emote, D.ROLEPLAY),
+        D.Trigger(118, "Polymorph", D.SELDOM, D.SELDOM_CD, {
+            D.Line("Baa, {target}.", C.say, D.ROLEPLAY),
+            D.Line("turns {target} into something woolly.", C.emote, D.ROLEPLAY),
+            D.Line("/chicken", C.game, D.ROLEPLAY),
+            D.Line("Sheep on {target}", C.smart, D.CALLOUT),
+        }),
+        D.Trigger(122, "Frost Nova", D.SOMETIMES, D.SOMETIMES_CD, {
+            D.Line("Chill out.", C.say, D.ROLEPLAY),
+            D.Line("freezes everything around them in place.", C.emote, D.ROLEPLAY),
+            D.Line("Stay frosty.", C.say, D.ROLEPLAY, D.For(FROST)),
         }),
     },
 }
 ```
 
-`ns.data` also has the places (`ROLEPLAY`, `SOLO`, `CALLOUT`), the chance
-tiers (`OFTEN`, `SOMETIMES`, `SELDOM`, each with its `_CD`) and the
-conditions `OTHER` and `SELF`. Every trigger needs at least three roleplay
-lines (a spec checks it); give callouts only to spells the group needs to
-know about.
+`ns.data` also has:
+
+- the places `ROLEPLAY`, `SOLO`, `CALLOUT`;
+- the chance tiers `OFTEN`, `SOMETIMES`, `SELDOM`, each with its `_CD`;
+- the conditions on whom the cast went to: `SELF`, `OTHER`, `FRIEND`,
+  `ENEMY`, `DUEL`;
+- `For(tree, on)`: the conditions of a line for one talent tree, and if
+  given whom the cast went to (`For(HOLY, BC.castOn.other)`);
+- `EvenHidden(line)`: marks a line to go out even in stealth or PvP, for
+  one meant for the opponent (the rogue's Sap emotes, with `DUEL`).
+
+A trigger may name addons that speak for its spell themselves
+(`trigger.unlessLoaded = { "Kennel", "FeedPetEmotes" }` on the hunter's
+Feed Pet): while one is loaded, it says nothing.
+
+Every trigger needs at least three roleplay lines, a spell's name must be
+the client's, and a game emote's token must be one the client has (specs
+check all three); give callouts only to spells the group needs to know
+about.
 
 ### OAP Debug
 
