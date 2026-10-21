@@ -890,4 +890,17 @@ describe("the hunter", function()
         local tree = client.addon:GetOptionsTable().args.general.args.trees.args.spec1
         assert.are.equal("Beast Mastery", tree.values()["beast mastery"])
     end)
+
+    it("speaks on Feed Pet only while neither Kennel nor FeedPetEmotes is loaded", function()
+        local FEED_PET = 6991
+        local function fed(opts)
+            local client = NewClient(opts):login()
+            client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+            client:castAt(FEED_PET, "Fluffy"):pressKey()
+            return #client.chatSent
+        end
+        assert.are.equal(1, fed({ class = "HUNTER" }))
+        assert.are.equal(0, fed({ class = "HUNTER", loaded = { "Kennel" } }), "Kennel speaks for it")
+        assert.are.equal(0, fed({ class = "HUNTER", loaded = { "FeedPetEmotes" } }), "so does FeedPetEmotes")
+    end)
 end)

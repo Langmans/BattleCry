@@ -12,8 +12,9 @@ page changes every spell and line. Export/import comes next.
 
 - Cast a spell and BattleCry may say a line. The paladin's set covers every
   trainer and talent spell as Classic has them, the mounts and your
-  Hearthstone; the hunter's likewise, except Feed Pet (Kennel's feed emotes
-  speak for that), Auto Shot and tracking. The line
+  Hearthstone; the hunter's likewise, except Auto Shot and tracking. Feed
+  Pet speaks only while neither Kennel nor FeedPetEmotes, which have feed
+  emotes of their own, is loaded. The line
   goes out on your next key press or click: WoW: Forever only lets an addon
   chat then. An instant spell speaks as it goes through; a spell with a cast
   time two seconds before its end, so a key press while you still cast sends

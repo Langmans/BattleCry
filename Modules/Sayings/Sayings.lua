@@ -107,11 +107,22 @@ function M.TriggerName(trigger)
 end
 local TriggerName = M.TriggerName
 
----Rebuilds the lookup by spell name.
+---Whether another loaded addon already speaks for this trigger's spell (its unlessLoaded), so it
+---stays quiet: Feed Pet with Kennel's feed emotes.
+---@param trigger BattleCryTrigger
+---@return boolean
+local function SpokenForElsewhere(trigger)
+    for _, addon in ipairs(trigger.unlessLoaded or {}) do
+        if C_AddOns.IsAddOnLoaded(addon) then return true end
+    end
+    return false
+end
+
+---Rebuilds the lookup by spell name, leaving out triggers another loaded addon speaks for.
 function M:Rebuild()
     wipe(byName)
     for _, trigger in ipairs(self:ClassSet().triggers) do
-        byName[TriggerName(trigger):lower()] = trigger
+        if not SpokenForElsewhere(trigger) then byName[TriggerName(trigger):lower()] = trigger end
     end
 end
 

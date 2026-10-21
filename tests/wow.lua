@@ -79,6 +79,7 @@ end
 ---@field inCombat boolean? in combat from the start, as after a /reload mid-fight
 ---@field messageQueue boolean? the MessageQueue addon loaded before BattleCry
 ---@field noGroupFinder boolean? a client without group finder groups or instance chat
+---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
@@ -184,6 +185,7 @@ local SPELLS = {
     [19577] = "Intimidation",
     [19574] = "Bestial Wrath",
     [6197] = "Eagle Eye",
+    [6991] = "Feed Pet",
 }
 
 ---@param opts TestClientOptions?
@@ -783,9 +785,16 @@ function NewClient(opts)
         client.printed[#client.printed + 1] = table.concat({ tostringall(...) }, " ")
     end
 
+    -- Other addons loaded beside BattleCry: opts.loaded, their folder names.
     C_AddOns = {
         GetAddOnMetadata = function(name, key)
             if name == "BattleCry" then return TOC_METADATA[key] end
+        end,
+        IsAddOnLoaded = function(name)
+            for _, loaded in ipairs(opts.loaded or {}) do
+                if loaded == name then return true, true end
+            end
+            return false, false
         end,
     }
 

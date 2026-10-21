@@ -117,6 +117,7 @@
 ---@field chance number percent, for roleplay lines
 ---@field cooldown number seconds between this trigger's roleplay lines
 ---@field off boolean? switched off: it says nothing
+---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
 ---@field lines BattleCryLine[]
 
 ---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.
