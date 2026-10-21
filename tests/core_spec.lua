@@ -22,6 +22,12 @@ describe("the core", function()
         assert.is_table(Saved())
     end)
 
+    it("speaks English in another client language until CurseForge's translations fill in", function()
+        local client = NewClient({ locale = "deDE" }):login()
+        assert.are.same({}, client.errors)
+        assert.are.equal("Export / Import", client.addon.L.SHARE)
+    end)
+
     it("signs up with VersionCheck-1.0 when it is installed, with its .toc version", function()
         local enabled = {}
         local client = NewClient({

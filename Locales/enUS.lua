@@ -170,5 +170,31 @@ L.BROKER_MINIMAP_DESC = "A button on the minimap: click for the options, right-c
 
 -- Chat, /battlecry: what the options command does. "config" is typed as it is.
 L.HELP_OPTIONS = "open or close the options (or: config)"
+-- Chat, /battlecry: what each command does. Command words and "Judgement", "auto" are typed as they are.
+L.HELP_TEST = "show a line of a trigger in your own chat only: /battlecry test Judgement"
+L.HELP_TREE = "how this spec's talent tree is decided: /battlecry tree auto"
+L.HELP_LIST = "list your class's triggers"
+L.HELP_RESET = "put your class's triggers back to the defaults"
+L.HELP_ROLEPLAY = "switch every roleplay line on or off; callouts stay"
+
+-- Chat, /battlecry test: no trigger by that name (%s: what was typed); no line of the spell fits where you are (%s: the spell).
+L.NO_TRIGGER = "No trigger named %s."
+L.TEST_NONE = "%s: no line fits here."
+-- Chat, a line shown by a test: the name {target} becomes.
+L.TEST_TARGET = "Target Dummy"
+-- Chat, /battlecry list: a spell and how many lines it has; a switched-off spell. %s: the spell, %d: the count; in LIST_OFF %s is the whole entry.
+L.LIST_LINE = "%s: %d line"
+L.LIST_LINES = "%s: %d lines"
+L.LIST_OFF = "%s (off)"
+-- Chat, /battlecry roleplay, and right-click on the minimap button.
+L.ROLEPLAY_ON = "Roleplay lines on."
+L.ROLEPLAY_OFF = "Roleplay lines off; callouts still go out."
+-- Chat, /battlecry reset.
+L.RESET_DONE = "Back to the defaults."
+-- Chat, /battlecry tree. %d: the spec of a dual spec (1 or 2), %s: a talent tree's name.
+L.TREE_NONE = "No talent trees known for your class."
+L.TREE_SET_AUTO = "Talent tree of spec %d: auto (a tree's own spell, else your role, else the points)."
+L.TREE_SET_POINTS = "Talent tree of spec %d from its talent points."
+L.TREE_SET_FIXED = "Talent tree of spec %d fixed to %s."
 
 -- stylua: ignore end

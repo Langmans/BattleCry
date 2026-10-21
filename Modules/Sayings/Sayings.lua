@@ -6,6 +6,7 @@ local _, ns = ...
 
 ---@type BattleCry
 local BC = ns.BC
+local L = BC.L
 
 ---@type BattleCrySayings
 local M = BC:NewModule("Sayings")
@@ -305,21 +306,15 @@ local function OnTest(rest)
     if trigger then
         M:Test(trigger)
     else
-        BC:Print(("No trigger named %s."):format(rest))
+        BC:Print(L.NO_TRIGGER:format(rest))
     end
 end
 
 local function OnList()
     for _, trigger in ipairs(M:ClassSet().triggers) do
         local count = #trigger.lines
-        BC:Print(
-            ("%s: %d %s%s"):format(
-                TriggerName(trigger),
-                count,
-                count == 1 and "line" or "lines",
-                trigger.off and " (off)" or ""
-            )
-        )
+        local text = (count == 1 and L.LIST_LINE or L.LIST_LINES):format(TriggerName(trigger), count)
+        BC:Print(trigger.off and L.LIST_OFF:format(text) or text)
     end
 end
 
@@ -329,7 +324,7 @@ end
 ---@param announce boolean?
 function M:SetRoleplay(on, announce)
     self.db.profile.roleplay = on
-    if announce then BC:Print(on and "Roleplay lines on." or "Roleplay lines off; callouts still go out.") end
+    if announce then BC:Print(on and L.ROLEPLAY_ON or L.ROLEPLAY_OFF) end
     BC:SendMessage("BATTLECRY_ROLEPLAY", on)
 end
 
@@ -340,7 +335,7 @@ end
 
 local function OnReset()
     M:Reset()
-    BC:Print("Back to the defaults.")
+    BC:Print(L.RESET_DONE)
 end
 
 ---@param rest string "on" or "off"
@@ -356,19 +351,19 @@ end
 local function OnTree(rest)
     local trees = BC.classTrees[playerClass]
     if not trees then
-        BC:Print("No talent trees known for your class.")
+        BC:Print(L.TREE_NONE)
         return
     end
     local name, group = rest:lower(), M.SpecGroup()
     if name == "auto" then
         M.db.char.trees[group] = nil
-        BC:Print(("Talent tree of spec %d: auto (a tree's own spell, else your role, else the points)."):format(group))
+        BC:Print(L.TREE_SET_AUTO:format(group))
     elseif name == "points" then
         M.db.char.trees[group] = "points"
-        BC:Print(("Talent tree of spec %d from its talent points."):format(group))
+        BC:Print(L.TREE_SET_POINTS:format(group))
     elseif trees[name] then
         M.db.char.trees[group] = trees[name]
-        BC:Print(("Talent tree of spec %d fixed to %s."):format(group, name))
+        BC:Print(L.TREE_SET_FIXED:format(group, M.TreeTitle(name)))
     else
         ---@type string[]
         local names = {}
@@ -387,8 +382,8 @@ local function OnTree(rest)
     end
 end
 
-BC:AddCommand("test", "show a line of a trigger in your own chat only: /battlecry test Judgement", OnTest)
-BC:AddCommand("tree", "how this spec's talent tree is decided: /battlecry tree auto", OnTree)
-BC:AddCommand("list", "list your class's triggers", OnList)
-BC:AddCommand("reset", "put your class's triggers back to the defaults", OnReset)
-BC:AddCommand("roleplay", "switch every roleplay line on or off; callouts stay", OnRoleplay)
+BC:AddCommand("test", L.HELP_TEST, OnTest)
+BC:AddCommand("tree", L.HELP_TREE, OnTree)
+BC:AddCommand("list", L.HELP_LIST, OnList)
+BC:AddCommand("reset", L.HELP_RESET, OnReset)
+BC:AddCommand("roleplay", L.HELP_ROLEPLAY, OnRoleplay)

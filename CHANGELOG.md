@@ -82,6 +82,11 @@
 - `/battlecry list`, `test <spell>`, `reset`, `roleplay on | off`,
   `tree auto | points | <tree>`, `options` (or `config`).
 
+### Translations
+
+- Every text in the options and in chat can be translated on CurseForge;
+  until a language has its translation, it shows English.
+
 ### Integrations
 
 - A minimap button and a data broker launcher: click for the options,

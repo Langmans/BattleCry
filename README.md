@@ -210,6 +210,18 @@ the client's, and a game emote's token must be one the client has (specs
 check all three); give callouts only to spells the group needs to know
 about.
 
+### Translations
+
+`Locales\enUS.lua` holds every string the player reads, each with a comment
+for translators saying where it shows and what its placeholders hold. It is
+also the fallback for every other client language.
+
+Each other language has its own file (`Locales\deDE.lua` and the others).
+Each one is only an `@localization` tag. When the addon is packaged,
+CurseForge fills it in from BattleCry's localization page there. A string
+nobody has translated yet stays English. The class's roleplay lines are not
+translated: players change them, or import someone else's.
+
 ### OAP Debug
 
 With [OAP Debug](https://www.curseforge.com/wow/addons/oap-debug) installed

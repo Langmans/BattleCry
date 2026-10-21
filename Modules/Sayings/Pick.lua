@@ -10,22 +10,23 @@ local _, ns = ...
 
 ---@type BattleCry
 local BC = ns.BC
+local L = BC.L
 local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
 
 local C, CALLOUTS = BC.channels, BC.callouts
 local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE" }
 local LABELS = {
-    [C.say] = "Say",
-    [C.yell] = "Yell",
-    [C.emote] = "Emote",
-    [C.game] = "Game emote",
-    [C.smart] = "Smart",
-    [C.party] = "Party",
-    [C.raid] = "Raid",
-    [C.instance] = "Instance",
+    [C.say] = L.CHANNEL_SAY,
+    [C.yell] = L.CHANNEL_YELL,
+    [C.emote] = L.CHANNEL_EMOTE,
+    [C.game] = L.CHANNEL_GAME,
+    [C.smart] = L.CHANNEL_SMART,
+    [C.party] = L.CHANNEL_PARTY,
+    [C.raid] = L.CHANNEL_RAID,
+    [C.instance] = L.CHANNEL_INSTANCE,
 }
 -- The {target} a test fills in.
-local TEST_TARGET = "Target Dummy"
+local TEST_TARGET = L.TEST_TARGET
 
 -- Reused lists of the indexes of fitting lines: callouts, roleplay lines, both, and the ones a
 -- pick may choose from.
@@ -301,7 +302,7 @@ function M:Test(trigger)
         both[#both + 1] = index
     end
     if #both == 0 then
-        BC:Print(("%s: no line fits here."):format(M.TriggerName(trigger)))
+        BC:Print(L.TEST_NONE:format(M.TriggerName(trigger)))
         return
     end
     self:TestLine(Pick(trigger, both))

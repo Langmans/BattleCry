@@ -80,6 +80,7 @@ end
 ---@field messageQueue boolean? the MessageQueue addon loaded before BattleCry
 ---@field noGroupFinder boolean? a client without group finder groups or instance chat
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
+---@field locale string? the client's language (GetLocale), enUS by default
 
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
@@ -542,7 +543,7 @@ function NewClient(opts)
     end
 
     function GetLocale()
-        return "enUS"
+        return opts.locale or "enUS"
     end
     function GetTime()
         return client.time
