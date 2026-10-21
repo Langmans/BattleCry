@@ -48,8 +48,10 @@ BC.accents = {
             with = "wit",
             ["you're"] = "ya",
             you = "ya",
+            is = "be",
+            are = "be",
         },
-        extras = { Tag(", mon") },
+        extras = { Tag(", mon"), After("Stay away from da voodoo.") },
     },
     Dwarf = {
         chance = 30,
@@ -65,12 +67,13 @@ BC.accents = {
             little = "wee",
             my = "me",
         },
-        extras = { Tag(", lad"), Before("By me beard!") },
+        extras = { Tag(", lad"), Before("By me beard!"), After("Light be with ye.") },
     },
     Orc = {
         chance = 30,
         words = {},
-        extras = { Before("Zug zug."), After("Lok'tar ogar!"), After("Dabu.") },
+        -- Lok'tar ogar: victory or death. Dabu: as you wish.
+        extras = { Before("Zug zug."), After("Lok'tar ogar!"), After("Dabu."), After("Blood and thunder!") },
     },
     Tauren = {
         chance = 30,
@@ -79,21 +82,34 @@ BC.accents = {
             After("The ancestors watch over us."),
             Before("Ancestors, guide me."),
             After("Earth Mother willing."),
+            After("Walk with the Earth Mother."),
         },
     },
     Gnome = {
         chance = 30,
         words = {},
-        extras = { Before("Fascinating!"), After("Simple engineering!"), After("By my calculations, anyway.") },
+        extras = {
+            Before("Fascinating!"),
+            After("Simple engineering!"),
+            After("By my calculations, anyway."),
+            After("For Gnomeregan!"),
+        },
     },
     Scourge = {
         chance = 30,
         words = {},
-        extras = { After("Not that I care."), Before("How... delightful."), After("Death is only the beginning.") },
+        extras = {
+            After("Not that I care."),
+            Before("How... delightful."),
+            After("Death is only the beginning."),
+            After("The Dark Lady watches over us."),
+            After("Our time will come."),
+        },
     },
     NightElf = {
         chance = 30,
         words = {},
-        extras = { Before("Ishnu-alah."), After("Elune be with us.") },
+        -- Ishnu-alah: good fortune to you. Elune-adore: Elune be with you.
+        extras = { Before("Ishnu-alah."), Before("Elune-adore."), After("Elune be with us.") },
     },
 }
