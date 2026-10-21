@@ -60,6 +60,15 @@ function data.EvenHidden(line)
     return line
 end
 
+---Marks a line to go out in stealth too, but never in PvP: for a spell cast while seen that ends
+---in stealth, as Vanish, where the mobs around do not read chat.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.EvenInStealth(line)
+    line.evenInStealth = true
+    return line
+end
+
 ---The conditions of a line for one talent tree, and if given whom the cast went to.
 ---@param tree number the tree's index in the client's order
 ---@param on BattleCryCastOn?

@@ -329,6 +329,31 @@ describe("the sayings", function()
             assert.are.same({}, client.emotesDone, "a battleground has no duels")
         end)
 
+        it("a line marked also in stealth goes in stealth, but not in PvP: no enemy player targeted", function()
+            local VANISH = 1856
+            local client = NewClient({ class = "ROGUE" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            sayings.db.profile.globalCooldown = 0
+            sayings:SetClassSet({
+                triggers = {
+                    trigger(VANISH, "Vanish", {
+                        { text = "Poof.", channel = "say", where = ALL, evenInStealth = true },
+                        { text = "Gone.", channel = "say", where = ALL },
+                    }),
+                },
+            })
+            client.stealthed = true -- Vanish is done: in stealth before the key press
+            client:castAt(VANISH, "")
+            assert.are.same({ { "Poof.", "SAY" } }, said(client), "PvE: the marked one, even in stealth")
+            client.target = { name = "Bob", enemy = true, player = true }
+            client:castAt(VANISH, "")
+            assert.are.same({}, said(client), "fighting a player: nothing")
+            client.target = nil
+            client.instance = "pvp"
+            client:castAt(VANISH, "")
+            assert.are.same({}, said(client), "a battleground: nothing")
+        end)
+
         it("in a battleground or an arena: only the callout", function()
             for _, kind in ipairs({ "pvp", "arena" }) do
                 local client = rogue()

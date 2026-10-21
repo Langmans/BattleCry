@@ -90,6 +90,7 @@
 ---@field DUEL BattleCryConditions the cast went on the player's duel opponent
 ---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
 ---@field EvenHidden fun(line: BattleCryLine): BattleCryLine marks a line to go out even in stealth or PvP
+---@field EvenInStealth fun(line: BattleCryLine): BattleCryLine marks a line to go out in stealth too, never in PvP
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -119,6 +120,7 @@
 ---@field where table<BattleCryPlace, boolean> the places it may go out
 ---@field conditions BattleCryConditions?
 ---@field evenHidden boolean? goes out even where it gives the player away (stealth, PvP): meant for the opponent
+---@field evenInStealth boolean? goes out in stealth too, but never in PvP (Vanish, Stealth: cast while seen)
 
 ---A spell that makes the player say something, with its lines.
 ---@class BattleCryTrigger
@@ -139,7 +141,8 @@
 ---@field place BattleCryPlace
 ---@field chats table<BattleCryChannel, string> per callout channel the chat type it goes to now (PARTY, RAID, INSTANCE_CHAT); nil where that chat is not there
 ---@field resting boolean
----@field hidden boolean in stealth, a battleground or an arena: a line around the player would give them away
+---@field stealthed boolean in stealth (Shadowmeld and Prowl too)
+---@field pvp boolean in a battleground or arena, or the current target is a player the player can attack
 ---@field tree? number the talent tree with the most points; nil without points
 ---@field role? string the group's role, else tank while a tank aura is on; nil for neither
 ---@field specID? number the ID of the specialization the game says the player has; nil for none

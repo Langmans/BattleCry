@@ -95,7 +95,7 @@ end
 -- and friend or enemy, nil when not known. A cast on the player is one on a friend too. And
 -- whether a line around the player would give them away now.
 ---@type boolean?, BattleCryCastOn?, boolean, boolean
-local castOnSelf, castReaction, castExposes, castInDuel = nil, nil, false, false
+local castOnSelf, castReaction, castInPvP, castInDuel = nil, nil, false, false
 
 ---Whether the cast went to any of these: self, other, friend, enemy.
 ---@param values BattleCryCastOn[]
@@ -132,12 +132,22 @@ end
 local function Fits(line, context, target)
     if not line.where[context.place] then return false end
     if CALLOUTS[line.channel] and not context.chats[line.channel] then return false end
-    -- Where a line others around can see or hear would give the player away (in stealth, a
-    -- battleground or arena, at an attackable player) only one marked for it goes; a callout to
-    -- the group always.
-    if castExposes and not CALLOUTS[line.channel] and not line.evenHidden then return false end
+    -- Where a line others around can see or hear would give the player away, only one marked for
+    -- it goes; a callout to the group always. In PvP (a battleground, an arena, at or fighting an
+    -- attackable player) only one marked even hidden; in stealth also one marked even in stealth.
+    if not CALLOUTS[line.channel] and not line.evenHidden then
+        if castInPvP then return false end
+        if context.stealthed and not line.evenInStealth then return false end
+    end
     if not target and line.text:find("{target}", 1, true) then return false end
     return Holds(line.conditions, context)
+end
+
+---Whether a line may go out though the player went into stealth before the key press sends it.
+---@param line BattleCryLine
+---@return boolean
+local function StealthToo(line)
+    return line.evenHidden == true or line.evenInStealth == true
 end
 
 ---Fills `callouts` and `roleplay` with the trigger's lines that fit.
@@ -155,7 +165,7 @@ local function Sort(trigger, context, target, reaction, opponent)
         castOnSelf = nil
     end
     castReaction = reaction
-    castExposes = context.hidden or opponent ~= nil
+    castInPvP = context.pvp or opponent ~= nil
     castInDuel = opponent == BC.castOn.duel
     for index, line in ipairs(trigger.lines) do
         if Fits(line, context, target) then
@@ -269,9 +279,9 @@ function M:Say(trigger, target, reaction, opponent)
     local line = Pick(trigger, roleplay)
     if line.channel == C.game then
         -- At the cast's target: "You point at Defias Pillager."
-        BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, line.evenHidden)
+        BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, StealthToo(line))
     else
-        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel], nil, line.evenHidden)
+        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel], nil, StealthToo(line))
     end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now

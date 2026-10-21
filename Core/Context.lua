@@ -29,7 +29,7 @@ local TANK_AURAS = {
 }
 
 ---@type BattleCryContext
-local context = { place = BC.places.solo, resting = false, hidden = false, chats = {} }
+local context = { place = BC.places.solo, resting = false, stealthed = false, pvp = false, chats = {} }
 local chats = context.chats
 
 ---The talent tree with the most points, nil without points (a tie goes to the first).
@@ -80,8 +80,11 @@ function BC.Context()
     chats[C.instance] = finder and "INSTANCE_CHAT" or nil
     chats[C.smart] = chats[C.instance] or chats[C.raid] or chats[C.party]
     local _, kind = IsInInstance()
-    -- Where a line around the player would give them away: in stealth, a battleground or an arena.
-    context.hidden = IsStealthed() == true or kind == "pvp" or kind == "arena"
+    -- Where a line around the player would give them away: in stealth (Shadowmeld and Prowl too),
+    -- and in PvP: a battleground, an arena, or fighting a player (the current target is one the
+    -- player can attack, for a spell without a target of its own, as Vanish).
+    context.stealthed = IsStealthed() == true
+    context.pvp = kind == "pvp" or kind == "arena" or (UnitIsPlayer("target") and UnitCanAttack("player", "target"))
     if home or finder then
         context.place = (kind == "party" or kind == "raid") and BC.places.instance or BC.places.group
         local role = UnitGroupRolesAssigned("player")

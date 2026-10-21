@@ -414,6 +414,7 @@ local function Details(line, index)
     local conditions = line.conditions or {}
     Row(L.CONDITION_ON, conditions.on and CAST_ON[conditions.on[1]] or "")
     Row(L.EVEN_HIDDEN, line.evenHidden and L.YES or "")
+    Row(L.EVEN_IN_STEALTH, line.evenInStealth and L.YES or "")
     local treeEntries, trees = TreeEntries()
     ---@type BattleCryTooltipItem[]
     local treeItems = {}
@@ -540,6 +541,20 @@ local function LineBox(trigger, line, index)
             ---@param on boolean
             set = function(_, on)
                 line.evenHidden = on or nil
+            end,
+        },
+        evenInStealth = {
+            type = "toggle",
+            name = L.EVEN_IN_STEALTH,
+            desc = L.EVEN_IN_STEALTH_DESC,
+            order = 3.6,
+            get = function()
+                return line.evenInStealth == true
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                line.evenInStealth = on or nil
             end,
         },
         channelEnd = { type = "description", name = "", width = "full", order = 4 },

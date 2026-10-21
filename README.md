@@ -88,7 +88,7 @@ rank counts). Each **line** has:
   - **cast on**: yourself, someone else, a friend, an enemy, your duel
     opponent;
   - **buff** on you as the cast starts;
-- **Also when hidden** (see below);
+- **Also in stealth (PvE)** and **Also when hidden** (see below);
 - placeholders: `{target}` (whom the spell went to) and `{faction}` (Horde
   or Alliance; `/forthe{faction}` works as a game emote).
 
@@ -116,12 +116,15 @@ group chat, and now and then a roleplay line too.
 A roleplay line stays quiet where it would give you away:
 
 - in **stealth** (Shadowmeld and Prowl too);
-- in a **battleground** or **arena**;
-- at another **player** you can attack (world PvP, a duel).
+- in **PvP**: a battleground, an arena, or at or fighting another player
+  you can attack (world PvP, a duel).
 
-Callouts still go: only your group reads them. A line marked **Also when
-hidden** goes anyway, for one meant for the opponent: the rogue's Sap
-emotes (/bonk, /poke, /violin...) at a duel opponent only.
+Callouts still go: only your group reads them. Two marks let a line through:
+
+- **Also in stealth (PvE)**: in stealth, but never in PvP. For a spell cast
+  while seen that ends in stealth: the rogue's Stealth and Vanish.
+- **Also when hidden**: always, for one meant for the opponent: the rogue's
+  Sap emotes (/bonk, /poke, /violin...) at a duel opponent only.
 
 ### Variation
 
@@ -191,7 +194,9 @@ BC.classDefaults.MAGE = {
 - `For(tree, on)`: the conditions of a line for one talent tree, and if
   given whom the cast went to (`For(HOLY, BC.castOn.other)`);
 - `EvenHidden(line)`: marks a line to go out even in stealth or PvP, for
-  one meant for the opponent (the rogue's Sap emotes, with `DUEL`).
+  one meant for the opponent (the rogue's Sap emotes, with `DUEL`);
+- `EvenInStealth(line)`: marks a line to go out in stealth too, never in
+  PvP (the rogue's Vanish).
 
 A trigger may name addons that speak for its spell themselves
 (`trigger.unlessLoaded = { "Kennel", "FeedPetEmotes" }` on the hunter's

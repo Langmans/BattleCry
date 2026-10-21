@@ -17,7 +17,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
-local DUEL = D.DUEL
+local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
 local ASSASSINATION, COMBAT, SUBTLETY = 1, 2, 3
@@ -90,9 +90,26 @@ BC.classDefaults.ROGUE = {
             Line("Kidney on {target}", C.smart, CALLOUT),
         }),
 
-        -- From the shadows. A spell that leaves the rogue in stealth (Stealth, Vanish, Pick
-        -- Pocket) has no trigger: a line around them would give them away, so none could go out.
-        -- The openers end stealth, so their lines may.
+        -- From the shadows. A spell that leaves the rogue in stealth speaks in stealth too, but only
+        -- out of PvP (EvenInStealth): the mobs around do not read chat. The openers end stealth.
+        Trigger(1784, "Stealth", SOMETIMES, SOMETIMES_CD, {
+            EvenInStealth(Line("/shy", C.game, SOLO)),
+            EvenInStealth(Line("melts into the shadows.", C.emote, SOLO)),
+            EvenInStealth(Line("pulls up their hood.", C.emote, SOLO)),
+            EvenInStealth(Line("is not here. Was never here.", C.emote, SOLO)),
+        }),
+        Trigger(1856, "Vanish", SELDOM, SELDOM_CD, {
+            EvenInStealth(Line("/bye", C.game, ROLEPLAY)),
+            EvenInStealth(Line("Poof.", C.say, ROLEPLAY)),
+            EvenInStealth(Line("vanishes in a puff of smoke.", C.emote, ROLEPLAY)),
+            EvenInStealth(Line("You never saw me.", C.say, ROLEPLAY)),
+        }),
+        Trigger(921, "Pick Pocket", SOMETIMES, SOMETIMES_CD, {
+            EvenInStealth(Line("/grin", C.game, SOLO)),
+            EvenInStealth(Line("lifts something shiny from {target}.", C.emote, SOLO)),
+            EvenInStealth(Line("Finders keepers.", C.say, SOLO)),
+            EvenInStealth(Line("pats {target}'s pockets. Empty now.", C.emote, SOLO)),
+        }),
         Trigger(8676, "Ambush", SOMETIMES, SOMETIMES_CD, {
             Line("Boo.", C.say, ROLEPLAY),
             Line("drops out of the shadows onto {target}.", C.emote, ROLEPLAY),
