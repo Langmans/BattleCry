@@ -13,6 +13,18 @@ describe("chat on the next input", function()
         assert.are.equal(2, #client.chatSent, "sent once")
     end)
 
+    it("drops what others around could see once the player went into stealth meanwhile", function()
+        local client = NewClient():login()
+        client.addon:SendOnInput("Here I am.", "SAY")
+        client.addon:SendOnInput("BONK", client.addon.GAME_EMOTE, "Bob")
+        client.addon:SendOnInput("POKE", client.addon.GAME_EMOTE, "Bob", true)
+        client.addon:SendOnInput("Sapped Bob", "PARTY")
+        client.stealthed = true -- Vanish before the key press
+        client:pressKey()
+        assert.are.same({ { "Sapped Bob", "PARTY" } }, client.chatSent, "the callout only")
+        assert.are.same({ "POKE Bob" }, client.emotesDone, "and the line marked even hidden")
+    end)
+
     it("sends on a click in the world too", function()
         local client = NewClient():login()
         client:clickWorld()

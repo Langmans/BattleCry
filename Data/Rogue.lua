@@ -90,19 +90,9 @@ BC.classDefaults.ROGUE = {
             Line("Kidney on {target}", C.smart, CALLOUT),
         }),
 
-        -- From the shadows. Quiet ones: an emote or nothing, so stealth is not given away.
-        Trigger(1784, "Stealth", SOMETIMES, SOMETIMES_CD, {
-            Line("/shy", C.game, SOLO),
-            Line("melts into the shadows.", C.emote, SOLO),
-            Line("pulls up their hood.", C.emote, SOLO),
-            Line("is not here. Was never here.", C.emote, SOLO),
-        }),
-        Trigger(1856, "Vanish", SELDOM, SELDOM_CD, {
-            Line("/bye", C.game, ROLEPLAY),
-            Line("Poof.", C.say, ROLEPLAY),
-            Line("vanishes in a puff of smoke.", C.emote, ROLEPLAY),
-            Line("You never saw me.", C.say, ROLEPLAY),
-        }),
+        -- From the shadows. A spell that leaves the rogue in stealth (Stealth, Vanish, Pick
+        -- Pocket) has no trigger: a line around them would give them away, so none could go out.
+        -- The openers end stealth, so their lines may.
         Trigger(8676, "Ambush", SOMETIMES, SOMETIMES_CD, {
             Line("Boo.", C.say, ROLEPLAY),
             Line("drops out of the shadows onto {target}.", C.emote, ROLEPLAY),
@@ -134,16 +124,7 @@ BC.classDefaults.ROGUE = {
             D.EvenHidden(Line("/laugh", C.game, ROLEPLAY, DUEL)),
             D.EvenHidden(Line("/giggle", C.game, ROLEPLAY, DUEL)),
             D.EvenHidden(Line("/chuckle", C.game, ROLEPLAY, DUEL)),
-            Line("taps {target} on the head. Goodnight.", C.emote, ROLEPLAY),
-            Line("Nap time, {target}.", C.say, ROLEPLAY),
-            Line("Sleep tight, {target}.", C.say, ROLEPLAY),
             Line("Sapped {target}", C.smart, CALLOUT),
-        }),
-        Trigger(921, "Pick Pocket", SOMETIMES, SOMETIMES_CD, {
-            Line("/grin", C.game, SOLO),
-            Line("lifts something shiny from {target}.", C.emote, SOLO),
-            Line("Finders keepers.", C.say, SOLO),
-            Line("pats {target}'s pockets. Empty now.", C.emote, SOLO),
         }),
         Trigger(1725, "Distract", SOMETIMES, SOMETIMES_CD, {
             Line("/whistle", C.game, ROLEPLAY),

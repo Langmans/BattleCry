@@ -11,10 +11,14 @@ local BC = ns.BC
 local MAX_WAIT = 10 -- seconds
 local MAX_LINES = 3
 
--- The waiting lines as parallel lists: text, chat type, when it came (GetTime), and a game emote's
--- target's name (false for none, so the lists keep no holes).
----@type string[], string[], number[], (string|false)[]
-local texts, kinds, since, targets = {}, {}, {}, {}
+-- The waiting lines as parallel lists: text, chat type, when it came (GetTime), a game emote's
+-- target's name (false for none, so the lists keep no holes), and whether it may go out even in
+-- stealth.
+---@type string[], string[], number[], (string|false)[], boolean[]
+local texts, kinds, since, targets, evenHidden = {}, {}, {}, {}, {}
+-- What others around see or hear: these stay quiet if the player went into stealth meanwhile (a
+-- Vanish before the key press); a group's chat does not give them away.
+local SEEN_AROUND = { SAY = true, YELL = true, EMOTE = true, [BC.GAME_EMOTE] = true }
 
 -- Shown only while a line waits; it passes every key on. Passing keys on is restricted in combat,
 -- so loaded in combat it stays hidden until combat ends (it would swallow keys) and only clicks
@@ -46,6 +50,7 @@ local function Drop(index)
     table.remove(kinds, index)
     table.remove(since, index)
     table.remove(targets, index)
+    table.remove(evenHidden, index)
 end
 
 ---Sends every line still fresh, unless the client locks addon chat; empties the list either way.
@@ -57,8 +62,10 @@ local function Flush()
     -- Retail keeps DoEmote only as a deprecated fallback; older clients have only that.
     local perform = C_ChatInfo.PerformEmote or DoEmote
     local now = GetTime()
+    local stealthed = IsStealthed() == true
     for i = 1, #texts do
-        if not locked and now - since[i] <= MAX_WAIT then
+        local seen = SEEN_AROUND[kinds[i]] and stealthed and not evenHidden[i]
+        if not locked and not seen and now - since[i] <= MAX_WAIT then
             if kinds[i] == BC.GAME_EMOTE then
                 perform(texts[i], targets[i] or nil)
             else
@@ -70,6 +77,7 @@ local function Flush()
     wipe(kinds)
     wipe(since)
     wipe(targets)
+    wipe(evenHidden)
 end
 
 keys:SetScript("OnKeyDown", Flush)
@@ -93,10 +101,11 @@ end
 ---@param text string
 ---@param kind string
 ---@param target string? a game emote's target's name
-function BC:SendOnInput(text, kind, target)
+---@param hiddenToo boolean? say, yell, emote or game emote: goes out even if the player went into stealth meanwhile
+function BC:SendOnInput(text, kind, target, hiddenToo)
     if #texts == MAX_LINES then Drop(1) end
     texts[#texts + 1], kinds[#kinds + 1], since[#since + 1] = text, kind, GetTime()
-    targets[#targets + 1] = target or false
+    targets[#targets + 1], evenHidden[#evenHidden + 1] = target or false, hiddenToo == true
     if MessageQueue and MessageQueue.Enqueue then
         MessageQueue.Enqueue(Flush)
     elseif propagating then

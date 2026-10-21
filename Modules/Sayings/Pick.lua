@@ -269,9 +269,9 @@ function M:Say(trigger, target, reaction, opponent)
     local line = Pick(trigger, roleplay)
     if line.channel == C.game then
         -- At the cast's target: "You point at Defias Pillager."
-        BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target)
+        BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, line.evenHidden)
     else
-        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel])
+        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel], nil, line.evenHidden)
     end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now
