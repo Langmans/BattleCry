@@ -290,7 +290,6 @@ BC.classDefaults.HUNTER = {
             Line("squints at the horizon.", C.emote, ROLEPLAY),
         }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time to go home. The pet's hungry anyway.", C.say, ROLEPLAY),
             Line("rubs the hearthstone and thinks of a warm fire and a full bowl.", C.emote, ROLEPLAY),
             Line("That's enough hunting for one day.", C.say, ROLEPLAY),

@@ -81,9 +81,28 @@ end
 ---@field noGroupFinder boolean? a client without group finder groups or instance chat
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 ---@field locale string? the client's language (GetLocale), enUS by default
+---@field race string? the player's race file (Dwarf, Scourge, NightElf...), Human by default
 
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
+    -- The racials, WoW: Forever's actives.
+    [1259718] = "Will to Survive",
+    [1259799] = "Elune's Light",
+    [1259823] = "Eureka!",
+    [1299026] = "Shatter Curse",
+    [1260270] = "Rapid Regeneration",
+    [1259416] = "Walk on Air",
+    [1259705] = "Read Ley Line",
+    [1259686] = "Skysight",
+    [20600] = "Perception",
+    [20594] = "Stoneform",
+    [20580] = "Shadowmeld",
+    [20589] = "Escape Artist",
+    [20572] = "Blood Fury",
+    [7744] = "Will of the Forsaken",
+    [20577] = "Cannibalize",
+    [20549] = "War Stomp",
+    [20554] = "Berserking",
     [20271] = "Judgement",
     [6603] = "Auto Attack",
     [679] = "Holy Strike",
@@ -771,7 +790,8 @@ function NewClient(opts)
         end,
     }
     function UnitRace()
-        return "Human", "Human", 1
+        local raceFile = opts.race or "Human"
+        return raceFile, raceFile, 1
     end
     -- client.faction: the player's faction, Alliance unless a test says Horde.
     -- The player's faction (client.faction, Alliance by default); another unit's from its table

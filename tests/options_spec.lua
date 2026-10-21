@@ -276,7 +276,7 @@ describe("the options", function()
             assert.is_nil(page().t1)
             assert.are.same({}, judge(), "its casts say nothing")
             page().restore.func()
-            assert.are.equal(#client.addon.classDefaults.PALADIN.triggers, #sayings:ClassSet().triggers)
+            assert.are.same(sayings.Defaults(), sayings:ClassSet())
         end)
 
         it("edits a line's text and channel", function()

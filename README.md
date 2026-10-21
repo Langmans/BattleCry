@@ -190,6 +190,21 @@ BC.classDefaults.MAGE = {
 }
 ```
 
+What every class says lives in `Data\Common.lua`: the Hearthstone and each
+race's active racials. A player's set is their class's triggers plus those.
+A spell both have, as the Hearthstone, speaks with the lines of both, at the
+class's chance and cooldown.
+
+`D.Races(line, "Dwarf")` keeps a line for those races only, and
+`D.Racial(trigger, "Dwarf")` a whole trigger. They take UnitRace's race
+file: Human, Dwarf, NightElf, Gnome, Orc, Scourge, Tauren, Troll. This
+gives four kinds of line:
+
+- a line in `Common.lua` is for everyone;
+- a `Races` line in `Common.lua` is per race;
+- a line in a class file is per class;
+- a `Races` line in a class file is per class and race.
+
 `ns.data` also has:
 
 - the places `ROLEPLAY`, `SOLO`, `CALLOUT`;

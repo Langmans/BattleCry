@@ -300,7 +300,6 @@ BC.classDefaults.WARLOCK = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Back to my tower. Don't touch anything.", C.say, ROLEPLAY),
             Line("dismisses the demon and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("Enough souls for one day.", C.say, ROLEPLAY),

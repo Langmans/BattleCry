@@ -24,6 +24,7 @@
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
+---@field commonDefaults BattleCryClassSet what every class says (Hearthstone, racials), from Data\Common.lua
 ---@field classTrees table<string, table<string, number>> by class file: talent tree indexes by lower-case English name, from Data\
 ---@field classSpecTrees table<string, table<number, number>> by class file: the tree each of the game's specialization IDs means
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
@@ -91,6 +92,8 @@
 ---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
 ---@field EvenHidden fun(line: BattleCryLine): BattleCryLine marks a line to go out even in stealth or PvP
 ---@field EvenInStealth fun(line: BattleCryLine): BattleCryLine marks a line to go out in stealth too, never in PvP
+---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
+---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -121,6 +124,7 @@
 ---@field conditions BattleCryConditions?
 ---@field evenHidden boolean? goes out even where it gives the player away (stealth, PvP): meant for the opponent
 ---@field evenInStealth boolean? goes out in stealth too, but never in PvP (Vanish, Stealth: cast while seen)
+---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 
 ---A spell that makes the player say something, with its lines.
 ---@class BattleCryTrigger
@@ -130,6 +134,7 @@
 ---@field cooldown number seconds between this trigger's roleplay lines
 ---@field off boolean? switched off: it says nothing
 ---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
+---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 ---@field lines BattleCryLine[]
 
 ---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.
@@ -162,6 +167,7 @@
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat
 ---@field SetRoleplay fun(self: BattleCrySayings, on: boolean, announce: boolean?) roleplay lines on or off; sends BATTLECRY_ROLEPLAY
 ---@field Reset fun(self: BattleCrySayings) the class's triggers back to its defaults
+---@field Defaults fun(): BattleCryClassSet the player's class and common triggers for their race; shared, copy before changing
 ---@field TriggerOptions fun(): AceConfig.OptionsTable the Triggers page (TriggerOptions.lua)
 ---@field SpellSuggestions fun(text: string): string[] spells to suggest for what was typed (SpellBox.lua)
 ---@field ShareOptions fun(): AceConfig.OptionsTable the Export / Import tab (Share.lua)

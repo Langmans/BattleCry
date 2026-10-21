@@ -1,6 +1,8 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-    <!-- Helpers.lua first: every class file builds its set with ns.data. One line per class. -->
+    <!-- Helpers.lua first: every data file builds its set with ns.data. Common.lua holds what every
+         class says (the Hearthstone, racials); then one line per class. -->
     <Script file="Helpers.lua"/>
+    <Script file="Common.lua"/>
     <Script file="Paladin.lua"/>
     <Script file="Hunter.lua"/>
     <Script file="Warrior.lua"/>

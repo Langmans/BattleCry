@@ -132,8 +132,7 @@ local function SpellOf(text)
     text = Plain(text)
     local spellID = C_Spell.GetSpellIDForSpellIdentifier(tonumber(text) or text)
     if not spellID then
-        local defaults = BC.classDefaults[M.PlayerClass()] or { triggers = {} }
-        for _, trigger in ipairs(defaults.triggers) do
+        for _, trigger in ipairs(M.Defaults().triggers) do
             if trigger.name:lower() == text:lower() then spellID = trigger.spell end
         end
     end

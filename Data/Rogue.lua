@@ -217,7 +217,6 @@ BC.classDefaults.ROGUE = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time to count the loot.", C.say, ROLEPLAY),
             Line("slips the hearthstone out of a hidden pocket.", C.emote, ROLEPLAY),
             Line("Nobody saw me leave.", C.say, ROLEPLAY, For(SUBTLETY)),

@@ -388,8 +388,8 @@ BC.classDefaults.PALADIN = {
             Line("We ride for the Light.", C.say, ROLEPLAY),
         }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time to go home. The Light will keep.", C.say, ROLEPLAY),
+            D.Races(Line("The Light and a cold ale. Ironforge has both.", C.say, ROLEPLAY), "Dwarf"),
             Line("rubs the hearthstone and thinks of a warm hearth.", C.emote, ROLEPLAY),
             Line("A strategic retreat. The Light understands.", C.say, SOLO),
             Line("Home, then. The Order can spare me for one night.", C.say, ROLEPLAY),

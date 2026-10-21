@@ -296,7 +296,6 @@ BC.classDefaults.PRIEST = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),
             Line("bows their head and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("May the Light keep you all until next time.", C.say, ROLEPLAY),

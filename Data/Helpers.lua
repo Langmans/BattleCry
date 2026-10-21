@@ -69,6 +69,28 @@ function data.EvenInStealth(line)
     return line
 end
 
+-- Races and Racial mark a line or trigger for these races only (UnitRace's race file: "Dwarf",
+-- "Scourge"). It goes into the set of a player of one of them, and is left out for any other. Data
+-- only: the set the profile keeps has no races.
+
+---A line for these races only, such as "Back to Ironforge" for a dwarf.
+---@param line BattleCryLine
+---@param ... string race files
+---@return BattleCryLine
+function data.Races(line, ...)
+    line.races = { ... }
+    return line
+end
+
+---A racial: a trigger for these races only.
+---@param trigger BattleCryTrigger
+---@param ... string race files
+---@return BattleCryTrigger
+function data.Racial(trigger, ...)
+    trigger.races = { ... }
+    return trigger
+end
+
 ---The conditions of a line for one talent tree, and if given whom the cast went to.
 ---@param tree number the tree's index in the client's order
 ---@param on BattleCryCastOn?

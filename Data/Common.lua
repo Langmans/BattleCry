@@ -1,0 +1,193 @@
+local _, ns = ...
+
+-- What every class says: the Hearthstone's lines for anyone, and each race's active racials (WoW:
+-- Forever gives most races two). A class's set gets these on top of its own (Sayings.lua): a spell
+-- both have, as the Hearthstone, speaks with the lines of both, at the class's chance and cooldown.
+--
+-- A line marked with Races, or a trigger with Racial, goes only to a player of that race. Per class
+-- and race works the same way inside a class's own file.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+local C = BC.channels
+local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
+local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
+local SOMETIMES, SOMETIMES_CD, SELDOM, SELDOM_CD = D.SOMETIMES, D.SOMETIMES_CD, D.SELDOM, D.SELDOM_CD
+
+BC.commonDefaults = {
+    triggers = {
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY),
+            Line("holds the hearthstone up and closes their eyes.", C.emote, ROLEPLAY),
+            Races(Line("Back to Ironforge. The first round is mine.", C.say, ROLEPLAY), "Dwarf"),
+            Races(Line("Stormwind's bells are calling. Home.", C.say, ROLEPLAY), "Human"),
+            Races(Line("Darnassus. The trees will be glad to see me.", C.say, ROLEPLAY), "NightElf"),
+            Races(Line("Off to Ironforge. Mind the Tinker Town gears.", C.say, ROLEPLAY), "Gnome"),
+            Races(Line("Orgrimmar. Lok'tar.", C.say, ROLEPLAY), "Orc"),
+            Races(Line("Back to Thunder Bluff. The Earth Mother waits.", C.say, ROLEPLAY), "Tauren"),
+            Races(Line("Time to go home, mon. Stay away from da voodoo.", C.say, ROLEPLAY), "Troll"),
+            Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), "Scourge"),
+        }),
+
+        -- Human
+        Racial(
+            Trigger(1259718, "Will to Survive", SOMETIMES, SOMETIMES_CD, {
+                Line("You won't hold me that easily.", C.say, ROLEPLAY),
+                Line("shrugs off the hold and gets back to it.", C.emote, ROLEPLAY),
+                Line("Humans don't stay down.", C.say, ROLEPLAY),
+            }),
+            "Human"
+        ),
+        Racial(
+            Trigger(20600, "Perception", SELDOM, SELDOM_CD, {
+                Line("I know you're there. Come out.", C.say, ROLEPLAY),
+                Line("narrows their eyes and scans the shadows.", C.emote, ROLEPLAY),
+                Line("Something's watching us.", C.say, ROLEPLAY),
+            }),
+            "Human"
+        ),
+
+        -- Dwarf
+        Racial(
+            Trigger(20594, "Stoneform", SOMETIMES, SOMETIMES_CD, {
+                Line("Hard as the mountain!", C.yell, SOLO),
+                Line("turns grey as granite.", C.emote, ROLEPLAY),
+                Line("Go on, hit me. I'm made of rock.", C.say, ROLEPLAY),
+                Line("/flex", C.game, ROLEPLAY),
+            }),
+            "Dwarf"
+        ),
+
+        -- Night Elf
+        Racial(
+            Trigger(1259799, "Elune's Light", SOMETIMES, SOMETIMES_CD, {
+                Line("Elune, guide my hand.", C.say, ROLEPLAY),
+                Line("shines with a pale silver light.", C.emote, ROLEPLAY),
+                Line("By the light of the moon!", C.yell, SOLO),
+            }),
+            "NightElf"
+        ),
+        -- Cast while seen, ends in stealth: as the rogue's Vanish, never in PvP.
+        Racial(
+            Trigger(20580, "Shadowmeld", SOMETIMES, SOMETIMES_CD, {
+                EvenInStealth(Line("fades into the shadows.", C.emote, ROLEPLAY)),
+                EvenInStealth(Line("You never saw me.", C.say, ROLEPLAY)),
+                EvenInStealth(Line("Hush. Let them pass.", C.say, ROLEPLAY)),
+            }),
+            "NightElf"
+        ),
+
+        -- Gnome
+        Racial(
+            Trigger(20589, "Escape Artist", SOMETIMES, SOMETIMES_CD, {
+                Line("Ha! Can't hold a gnome!", C.say, ROLEPLAY),
+                Line("wriggles free with a smug grin.", C.emote, ROLEPLAY),
+                Line("Small, and slippery with it.", C.say, ROLEPLAY),
+            }),
+            "Gnome"
+        ),
+        Racial(
+            Trigger(1259823, "Eureka!", SOMETIMES, SOMETIMES_CD, {
+                Line("Eureka!", C.yell, SOLO),
+                Line("snaps their fingers. They've got it!", C.emote, ROLEPLAY),
+                Line("Of course! Why didn't I think of that sooner?", C.say, ROLEPLAY),
+            }),
+            "Gnome"
+        ),
+
+        -- Orc
+        Racial(
+            Trigger(20572, "Blood Fury", SOMETIMES, SOMETIMES_CD, {
+                Line("Blood and thunder!", C.yell, SOLO),
+                Line("roars as the blood rage takes hold.", C.emote, ROLEPLAY),
+                Line("/roar", C.game, ROLEPLAY),
+            }),
+            "Orc"
+        ),
+        Racial(
+            Trigger(1299026, "Shatter Curse", SOMETIMES, SOMETIMES_CD, {
+                Line("Your curses mean nothing to me.", C.say, ROLEPLAY),
+                Line("shakes off the curse like water.", C.emote, ROLEPLAY),
+                Line("An orc's will is not so easily bent.", C.say, ROLEPLAY),
+            }),
+            "Orc"
+        ),
+
+        -- Tauren
+        Racial(
+            Trigger(20549, "War Stomp", SOMETIMES, SOMETIMES_CD, {
+                Line("Feel the earth shake!", C.yell, SOLO),
+                Line("stamps a hoof and the ground trembles.", C.emote, ROLEPLAY),
+                Line("Stay down.", C.say, ROLEPLAY),
+            }),
+            "Tauren"
+        ),
+
+        -- Troll
+        Racial(
+            Trigger(20554, "Berserking", SOMETIMES, SOMETIMES_CD, {
+                Line("Da berserker rage!", C.yell, SOLO),
+                Line("works themselves into a wild frenzy.", C.emote, ROLEPLAY),
+                Line("You gonna get it now, mon!", C.say, ROLEPLAY),
+            }),
+            "Troll"
+        ),
+        Racial(
+            Trigger(1260270, "Rapid Regeneration", SOMETIMES, SOMETIMES_CD, {
+                Line("Dis? Dis just a scratch, mon.", C.say, ROLEPLAY),
+                Line("watches the wounds close on their own.", C.emote, ROLEPLAY),
+                Line("Trolls always come back.", C.say, ROLEPLAY),
+            }),
+            "Troll"
+        ),
+
+        -- Undead
+        Racial(
+            Trigger(7744, "Will of the Forsaken", SOMETIMES, SOMETIMES_CD, {
+                Line("My will is my own!", C.yell, SOLO),
+                Line("shakes off the hold with a dry rattle.", C.emote, ROLEPLAY),
+                Line("No one controls me. Not anymore.", C.say, ROLEPLAY),
+            }),
+            "Scourge"
+        ),
+        Racial(
+            Trigger(20577, "Cannibalize", SELDOM, SELDOM_CD, {
+                Line("Waste not.", C.say, ROLEPLAY),
+                Line("kneels over the corpse and starts to eat.", C.emote, ROLEPLAY),
+                Line("Don't look at me like that.", C.say, ROLEPLAY),
+                Line("/eat", C.game, ROLEPLAY),
+            }),
+            "Scourge"
+        ),
+
+        -- Skyborne, both factions. Its race file is a guess until seen in the game (tasks\todo.md).
+        Racial(
+            Trigger(1259416, "Walk on Air", SOMETIMES, SOMETIMES_CD, {
+                Line("The wind will catch me.", C.say, ROLEPLAY),
+                Line("drifts down as light as a feather.", C.emote, ROLEPLAY),
+                Line("Falling is for the earthbound.", C.say, ROLEPLAY),
+            }),
+            "Skyborne"
+        ),
+        -- Alliance only (High Order); a Horde Skyborne cannot cast it.
+        Racial(
+            Trigger(1259705, "Read Ley Line", SOMETIMES, SOMETIMES_CD, {
+                Line("The ley lines run strong here.", C.say, ROLEPLAY),
+                Line("traces the ley line with a finger.", C.emote, ROLEPLAY),
+                Line("Mana flows where you know to look.", C.say, ROLEPLAY),
+            }),
+            "Skyborne"
+        ),
+        -- Horde only (Windshaper).
+        Racial(
+            Trigger(1259686, "Skysight", SOMETIMES, SOMETIMES_CD, {
+                Line("I see the way from up here.", C.say, ROLEPLAY),
+                Line("looks to the sky and quickens their step.", C.emote, ROLEPLAY),
+                Line("The winds show me the path.", C.say, ROLEPLAY),
+            }),
+            "Skyborne"
+        ),
+    },
+}

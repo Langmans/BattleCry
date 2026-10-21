@@ -44,8 +44,7 @@ end
 local function SpellNames()
     ---@type table<string, true>
     local names = {}
-    local defaults = BC.classDefaults[M.PlayerClass()] or { triggers = {} }
-    for _, trigger in ipairs(defaults.triggers) do
+    for _, trigger in ipairs(M.Defaults().triggers) do
         names[M.TriggerName(trigger)] = true
     end
     AddSpellbook(names)

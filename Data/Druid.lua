@@ -319,7 +319,6 @@ BC.classDefaults.DRUID = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Back to the grove.", C.say, ROLEPLAY),
             Line("shakes the leaves out of their hair and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("The wild can wait till tomorrow.", C.say, ROLEPLAY),

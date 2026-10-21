@@ -29,6 +29,11 @@
 - **Shaman**: heals, shocks and lightning, weapon imbues, every totem (with
   lines of its element: earth, fire, water, air), Ghost Wolf and Astral
   Recall; callouts for a rez, Mana Tide and Tremor Totem.
+- **Every race**: its active racials as WoW: Forever has them (Will to
+  Survive, Stoneform, Shadowmeld, Elune's Light, Eureka!, Blood Fury,
+  Shatter Curse, War Stomp, Berserking, Rapid Regeneration, Will of the
+  Forsaken, Cannibalize, and the Skyborne's), and Hearthstone lines per race
+  beside the class's own.
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 

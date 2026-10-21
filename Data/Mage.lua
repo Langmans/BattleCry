@@ -275,7 +275,6 @@ BC.classDefaults.MAGE = {
         Portal(11420, "Thunder Bluff"),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("A hearthstone? How quaint.", C.say, ROLEPLAY),
             Line("sighs and uses the hearthstone like a commoner.", C.emote, ROLEPLAY),
             Line("Could've teleported, but fine.", C.say, ROLEPLAY),

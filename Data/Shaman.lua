@@ -222,7 +222,6 @@ BC.classDefaults.SHAMAN = {
             Line("fades into a swirl of spirit light.", C.emote, ROLEPLAY),
         }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time to rest the totems.", C.say, ROLEPLAY),
             Line("packs up the totems and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("The spirits can wait till tomorrow.", C.say, ROLEPLAY),

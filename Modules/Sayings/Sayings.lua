@@ -80,6 +80,87 @@ local function Copy(value)
     return copy
 end
 
+-- The player's race file, as the data's Races marks name it.
+---@type string
+local playerRace = select(2, UnitRace("player"))
+
+---Whether a trigger or line of the data is for the player's race: one without races is for all.
+---@param item BattleCryTrigger|BattleCryLine
+---@return boolean
+local function ForPlayerRace(item)
+    if not item.races then return true end
+    for _, race in ipairs(item.races) do
+        if race == playerRace then return true end
+    end
+    return false
+end
+
+---Copies into `lines` the data's lines for the player's race, without their race marks.
+---@param lines BattleCryLine[]
+---@param from BattleCryLine[]
+local function AddRaceLines(lines, from)
+    for _, line in ipairs(from) do
+        if ForPlayerRace(line) then
+            local copy = Copy(line) --[[@as BattleCryLine]]
+            copy.races = nil
+            lines[#lines + 1] = copy
+        end
+    end
+end
+
+---A copy of a data trigger for the player's race: its lines for that race, no race marks.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+local function RaceCopy(trigger)
+    local lines = {}
+    AddRaceLines(lines, trigger.lines)
+    return {
+        spell = trigger.spell,
+        name = trigger.name,
+        chance = trigger.chance,
+        cooldown = trigger.cooldown,
+        unlessLoaded = Copy(trigger.unlessLoaded) --[[@as string[]? ]],
+        lines = lines,
+    }
+end
+
+-- The defaults of the player's class and race, built once: the data does not change while the
+-- game runs.
+---@type BattleCryClassSet?
+local defaults
+
+---The player's defaults: the class's triggers, then the common ones (Data\Common.lua) of the
+---player's race. A spell both have keeps the class's chance and cooldown, with the common lines
+---first. Only lines and triggers for the player's race come in. Shared: copy before changing it.
+---@return BattleCryClassSet
+function M.Defaults()
+    if defaults then return defaults end
+    ---@type BattleCryTrigger[]
+    local triggers = {}
+    ---@type table<string, BattleCryTrigger>
+    local byDataName = {}
+    for _, trigger in ipairs((BC.classDefaults[playerClass] or { triggers = {} }).triggers) do
+        local copy = RaceCopy(trigger)
+        triggers[#triggers + 1] = copy
+        byDataName[trigger.name] = copy
+    end
+    for _, common in ipairs(BC.commonDefaults.triggers) do
+        local own = byDataName[common.name]
+        if own then
+            local lines = {}
+            AddRaceLines(lines, common.lines)
+            for _, line in ipairs(own.lines) do
+                lines[#lines + 1] = line
+            end
+            own.lines = lines
+        elseif ForPlayerRace(common) then
+            triggers[#triggers + 1] = RaceCopy(common)
+        end
+    end
+    defaults = { triggers = triggers }
+    return defaults
+end
+
 ---The profile's sets of triggers, by class file.
 ---@return table<string, BattleCryClassSet>
 local function Classes()
@@ -92,7 +173,7 @@ end
 function M:ClassSet()
     local classes = Classes()
     if not classes[playerClass] then
-        classes[playerClass] = Copy(BC.classDefaults[playerClass] or { triggers = {} }) --[[@as BattleCryClassSet]]
+        classes[playerClass] = Copy(M.Defaults()) --[[@as BattleCryClassSet]]
     end
     return classes[playerClass]
 end
@@ -330,7 +411,7 @@ end
 
 ---Puts this class's triggers back to the class's defaults.
 function M:Reset()
-    self:SetClassSet(BC.classDefaults[playerClass] or { triggers = {} })
+    self:SetClassSet(M.Defaults())
 end
 
 local function OnReset()

@@ -251,7 +251,6 @@ BC.classDefaults.WARRIOR = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
-            Line("/wave", C.game, ROLEPLAY),
             Line("Time for an ale. Or five.", C.say, ROLEPLAY),
             Line("wipes the blade clean and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("Done fighting. For today.", C.say, ROLEPLAY),

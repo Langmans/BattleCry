@@ -33,6 +33,8 @@ BC.castOn = SelfKeyedEnum({ "self", "other", "friend", "enemy", "duel" }) --[[@a
 -- means, per tree the spells only that tree gives, and per group role the tree it means; per tree
 -- its talent tab's icon.
 BC.classDefaults = {}
+-- What every class says, from Data\Common.lua: the Hearthstone, the racials.
+BC.commonDefaults = { triggers = {} }
 BC.classTrees = {}
 BC.classSpecTrees = {}
 BC.classTreeSpells = {}
