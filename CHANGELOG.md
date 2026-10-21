@@ -22,6 +22,10 @@
 - **Warlock**: shadow and fire, curses, drains, control, demons, stones and
   the summoning ritual; callouts for a soulstone, a summon, Banish, Fear
   and Enslave.
+- **Druid**: heals, gifts, balance spells, forms, bear and cat abilities,
+  Prowl (in stealth too, never in PvP), Teleport: Moonglade; callouts for a
+  battle rez, Innervate, Tranquility, Hibernate, Roots, Bash and
+  Challenging Roar.
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 

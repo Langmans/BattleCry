@@ -981,9 +981,9 @@ describe("the sayings", function()
 end)
 
 describe("every class's defaults", function()
-    it("are there for the paladin, hunter, warrior, priest, rogue, mage and warlock", function()
+    it("are there for the paladin, hunter, warrior, priest, rogue, mage, warlock and druid", function()
         local client = NewClient():login()
-        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE", "MAGE", "WARLOCK" }) do
+        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE", "MAGE", "WARLOCK", "DRUID" }) do
             assert.is_table(client.addon.classDefaults[class], class)
         end
     end)
@@ -992,6 +992,7 @@ describe("every class's defaults", function()
         local addon = NewClient():login().addon
         assert.are.same({ TANK = 3 }, addon.classTreeRoles.WARRIOR)
         assert.are.same({ HEALER = 2, DAMAGER = 3 }, addon.classTreeRoles.PRIEST)
+        assert.are.same({ TANK = 2, HEALER = 3 }, addon.classTreeRoles.DRUID)
     end)
 
     it("name each spell as the client does, once, and give every trigger room to vary", function()
@@ -1022,8 +1023,8 @@ describe("every class's defaults", function()
             ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
             COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
-            GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT FORTHEALLIANCE
-            FORTHEHORDE]]):gmatch("%u+")
+            GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT HUG SLEEP PURR SNARL
+            FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
         do
             known[token] = true
         end

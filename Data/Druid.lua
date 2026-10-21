@@ -1,0 +1,347 @@
+local _, ns = ...
+
+-- The druid's starting set: every trainer spell and talent spell (as Classic has them, not the
+-- tracking), Teleport: Moonglade and the Hearthstone. Spell IDs are any rank's (every rank counts,
+-- matched by name). Every trigger has at least three roleplay lines. Callouts only where the group
+-- needs to know: a battle rez, Innervate, Tranquility, crowd control (Hibernate, Entangling Roots),
+-- a stun (Bash) and a tank's last resort (Challenging Roar). Prowl speaks in stealth too, but never
+-- in PvP. What a druid casts all the time (heals, forms, attacks) has a low chance.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local OTHER, SELF = D.OTHER, D.SELF
+local For, EvenInStealth = D.For, D.EvenInStealth
+
+-- Talent trees in the client's order.
+local BALANCE, FERAL, RESTORATION = 1, 2, 3
+
+BC.classDefaults.DRUID = {
+    triggers = {
+        -- Healing.
+        Trigger(5185, "Healing Touch", OFTEN, OFTEN_CD, {
+            Line("Be whole, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("lays a hand on {target}; green light follows.", C.emote, ROLEPLAY, OTHER),
+            Line("Nature mends.", C.say, ROLEPLAY),
+            Line("closes their own wounds with a breath of the wild.", C.emote, ROLEPLAY, SELF),
+        }),
+        Trigger(774, "Rejuvenation", OFTEN, OFTEN_CD, {
+            Line("Grow strong, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("leaves a soft green glow on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("A little sunlight goes a long way.", C.say, ROLEPLAY),
+        }),
+        Trigger(8936, "Regrowth", OFTEN, OFTEN_CD, {
+            Line("Bloom, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("wraps {target} in curling vines.", C.emote, ROLEPLAY, OTHER),
+            Line("Like new.", C.say, ROLEPLAY),
+        }),
+        Trigger(18562, "Swiftmend", SOMETIMES, SOMETIMES_CD, {
+            Line("Quickly now, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("snaps {target}'s wounds closed.", C.emote, ROLEPLAY, OTHER),
+            Line("All at once.", C.say, ROLEPLAY, For(RESTORATION)),
+        }),
+        Trigger(17116, "Nature's Swiftness", SELDOM, SELDOM_CD, {
+            Line("moves with nature's own speed.", C.emote, ROLEPLAY),
+            Line("No time to waste.", C.say, ROLEPLAY),
+            Line("Now!", C.say, ROLEPLAY),
+        }),
+        Trigger(740, "Tranquility", SELDOM, SELDOM_CD, {
+            Line("Peace. Breathe.", C.say, ROLEPLAY),
+            Line("fills the air with a calm, healing hush.", C.emote, ROLEPLAY),
+            Line("Stay close to me.", C.say, ROLEPLAY),
+            Line("Tranquility, stay close", C.smart, CALLOUT),
+        }),
+        Trigger(20484, "Rebirth", SELDOM, SELDOM_CD, {
+            Line("/pray", C.game, ROLEPLAY),
+            Line("Rise, {target}. The fight is not over.", C.say, ROLEPLAY),
+            Line("calls {target} back from the dream.", C.emote, ROLEPLAY),
+            Line("Not yet, {target}.", C.say, ROLEPLAY),
+            Line("Battle rez on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(29166, "Innervate", SELDOM, SELDOM_CD, {
+            Line("/bow", C.game, ROLEPLAY),
+            Line("Drink deep, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("fills {target} with the spirit of the wild.", C.emote, ROLEPLAY, OTHER),
+            Line("Mana for you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Innervate on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(2782, "Remove Curse", OFTEN, OFTEN_CD, {
+            Line("Let it go, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("lifts the curse off {target}.", C.emote, ROLEPLAY),
+            Line("Curses rot. I clean.", C.say, ROLEPLAY),
+        }),
+        Trigger(8946, "Cure Poison", OFTEN, OFTEN_CD, {
+            Line("Spit it out, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("draws the poison out of {target}.", C.emote, ROLEPLAY),
+            Line("Nature knows its venoms.", C.say, ROLEPLAY),
+        }),
+        Trigger(2893, "Abolish Poison", OFTEN, OFTEN_CD, {
+            Line("The poison will pass, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("leaves a cleansing herb-scent on {target}.", C.emote, ROLEPLAY),
+            Line("Venom out, health in.", C.say, ROLEPLAY),
+        }),
+
+        -- Gifts.
+        Trigger(1126, "Mark of the Wild", OFTEN, OFTEN_CD, {
+            Line("/hug", C.game, ROLEPLAY),
+            Line("The wild protects you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("marks {target} with the sign of the wild.", C.emote, ROLEPLAY, OTHER),
+            Line("Stay wild.", C.say, ROLEPLAY),
+        }),
+        Trigger(21849, "Gift of the Wild", SOMETIMES, SOMETIMES_CD, {
+            Line("The wild protects you all.", C.say, ROLEPLAY),
+            Line("blesses the whole group with the gift of the wild.", C.emote, ROLEPLAY),
+            Line("Paws for applause.", C.say, ROLEPLAY),
+        }),
+        Trigger(467, "Thorns", OFTEN, OFTEN_CD, {
+            Line("Prickly, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("grows thorns around {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Touch me, and regret it.", C.say, ROLEPLAY, SELF),
+        }),
+        Trigger(22812, "Barkskin", SOMETIMES, SOMETIMES_CD, {
+            Line("/flex", C.game, ROLEPLAY),
+            Line("hardens into bark.", C.emote, ROLEPLAY),
+            Line("Tough as an old oak.", C.say, ROLEPLAY),
+        }),
+        Trigger(16689, "Nature's Grasp", SOMETIMES, SOMETIMES_CD, {
+            Line("is wreathed in grasping vines.", C.emote, ROLEPLAY),
+            Line("Touch me and stay put.", C.say, ROLEPLAY),
+            Line("The roots are waiting.", C.say, ROLEPLAY),
+        }),
+
+        -- Balance.
+        Trigger(5176, "Wrath", OFTEN, OFTEN_CD, {
+            Line("Nature's wrath, {target}.", C.say, ROLEPLAY),
+            Line("hurls a bolt of nature at {target}.", C.emote, ROLEPLAY),
+            Line("Leave the forest, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(8921, "Moonfire", OFTEN, OFTEN_CD, {
+            Line("The moon burns, {target}.", C.say, ROLEPLAY),
+            Line("calls a beam of moonlight down on {target}.", C.emote, ROLEPLAY),
+            Line("Elune sees you, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2912, "Starfire", OFTEN, OFTEN_CD, {
+            Line("/point", C.game, ROLEPLAY),
+            Line("Starfire!", C.yell, SOLO),
+            Line("pulls down the light of a star onto {target}.", C.emote, ROLEPLAY),
+            Line("Shine, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(16914, "Hurricane", SOMETIMES, SOMETIMES_CD, {
+            Line("calls up a howling storm.", C.emote, ROLEPLAY),
+            Line("Hold onto something.", C.say, ROLEPLAY),
+            Line("Wind and ice!", C.yell, SOLO),
+        }),
+        Trigger(5570, "Insect Swarm", SOMETIMES, SOMETIMES_CD, {
+            Line("Bugs, {target}. Lots of them.", C.say, ROLEPLAY),
+            Line("sends a cloud of insects at {target}.", C.emote, ROLEPLAY),
+            Line("Itchy, {target}?", C.say, ROLEPLAY),
+        }),
+        Trigger(770, "Faerie Fire", OFTEN, OFTEN_CD, {
+            Line("Glow, {target}.", C.say, ROLEPLAY),
+            Line("lights {target} up with faerie fire.", C.emote, ROLEPLAY),
+            Line("Nowhere to hide, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(339, "Entangling Roots", SOMETIMES, SOMETIMES_CD, {
+            Line("Stay, {target}.", C.say, ROLEPLAY),
+            Line("calls roots up around {target}'s feet.", C.emote, ROLEPLAY),
+            Line("Rooted.", C.say, ROLEPLAY),
+            Line("Rooted {target}", C.smart, CALLOUT),
+        }),
+        Trigger(2637, "Hibernate", SELDOM, SELDOM_CD, {
+            Line("/sleep", C.game, ROLEPLAY),
+            Line("Sleep, {target}.", C.say, ROLEPLAY),
+            Line("sings {target} into a deep sleep.", C.emote, ROLEPLAY),
+            Line("Hush now, {target}.", C.say, ROLEPLAY),
+            Line("Hibernating {target}", C.smart, CALLOUT),
+        }),
+        Trigger(2908, "Soothe Animal", SOMETIMES, SOMETIMES_CD, {
+            Line("Easy, {target}. Easy.", C.say, ROLEPLAY),
+            Line("hums softly at {target}.", C.emote, ROLEPLAY),
+            Line("No one needs to fight here, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(24858, "Moonkin Form", SELDOM, SELDOM_CD, {
+            Line("/dance", C.game, ROLEPLAY),
+            Line("becomes a big, feathery moonkin.", C.emote, ROLEPLAY),
+            Line("Hoot.", C.say, ROLEPLAY),
+            Line("Fear the owl.", C.say, ROLEPLAY, For(BALANCE)),
+        }),
+
+        -- Forms.
+        Trigger(5487, "Bear Form", OFTEN, OFTEN_CD, {
+            Line("/roar", C.game, ROLEPLAY),
+            Line("shifts into a great bear.", C.emote, ROLEPLAY),
+            Line("Grrr.", C.say, ROLEPLAY),
+        }),
+        Trigger(9634, "Dire Bear Form", OFTEN, OFTEN_CD, {
+            Line("/roar", C.game, ROLEPLAY),
+            Line("shifts into a dire bear, all teeth and fur.", C.emote, ROLEPLAY),
+            Line("Hit me. Go on.", C.say, ROLEPLAY, For(FERAL)),
+        }),
+        Trigger(768, "Cat Form", OFTEN, OFTEN_CD, {
+            Line("/purr", C.game, ROLEPLAY),
+            Line("drops into the shape of a cat.", C.emote, ROLEPLAY),
+            Line("Meow.", C.say, ROLEPLAY),
+        }),
+        Trigger(783, "Travel Form", OFTEN, OFTEN_CD, {
+            Line("bounds away as a cheetah.", C.emote, ROLEPLAY),
+            Line("Gotta go fast.", C.say, ROLEPLAY),
+            Line("Catch you later.", C.say, ROLEPLAY),
+        }),
+        Trigger(1066, "Aquatic Form", SOMETIMES, SOMETIMES_CD, {
+            Line("slips into the water as a seal.", C.emote, ROLEPLAY),
+            Line("Water's fine.", C.say, ROLEPLAY),
+            Line("Arf.", C.say, ROLEPLAY),
+        }),
+        Trigger(18960, "Teleport: Moonglade", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("Off to Moonglade.", C.say, ROLEPLAY),
+            Line("fades into silver moonlight.", C.emote, ROLEPLAY),
+        }),
+
+        -- Bear.
+        Trigger(6795, "Growl", OFTEN, OFTEN_CD, {
+            Line("/growl", C.game, ROLEPLAY),
+            Line("Over here, {target}!", C.say, ROLEPLAY),
+            Line("growls at {target}.", C.emote, ROLEPLAY),
+        }),
+        Trigger(6807, "Maul", OFTEN, OFTEN_CD, {
+            Line("mauls {target}.", C.emote, ROLEPLAY),
+            Line("Claws out, {target}.", C.say, ROLEPLAY),
+            Line("Rrrah!", C.say, ROLEPLAY),
+        }),
+        Trigger(779, "Swipe", OFTEN, OFTEN_CD, {
+            Line("swipes at everything in reach.", C.emote, ROLEPLAY),
+            Line("All of you. Come on.", C.say, ROLEPLAY),
+            Line("Big paws.", C.say, ROLEPLAY),
+        }),
+        Trigger(99, "Demoralizing Roar", OFTEN, OFTEN_CD, {
+            Line("/roar", C.game, ROLEPLAY),
+            Line("lets out a roar that rattles everyone.", C.emote, ROLEPLAY),
+            Line("Scared yet?", C.say, ROLEPLAY),
+        }),
+        Trigger(5209, "Challenging Roar", SELDOM, SELDOM_CD, {
+            Line("/threaten", C.game, ROLEPLAY),
+            Line("Face me! All of you!", C.yell, SOLO),
+            Line("roars a challenge at every enemy near.", C.emote, ROLEPLAY),
+            Line("Challenging Roar: all on me", C.smart, CALLOUT),
+        }),
+        Trigger(5211, "Bash", SOMETIMES, SOMETIMES_CD, {
+            Line("Sit down, {target}.", C.say, ROLEPLAY),
+            Line("bashes {target} senseless.", C.emote, ROLEPLAY),
+            Line("Bonk.", C.say, ROLEPLAY),
+            Line("Stunned {target}", C.smart, CALLOUT),
+        }),
+        Trigger(5229, "Enrage", SOMETIMES, SOMETIMES_CD, {
+            Line("works into a bearish rage.", C.emote, ROLEPLAY),
+            Line("Getting angry.", C.say, ROLEPLAY),
+            Line("RAWR.", C.say, ROLEPLAY),
+        }),
+        Trigger(22842, "Frenzied Regeneration", SOMETIMES, SOMETIMES_CD, {
+            Line("turns rage into fresh hide.", C.emote, ROLEPLAY),
+            Line("Bears heal fast.", C.say, ROLEPLAY),
+            Line("Not done yet.", C.say, ROLEPLAY),
+        }),
+        Trigger(16979, "Feral Charge", SOMETIMES, SOMETIMES_CD, {
+            Line("crashes into {target} at full speed.", C.emote, ROLEPLAY),
+            Line("Here comes the bear!", C.yell, SOLO),
+            Line("Stay put, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(16857, "Faerie Fire (Feral)", OFTEN, OFTEN_CD, {
+            Line("glows {target} up with a swipe of the paw.", C.emote, ROLEPLAY),
+            Line("There you are, {target}.", C.say, ROLEPLAY),
+            Line("No sneaking, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Cat.
+        Trigger(1082, "Claw", OFTEN, OFTEN_CD, {
+            Line("claws at {target}.", C.emote, ROLEPLAY),
+            Line("Swipe, swipe.", C.say, ROLEPLAY),
+            Line("Mrrow.", C.say, ROLEPLAY),
+        }),
+        Trigger(1822, "Rake", OFTEN, OFTEN_CD, {
+            Line("rakes {target} open.", C.emote, ROLEPLAY),
+            Line("Bleed, {target}.", C.say, ROLEPLAY),
+            Line("Claws are sharp today.", C.say, ROLEPLAY),
+        }),
+        Trigger(5221, "Shred", OFTEN, OFTEN_CD, {
+            Line("shreds {target} from behind.", C.emote, ROLEPLAY),
+            Line("Shredded, {target}.", C.say, ROLEPLAY),
+            Line("Never turn your back on a cat.", C.say, ROLEPLAY),
+        }),
+        Trigger(22568, "Ferocious Bite", SOMETIMES, SOMETIMES_CD, {
+            Line("sinks every tooth into {target}.", C.emote, ROLEPLAY),
+            Line("Chomp.", C.say, ROLEPLAY),
+            Line("That's the end of you, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(1079, "Rip", OFTEN, OFTEN_CD, {
+            Line("rips into {target}.", C.emote, ROLEPLAY),
+            Line("That will bleed, {target}.", C.say, ROLEPLAY),
+            Line("Rip and tear.", C.say, ROLEPLAY),
+        }),
+        Trigger(5217, "Tiger's Fury", OFTEN, OFTEN_CD, {
+            Line("/snarl", C.game, ROLEPLAY),
+            Line("bares teeth and fury.", C.emote, ROLEPLAY),
+            Line("Hunting time.", C.say, ROLEPLAY),
+        }),
+        Trigger(1850, "Dash", SOMETIMES, SOMETIMES_CD, {
+            Line("/flee", C.game, ROLEPLAY),
+            Line("bolts like a streak of fur.", C.emote, ROLEPLAY),
+            Line("Zoom.", C.say, ROLEPLAY),
+        }),
+        Trigger(8998, "Cower", SOMETIMES, SOMETIMES_CD, {
+            Line("/cower", C.game, ROLEPLAY),
+            Line("flattens their ears.", C.emote, ROLEPLAY),
+            Line("Not me. I'm just a cat.", C.say, ROLEPLAY),
+        }),
+        -- Prowl leaves the druid in stealth: its lines go then too, never in PvP. The openers end it.
+        Trigger(5215, "Prowl", SOMETIMES, SOMETIMES_CD, {
+            EvenInStealth(Line("/shy", C.game, SOLO)),
+            EvenInStealth(Line("slinks into the shadows.", C.emote, SOLO)),
+            EvenInStealth(Line("goes low and quiet.", C.emote, SOLO)),
+            EvenInStealth(Line("is just a shadow in the grass.", C.emote, SOLO)),
+        }),
+        Trigger(6785, "Ravage", SOMETIMES, SOMETIMES_CD, {
+            Line("pounces out of nowhere onto {target}.", C.emote, ROLEPLAY),
+            Line("Surprise, {target}!", C.say, ROLEPLAY),
+            Line("Mrrrow!", C.yell, SOLO),
+        }),
+        Trigger(9005, "Pounce", SOMETIMES, SOMETIMES_CD, {
+            Line("pounces on {target}.", C.emote, ROLEPLAY),
+            Line("Gotcha, {target}.", C.say, ROLEPLAY),
+            Line("Pounce!", C.say, ROLEPLAY),
+        }),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("Back to the grove.", C.say, ROLEPLAY),
+            Line("shakes the leaves out of their hair and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("The wild can wait till tomorrow.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.DRUID = { balance = BALANCE, ["feral combat"] = FERAL, restoration = RESTORATION }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.DRUID = {
+    [BALANCE] = "Interface\\Icons\\Spell_Nature_StarFall",
+    [FERAL] = "Interface\\Icons\\Ability_Racial_BearForm",
+    [RESTORATION] = "Interface\\Icons\\Spell_Nature_HealingTouch",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it: Feral and
+-- Guardian are one tree here), else a spell only that tree's talents give, else the group role (a
+-- tank Feral, a healer Restoration; damage could be Balance or Feral).
+BC.classSpecTrees.DRUID = { [102] = BALANCE, [103] = FERAL, [104] = FERAL, [105] = RESTORATION }
+BC.classTreeSpells.DRUID = {
+    [BALANCE] = { 24858, 5570, 16689 }, -- Moonkin Form, Insect Swarm, Nature's Grasp
+    [FERAL] = { 16979 }, -- Feral Charge
+    [RESTORATION] = { 18562, 17116 }, -- Swiftmend, Nature's Swiftness
+}
+BC.classTreeRoles.DRUID = { [BC.roles.tank] = FERAL, [BC.roles.healer] = RESTORATION }

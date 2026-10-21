@@ -8,4 +8,5 @@
     <Script file="Rogue.lua"/>
     <Script file="Mage.lua"/>
     <Script file="Warlock.lua"/>
+    <Script file="Druid.lua"/>
 </Ui>
