@@ -22,16 +22,26 @@ local For = D.For
 -- Talent trees in the client's order.
 local ELEMENTAL, ENHANCEMENT, RESTORATION = 1, 2, 3
 
----A totem: the same kind of lines for each, the totem's own words.
+-- Per element, what a totem of it says besides its own words: an emote and a call to its spirits.
+local ELEMENTS = {
+    earth = { "plants a heavy stone totem in the ground.", "Earth, hold fast." },
+    fire = { "sets down a totem that smoulders at the top.", "Fire, burn for me." },
+    water = { "places a totem that drips with clear water.", "Water, flow through us." },
+    air = { "plants a totem that hums in the wind.", "Air, carry us." },
+}
+
+---A totem: its own words, and its element's emote and call.
 ---@param spell number
 ---@param name string
+---@param element "earth"|"fire"|"water"|"air"
 ---@param words string what the shaman says with it
 ---@return BattleCryTrigger
-local function Totem(spell, name, words)
+local function Totem(spell, name, element, words)
+    local lines = ELEMENTS[element]
     return Trigger(spell, name, OFTEN, OFTEN_CD, {
         Line(words, C.say, ROLEPLAY),
-        Line("plants a totem in the ground.", C.emote, ROLEPLAY),
-        Line("Spirits, lend a hand.", C.say, ROLEPLAY),
+        Line(lines[1], C.emote, ROLEPLAY),
+        Line(lines[2], C.say, ROLEPLAY),
     })
 end
 
@@ -164,27 +174,31 @@ BC.classDefaults.SHAMAN = {
             Line("Stand firm, everyone.", C.say, ROLEPLAY),
             Line("Tremor down", C.smart, CALLOUT),
         }),
-        Totem(8071, "Stoneskin Totem", "Skin of stone for all."),
-        Totem(2484, "Earthbind Totem", "The earth holds you. Stay."),
-        Totem(5730, "Stoneclaw Totem", "Hit the rock, not me."),
-        Totem(8075, "Strength of Earth Totem", "The earth makes you strong."),
-        Totem(3599, "Searing Totem", "Burn them, little one."),
-        Totem(1535, "Fire Nova Totem", "Stand back from that one."),
-        Totem(8190, "Magma Totem", "The ground burns."),
-        Totem(8181, "Frost Resistance Totem", "No more chill."),
-        Totem(8227, "Flametongue Totem", "Fire in every blade."),
-        Totem(8184, "Fire Resistance Totem", "The fire will not touch you."),
-        Totem(5394, "Healing Stream Totem", "The stream will heal you."),
-        Totem(5675, "Mana Spring Totem", "Drink from the spring."),
-        Totem(8166, "Poison Cleansing Totem", "No poison here."),
-        Totem(8170, "Disease Cleansing Totem", "No sickness here."),
-        Totem(8177, "Grounding Totem", "Spells, come to the totem."),
-        Totem(10595, "Nature Resistance Totem", "Nature will not harm you."),
-        Totem(8512, "Windfury Totem", "Wind in every blade."),
-        Totem(6495, "Sentry Totem", "A spirit on watch."),
-        Totem(15107, "Windwall Totem", "The wind will turn their arrows."),
-        Totem(8835, "Grace of Air Totem", "Light on your feet, all of you."),
-        Totem(25908, "Tranquil Air Totem", "Calm air. Quiet threat."),
+        -- Earth.
+        Totem(8071, "Stoneskin Totem", "earth", "Skin of stone for all."),
+        Totem(2484, "Earthbind Totem", "earth", "The earth holds you. Stay."),
+        Totem(5730, "Stoneclaw Totem", "earth", "Hit the rock, not me."),
+        Totem(8075, "Strength of Earth Totem", "earth", "The earth makes you strong."),
+        -- Fire.
+        Totem(3599, "Searing Totem", "fire", "Burn them, little one."),
+        Totem(1535, "Fire Nova Totem", "fire", "Stand back from that one."),
+        Totem(8190, "Magma Totem", "fire", "The ground burns."),
+        Totem(8181, "Frost Resistance Totem", "fire", "No more chill."),
+        Totem(8227, "Flametongue Totem", "fire", "Fire in every blade."),
+        -- Water.
+        Totem(8184, "Fire Resistance Totem", "water", "The fire will not touch you."),
+        Totem(5394, "Healing Stream Totem", "water", "The stream will heal you."),
+        Totem(5675, "Mana Spring Totem", "water", "Drink from the spring."),
+        Totem(8166, "Poison Cleansing Totem", "water", "No poison here."),
+        Totem(8170, "Disease Cleansing Totem", "water", "No sickness here."),
+        -- Air.
+        Totem(8177, "Grounding Totem", "air", "Spells, come to the totem."),
+        Totem(10595, "Nature Resistance Totem", "air", "Nature will not harm you."),
+        Totem(8512, "Windfury Totem", "air", "Wind in every blade."),
+        Totem(6495, "Sentry Totem", "air", "A spirit on watch."),
+        Totem(15107, "Windwall Totem", "air", "The wind will turn their arrows."),
+        Totem(8835, "Grace of Air Totem", "air", "Light on your feet, all of you."),
+        Totem(25908, "Tranquil Air Totem", "air", "Calm air. Quiet threat."),
 
         -- Utility.
         Trigger(6196, "Far Sight", SOMETIMES, SOMETIMES_CD, {
