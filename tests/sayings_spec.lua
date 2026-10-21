@@ -306,6 +306,29 @@ describe("the sayings", function()
             assert.are.same({ "BONK Defias Pillager" }, client.emotesDone, "not the say")
         end)
 
+        it("a line for a duel opponent goes only at one: an attackable player of the own faction", function()
+            local client = rogue()
+            local lines = client.addon:GetModule("Sayings"):ClassSet().triggers[1].lines
+            lines[1].conditions = { on = { "duel" } }
+            lines[2].conditions = { on = { "duel" } }
+            lines[2].evenHidden = true
+            client.target = { name = "Defias Pillager", enemy = true }
+            assert.are.same({ { "Sapped Defias Pillager", "PARTY" } }, sap(client), "a creature: neither")
+            client.target = { name = "Bob", enemy = true, player = true, faction = "Horde" }
+            client:castAt(SAP, "Bob")
+            said(client)
+            assert.are.same({}, client.emotesDone, "a Horde player: world PvP, no duel")
+            client.target = { name = "Bob", enemy = true, player = true, faction = "Alliance" }
+            client:castAt(SAP, "Bob")
+            said(client)
+            assert.are.same({ "BONK Bob" }, client.emotesDone, "the duel opponent: the one marked even hidden")
+            client.emotesDone = {}
+            client.group, client.groupFinder, client.instance = nil, "raid", "pvp"
+            client:castAt(SAP, "Bob")
+            said(client)
+            assert.are.same({}, client.emotesDone, "a battleground has no duels")
+        end)
+
         it("in a battleground or an arena: only the callout", function()
             for _, kind in ipairs({ "pvp", "arena" }) do
                 local client = rogue()
@@ -973,9 +996,8 @@ describe("every class's defaults", function()
         for token in
             ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
-            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN FORTHEALLIANCE FORTHEHORDE]]):gmatch(
-                "%u+"
-            )
+            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
+            GOLFCLAP PAT GIGGLE CHUCKLE FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
         do
             known[token] = true
         end

@@ -106,7 +106,9 @@ where you are: in stealth (Shadowmeld and Prowl too, any class), in a
 battleground or an arena, or when the spell went to another player you can
 attack (a duel, world PvP). Callouts still do: only your group reads them.
 A line marked "Also when hidden" goes out even then: one meant for your
-opponent, as the rogue's /bonk and /yawn on a Sap. A spell can have both: in a group, Blessing of Protection always says
+opponent, as the rogue's game emotes on a Sap (/bonk, /yawn, /poke,
+/violin, /laugh and more), which go only at your duel opponent: in a duel
+they know who you are anyway. A spell can have both: in a group, Blessing of Protection always says
 "BoP on Bob" in group chat, and now and then a roleplay line too. What a
 paladin casts all the time (heals, seals, blessings) has a low chance. The
 lines go in rounds: each fitting line once, in a random order, then a new

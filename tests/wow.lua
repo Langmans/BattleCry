@@ -564,8 +564,14 @@ function NewClient(opts)
         return "Human", "Human", 1
     end
     -- client.faction: the player's faction, Alliance unless a test says Horde.
-    function UnitFactionGroup()
+    -- The player's faction (client.faction, Alliance by default); another unit's from its table
+    -- ({ name, faction }), Horde when not given.
+    function UnitFactionGroup(unit)
         local faction = client.faction or "Alliance"
+        if unit and unit ~= "player" then
+            local other = unitOf(unit)
+            faction = other and other.faction or "Horde"
+        end
         return faction, faction
     end
     function GetRealmName()

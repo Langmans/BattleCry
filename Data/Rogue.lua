@@ -17,6 +17,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
+local DUEL = D.DUEL
 
 -- Talent trees in the client's order.
 local ASSASSINATION, COMBAT, SUBTLETY = 1, 2, 3
@@ -118,9 +119,21 @@ BC.classDefaults.ROGUE = {
             Line("Fair fights are for warriors.", C.say, ROLEPLAY),
         }),
         Trigger(6770, "Sap", SELDOM, SELDOM_CD, {
-            -- For the one sapped: even in stealth or a duel.
-            D.EvenHidden(Line("/bonk", C.game, ROLEPLAY)),
-            D.EvenHidden(Line("/yawn", C.game, ROLEPLAY)),
+            -- For the one sapped, only in a duel, where they know who it is anyway: even in stealth.
+            -- Never in world PvP or a battleground, where an emote would give the rogue away.
+            D.EvenHidden(Line("/bonk", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/yawn", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/poke", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/tickle", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/violin", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/pity", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/rasp", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/snicker", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/golfclap", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/pat", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/laugh", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/giggle", C.game, ROLEPLAY, DUEL)),
+            D.EvenHidden(Line("/chuckle", C.game, ROLEPLAY, DUEL)),
             Line("taps {target} on the head. Goodnight.", C.emote, ROLEPLAY),
             Line("Nap time, {target}.", C.say, ROLEPLAY),
             Line("Sleep tight, {target}.", C.say, ROLEPLAY),

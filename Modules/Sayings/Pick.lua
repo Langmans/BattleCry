@@ -94,8 +94,8 @@ end
 -- Whom the cast being sorted went to: the player (true), someone else (false), or no target (nil);
 -- and friend or enemy, nil when not known. A cast on the player is one on a friend too. And
 -- whether a line around the player would give them away now.
----@type boolean?, BattleCryCastOn?, boolean
-local castOnSelf, castReaction, castExposes = nil, nil, false
+---@type boolean?, BattleCryCastOn?, boolean, boolean
+local castOnSelf, castReaction, castExposes, castInDuel = nil, nil, false, false
 
 ---Whether the cast went to any of these: self, other, friend, enemy.
 ---@param values BattleCryCastOn[]
@@ -104,6 +104,7 @@ local function WentToAny(values)
     for _, value in ipairs(values) do
         if value == BC.castOn.self and castOnSelf then return true end
         if value == BC.castOn.other and castOnSelf == false then return true end
+        if value == BC.castOn.duel and castInDuel then return true end
         if value == castReaction then return true end
     end
     return false
@@ -144,8 +145,8 @@ end
 ---@param context BattleCryContext
 ---@param target string?
 ---@param reaction BattleCryCastOn? friend or enemy, nil when not known
----@param atPlayer boolean? the target is another player the player can attack
-local function Sort(trigger, context, target, reaction, atPlayer)
+---@param opponent BattleCryOpponent? the target is another player the player can attack: in a duel or else
+local function Sort(trigger, context, target, reaction, opponent)
     wipe(callouts)
     wipe(roleplay)
     if target then
@@ -154,7 +155,8 @@ local function Sort(trigger, context, target, reaction, atPlayer)
         castOnSelf = nil
     end
     castReaction = reaction
-    castExposes = context.hidden or atPlayer == true
+    castExposes = context.hidden or opponent ~= nil
+    castInDuel = opponent == BC.castOn.duel
     for index, line in ipairs(trigger.lines) do
         if Fits(line, context, target) then
             local list = CALLOUTS[line.channel] and callouts or roleplay
@@ -248,10 +250,10 @@ end
 ---@param trigger BattleCryTrigger
 ---@param target string? the cast's target's name
 ---@param reaction BattleCryCastOn? whether that target is a friend or an enemy, nil when not known
----@param atPlayer boolean? the target is another player the player can attack (a duel, world PvP)
-function M:Say(trigger, target, reaction, atPlayer)
+---@param opponent BattleCryOpponent? the target is another player the player can attack: "duel", or "player" (world PvP, a battleground)
+function M:Say(trigger, target, reaction, opponent)
     local context = Now()
-    Sort(trigger, context, target, reaction, atPlayer)
+    Sort(trigger, context, target, reaction, opponent)
     if #callouts > 0 then
         local callout = Pick(trigger, callouts)
         BC:SendOnInput(Fill(callout.text, target), context.chats[callout.channel] --[[@as string]])

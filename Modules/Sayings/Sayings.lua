@@ -54,10 +54,13 @@ end
 ---@type table<string, BattleCryTrigger>
 local byName = {}
 -- The last UNIT_SPELLCAST_SENT: its cast GUID, the target's name, whether that is a friend or an
--- enemy (nil: not known), and whether it is another player the player can attack, for the cast
--- that follows.
----@type GameValue, GameValue, BattleCryCastOn?, boolean
-local sentGUID, sentTarget, sentReaction, sentAtPlayer = nil, nil, nil, false
+-- enemy (nil: not known), and what kind of opponent another player the player can attack is, for
+-- the cast that follows.
+---@type GameValue, GameValue, BattleCryCastOn?, BattleCryOpponent?
+local sentGUID, sentTarget, sentReaction, sentOpponent
+-- An opponent that is another player in world PvP, a battleground or an arena; a duel's is
+-- BC.castOn.duel.
+local OPPONENT_PLAYER = "player"
 -- Units whose name may be the cast's target, beyond the player and the group: friend or enemy is
 -- read from the one that has it.
 local NAMED_UNITS = { "target", "mouseover", "focus" }
@@ -147,23 +150,28 @@ end
 ---Whether the unit of this name is a friend or an enemy, as the cast starts. UNIT_SPELLCAST_SENT
 ---names the target only, so the unit is found by name: the player and the group's members are
 ---friends; else target, mouseover or focus, whichever has the name, by whether the player can
----attack it. Nil when none has it or the client hides a name. Second, whether it is another player
----the player can attack: a duel or world PvP, where a line around the player would give them away.
+---attack it. Nil when none has it or the client hides a name. Second, when it is another player the
+---player can attack, what kind of opponent: "duel" for one of the player's own faction outside a
+---battleground or arena (Classic duels only within a faction), else "player" (world PvP).
 ---@param name GameValue
 ---@return BattleCryCastOn? reaction
----@return boolean atPlayer
+---@return BattleCryOpponent? opponent
 local function ReactionOf(name)
-    if issecretvalue(name) or name == "" then return nil, false end
+    if issecretvalue(name) or name == "" then return nil, nil end
     local who = name --[[@as string]]
-    if who == UnitName("player") or UnitInParty(who) or UnitInRaid(who) then return BC.castOn.friend, false end
+    if who == UnitName("player") or UnitInParty(who) or UnitInRaid(who) then return BC.castOn.friend, nil end
     for _, unit in ipairs(NAMED_UNITS) do
         local unitName = UnitName(unit)
         if not issecretvalue(unitName) and unitName == who then
-            local enemy = UnitCanAttack("player", unit)
-            return enemy and BC.castOn.enemy or BC.castOn.friend, enemy and UnitIsPlayer(unit)
+            if not UnitCanAttack("player", unit) then return BC.castOn.friend, nil end
+            if not UnitIsPlayer(unit) then return BC.castOn.enemy, nil end
+            local _, kind = IsInInstance()
+            local inPvP = kind == "pvp" or kind == "arena"
+            local ownFaction = UnitFactionGroup(unit) == UnitFactionGroup("player")
+            return BC.castOn.enemy, (ownFaction and not inPvP) and BC.castOn.duel or OPPONENT_PLAYER
         end
     end
-    return nil, false
+    return nil, nil
 end
 
 ---A cast begins: its target, and the buffs its lines ask about as they are now (a cast time may
@@ -175,7 +183,7 @@ end
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SENT(_, unit, target, castGUID, spellID)
     sentGUID, sentTarget = castGUID, target
-    sentReaction, sentAtPlayer = ReactionOf(target)
+    sentReaction, sentOpponent = ReactionOf(target)
     local trigger = TriggerOf(spellID)
     if trigger then self:NoteAuras(trigger) end
 end
@@ -191,13 +199,13 @@ local function TargetOf(castGUID)
 end
 
 ---Whether the target of the cast with this GUID was a friend or an enemy as it started (nil when
----not known), and whether it was another player the player can attack.
+---not known), and the kind of opponent when it was another player the player can attack.
 ---@param castGUID GameValue
 ---@return BattleCryCastOn? reaction
----@return boolean atPlayer
+---@return BattleCryOpponent? opponent
 local function ReactionAt(castGUID)
-    if not IsSentCast(castGUID) then return nil, false end
-    return sentReaction, sentAtPlayer
+    if not IsSentCast(castGUID) then return nil, nil end
+    return sentReaction, sentOpponent
 end
 
 -- A cast with a cast time speaks LEAD seconds before its end, while the player still casts: a line
@@ -208,27 +216,27 @@ local LEAD = 2
 -- The cast that spoke last, so its UNIT_SPELLCAST_SUCCEEDED stays quiet.
 ---@type GameValue
 local spokenGUID
--- The cast waiting for its timer: its trigger, GUID, target, the target's reaction, and whether the
--- target is an attackable player.
----@type BattleCryTrigger?, GameValue, string?, BattleCryCastOn?, boolean?
-local pendingTrigger, pendingGUID, pendingTarget, pendingReaction, pendingAtPlayer
+-- The cast waiting for its timer: its trigger, GUID, target, the target's reaction, and its kind of
+-- opponent.
+---@type BattleCryTrigger?, GameValue, string?, BattleCryCastOn?, BattleCryOpponent?
+local pendingTrigger, pendingGUID, pendingTarget, pendingReaction, pendingOpponent
 
 ---Says a line of `trigger` for the cast with this GUID, once.
 ---@param trigger BattleCryTrigger
 ---@param castGUID GameValue
 ---@param target string?
 ---@param reaction BattleCryCastOn?
----@param atPlayer boolean?
-local function Speak(trigger, castGUID, target, reaction, atPlayer)
+---@param opponent BattleCryOpponent?
+local function Speak(trigger, castGUID, target, reaction, opponent)
     spokenGUID = not issecretvalue(castGUID) and castGUID or nil
-    M:Say(trigger, target, reaction, atPlayer)
+    M:Say(trigger, target, reaction, opponent)
 end
 
 ---The timer of a cast came due: it speaks if it is still being cast and has not spoken yet.
 local function SpeakPending()
     local castID = select(7, UnitCastingInfo("player"))
     if issecretvalue(castID) or castID ~= pendingGUID or pendingGUID == spokenGUID then return end
-    Speak(pendingTrigger --[[@as BattleCryTrigger]], pendingGUID, pendingTarget, pendingReaction, pendingAtPlayer)
+    Speak(pendingTrigger --[[@as BattleCryTrigger]], pendingGUID, pendingTarget, pendingReaction, pendingOpponent)
 end
 
 ---@param _ string the event
@@ -248,7 +256,7 @@ function M:UNIT_SPELLCAST_START(_, unit, castGUID, spellID)
         return
     end
     pendingTrigger, pendingGUID = trigger, castGUID
-    pendingTarget, pendingReaction, pendingAtPlayer = TargetOf(castGUID), ReactionAt(castGUID)
+    pendingTarget, pendingReaction, pendingOpponent = TargetOf(castGUID), ReactionAt(castGUID)
     C_Timer.After(wait, SpeakPending)
 end
 

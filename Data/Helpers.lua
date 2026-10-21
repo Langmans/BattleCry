@@ -49,6 +49,7 @@ data.OTHER = { on = { ON.other } }
 data.SELF = { on = { ON.self } }
 data.FRIEND = { on = { ON.friend } }
 data.ENEMY = { on = { ON.enemy } }
+data.DUEL = { on = { ON.duel } }
 
 ---Marks a line to go out even where it gives the player away (in stealth, a battleground or arena,
 ---at an attackable player): one meant for the opponent, as /bonk on a Sap in a duel.

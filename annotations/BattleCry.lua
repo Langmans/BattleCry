@@ -68,6 +68,7 @@
 ---@field other BattleCryCastOn
 ---@field friend BattleCryCastOn
 ---@field enemy BattleCryCastOn
+---@field duel BattleCryCastOn
 
 ---What class data files build their sets with (Data\Helpers.lua).
 ---@class BattleCryDataHelpers
@@ -86,6 +87,7 @@
 ---@field SELF BattleCryConditions the cast went on the player
 ---@field FRIEND BattleCryConditions the cast went on a friend, the player too
 ---@field ENEMY BattleCryConditions the cast went on an enemy
+---@field DUEL BattleCryConditions the cast went on the player's duel opponent
 ---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
 ---@field EvenHidden fun(line: BattleCryLine): BattleCryLine marks a line to go out even in stealth or PvP
 
@@ -97,7 +99,10 @@
 ---@alias BattleCryPlace "solo"|"group"|"instance"
 ---Whom a cast went to, for the "on" condition: the player or someone else; a friend (the player
 ---too) or an enemy.
----@alias BattleCryCastOn "self"|"other"|"friend"|"enemy"
+---@alias BattleCryCastOn "self"|"other"|"friend"|"enemy"|"duel"
+---Another player the player can attack: the opponent of a duel, or one in world PvP, a
+---battleground or an arena.
+---@alias BattleCryOpponent "duel"|"player"
 
 ---A line's conditions: within one kind any value will do, every kind named must hold.
 ---@class BattleCryConditions
@@ -148,7 +153,7 @@
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
 ---@field TreeTitle fun(name: string): string a talent tree's name with each word capitalized
----@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?, atPlayer: boolean?) reaction: friend, enemy, nil unknown; atPlayer: at an attackable player
+---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?, opponent: BattleCryOpponent?) reaction: friend, enemy, nil unknown; opponent: at an attackable player
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat

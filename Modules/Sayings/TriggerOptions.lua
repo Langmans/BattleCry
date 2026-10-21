@@ -78,8 +78,9 @@ local CAST_ON = {
     [ON.other] = L.ON_OTHER,
     [ON.friend] = L.ON_FRIEND,
     [ON.enemy] = L.ON_ENEMY,
+    [ON.duel] = L.ON_DUEL,
 }
-local CAST_ON_ORDER = { ANY, ON.self, ON.other, ON.friend, ON.enemy }
+local CAST_ON_ORDER = { ANY, ON.self, ON.other, ON.friend, ON.enemy, ON.duel }
 
 ---@return BattleCryTrigger[]
 local function Triggers()

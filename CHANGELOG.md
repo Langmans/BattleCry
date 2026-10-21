@@ -29,7 +29,8 @@
   finder's group first.
 - A line fits by place (solo, group, instance) and conditions: talent tree,
   known spell, group role (tank from a tank aura too), cast on yourself,
-  someone else, a friend or an enemy, a buff as the cast starts.
+  someone else, a friend, an enemy or your duel opponent, a buff as the cast
+  starts.
 - `{target}` becomes whom the spell went to, `{faction}` your faction:
   For the Horde, or the Alliance.
 - The lines of a spell go in rounds: each once, in a random order, then a
@@ -38,7 +39,8 @@
   `/battlecry roleplay off` for callouts only.
 - No roleplay line where it would give you away: in stealth, in a
   battleground or arena, or at another player you can attack (a duel, world
-  PvP). Callouts to the group still go out.
+  PvP). Callouts to the group still go out, and so does a line marked "Also
+  when hidden": the rogue's Sap emotes at a duel opponent.
 - A spell with a cast time speaks two seconds before its end, so the line
   goes out on a key press while you still cast (a Hearthstone's before the
   teleport); a cast stopped before then says nothing.
