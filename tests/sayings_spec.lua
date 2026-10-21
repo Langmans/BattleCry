@@ -829,7 +829,7 @@ describe("the sayings", function()
             assert.are.equal(1, #said(client))
         end)
 
-        it("group role: only in a group, and every kind named must hold", function()
+        it("group role: every kind named must hold", function()
             local client = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {
                     {
@@ -840,17 +840,53 @@ describe("the sayings", function()
                     },
                 }),
             })
-            client.talents, client.role = { 0, 11, 0 }, "TANK"
+            client.talents, client.role, client.group = { 0, 11, 0 }, "TANK", "party"
             -- The tree from the points only: auto would take it from the role as well.
             client:slash("tree points")
-            client:castAt(JUDGEMENT, "Bob")
-            assert.are.same({}, said(client), "solo there is no role")
-            client.group = "party"
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({ { "Tanking.", "SAY" } }, said(client))
             client.talents = { 11, 0, 0 }
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({}, said(client), "role without the tree")
+        end)
+
+        it("group role: without one from the group or a tank aura, the one the talent tree means", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Tanking.", channel = "say", where = ALL, conditions = { role = { "TANK" } } },
+                    { text = "Healing.", channel = "say", where = ALL, conditions = { role = { "HEALER" } } },
+                    { text = "Hitting.", channel = "say", where = ALL, conditions = { role = { "DAMAGER" } } },
+                }),
+            })
+            client:slash("tree points")
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({}, said(client), "no tree known, no role")
+            client.talents = { 0, 11, 0 }
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "Protection, solo")
+            client.talents = { 11, 0, 0 }
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Healing.", "SAY" } }, said(client), "Holy, solo")
+            client.group = "party" -- a group that gave no role
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Healing.", "SAY" } }, said(client), "Holy, in a group without roles")
+            client.role = "DAMAGER"
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client), "the group's role goes first")
+        end)
+
+        it("group role: a tree no role names means damage", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Healing.", channel = "say", where = ALL, conditions = { role = { "HEALER" } } },
+                    { text = "Hitting.", channel = "say", where = ALL, conditions = { role = { "DAMAGER" } } },
+                }),
+            })
+            client.addon.classTreeRoles.PALADIN = { HEALER = HOLY }
+            client.talents = { 0, 0, 11 }
+            client:slash("tree points")
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client))
         end)
     end)
 

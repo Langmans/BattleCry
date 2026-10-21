@@ -87,7 +87,9 @@ rank counts). Each **line** has:
 - **conditions** (optional; any value within a kind, every kind must hold):
   - **talent tree**, as `/battlecry tree` decides it;
   - **known spell**;
-  - **role**: the group's, or tank while a tank aura is on;
+  - **role**: the group's; else tank while a tank aura is on; else the one
+    your talent tree means (Holy: healer, Protection: tank; a tree no role
+    names: damage), solo too;
   - **cast on**: yourself, someone else, a friend, an enemy, your duel
     opponent;
   - **buff** on you as the cast starts;

@@ -40,7 +40,8 @@
 - Callouts to smart, party, raid or instance chat; smart puts the group
   finder's group first.
 - A line fits by place (solo, group, instance) and conditions: talent tree,
-  known spell, group role (tank from a tank aura too), cast on yourself,
+  known spell, group role (without one from the group: tank from a tank
+  aura, else the role your talent tree means, solo too), cast on yourself,
   someone else, a friend, an enemy or your duel opponent, a buff as the cast
   starts.
 - `{target}` becomes whom the spell went to, `{faction}` your faction:

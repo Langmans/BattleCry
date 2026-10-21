@@ -144,7 +144,7 @@
 ---@field stealthed boolean in stealth (Shadowmeld and Prowl too)
 ---@field pvp boolean in a battleground or arena, or the current target is a player the player can attack
 ---@field tree? number the talent tree with the most points; nil without points
----@field role? string the group's role, else tank while a tank aura is on; nil for neither
+---@field role? string the group's role, else tank while a tank aura is on; nil for neither (Pick.lua then takes the one the talent tree means)
 ---@field specID? number the ID of the specialization the game says the player has; nil for none
 
 ---The sayings engine (Modules\Sayings).

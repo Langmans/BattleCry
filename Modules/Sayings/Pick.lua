@@ -242,9 +242,21 @@ local function AutoTree(context)
     return context.role and (BC.classTreeRoles[class] or NONE)[context.role] or nil
 end
 
+---The group role a talent tree means: the one the class data gives it, damage for a tree no role
+---names (Arms, Shadow, every mage tree).
+---@param tree number
+---@return string
+local function RoleOfTree(tree)
+    for role, roleTree in pairs(BC.classTreeRoles[M.PlayerClass()] or NONE) do
+        if roleTree == tree then return role end
+    end
+    return BC.roles.damager
+end
+
 ---The context now, its talent tree decided as the player set it for the active spec: a fixed
 ---tree, the points only, or auto (the chosen spec, else a tree's own spell, else the group role,
----else the points).
+---else the points). Without a role from the group or a tank aura (solo, or a group that gave
+---none), the role is the one that tree means, so a healer or damage line can go out solo too.
 ---@return BattleCryContext
 local function Now()
     local context = BC.Context()
@@ -254,6 +266,7 @@ local function Now()
     elseif setting ~= "points" then
         context.tree = AutoTree(context) or context.tree
     end
+    if not context.role and context.tree then context.role = RoleOfTree(context.tree) end
     return context
 end
 
