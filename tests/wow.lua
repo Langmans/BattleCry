@@ -1116,6 +1116,80 @@ function NewClient(opts)
         end,
     }
 
+    -- The client's encoding: Base64 as the game does it; CBOR and Deflate stand-ins that only this
+    -- client reads back. Serialize keeps a copy under a token, Compress marks its input, and each
+    -- reader raises on what it did not make, as the game's do on bad input.
+    local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    local serialized = {}
+    local function deepCopy(value)
+        if type(value) ~= "table" then return value end
+        local copy = {}
+        for k, v in pairs(value) do
+            copy[k] = deepCopy(v)
+        end
+        return copy
+    end
+    C_EncodingUtil = {
+        EncodeBase64 = function(source)
+            return (
+                (source:gsub(".", function(char)
+                    local byte, bits = char:byte(), ""
+                    for i = 8, 1, -1 do
+                        bits = bits .. (byte % 2 ^ i - byte % 2 ^ (i - 1) > 0 and "1" or "0")
+                    end
+                    return bits
+                end) .. "0000"):gsub("%d%d%d?%d?%d?%d?", function(bits)
+                    if #bits < 6 then return "" end
+                    local n = 0
+                    for i = 1, 6 do
+                        n = n + (bits:sub(i, i) == "1" and 2 ^ (6 - i) or 0)
+                    end
+                    return B64:sub(n + 1, n + 1)
+                end) .. ({ "", "==", "=" })[#source % 3 + 1]
+            )
+        end,
+        DecodeBase64 = function(source)
+            if source:find("[^%w%+/=]") then error("not Base64") end
+            source = source:gsub("=", "")
+            return (
+                source
+                    :gsub(".", function(char)
+                        local n, bits = B64:find(char, 1, true) - 1, ""
+                        for i = 6, 1, -1 do
+                            bits = bits .. (n % 2 ^ i - n % 2 ^ (i - 1) > 0 and "1" or "0")
+                        end
+                        return bits
+                    end)
+                    :gsub("%d%d%d?%d?%d?%d?%d?%d?", function(bits)
+                        if #bits ~= 8 then return "" end
+                        local n = 0
+                        for i = 1, 8 do
+                            n = n + (bits:sub(i, i) == "1" and 2 ^ (8 - i) or 0)
+                        end
+                        return string.char(n)
+                    end)
+            )
+        end,
+        CompressString = function(source)
+            return "deflated:" .. source
+        end,
+        DecompressString = function(source)
+            local plain = source:match("^deflated:(.*)$")
+            if not plain then error("not deflated") end
+            return plain
+        end,
+        SerializeCBOR = function(value)
+            serialized[#serialized + 1] = deepCopy(value)
+            return "cbor:" .. #serialized
+        end,
+        DeserializeCBOR = function(source)
+            local index = tonumber(source:match("^cbor:(%d+)$"))
+            if not index then error("not CBOR") end
+            return deepCopy(serialized[index])
+        end,
+    }
+    LOCALIZED_CLASS_NAMES_MALE = { PALADIN = "Paladin", HUNTER = "Hunter", WARRIOR = "Warrior" }
+
     -- client.timers: pending C_Timer callbacks; client:advance runs the ones that come due.
     client.timers = {}
     C_Timer = {

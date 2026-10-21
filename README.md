@@ -5,9 +5,8 @@ Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
 Per class a set of lines, with a chance and a cooldown per spell, so it
 stays fun instead of spam. Made for WoW: Forever.
 
-Early days: every class has its set,
-and the options page changes every spell and line. Export/import comes
-next.
+Early days: every class has its set, the options page changes every spell
+and line, and a string shares them with other players.
 
 ![In the chat: a rez callout to the party, roleplay lines in say, yell and
 emote, game emotes at the target; the minimap button's
@@ -44,6 +43,11 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
     drag a spell or item onto the box (an item counts as the spell it
     casts, as the Hearthstone), or shift-click a spell. Or put your class's
     defaults back;
+  - **Export / Import**: one spell or all of them as a string to copy
+    (each spell's page has an Export button, the Triggers page Export
+    all), and a box to paste one into. A spell you have already gets the
+    string's new lines, or is replaced: you choose before each import. A
+    string for another class is refused;
   - **Profiles**, as every Ace3 addon has them.
 - The minimap button (or BattleCry in Titan Panel, ChocolateBar, ElvUI's
   datatexts and other data broker displays): click for the options,

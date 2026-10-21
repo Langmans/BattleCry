@@ -58,6 +58,34 @@ L.ADD_UNKNOWN = "No spell called %s. Type its ID, or learn it first."
 L.RESTORE = "Restore defaults"
 L.RESTORE_CONFIRM = "Put every trigger of your class back as BattleCry gives them? Your own changes are lost."
 
+-- Settings window, the Triggers page: the button that opens the Export / Import tab with every spell.
+L.EXPORT_ALL = "Export all"
+L.EXPORT_ALL_DESC = "Opens Export / Import with every spell of your class, as a string to copy."
+-- Settings window, a trigger's page: the button that opens the Export / Import tab with this spell.
+L.EXPORT_DESC = "Opens Export / Import with this spell and its lines, as a string to copy."
+
+-- Settings window, the Export / Import tab.
+L.SHARE = "Export / Import"
+L.SHARE_DESC = "Share spells and their lines with other players, or between your own characters of the same class: copy a string here, paste it there."
+L.EXPORT = "Export"
+L.EXPORT_WHICH = "Spells"
+L.EXPORT_ALL_SPELLS = "All spells"
+L.EXPORT_TEXT = "String to copy"
+L.EXPORT_TEXT_DESC = "Click in the box, select all (Ctrl+A) and copy (Ctrl+C)."
+L.IMPORT = "Import"
+L.IMPORT_MODE = "A spell you have already"
+L.IMPORT_MODE_DESC = "What happens to a spell of the string that you have already. New spells are added either way."
+L.IMPORT_ADD = "Add its new lines"
+L.IMPORT_REPLACE = "Replace it"
+L.IMPORT_TEXT = "String to import"
+L.IMPORT_TEXT_DESC = "Paste a BattleCry string (Ctrl+V) and click Accept."
+-- Why a string cannot be imported. %s: a class's name.
+L.IMPORT_BAD = "This is not a BattleCry string."
+L.IMPORT_CLASS = "This string is for %s."
+-- Chat, after an import. First %d: spells added; second: lines added, or spells replaced.
+L.IMPORTED_ADD = "Imported: %d new spells, %d lines added to spells you had."
+L.IMPORTED_REPLACE = "Imported: %d new spells, %d spells replaced."
+
 -- Settings window, a trigger's page: its switch, chance, cooldown and the button removing it.
 L.TRIGGER_ON = "On"
 L.CHANCE = "Chance"

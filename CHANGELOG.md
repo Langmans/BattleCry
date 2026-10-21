@@ -63,7 +63,7 @@
 ### Options
 
 - A window of its own (`/battlecry options` or `config`), resizable, with
-  tabs General, Triggers and Profiles; the same pages in the game's
+  tabs General, Triggers, Export / Import and Profiles; the same pages in the game's
   settings, AddOns tab.
 - General: roleplay lines, quiet while resting, the global cooldown, the
   talent tree per spec, the minimap button and OAP Debug.
@@ -72,6 +72,10 @@
   link. Per spell its switch, chance, cooldown and lines; each line folds to
   a summary in its chat's colour with icons for its conditions, and its
   tooltip lists its settings.
+- Export / Import: one spell or every spell of your class as a string to
+  share; an import adds new spells, and gives a spell you have its new
+  lines or replaces it, as you choose. A string for another class is
+  refused.
 
 ### Commands
 

@@ -1,10 +1,12 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
     <!-- Sayings.lua makes the module; Pick.lua adds how a line is chosen, the options files its
-         settings: TriggerOptions.lua the Triggers page, Options.lua the rest and both together. -->
+         settings: TriggerOptions.lua the Triggers page, Share.lua the Export / Import tab,
+         Options.lua the rest and all of them together. -->
     <Script file="Sayings.lua"/>
     <Script file="Pick.lua"/>
     <Script file="SpellBox.lua"/>
     <Script file="Summary.lua"/>
     <Script file="TriggerOptions.lua"/>
+    <Script file="Share.lua"/>
     <Script file="Options.lua"/>
 </Ui>

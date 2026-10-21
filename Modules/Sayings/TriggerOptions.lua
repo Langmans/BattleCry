@@ -2,8 +2,9 @@ local _, ns = ...
 
 -- The Triggers page: the class's set as the profile keeps it, a page per trigger in the set's
 -- order. On it the trigger's switch, chance and cooldown, and a box per line with its text,
--- channel, places and conditions. Above them a box to add any spell by name or ID, and a button
--- that puts the class's defaults back. Every change goes straight into the profile's set.
+-- channel, places and conditions. Above them a box to add any spell by name or ID, a button that
+-- puts the class's defaults back, and one to export them all; each trigger's page exports that one
+-- (Share.lua). Every change goes straight into the profile's set.
 --
 -- AceConfig asks for the whole options table again after each change, so the pages are built
 -- from the set as it is then: a removed line or trigger is simply gone from the next table.
@@ -711,6 +712,16 @@ local function TriggerPage(trigger, index)
                 M:Rebuild()
             end,
         },
+        export = {
+            type = "execute",
+            name = L.EXPORT,
+            desc = L.EXPORT_DESC,
+            width = "half",
+            order = 6,
+            func = function()
+                M.ShowExport(trigger)
+            end,
+        },
     }
     for lineIndex, line in ipairs(trigger.lines) do
         args["l" .. lineIndex] = LineBox(trigger, line, lineIndex)
@@ -794,6 +805,15 @@ function M.TriggerOptions()
             confirmText = L.RESTORE_CONFIRM,
             func = function()
                 M:Reset()
+            end,
+        },
+        exportAll = {
+            type = "execute",
+            name = L.EXPORT_ALL,
+            desc = L.EXPORT_ALL_DESC,
+            order = 0.3,
+            func = function()
+                M.ShowExport()
             end,
         },
     }

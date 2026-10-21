@@ -105,7 +105,7 @@ describe("the options", function()
 
     describe("in the settings window", function()
         it("has BattleCry's page with its pages under it", function()
-            assert.are.same({ "BattleCry", "Triggers", "Profiles" }, client.pageNames)
+            assert.are.same({ "BattleCry", "Triggers", "Export / Import", "Profiles" }, client.pageNames)
         end)
 
         it("puts a module's own pages under it in their order", function()
@@ -113,12 +113,15 @@ describe("the options", function()
                 modules = function(addon)
                     local module = addon:NewModule("Pages")
                     function module:AddOptions(root)
-                        root.args.second = { type = "group", name = "Second", order = 30, args = {} }
-                        root.args.first = { type = "group", name = "First", order = 20, args = {} }
+                        root.args.second = { type = "group", name = "Second", order = 40, args = {} }
+                        root.args.first = { type = "group", name = "First", order = 30, args = {} }
                     end
                 end,
             }):login()
-            assert.are.same({ "BattleCry", "Triggers", "First", "Second", "Profiles" }, client.pageNames)
+            assert.are.same(
+                { "BattleCry", "Triggers", "Export / Import", "First", "Second", "Profiles" },
+                client.pageNames
+            )
         end)
 
         it("calls BattleCry's own page General", function()
