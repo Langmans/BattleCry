@@ -9,7 +9,10 @@ local SelfKeyedEnum = ns.SelfKeyedEnum
 
 -- Where a line goes: say, yell or emote are roleplay; the rest are callouts to a group's chat.
 -- smart picks the chat as the game's chat box does; party, raid and instance are that chat only.
-BC.channels = SelfKeyedEnum({ "say", "yell", "emote", "smart", "party", "raid", "instance" }) --[[@as BattleCryChannels]]
+-- game: one of the game's own emotes (/charge, /openfire), its command as the line's text.
+BC.channels = SelfKeyedEnum({ "say", "yell", "emote", "game", "smart", "party", "raid", "instance" }) --[[@as BattleCryChannels]]
+-- What BC:SendOnInput takes for a game emote instead of a chat type: it calls DoEmote.
+BC.GAME_EMOTE = "DOEMOTE"
 
 -- The callout channels, as a set.
 BC.callouts = { smart = true, party = true, raid = true, instance = true }

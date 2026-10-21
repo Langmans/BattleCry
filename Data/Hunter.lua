@@ -40,6 +40,7 @@ BC.classDefaults.HUNTER = {
             Line("marks {target} for the hunt.", C.emote, ROLEPLAY),
             Line("You are prey now, {target}.", C.say, ROLEPLAY),
             Line("Nowhere to hide, {target}.", C.say, ROLEPLAY),
+            Line("/openfire", C.game, ROLEPLAY),
             Line("narrows their eyes at {target}. Marked.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
         }),
         Trigger(3044, "Arcane Shot", OFTEN, OFTEN_CD, {

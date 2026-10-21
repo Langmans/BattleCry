@@ -96,6 +96,18 @@ describe("the sayings", function()
         assert.are.same({}, registrations("UNIT_SPELLCAST_SUCCEEDED"), "switched off")
     end)
 
+    it("does a game emote, /charge, on the next key press instead of chatting", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", { { text = "/charge", channel = "game", where = ALL } }),
+        })
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({}, client.emotesDone, "not before the key press")
+        assert.are.same({}, said(client), "no chat")
+        assert.are.same({ "CHARGE" }, client.emotesDone)
+        client:slash("test judgement")
+        assert.is_true(client:printedContains("[Game emote] /charge"))
+    end)
+
     it("fills {faction} with the player's faction", function()
         local client = withoutGlobal({
             trigger(JUDGEMENT, "Judgement", { { text = "For the {faction}!", channel = "yell", where = ALL } }),

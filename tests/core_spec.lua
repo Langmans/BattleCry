@@ -63,6 +63,7 @@ describe("the core", function()
             party = "party",
             raid = "raid",
             instance = "instance",
+            game = "game",
         }, client.addon.channels)
         assert.are.same({ smart = true, party = true, raid = true, instance = true }, client.addon.callouts)
         assert.are.same({ solo = "solo", group = "group", instance = "instance" }, client.addon.places)

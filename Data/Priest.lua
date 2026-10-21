@@ -58,6 +58,7 @@ BC.classDefaults.PRIEST = {
             Line("Light, heal us all.", C.say, ROLEPLAY),
             Line("raises both hands and prays for the whole group.", C.emote, ROLEPLAY),
             Line("Everyone, close to me.", C.say, ROLEPLAY),
+            Line("/pray", C.game, ROLEPLAY),
         }),
         Trigger(15237, "Holy Nova", SOMETIMES, SOMETIMES_CD, {
             Line("bursts with holy light.", C.emote, ROLEPLAY),

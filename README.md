@@ -62,7 +62,9 @@ page changes every spell and line. Export/import comes next.
 Each spell is a **trigger** with its own chance, cooldown and lines; every
 rank of the spell counts. Each **line** has:
 
-- a **channel**: say, yell or emote for roleplay; smart, party, raid or
+- a **channel**: say, yell, emote or a **game emote** for roleplay (a game
+  emote's text is its command, such as `/charge` or `/openfire`, which the
+  game then does with its own text, animation and sound); smart, party, raid or
   instance for a callout. **Smart** picks the chat: instance chat in a group
   the group finder made (everyone you fight beside, also when you are in a
   group with a friend elsewhere), else raid, else party. **Party**, **raid**
@@ -77,6 +79,7 @@ rank of the spell counts. Each **line** has:
   yourself or someone else, or a buff on you as the cast starts (a bubble
   still counts when it runs out during a Hearthstone's ten second cast). Within one kind any value will do; every kind
   named must hold;
+- `{faction}` for your faction, Horde or Alliance;
 - `{target}` for the name of whom the spell went to. Without a target (or
   one the client hides in combat) only lines without `{target}` fit.
 

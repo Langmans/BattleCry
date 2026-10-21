@@ -44,6 +44,7 @@ BC.classDefaults.WARRIOR = {
         Trigger(100, "Charge", SOMETIMES, SOMETIMES_CD, {
             Line("Charge!", C.yell, SOLO),
             Line("For the {faction}!", C.yell, SOLO),
+            Line("/charge", C.game, ROLEPLAY),
             Line("Here I come, {target}!", C.say, ROLEPLAY),
             Line("lowers their shoulder and runs at {target}.", C.emote, ROLEPLAY),
             Line("For glory!", C.yell, SOLO),
@@ -52,6 +53,7 @@ BC.classDefaults.WARRIOR = {
             Line("Going somewhere, {target}?", C.say, ROLEPLAY),
             Line("cuts {target} off.", C.emote, ROLEPLAY),
             Line("Not so fast!", C.yell, SOLO),
+            Line("/charge", C.game, ROLEPLAY),
         }),
 
         -- Strikes.
@@ -183,6 +185,7 @@ BC.classDefaults.WARRIOR = {
             Line("For the {faction}!", C.yell, SOLO),
             Line("lets out a rousing battle cry.", C.emote, ROLEPLAY),
             Line("On your feet! Swing hard!", C.say, ROLEPLAY),
+            Line("/roar", C.game, ROLEPLAY),
         }),
         Trigger(1160, "Demoralizing Shout", OFTEN, OFTEN_CD, {
             Line("bellows until the enemy flinches.", C.emote, ROLEPLAY),

@@ -54,7 +54,13 @@ local function Flush()
     local send = C_ChatInfo.SendChatMessage or SendChatMessage
     local now = GetTime()
     for i = 1, #texts do
-        if not locked and now - since[i] <= MAX_WAIT then send(texts[i], kinds[i]) end
+        if not locked and now - since[i] <= MAX_WAIT then
+            if kinds[i] == BC.GAME_EMOTE then
+                DoEmote(texts[i])
+            else
+                send(texts[i], kinds[i])
+            end
+        end
     end
     wipe(texts)
     wipe(kinds)
@@ -75,7 +81,8 @@ local function Expire()
     if #texts == 0 then keys:Hide() end
 end
 
----Sends `text` as `kind` ("SAY", "PARTY", ...) on the player's next key press or click. With
+---Sends `text` as `kind` ("SAY", "PARTY", ...) on the player's next key press or click; with kind
+---BC.GAME_EMOTE, `text` is a game emote's token ("CHARGE") and DoEmote does it. With
 ---MAX_LINES lines waiting already, the oldest goes; a line not sent within MAX_WAIT seconds is
 ---dropped.
 ---@param text string

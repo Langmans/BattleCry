@@ -13,11 +13,12 @@ local BC = ns.BC
 local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
 
 local C, CALLOUTS = BC.channels, BC.callouts
-local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE" }
+local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE", [C.game] = BC.GAME_EMOTE }
 local LABELS = {
     [C.say] = "Say",
     [C.yell] = "Yell",
     [C.emote] = "Emote",
+    [C.game] = "Game emote",
     [C.smart] = "Smart",
     [C.party] = "Party",
     [C.raid] = "Raid",
@@ -181,6 +182,14 @@ local function Pick(trigger, pool)
     return trigger.lines[chosen]
 end
 
+---A game emote's token from its line's text, as the player types the command: "/charge" and
+---"charge" both give "CHARGE".
+---@param text string
+---@return string
+local function EmoteToken(text)
+    return (strtrim(text):gsub("^/", ""):match("^%S*") or ""):upper()
+end
+
 ---The line's text with {target} filled in, and {faction} with the player's faction as the client
 ---names it ("Horde", "Alliance").
 ---@param text string
@@ -245,7 +254,8 @@ function M:Say(trigger, target, reaction)
     if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end
     if math.random(100) > trigger.chance then return end
     local line = Pick(trigger, roleplay)
-    BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel])
+    local text = line.channel == C.game and EmoteToken(line.text) or Fill(line.text, target)
+    BC:SendOnInput(text, CHAT_TYPES[line.channel])
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now
 end

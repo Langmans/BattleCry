@@ -888,6 +888,12 @@ function NewClient(opts)
         end,
     }
 
+    -- The game's own emotes done (DoEmote), by token: client.emotesDone.
+    client.emotesDone = {}
+    function DoEmote(token)
+        client.emotesDone[#client.emotesDone + 1] = token
+    end
+
     -- Chat sent: client.chatSent records { text, kind }. client.chatError: the next send raises it,
     -- as the client does for a blocked send. opts.oldChatAPI: the global SendChatMessage instead.
     client.chatSent = {}

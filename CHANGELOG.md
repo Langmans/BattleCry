@@ -40,3 +40,6 @@
 - Lines on a friend or an enemy (Holy Shock has both).
 - The hunter's set: shots, stings, traps, aspects, the pet's spells and
   the Hearthstone; callouts for crowd control and Tranquilizing Shot.
+- The warrior's and the priest's sets.
+- Game emotes as a channel: a line can do /charge, /openfire, /roar.
+- {faction} in a line: For the Horde, or the Alliance.

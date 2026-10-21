@@ -21,12 +21,13 @@ local CHANNELS = {
     [C.say] = L.CHANNEL_SAY,
     [C.yell] = L.CHANNEL_YELL,
     [C.emote] = L.CHANNEL_EMOTE,
+    [C.game] = L.CHANNEL_GAME,
     [C.smart] = L.CHANNEL_SMART,
     [C.party] = L.CHANNEL_PARTY,
     [C.raid] = L.CHANNEL_RAID,
     [C.instance] = L.CHANNEL_INSTANCE,
 }
-local CHANNEL_ORDER = { C.say, C.yell, C.emote, C.smart, C.party, C.raid, C.instance }
+local CHANNEL_ORDER = { C.say, C.yell, C.emote, C.game, C.smart, C.party, C.raid, C.instance }
 -- The lines shown open, with all their settings; any other is folded to its summary. Kept while
 -- the game runs. Weak keys: a removed line or replaced set goes.
 ---@type table<BattleCryLine, true>
@@ -43,6 +44,7 @@ local CHAT_TYPES = {
     [C.say] = "SAY",
     [C.yell] = "YELL",
     [C.emote] = "EMOTE",
+    [C.game] = "TEXT_EMOTE",
     [C.smart] = "PARTY",
     [C.party] = "PARTY",
     [C.raid] = "RAID",

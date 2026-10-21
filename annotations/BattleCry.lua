@@ -18,6 +18,7 @@
 ---@field SetupCommands fun(self: BattleCry)
 ---@field SendOnInput fun(self: BattleCry, text: string, kind: string)
 ---@field channels BattleCryChannels Core\Enums.lua: channels.say is "say"
+---@field GAME_EMOTE string Core\Enums.lua: SendOnInput's kind for a game emote (DoEmote)
 ---@field places BattleCryPlaces Core\Enums.lua: places.solo is "solo"
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
@@ -49,6 +50,7 @@
 ---@field say BattleCryChannel
 ---@field yell BattleCryChannel
 ---@field emote BattleCryChannel
+---@field game BattleCryChannel
 ---@field smart BattleCryChannel
 ---@field party BattleCryChannel
 ---@field raid BattleCryChannel
@@ -86,9 +88,10 @@
 ---@field ENEMY BattleCryConditions the cast went on an enemy
 ---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
 
----Where a line goes: say, yell or emote (roleplay), or a group's chat (a callout): smart picks it,
----party, raid and instance are that chat only.
----@alias BattleCryChannel "say"|"yell"|"emote"|"smart"|"party"|"raid"|"instance"
+---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
+---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
+---instance are that chat only.
+---@alias BattleCryChannel "say"|"yell"|"emote"|"game"|"smart"|"party"|"raid"|"instance"
 ---Where the player is: alone, in a group in the open world, or in a group inside an instance.
 ---@alias BattleCryPlace "solo"|"group"|"instance"
 ---Whom a cast went to, for the "on" condition: the player or someone else; a friend (the player
