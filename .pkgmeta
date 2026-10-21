@@ -64,6 +64,7 @@ manual-changelog:
 # Files starting with a dot are left out by the packager already.
 ignore:
   - annotations
+  - docs
   - coverage
   - tests
   - battlecry-dev-1.rockspec

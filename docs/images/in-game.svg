@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="Arial, Helvetica, sans-serif">
+  <title>BattleCry in the chat, and its minimap button's tooltip (simulated)</title>
+  <rect x="0" y="0" width="900" height="250" fill="#2b3a2a"/>
+  <rect x="0" y="170" width="900" height="80" fill="#3b4a2e"/>
+
+  <!-- Chat -->
+  <rect x="14" y="14" width="560" height="222" rx="4" fill="#000000" fill-opacity="0.55"/>
+  <g font-size="14" font-weight="bold">
+    <text x="24" y="40" fill="#aaaaff">[Party] [Langmans]: Rezzing Bob</text>
+    <text x="24" y="64" fill="#ffffff">[Langmans] says: Rise, Bob. Your time has not yet come.</text>
+    <text x="24" y="88" fill="#ff8040">Langmans points at Defias Pillager.</text>
+    <text x="24" y="112" fill="#ffffff">[Langmans] says: The Light has weighed you, Defias Pillager.</text>
+    <text x="24" y="136" fill="#ff4040">[Langmans] yells: For the Alliance!</text>
+    <text x="24" y="160" fill="#ff8040">Langmans is wrapped in a golden bubble. Not today.</text>
+    <text x="24" y="184" fill="#aaaaff">[Party] [Langmans]: BoP on Bob</text>
+    <text x="24" y="208" fill="#ff8040">Langmans bows before Bob.</text>
+    <text x="24" y="228" fill="#00ff7f" font-size="12">BattleCry: Roleplay lines off; callouts still go out.</text>
+  </g>
+
+  <!-- Minimap and tooltip -->
+  <circle cx="800" cy="96" r="70" fill="#4a5a3a" stroke="#8a7440" stroke-width="6"/>
+  <circle cx="742" cy="140" r="15" fill="#222" stroke="#c0a060" stroke-width="2"/>
+  <circle cx="742" cy="140" r="10" fill="#f0c040"/>
+  <path d="M742 132 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" fill="#ffffff" fill-opacity="0.8"/>
+  <rect x="582" y="150" width="310" height="90" rx="4" fill="#080818" fill-opacity="0.92" stroke="#7a7a8a"/>
+  <g font-size="12">
+    <text x="592" y="170" fill="#ffd200">BattleCry</text>
+    <text x="592" y="190" fill="#ffffff">Roleplay lines: on</text>
+    <text x="592" y="208" fill="#ffffff">Global cooldown: 20 s</text>
+    <text x="592" y="228" fill="#808080">Click: options. Right-click: roleplay lines on or off.</text>
+  </g>
+</svg>

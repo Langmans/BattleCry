@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Friz Quadrata TT, Georgia, serif">
+  <title>BattleCry options, Triggers tab (simulated)</title>
+  <!-- Window -->
+  <rect x="0" y="0" width="900" height="560" rx="6" fill="#0d0d0d"/>
+  <rect x="4" y="4" width="892" height="552" rx="5" fill="#161616" stroke="#5a4a2a" stroke-width="2"/>
+  <rect x="370" y="0" width="160" height="26" rx="4" fill="#2a2418" stroke="#8a7440"/>
+  <text x="450" y="18" fill="#ffd200" font-size="14" text-anchor="middle">BattleCry</text>
+
+  <!-- Tabs -->
+  <g font-size="12">
+    <rect x="14" y="34" width="78" height="22" rx="3" fill="#202020" stroke="#444"/>
+    <text x="53" y="49" fill="#ffd200" text-anchor="middle">General</text>
+    <rect x="96" y="30" width="82" height="26" rx="3" fill="#2c2c2c" stroke="#777"/>
+    <text x="137" y="48" fill="#ffffff" text-anchor="middle">Triggers</text>
+    <rect x="182" y="34" width="78" height="22" rx="3" fill="#202020" stroke="#444"/>
+    <text x="221" y="49" fill="#ffd200" text-anchor="middle">Profiles</text>
+  </g>
+  <rect x="14" y="56" width="872" height="488" fill="#1b1b1b" stroke="#444"/>
+
+  <text x="26" y="76" fill="#ffffff" font-size="12">Each spell has its own chance, cooldown and lines. Every rank of a spell counts.</text>
+  <!-- Filter and Add a spell -->
+  <g font-size="11">
+    <text x="26" y="96" fill="#ffd200">Filter</text>
+    <rect x="26" y="100" width="170" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="32" y="114" fill="#ffffff">bless</text>
+    <text x="210" y="96" fill="#ffd200">Add a spell</text>
+    <rect x="210" y="100" width="170" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="216" y="114" fill="#888">exo</text>
+    <rect x="210" y="122" width="170" height="20" fill="#101010" stroke="#555"/>
+    <text x="218" y="136" fill="#ffffff">Exorcism</text>
+    <rect x="394" y="100" width="130" height="20" rx="3" fill="#7a0d0d" stroke="#c0a060"/>
+    <text x="459" y="114" fill="#ffd200" text-anchor="middle">Restore defaults</text>
+  </g>
+
+  <!-- Spell tree -->
+  <rect x="26" y="152" width="230" height="380" fill="#121212" stroke="#555"/>
+  <g font-size="13" fill="#ffd200">
+    <rect x="32" y="160" width="16" height="16" fill="#b8860b"/><text x="54" y="173">Blessing of Might</text>
+    <rect x="32" y="182" width="16" height="16" fill="#4a7ab8"/><text x="54" y="195">Blessing of Wisdom</text>
+    <rect x="30" y="202" width="222" height="22" fill="#2a3a5a"/>
+    <rect x="32" y="205" width="16" height="16" fill="#c8b070"/><text x="54" y="218" fill="#ffffff">Blessing of Kings</text>
+    <rect x="32" y="228" width="16" height="16" fill="#7a9ad0"/><text x="54" y="241">Blessing of Protection</text>
+    <rect x="32" y="251" width="16" height="16" fill="#e0b040"/><text x="54" y="264">Blessing of Freedom</text>
+    <rect x="32" y="274" width="16" height="16" fill="#d06030"/><text x="54" y="287">Blessing of Sacrifice</text>
+    <rect x="32" y="297" width="16" height="16" fill="#90c0e0"/><text x="54" y="310">Blessing of Salvation</text>
+  </g>
+
+  <!-- Trigger page -->
+  <g font-size="12">
+    <rect x="270" y="160" width="14" height="14" fill="#0a0a0a" stroke="#888"/>
+    <path d="M272 167 l4 4 l7 -9" stroke="#ffd200" stroke-width="2" fill="none"/>
+    <text x="290" y="172" fill="#ffffff">On</text>
+    <text x="440" y="164" fill="#ffd200" text-anchor="middle">Chance</text>
+    <rect x="360" y="170" width="160" height="4" fill="#444"/><circle cx="368" cy="172" r="6" fill="#bbb"/>
+    <text x="440" y="190" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="620" y="164" fill="#ffd200" text-anchor="middle">Cooldown</text>
+    <rect x="540" y="170" width="160" height="4" fill="#444"/><circle cx="572" cy="172" r="6" fill="#bbb"/>
+    <text x="620" y="190" fill="#ffffff" text-anchor="middle">120</text>
+    <rect x="720" y="160" width="74" height="20" rx="3" fill="#7a0d0d" stroke="#c0a060"/>
+    <text x="757" y="174" fill="#ffd200" text-anchor="middle">Add a line</text>
+    <rect x="798" y="160" width="80" height="20" rx="3" fill="#7a0d0d" stroke="#c0a060"/>
+    <text x="838" y="174" fill="#ffd200" text-anchor="middle">Remove spell</text>
+  </g>
+
+  <!-- Folded lines -->
+  <g font-size="12">
+    <rect x="270" y="202" width="608" height="26" rx="3" fill="#141414" stroke="#3a3a3a"/>
+    <text x="280" y="219" fill="#808080"> 1</text><text x="300" y="219" fill="#d04040">⊞</text>
+    <text x="318" y="219" fill="#ff8040">[RP Game emote]</text><text x="430" y="219" fill="#ddd">/bow</text>
+
+    <rect x="270" y="232" width="608" height="26" rx="3" fill="#141414" stroke="#3a3a3a"/>
+    <text x="280" y="249" fill="#808080"> 2</text><text x="300" y="249" fill="#d04040">⊞</text>
+    <text x="318" y="249" fill="#ffffff">[RP Say]</text><text x="380" y="249" fill="#ddd">Stand tall, {target}. The kings of old are with you.</text>
+
+    <rect x="270" y="262" width="608" height="26" rx="3" fill="#141414" stroke="#3a3a3a"/>
+    <text x="280" y="279" fill="#808080"> 3</text><text x="300" y="279" fill="#d04040">⊞</text>
+    <text x="318" y="279" fill="#ff8040">[RP Emote]</text><text x="396" y="279" fill="#ddd">blesses {target} in the name of the kings.</text>
+
+    <!-- An open line -->
+    <rect x="270" y="292" width="608" height="240" rx="3" fill="#141414" stroke="#5a5a5a"/>
+    <text x="280" y="309" fill="#808080"> 4</text><text x="300" y="309" fill="#d04040">⊟</text>
+    <text x="318" y="309" fill="#ffffff">[RP Say]</text><text x="380" y="309" fill="#ddd">For the kings, {target}.</text>
+    <text x="282" y="332" fill="#ffd200" font-size="11">Text</text>
+    <rect x="282" y="336" width="584" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="288" y="350" fill="#ffffff">For the kings, {target}.</text>
+    <text x="282" y="374" fill="#ffd200" font-size="11">Channel</text>
+    <rect x="282" y="378" width="150" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="292" y="392" fill="#ffffff">Say</text><text x="420" y="392" fill="#ffd200">▾</text>
+    <text x="446" y="374" fill="#ffd200" font-size="11">Cast on</text>
+    <rect x="446" y="378" width="150" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="456" y="392" fill="#ffffff">Someone else</text><text x="584" y="392" fill="#ffd200">▾</text>
+    <g fill="#ffffff">
+      <text x="282" y="424">Where</text>
+      <rect x="340" y="413" width="13" height="13" fill="#0a0a0a" stroke="#888"/><path d="M342 419 l3 4 l6 -8" stroke="#ffd200" stroke-width="2" fill="none"/><text x="358" y="424">Solo</text>
+      <rect x="400" y="413" width="13" height="13" fill="#0a0a0a" stroke="#888"/><path d="M402 419 l3 4 l6 -8" stroke="#ffd200" stroke-width="2" fill="none"/><text x="418" y="424">In a group</text>
+      <rect x="490" y="413" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="508" y="424">In an instance</text>
+      <text x="282" y="450">Talent tree</text>
+      <rect x="360" y="439" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="378" y="450">Holy</text>
+      <rect x="420" y="439" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="438" y="450">Protection</text>
+      <rect x="510" y="439" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="528" y="450">Retribution</text>
+      <text x="282" y="476">Role</text>
+      <rect x="340" y="465" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="358" y="476">Tank</text>
+      <rect x="400" y="465" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="418" y="476">Healer</text>
+      <rect x="470" y="465" width="13" height="13" fill="#0a0a0a" stroke="#888"/><text x="488" y="476">Damage</text>
+    </g>
+    <text x="282" y="498" fill="#ffd200" font-size="11">Known spell</text>
+    <rect x="282" y="502" width="150" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <text x="446" y="498" fill="#ffd200" font-size="11">Buff</text>
+    <rect x="446" y="502" width="150" height="20" rx="3" fill="#0a0a0a" stroke="#666"/>
+    <rect x="610" y="502" width="80" height="20" rx="3" fill="#7a0d0d" stroke="#c0a060"/>
+    <text x="650" y="516" fill="#ffd200" text-anchor="middle">Test</text>
+    <rect x="696" y="502" width="110" height="20" rx="3" fill="#7a0d0d" stroke="#c0a060"/>
+    <text x="751" y="516" fill="#ffd200" text-anchor="middle">Remove line</text>
+  </g>
+  <!-- Resize grip -->
+  <path d="M884 548 l-12 0 M884 548 l0 -12 M884 548 l-8 -8" stroke="#888" stroke-width="1.5"/>
+</svg>

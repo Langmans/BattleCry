@@ -5,8 +5,19 @@ Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
 Per class a set of lines, with a chance and a cooldown per spell, so it
 stays fun instead of spam. Made for WoW: Forever.
 
-Early days: the paladin, hunter, warrior, priest and rogue have their sets, and the options
-page changes every spell and line. Export/import comes next.
+Early days: the paladin, hunter, warrior, priest and rogue have their sets,
+and the options page changes every spell and line. Export/import comes
+next.
+
+![In the chat: a rez callout to the party, roleplay lines in say, yell and
+emote, game emotes at the target; the minimap button's
+tooltip](docs/images/in-game.svg)
+
+![The options, Triggers tab: a filter and Add a spell above the spell list;
+per spell its switch, chance and cooldown, and its lines folded to coloured
+summaries, one open with its settings](docs/images/options-triggers.svg)
+
+*Simulated screenshots, drawn after the real ones.*
 
 ## Use
 
