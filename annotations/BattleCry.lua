@@ -87,6 +87,7 @@
 ---@field FRIEND BattleCryConditions the cast went on a friend, the player too
 ---@field ENEMY BattleCryConditions the cast went on an enemy
 ---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
+---@field EvenHidden fun(line: BattleCryLine): BattleCryLine marks a line to go out even in stealth or PvP
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -112,6 +113,7 @@
 ---@field channel BattleCryChannel
 ---@field where table<BattleCryPlace, boolean> the places it may go out
 ---@field conditions BattleCryConditions?
+---@field evenHidden boolean? goes out even where it gives the player away (stealth, PvP): meant for the opponent
 
 ---A spell that makes the player say something, with its lines.
 ---@class BattleCryTrigger

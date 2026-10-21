@@ -118,7 +118,9 @@ BC.classDefaults.ROGUE = {
             Line("Fair fights are for warriors.", C.say, ROLEPLAY),
         }),
         Trigger(6770, "Sap", SELDOM, SELDOM_CD, {
-            Line("/bonk", C.game, ROLEPLAY),
+            -- For the one sapped: even in stealth or a duel.
+            D.EvenHidden(Line("/bonk", C.game, ROLEPLAY)),
+            D.EvenHidden(Line("/yawn", C.game, ROLEPLAY)),
             Line("taps {target} on the head. Goodnight.", C.emote, ROLEPLAY),
             Line("Nap time, {target}.", C.say, ROLEPLAY),
             Line("Sleep tight, {target}.", C.say, ROLEPLAY),

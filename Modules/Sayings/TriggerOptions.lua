@@ -412,6 +412,7 @@ local function Details(line, index)
     Row(L.WHERE, table.concat(places, ", "))
     local conditions = line.conditions or {}
     Row(L.CONDITION_ON, conditions.on and CAST_ON[conditions.on[1]] or "")
+    Row(L.EVEN_HIDDEN, line.evenHidden and L.YES or "")
     local treeEntries, trees = TreeEntries()
     ---@type BattleCryTooltipItem[]
     local treeItems = {}
@@ -524,6 +525,20 @@ local function LineBox(trigger, line, index)
             set = function(_, value)
                 Conditions(line).on = value ~= ANY and { value } or nil
                 Tidy(line)
+            end,
+        },
+        evenHidden = {
+            type = "toggle",
+            name = L.EVEN_HIDDEN,
+            desc = L.EVEN_HIDDEN_DESC,
+            order = 3.5,
+            get = function()
+                return line.evenHidden == true
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                line.evenHidden = on or nil
             end,
         },
         channelEnd = { type = "description", name = "", width = "full", order = 4 },

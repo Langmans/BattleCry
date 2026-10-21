@@ -50,6 +50,15 @@ data.SELF = { on = { ON.self } }
 data.FRIEND = { on = { ON.friend } }
 data.ENEMY = { on = { ON.enemy } }
 
+---Marks a line to go out even where it gives the player away (in stealth, a battleground or arena,
+---at an attackable player): one meant for the opponent, as /bonk on a Sap in a duel.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.EvenHidden(line)
+    line.evenHidden = true
+    return line
+end
+
 ---The conditions of a line for one talent tree, and if given whom the cast went to.
 ---@param tree number the tree's index in the client's order
 ---@param on BattleCryCastOn?

@@ -102,9 +102,11 @@ cooldown. A **roleplay** line goes out when roleplay is on, the trigger's
 cooldown and the global cooldown (20 s, for every trigger) have passed, the
 chance hits, and you are not resting in a city or inn (that can be switched
 off). A roleplay line never goes out where others around could see or hear
-where you are: in stealth, in a battleground or an arena, or when the spell
-went to another player you can attack (a duel, world PvP). Callouts still
-do: only your group reads them. A spell can have both: in a group, Blessing of Protection always says
+where you are: in stealth (Shadowmeld and Prowl too, any class), in a
+battleground or an arena, or when the spell went to another player you can
+attack (a duel, world PvP). Callouts still do: only your group reads them.
+A line marked "Also when hidden" goes out even then: one meant for your
+opponent, as the rogue's /bonk and /yawn on a Sap. A spell can have both: in a group, Blessing of Protection always says
 "BoP on Bob" in group chat, and now and then a roleplay line too. What a
 paladin casts all the time (heals, seals, blessings) has a low chance. The
 lines go in rounds: each fitting line once, in a random order, then a new

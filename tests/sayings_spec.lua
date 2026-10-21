@@ -296,6 +296,16 @@ describe("the sayings", function()
             assert.are.same({}, client.emotesDone, "no game emote either")
         end)
 
+        it("but a line marked so goes out even then: /bonk on the opponent of a duel, in stealth", function()
+            local client = rogue()
+            local lines = client.addon:GetModule("Sayings"):ClassSet().triggers[1].lines
+            lines[2].evenHidden = true
+            client.stealthed = true
+            client.target = { name = "Defias Pillager", enemy = true, player = true }
+            assert.are.same({ { "Sapped Defias Pillager", "PARTY" } }, sap(client))
+            assert.are.same({ "BONK Defias Pillager" }, client.emotesDone, "not the say")
+        end)
+
         it("in a battleground or an arena: only the callout", function()
             for _, kind in ipairs({ "pvp", "arena" }) do
                 local client = rogue()
@@ -963,7 +973,9 @@ describe("every class's defaults", function()
         for token in
             ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
-            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
+            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN FORTHEALLIANCE FORTHEHORDE]]):gmatch(
+                "%u+"
+            )
         do
             known[token] = true
         end

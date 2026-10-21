@@ -86,6 +86,11 @@ L.WHERE = "Where"
 L.PLACE_SOLO = "Solo"
 L.PLACE_GROUP = "In a group"
 L.PLACE_INSTANCE = "In an instance"
+-- Settings window, a line's box: the switch letting it go out where it would give you away.
+L.EVEN_HIDDEN = "Also when hidden"
+L.EVEN_HIDDEN_DESC = "Goes out even in stealth, a battleground, an arena or a duel, where other lines keep quiet so they do not give you away. For a line meant for your opponent."
+-- Settings window, a line's summary tooltip: a switch that is on.
+L.YES = "yes"
 L.TEST = "Test"
 L.TEST_DESC = "Shows the line in your own chat only."
 L.REMOVE_LINE = "Remove line"

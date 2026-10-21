@@ -92,9 +92,10 @@ local function HadAny(auras)
 end
 
 -- Whom the cast being sorted went to: the player (true), someone else (false), or no target (nil);
--- and friend or enemy, nil when not known. A cast on the player is one on a friend too.
----@type boolean?, BattleCryCastOn?
-local castOnSelf, castReaction
+-- and friend or enemy, nil when not known. A cast on the player is one on a friend too. And
+-- whether a line around the player would give them away now.
+---@type boolean?, BattleCryCastOn?, boolean
+local castOnSelf, castReaction, castExposes = nil, nil, false
 
 ---Whether the cast went to any of these: self, other, friend, enemy.
 ---@param values BattleCryCastOn[]
@@ -130,6 +131,10 @@ end
 local function Fits(line, context, target)
     if not line.where[context.place] then return false end
     if CALLOUTS[line.channel] and not context.chats[line.channel] then return false end
+    -- Where a line others around can see or hear would give the player away (in stealth, a
+    -- battleground or arena, at an attackable player) only one marked for it goes; a callout to
+    -- the group always.
+    if castExposes and not CALLOUTS[line.channel] and not line.evenHidden then return false end
     if not target and line.text:find("{target}", 1, true) then return false end
     return Holds(line.conditions, context)
 end
@@ -139,7 +144,8 @@ end
 ---@param context BattleCryContext
 ---@param target string?
 ---@param reaction BattleCryCastOn? friend or enemy, nil when not known
-local function Sort(trigger, context, target, reaction)
+---@param atPlayer boolean? the target is another player the player can attack
+local function Sort(trigger, context, target, reaction, atPlayer)
     wipe(callouts)
     wipe(roleplay)
     if target then
@@ -148,6 +154,7 @@ local function Sort(trigger, context, target, reaction)
         castOnSelf = nil
     end
     castReaction = reaction
+    castExposes = context.hidden or atPlayer == true
     for index, line in ipairs(trigger.lines) do
         if Fits(line, context, target) then
             local list = CALLOUTS[line.channel] and callouts or roleplay
@@ -244,7 +251,7 @@ end
 ---@param atPlayer boolean? the target is another player the player can attack (a duel, world PvP)
 function M:Say(trigger, target, reaction, atPlayer)
     local context = Now()
-    Sort(trigger, context, target, reaction)
+    Sort(trigger, context, target, reaction, atPlayer)
     if #callouts > 0 then
         local callout = Pick(trigger, callouts)
         BC:SendOnInput(Fill(callout.text, target), context.chats[callout.channel] --[[@as string]])
@@ -253,8 +260,6 @@ function M:Say(trigger, target, reaction, atPlayer)
     if #roleplay == 0 then return end
     local settings = self.db.profile
     if not settings.roleplay or (context.resting and settings.quietResting) then return end
-    -- A line others around can see or hear would give the player away; a callout to the group not.
-    if context.hidden or atPlayer then return end
     local now = GetTime()
     if now - globalAt < settings.globalCooldown then return end
     if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end
