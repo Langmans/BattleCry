@@ -241,7 +241,8 @@ end
 ---@param trigger BattleCryTrigger
 ---@param target string? the cast's target's name
 ---@param reaction BattleCryCastOn? whether that target is a friend or an enemy, nil when not known
-function M:Say(trigger, target, reaction)
+---@param atPlayer boolean? the target is another player the player can attack (a duel, world PvP)
+function M:Say(trigger, target, reaction, atPlayer)
     local context = Now()
     Sort(trigger, context, target, reaction)
     if #callouts > 0 then
@@ -252,6 +253,8 @@ function M:Say(trigger, target, reaction)
     if #roleplay == 0 then return end
     local settings = self.db.profile
     if not settings.roleplay or (context.resting and settings.quietResting) then return end
+    -- A line others around can see or hear would give the player away; a callout to the group not.
+    if context.hidden or atPlayer then return end
     local now = GetTime()
     if now - globalAt < settings.globalCooldown then return end
     if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end

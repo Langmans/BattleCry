@@ -132,6 +132,7 @@
 ---@field place BattleCryPlace
 ---@field chats table<BattleCryChannel, string> per callout channel the chat type it goes to now (PARTY, RAID, INSTANCE_CHAT); nil where that chat is not there
 ---@field resting boolean
+---@field hidden boolean in stealth, a battleground or an arena: a line around the player would give them away
 ---@field tree? number the talent tree with the most points; nil without points
 ---@field role? string the group's role, else tank while a tank aura is on; nil for neither
 ---@field specID? number the ID of the specialization the game says the player has; nil for none
@@ -145,7 +146,7 @@
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
 ---@field TreeTitle fun(name: string): string a talent tree's name with each word capitalized
----@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?) reaction: friend, enemy, nil unknown
+---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?, atPlayer: boolean?) reaction: friend, enemy, nil unknown; atPlayer: at an attackable player
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field TestLine fun(self: BattleCrySayings, line: BattleCryLine) shows one line in the player's own chat

@@ -396,6 +396,12 @@ function NewClient(opts)
         local other = unitOf(unit)
         return other ~= nil and other.enemy == true
     end
+    -- A unit's player flag: { name, enemy, player = true } for another player.
+    function UnitIsPlayer(unit)
+        if unit == "player" then return true end
+        local other = unitOf(unit)
+        return other ~= nil and other.player == true
+    end
     function UnitInParty(name)
         return client.members[name] == true
     end
@@ -433,6 +439,10 @@ function NewClient(opts)
     end
     function IsInInstance()
         return client.instance ~= "none", client.instance
+    end
+    -- client.stealthed: the player is in stealth (or prowling).
+    function IsStealthed()
+        return client.stealthed == true
     end
     function UnitGroupRolesAssigned()
         return IsInGroup() and client.role or "NONE"

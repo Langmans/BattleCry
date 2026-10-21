@@ -266,6 +266,53 @@ describe("the sayings", function()
         end)
     end)
 
+    describe("where roleplay would give the player away", function()
+        local SAP = 6770
+        local function sap(client)
+            client:castAt(SAP, "Defias Pillager")
+            return said(client)
+        end
+        local function rogue()
+            local client = NewClient({ class = "ROGUE" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            sayings.db.profile.globalCooldown = 0
+            sayings:SetClassSet({
+                triggers = {
+                    trigger(SAP, "Sap", {
+                        { text = "Nap time.", channel = "say", where = ALL },
+                        { text = "/bonk", channel = "game", where = ALL },
+                        { text = "Sapped {target}", channel = "smart", where = GROUPS },
+                    }),
+                },
+            })
+            client.group = "party"
+            return client
+        end
+
+        it("in stealth: only the callout to the group goes out", function()
+            local client = rogue()
+            client.stealthed = true
+            assert.are.same({ { "Sapped Defias Pillager", "PARTY" } }, sap(client))
+            assert.are.same({}, client.emotesDone, "no game emote either")
+        end)
+
+        it("in a battleground or an arena: only the callout", function()
+            for _, kind in ipairs({ "pvp", "arena" }) do
+                local client = rogue()
+                client.group, client.groupFinder, client.instance = nil, "raid", kind
+                assert.are.same({ { "Sapped Defias Pillager", "INSTANCE_CHAT" } }, sap(client), kind)
+            end
+        end)
+
+        it("against another player (a duel, world PvP): only the callout; against a creature, roleplay too", function()
+            local client = rogue()
+            client.target = { name = "Defias Pillager", enemy = true, player = true }
+            assert.are.same({ { "Sapped Defias Pillager", "PARTY" } }, sap(client))
+            client.target = { name = "Defias Pillager", enemy = true }
+            assert.are.same({ { "Sapped Defias Pillager", "PARTY" }, { "Nap time.", "SAY" } }, sap(client))
+        end)
+    end)
+
     describe("callouts", function()
         local function lay()
             return with({

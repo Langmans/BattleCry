@@ -36,6 +36,9 @@
   new round in a new order.
 - One global cooldown for roleplay lines, quiet while resting, and
   `/battlecry roleplay off` for callouts only.
+- No roleplay line where it would give you away: in stealth, in a
+  battleground or arena, or at another player you can attack (a duel, world
+  PvP). Callouts to the group still go out.
 - A spell with a cast time speaks two seconds before its end, so the line
   goes out on a key press while you still cast (a Hearthstone's before the
   teleport); a cast stopped before then says nothing.
