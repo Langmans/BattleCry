@@ -22,6 +22,7 @@
 ---@field places BattleCryPlaces Core\Enums.lua: places.solo is "solo"
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
+---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field commonDefaults BattleCryClassSet what every class says (Hearthstone, racials), from Data\Common.lua
@@ -65,6 +66,18 @@
 ---@field instance BattleCryPlace
 
 ---BC.castOn, a SelfKeyedEnum.
+---The races by race file (Core\Enums.lua).
+---@class BattleCryRaces
+---@field Human string
+---@field Dwarf string
+---@field NightElf string
+---@field Gnome string
+---@field Orc string
+---@field Scourge string
+---@field Tauren string
+---@field Troll string
+---@field Skyborne string
+
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
 ---@field other BattleCryCastOn

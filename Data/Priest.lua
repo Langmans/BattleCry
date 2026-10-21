@@ -11,14 +11,14 @@ local _, ns = ...
 local BC = ns.BC
 local D = ns.data
 
-local C = BC.channels
+local C, R = BC.channels, BC.races
 local Trigger, Line = D.Trigger, D.Line
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
-local For = D.For
+local For, Racial = D.For, D.Racial
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -65,12 +65,17 @@ BC.classDefaults.PRIEST = {
             Line("Light, shine!", C.yell, SOLO),
             Line("Everyone gets some.", C.say, ROLEPLAY),
         }),
-        Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
-            Line("/plead", C.game, ROLEPLAY),
-            Line("Light, please!", C.yell, SOLO),
-            Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
-            Line("Not like this.", C.say, ROLEPLAY),
-        }),
+        -- WoW: Forever gives the priest racials below to other races than Classic did; Racial
+        -- marks each for its race there.
+        Racial(
+            Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
+                Line("/plead", C.game, ROLEPLAY),
+                Line("Light, please!", C.yell, SOLO),
+                Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
+                Line("Not like this.", C.say, ROLEPLAY),
+            }),
+            R.Dwarf
+        ),
         Trigger(724, "Lightwell", SELDOM, SELDOM_CD, {
             Line("calls a well of light up out of the ground.", C.emote, ROLEPLAY),
             Line("Drink from the Light, everyone.", C.say, ROLEPLAY),
@@ -152,26 +157,38 @@ BC.classDefaults.PRIEST = {
             Line("floats gently off the ground.", C.emote, ROLEPLAY),
             Line("Mind the drop, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        Trigger(2651, "Elune's Grace", SOMETIMES, SOMETIMES_CD, {
-            Line("Elune, guide my steps.", C.say, ROLEPLAY),
-            Line("shimmers in silver moonlight.", C.emote, ROLEPLAY),
-            Line("The moon watches over me.", C.say, ROLEPLAY),
-        }),
-        Trigger(13896, "Feedback", SOMETIMES, SOMETIMES_CD, {
-            Line("Your magic will burn you.", C.say, ROLEPLAY),
-            Line("hums with a strange feedback.", C.emote, ROLEPLAY),
-            Line("Try it. See what happens.", C.say, ROLEPLAY),
-        }),
-        Trigger(18137, "Shadowguard", SOMETIMES, SOMETIMES_CD, {
-            Line("is wreathed in whispering shadows.", C.emote, ROLEPLAY),
-            Line("The shadows guard me.", C.say, ROLEPLAY),
-            Line("Touch me and regret it.", C.say, ROLEPLAY),
-        }),
-        Trigger(2652, "Touch of Weakness", SOMETIMES, SOMETIMES_CD, {
-            Line("Strike me. You will weaken.", C.say, ROLEPLAY),
-            Line("trails a cold, sapping darkness.", C.emote, ROLEPLAY),
-            Line("Go on. Hit me.", C.say, ROLEPLAY),
-        }),
+        Racial(
+            Trigger(2651, "Elune's Grace", SOMETIMES, SOMETIMES_CD, {
+                Line("Elune, guide my steps.", C.say, ROLEPLAY),
+                Line("shimmers in silver moonlight.", C.emote, ROLEPLAY),
+                Line("The moon watches over me.", C.say, ROLEPLAY),
+            }),
+            R.NightElf
+        ),
+        Racial(
+            Trigger(13896, "Feedback", SOMETIMES, SOMETIMES_CD, {
+                Line("Your magic will burn you.", C.say, ROLEPLAY),
+                Line("hums with a strange feedback.", C.emote, ROLEPLAY),
+                Line("Try it. See what happens.", C.say, ROLEPLAY),
+            }),
+            R.Human
+        ),
+        Racial(
+            Trigger(18137, "Shadowguard", SOMETIMES, SOMETIMES_CD, {
+                Line("is wreathed in whispering shadows.", C.emote, ROLEPLAY),
+                Line("The shadows guard me.", C.say, ROLEPLAY),
+                Line("Touch me and regret it.", C.say, ROLEPLAY),
+            }),
+            R.Troll
+        ),
+        Racial(
+            Trigger(2652, "Touch of Weakness", SOMETIMES, SOMETIMES_CD, {
+                Line("Strike me. You will weaken.", C.say, ROLEPLAY),
+                Line("trails a cold, sapping darkness.", C.emote, ROLEPLAY),
+                Line("Go on. Hit me.", C.say, ROLEPLAY),
+            }),
+            R.Scourge
+        ),
 
         -- Dispels.
         Trigger(527, "Dispel Magic", OFTEN, OFTEN_CD, {
@@ -201,11 +218,14 @@ BC.classDefaults.PRIEST = {
             Line("sets {target} ablaze with holy fire.", C.emote, ROLEPLAY),
             Line("Holy fire cleanses all.", C.say, ROLEPLAY),
         }),
-        Trigger(10797, "Starshards", SOMETIMES, SOMETIMES_CD, {
-            Line("calls the stars down on {target}.", C.emote, ROLEPLAY),
-            Line("Elune's wrath, {target}.", C.say, ROLEPLAY),
-            Line("Look up, {target}.", C.say, ROLEPLAY),
-        }),
+        Racial(
+            Trigger(10797, "Starshards", SOMETIMES, SOMETIMES_CD, {
+                Line("calls the stars down on {target}.", C.emote, ROLEPLAY),
+                Line("Elune's wrath, {target}.", C.say, ROLEPLAY),
+                Line("Look up, {target}.", C.say, ROLEPLAY),
+            }),
+            R.NightElf
+        ),
         Trigger(8129, "Mana Burn", SOMETIMES, SOMETIMES_CD, {
             Line("Your power is mine to burn, {target}.", C.say, ROLEPLAY),
             Line("burns away {target}'s mana.", C.emote, ROLEPLAY),
@@ -233,11 +253,14 @@ BC.classDefaults.PRIEST = {
             Line("breathes a sickly plague onto {target}.", C.emote, ROLEPLAY),
             Line("Your life feeds mine.", C.say, ROLEPLAY),
         }),
-        Trigger(9035, "Hex of Weakness", SOMETIMES, SOMETIMES_CD, {
-            Line("hexes {target} with a curse of weakness.", C.emote, ROLEPLAY),
-            Line("Feel your strength go, {target}.", C.say, ROLEPLAY),
-            Line("Weak. So weak.", C.say, ROLEPLAY),
-        }),
+        Racial(
+            Trigger(9035, "Hex of Weakness", SOMETIMES, SOMETIMES_CD, {
+                Line("hexes {target} with a curse of weakness.", C.emote, ROLEPLAY),
+                Line("Feel your strength go, {target}.", C.say, ROLEPLAY),
+                Line("Weak. So weak.", C.say, ROLEPLAY),
+            }),
+            R.Troll
+        ),
         Trigger(15286, "Vampiric Embrace", SOMETIMES, SOMETIMES_CD, {
             Line("Your pain feeds us, {target}.", C.say, ROLEPLAY),
             Line("drinks {target}'s suffering.", C.emote, ROLEPLAY),
@@ -294,6 +317,62 @@ BC.classDefaults.PRIEST = {
             Line("Let me see what you see, {target}.", C.say, ROLEPLAY),
             Line("goes still, eyes far away.", C.emote, ROLEPLAY),
         }),
+
+        -- WoW: Forever's own.
+        Trigger(402174, "Penance", SOMETIMES, SOMETIMES_CD, {
+            Line("Repent, {target}.", C.say, ROLEPLAY, { on = { ON.enemy } }),
+            Line("Hold on, {target}. The Light mends.", C.say, ROLEPLAY, { on = { ON.friend } }),
+            Line("sends a volley of holy light at {target}.", C.emote, ROLEPLAY),
+            Line("Penance, given and taken.", C.say, ROLEPLAY, For(DISCIPLINE)),
+        }),
+        Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
+            Line("One for you, {target}, one for me.", C.say, ROLEPLAY, OTHER),
+            Line("binds their own wounds and {target}'s with one prayer.", C.emote, ROLEPLAY, OTHER),
+            Line("We heal together.", C.say, ROLEPLAY),
+        }),
+        -- WoW: Forever's racial priest spells.
+        Racial(
+            Trigger(1277370, "Divine Grace", SELDOM, SELDOM_CD, {
+                Line("Grace, {target}. Hold on.", C.say, ROLEPLAY, OTHER),
+                Line("calls down divine grace on {target}.", C.emote, ROLEPLAY, OTHER),
+                Line("The Light is merciful.", C.say, ROLEPLAY),
+            }),
+            R.Human
+        ),
+        Racial(
+            Trigger(1277331, "Chastise", SOMETIMES, SOMETIMES_CD, {
+                Line("Stay right there, {target}.", C.say, ROLEPLAY),
+                Line("chastises {target} with holy fire.", C.emote, ROLEPLAY),
+                Line("You've been very bad, {target}.", C.say, ROLEPLAY),
+            }),
+            R.Dwarf
+        ),
+        Racial(
+            Trigger(1277324, "Dark Sacrifice", SOMETIMES, SOMETIMES_CD, {
+                Line("Blood for mana. A fair trade.", C.say, ROLEPLAY),
+                Line("gives up a little more of their unlife.", C.emote, ROLEPLAY),
+                Line("I wasn't using it anyway.", C.say, ROLEPLAY),
+            }),
+            R.Scourge
+        ),
+        Racial(
+            Trigger(1277455, "Confounding Flash", SELDOM, SELDOM_CD, {
+                Line("Look, a distraction!", C.say, ROLEPLAY),
+                Line("sets off a dazzling, confusing flash.", C.emote, ROLEPLAY),
+                Line("Which way is up?", C.say, ROLEPLAY),
+                Line("Flash: they're disoriented", C.smart, CALLOUT),
+            }),
+            R.Gnome
+        ),
+        Racial(
+            Trigger(1277462, "Contingency Plan", SELDOM, SELDOM_CD, {
+                Line("I've planned for this, {target}.", C.say, ROLEPLAY, OTHER),
+                Line("wraps {target} in a ward, just in case.", C.emote, ROLEPLAY, OTHER),
+                Line("Always have a backup.", C.say, ROLEPLAY),
+                Line("Contingency Plan on {target}", C.smart, CALLOUT, OTHER),
+            }),
+            R.Gnome
+        ),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),

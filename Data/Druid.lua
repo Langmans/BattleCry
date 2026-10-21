@@ -319,6 +319,29 @@ BC.classDefaults.DRUID = {
             Line("Pounce!", C.say, ROLEPLAY),
         }),
 
+        -- WoW: Forever's own.
+        Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
+            Line("Wake up, {target}. The forest isn't done with you.", C.say, ROLEPLAY),
+            Line("calls {target} back with the green of spring.", C.emote, ROLEPLAY),
+            Line("Up you get, {target}.", C.say, ROLEPLAY),
+            Line("Reviving {target}", C.smart, CALLOUT),
+        }),
+        Trigger(407995, "Primal Bite", OFTEN, OFTEN_CD, {
+            Line("growls and sinks their teeth into {target}.", C.emote, ROLEPLAY),
+            Line("/growl", C.game, ROLEPLAY),
+            Line("Look at me, {target}. Only me.", C.say, ROLEPLAY, For(FERAL)),
+        }),
+        Trigger(1322605, "Shifting Power", SOMETIMES, SOMETIMES_CD, {
+            Line("Mana to muscle.", C.say, ROLEPLAY),
+            Line("turns the last of their magic into raw cat energy.", C.emote, ROLEPLAY),
+            Line("Nine lives, one more pounce.", C.say, ROLEPLAY),
+        }),
+        Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
+            Line("Grow, all of you.", C.say, ROLEPLAY),
+            Line("makes healing vines sprout around the group.", C.emote, ROLEPLAY),
+            Line("The wild takes care of its own.", C.say, ROLEPLAY, For(RESTORATION)),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to the grove.", C.say, ROLEPLAY),
             Line("shakes the leaves out of their hair and reaches for the hearthstone.", C.emote, ROLEPLAY),

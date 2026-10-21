@@ -250,6 +250,19 @@ BC.classDefaults.WARRIOR = {
             Line("Today is a good day to die.", C.say, ROLEPLAY),
         }),
 
+        -- WoW: Forever's own.
+        Trigger(1310222, "Spearing Strike", SOMETIMES, SOMETIMES_CD, {
+            Line("Big ones fall hardest, {target}.", C.say, ROLEPLAY),
+            Line("drives the weapon in like a spear.", C.emote, ROLEPLAY),
+            Line("Giant-slayer!", C.yell, SOLO, For(ARMS)),
+        }),
+        Trigger(402927, "Victory Rush", SOMETIMES, SOMETIMES_CD, {
+            Line("Winning feels good.", C.say, ROLEPLAY),
+            Line("rushes on, fed by the last victory.", C.emote, ROLEPLAY),
+            Line("/flex", C.game, ROLEPLAY),
+            Line("Next!", C.yell, SOLO),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time for an ale. Or five.", C.say, ROLEPLAY),
             Line("wipes the blade clean and reaches for the hearthstone.", C.emote, ROLEPLAY),

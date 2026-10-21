@@ -23,6 +23,10 @@ BC.places = SelfKeyedEnum({ "solo", "group", "instance" }) --[[@as BattleCryPlac
 -- Group roles, as UnitGroupRolesAssigned names them.
 BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 
+-- The races, by UnitRace's race file (the Forsaken are Scourge), for the data's Races and Racial
+-- marks and the accents. Skyborne is WoW: Forever's; its race file is a guess until seen.
+BC.races = SelfKeyedEnum({ "Human", "Dwarf", "NightElf", "Gnome", "Orc", "Scourge", "Tauren", "Troll", "Skyborne" }) --[[@as BattleCryRaces]]
+
 -- Whom a cast went to.
 -- duel: an attackable player of the player's own faction outside a battleground or arena, which
 -- in Classic is the duel's opponent.

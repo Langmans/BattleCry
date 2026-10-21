@@ -392,9 +392,26 @@ BC.classDefaults.PALADIN = {
             Line("calls a charger wreathed in holy light.", C.emote, ROLEPLAY),
             Line("We ride for the Light.", C.say, ROLEPLAY),
         }),
+        -- WoW: Forever's own.
+        Trigger(1311649, "Seal of Fury", SOMETIMES, SOMETIMES_CD, {
+            Line("Fury of the Light, fill my blade.", C.say, ROLEPLAY),
+            Line("seals their weapon with righteous fury.", C.emote, ROLEPLAY),
+            Line("Shield up, blade bright.", C.say, ROLEPLAY, For(PROTECTION)),
+        }),
+        Trigger(1325499, "Revoke", SOMETIMES, SOMETIMES_CD, {
+            Line("Salvation's off, {target}. Time to hold some attention.", C.say, ROLEPLAY, OTHER),
+            Line("lifts the calm from {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Back in the fight, {target}.", C.say, ROLEPLAY, OTHER),
+        }),
+        Trigger(1310994, "Swift Judgement", SOMETIMES, SOMETIMES_CD, {
+            Line("Judged twice, {target}.", C.say, ROLEPLAY),
+            Line("judges again before the first verdict has cooled.", C.emote, ROLEPLAY),
+            Line("The Light does not wait.", C.say, ROLEPLAY),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to go home. The Light will keep.", C.say, ROLEPLAY),
-            D.Races(Line("The Light and a cold ale. Ironforge has both.", C.say, ROLEPLAY), "Dwarf"),
+            D.Races(Line("The Light and a cold ale. Ironforge has both.", C.say, ROLEPLAY), BC.races.Dwarf),
             Line("rubs the hearthstone and thinks of a warm hearth.", C.emote, ROLEPLAY),
             Line("A strategic retreat. The Light understands.", C.say, SOLO),
             Line("Home, then. The Order can spare me for one night.", C.say, ROLEPLAY),

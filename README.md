@@ -211,10 +211,10 @@ race's active racials. A player's set is their class's triggers plus those.
 A spell both have, as the Hearthstone, speaks with the lines of both, at the
 class's chance and cooldown.
 
-`D.Races(line, "Dwarf")` keeps a line for those races only, and
-`D.Racial(trigger, "Dwarf")` a whole trigger. They take UnitRace's race
-file: Human, Dwarf, NightElf, Gnome, Orc, Scourge, Tauren, Troll. This
-gives four kinds of line:
+`D.Races(line, BC.races.Dwarf)` keeps a line for those races only, and
+`D.Racial(trigger, BC.races.Dwarf)` a whole trigger. `BC.races` holds
+UnitRace's race files: Human, Dwarf, NightElf, Gnome, Orc, Scourge (the
+Forsaken), Tauren, Troll, Skyborne. This gives four kinds of line:
 
 - a line in `Common.lua` is for everyone;
 - a `Races` line in `Common.lua` is per race;

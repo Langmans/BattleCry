@@ -59,20 +59,7 @@ local function said(client)
     return sent
 end
 
--- The race files a trigger or line of the data may name.
-local RACES = {
-    Human = true,
-    Dwarf = true,
-    NightElf = true,
-    Gnome = true,
-    Orc = true,
-    Scourge = true,
-    Tauren = true,
-    Troll = true,
-    Skyborne = true,
-}
-
----Every set of the data, by class file, and the common one as COMMON; each race list checked.
+---Every set of the data, by class file, and the common one as COMMON; each race a BC.races one.
 ---@param client table
 ---@return table<string, BattleCryClassSet>
 local function allSets(client)
@@ -84,7 +71,7 @@ local function allSets(client)
         for _, t in ipairs(set.triggers) do
             for _, item in ipairs({ t, unpack(t.lines) }) do
                 for _, race in ipairs(item.races or {}) do
-                    assert.is_true(RACES[race], name .. ": " .. t.name .. ": " .. race)
+                    assert.are.equal(race, client.addon.races[race], name .. ": " .. t.name .. ": " .. race)
                 end
             end
         end

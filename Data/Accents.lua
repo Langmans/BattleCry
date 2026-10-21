@@ -14,6 +14,7 @@ local _, ns = ...
 
 ---@type BattleCry
 local BC = ns.BC
+local R = BC.races
 
 ---@param text string
 ---@return BattleCryAccentExtra
@@ -33,7 +34,7 @@ end
 
 ---@type table<string, BattleCryAccent>
 BC.accents = {
-    Troll = {
+    [R.Troll] = {
         chance = 50,
         words = {
             the = "da",
@@ -53,7 +54,7 @@ BC.accents = {
         },
         extras = { Tag(", mon"), After("Stay away from da voodoo.") },
     },
-    Dwarf = {
+    [R.Dwarf] = {
         chance = 30,
         words = {
             you = "ye",
@@ -69,13 +70,13 @@ BC.accents = {
         },
         extras = { Tag(", lad"), Before("By me beard!"), After("Light be with ye.") },
     },
-    Orc = {
+    [R.Orc] = {
         chance = 30,
         words = {},
         -- Lok'tar ogar: victory or death. Dabu: as you wish.
         extras = { Before("Zug zug."), After("Lok'tar ogar!"), After("Dabu."), After("Blood and thunder!") },
     },
-    Tauren = {
+    [R.Tauren] = {
         chance = 30,
         words = {},
         extras = {
@@ -85,7 +86,7 @@ BC.accents = {
             After("Walk with the Earth Mother."),
         },
     },
-    Gnome = {
+    [R.Gnome] = {
         chance = 30,
         words = {},
         extras = {
@@ -95,7 +96,7 @@ BC.accents = {
             After("For Gnomeregan!"),
         },
     },
-    Scourge = {
+    [R.Scourge] = {
         chance = 30,
         words = {},
         extras = {
@@ -106,7 +107,7 @@ BC.accents = {
             After("Our time will come."),
         },
     },
-    NightElf = {
+    [R.NightElf] = {
         chance = 30,
         words = {},
         -- Ishnu-alah: good fortune to you. Elune-adore: Elune be with you.

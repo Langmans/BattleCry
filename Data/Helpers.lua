@@ -69,8 +69,8 @@ function data.EvenInStealth(line)
     return line
 end
 
--- Races and Racial mark a line or trigger for these races only (UnitRace's race file: "Dwarf",
--- "Scourge"). It goes into the set of a player of one of them, and is left out for any other. Data
+-- Races and Racial mark a line or trigger for these races only (BC.races: BC.races.Dwarf,
+-- BC.races.Scourge). It goes into the set of a player of one of them, and is left out for any other. Data
 -- only: the set the profile keeps has no races.
 
 ---A line for these races only, such as "Back to Ironforge" for a dwarf.

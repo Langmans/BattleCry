@@ -29,6 +29,11 @@
 - **Shaman**: heals, shocks and lightning, weapon imbues, every totem (with
   lines of its element: earth, fire, water, air), Ghost Wolf and Astral
   Recall; callouts for a rez, Mana Tide and Tremor Totem.
+- **WoW: Forever's own spells** for every class up to level 30 (Seal of
+  Fury, Victory Rush, Summon Hawk, Venom, Penance, Riptide, Arcane Blast,
+  Bane of Havoc, Wild Growth and more), its names (Salvation, the
+  warlock's banes, Subjugate Demon), and its racial priest spells per race.
+  Spells Forever dropped are left out.
 - **Every race**: its active racials as WoW: Forever has them (Will to
   Survive, Stoneform, Shadowmeld, Elune's Light, Eureka!, Blood Fury,
   Shatter Curse, War Stomp, Berserking, Rapid Regeneration, Will of the

@@ -10,7 +10,7 @@ local _, ns = ...
 ---@type BattleCry
 local BC = ns.BC
 local D = ns.data
-local C = BC.channels
+local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks = D.OnStacks
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
@@ -22,14 +22,14 @@ BC.commonDefaults = {
             Line("/wave", C.game, ROLEPLAY),
             Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY),
             Line("holds the hearthstone up and closes their eyes.", C.emote, ROLEPLAY),
-            Races(Line("Back to Ironforge. The first round is mine.", C.say, ROLEPLAY), "Dwarf"),
-            Races(Line("Stormwind's bells are calling. Home.", C.say, ROLEPLAY), "Human"),
-            Races(Line("Darnassus. The trees will be glad to see me.", C.say, ROLEPLAY), "NightElf"),
-            Races(Line("Off to Ironforge. Mind the Tinker Town gears.", C.say, ROLEPLAY), "Gnome"),
-            Races(Line("Orgrimmar. Lok'tar.", C.say, ROLEPLAY), "Orc"),
-            Races(Line("Back to Thunder Bluff. The Earth Mother waits.", C.say, ROLEPLAY), "Tauren"),
-            Races(Line("Time to go home, mon. Stay away from da voodoo.", C.say, ROLEPLAY), "Troll"),
-            Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), "Scourge"),
+            Races(Line("Back to Ironforge. The first round is mine.", C.say, ROLEPLAY), R.Dwarf),
+            Races(Line("Stormwind's bells are calling. Home.", C.say, ROLEPLAY), R.Human),
+            Races(Line("Darnassus. The trees will be glad to see me.", C.say, ROLEPLAY), R.NightElf),
+            Races(Line("Off to Ironforge. Mind the Tinker Town gears.", C.say, ROLEPLAY), R.Gnome),
+            Races(Line("Orgrimmar. Lok'tar.", C.say, ROLEPLAY), R.Orc),
+            Races(Line("Back to Thunder Bluff. The Earth Mother waits.", C.say, ROLEPLAY), R.Tauren),
+            Races(Line("Time to go home, mon. Stay away from da voodoo.", C.say, ROLEPLAY), R.Troll),
+            Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), R.Scourge),
         }),
 
         -- Human
@@ -39,7 +39,7 @@ BC.commonDefaults = {
                 Line("shrugs off the hold and gets back to it.", C.emote, ROLEPLAY),
                 Line("Humans don't stay down.", C.say, ROLEPLAY),
             }),
-            "Human"
+            R.Human
         ),
         Racial(
             Trigger(20600, "Perception", SELDOM, SELDOM_CD, {
@@ -47,7 +47,7 @@ BC.commonDefaults = {
                 Line("narrows their eyes and scans the shadows.", C.emote, ROLEPLAY),
                 Line("Something's watching us.", C.say, ROLEPLAY),
             }),
-            "Human"
+            R.Human
         ),
 
         -- Dwarf
@@ -58,7 +58,7 @@ BC.commonDefaults = {
                 Line("Go on, hit me. I'm made of rock.", C.say, ROLEPLAY),
                 Line("/flex", C.game, ROLEPLAY),
             }),
-            "Dwarf"
+            R.Dwarf
         ),
 
         -- Night Elf
@@ -68,7 +68,7 @@ BC.commonDefaults = {
                 Line("shines with a pale silver light.", C.emote, ROLEPLAY),
                 Line("By the light of the moon!", C.yell, SOLO),
             }),
-            "NightElf"
+            R.NightElf
         ),
         -- Cast while seen, ends in stealth: as the rogue's Vanish, never in PvP.
         Racial(
@@ -77,7 +77,7 @@ BC.commonDefaults = {
                 EvenInStealth(Line("You never saw me.", C.say, ROLEPLAY)),
                 EvenInStealth(Line("Hush. Let them pass.", C.say, ROLEPLAY)),
             }),
-            "NightElf"
+            R.NightElf
         ),
 
         -- Gnome
@@ -87,7 +87,7 @@ BC.commonDefaults = {
                 Line("wriggles free with a smug grin.", C.emote, ROLEPLAY),
                 Line("Small, and slippery with it.", C.say, ROLEPLAY),
             }),
-            "Gnome"
+            R.Gnome
         ),
         Racial(
             Trigger(1259823, "Eureka!", SOMETIMES, SOMETIMES_CD, {
@@ -95,7 +95,7 @@ BC.commonDefaults = {
                 Line("snaps their fingers. They've got it!", C.emote, ROLEPLAY),
                 Line("Of course! Why didn't I think of that sooner?", C.say, ROLEPLAY),
             }),
-            "Gnome"
+            R.Gnome
         ),
 
         -- Orc
@@ -105,7 +105,7 @@ BC.commonDefaults = {
                 Line("roars as the blood rage takes hold.", C.emote, ROLEPLAY),
                 Line("/roar", C.game, ROLEPLAY),
             }),
-            "Orc"
+            R.Orc
         ),
         Racial(
             Trigger(1299026, "Shatter Curse", SOMETIMES, SOMETIMES_CD, {
@@ -113,7 +113,7 @@ BC.commonDefaults = {
                 Line("shakes off the curse like water.", C.emote, ROLEPLAY),
                 Line("An orc's will is not so easily bent.", C.say, ROLEPLAY),
             }),
-            "Orc"
+            R.Orc
         ),
 
         -- Tauren
@@ -123,7 +123,7 @@ BC.commonDefaults = {
                 Line("stamps a hoof and the ground trembles.", C.emote, ROLEPLAY),
                 Line("Stay down.", C.say, ROLEPLAY),
             }),
-            "Tauren"
+            R.Tauren
         ),
 
         -- Plainsrunning is passive: it speaks at full speed, 30 stacks of its buff (1% each five
@@ -138,7 +138,7 @@ BC.commonDefaults = {
                 }),
                 30
             ),
-            "Tauren"
+            R.Tauren
         ),
 
         -- Troll
@@ -148,7 +148,7 @@ BC.commonDefaults = {
                 Line("works themselves into a wild frenzy.", C.emote, ROLEPLAY),
                 Line("You gonna get it now, mon!", C.say, ROLEPLAY),
             }),
-            "Troll"
+            R.Troll
         ),
         Racial(
             Trigger(1260270, "Rapid Regeneration", SOMETIMES, SOMETIMES_CD, {
@@ -156,7 +156,7 @@ BC.commonDefaults = {
                 Line("watches the wounds close on their own.", C.emote, ROLEPLAY),
                 Line("Trolls always come back.", C.say, ROLEPLAY),
             }),
-            "Troll"
+            R.Troll
         ),
 
         -- Undead
@@ -166,7 +166,7 @@ BC.commonDefaults = {
                 Line("shakes off the hold with a dry rattle.", C.emote, ROLEPLAY),
                 Line("No one controls me. Not anymore.", C.say, ROLEPLAY),
             }),
-            "Scourge"
+            R.Scourge
         ),
         Racial(
             Trigger(20577, "Cannibalize", SELDOM, SELDOM_CD, {
@@ -175,17 +175,17 @@ BC.commonDefaults = {
                 Line("Don't look at me like that.", C.say, ROLEPLAY),
                 Line("/eat", C.game, ROLEPLAY),
             }),
-            "Scourge"
+            R.Scourge
         ),
 
-        -- Skyborne, both factions. Its race file is a guess until seen in the game (tasks\todo.md).
+        -- Skyborne, both factions. Its race file is a guess until seen in the game (Core\Enums.lua).
         Racial(
             Trigger(1259416, "Walk on Air", SOMETIMES, SOMETIMES_CD, {
                 Line("The wind will catch me.", C.say, ROLEPLAY),
                 Line("drifts down as light as a feather.", C.emote, ROLEPLAY),
                 Line("Falling is for the earthbound.", C.say, ROLEPLAY),
             }),
-            "Skyborne"
+            R.Skyborne
         ),
         -- Alliance only (High Order); a Horde Skyborne cannot cast it.
         Racial(
@@ -194,7 +194,7 @@ BC.commonDefaults = {
                 Line("traces the ley line with a finger.", C.emote, ROLEPLAY),
                 Line("Mana flows where you know to look.", C.say, ROLEPLAY),
             }),
-            "Skyborne"
+            R.Skyborne
         ),
         -- Horde only (Windshaper).
         Racial(
@@ -203,7 +203,7 @@ BC.commonDefaults = {
                 Line("looks to the sky and quickens their step.", C.emote, ROLEPLAY),
                 Line("The winds show me the path.", C.say, ROLEPLAY),
             }),
-            "Skyborne"
+            R.Skyborne
         ),
     },
 }

@@ -45,7 +45,11 @@ describe("the spell box", function()
         c.spellbook = { 20271, 7294, 6603 } -- Judgement, Retribution Aura, Auto Attack
         local names = sayings.SpellSuggestions("ret")
         assert.are.same({ "Retribution Aura" }, names)
-        assert.are.same({}, sayings.SpellSuggestions("judge"), "Judgement is a trigger already")
+        assert.are.same(
+            { "Swift Judgement" },
+            sayings.SpellSuggestions("judge"),
+            "Judgement is a trigger already, Swift Judgement is not"
+        )
         assert.are.same({ "Redemption" }, sayings.SpellSuggestions("redemp"), "from the class's set")
         names = sayings.SpellSuggestions("HOLY")
         assert.are.equal("Holy Light", names[1], "names starting with it first, alphabetical")

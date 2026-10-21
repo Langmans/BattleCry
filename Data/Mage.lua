@@ -275,6 +275,34 @@ BC.classDefaults.MAGE = {
         Portal(11418, "Undercity"),
         Portal(11420, "Thunder Bluff"),
 
+        -- WoW: Forever's own.
+        Trigger(1326053, "Frost Blast", OFTEN, OFTEN_CD, {
+            Line("Chill out, {target}.", C.say, ROLEPLAY),
+            Line("flicks a quick blast of frost at {target}.", C.emote, ROLEPLAY),
+            Line("Slow down there, {target}.", C.say, ROLEPLAY, For(FROST)),
+        }),
+        Trigger(400574, "Arcane Blast", OFTEN, OFTEN_CD, {
+            Line("Arcane, unfiltered.", C.say, ROLEPLAY),
+            Line("blasts {target} with raw arcane power.", C.emote, ROLEPLAY),
+            Line("More. More!", C.say, ROLEPLAY, For(ARCANE)),
+        }),
+        Trigger(1326079, "Arcane Wrath", SOMETIMES, SOMETIMES_CD, {
+            Line("Feel the wrath of the arcane, {target}!", C.yell, SOLO),
+            Line("gathers a slow, crackling orb of arcane wrath.", C.emote, ROLEPLAY),
+            Line("This one's going to hurt, {target}.", C.say, ROLEPLAY),
+        }),
+        -- A talent; any rank's ID will do (400640 is rank 2).
+        Trigger(400640, "Ice Lance", OFTEN, OFTEN_CD, {
+            Line("Shatter, {target}.", C.say, ROLEPLAY),
+            Line("hurls a shard of ice at {target}.", C.emote, ROLEPLAY),
+            Line("Frozen things break easily.", C.say, ROLEPLAY, For(FROST)),
+        }),
+        Trigger(3552, "Conjure Mana Jade", SOMETIMES, SOMETIMES_CD, {
+            Line("crystallizes a little jade-green mana for later.", C.emote, ROLEPLAY),
+            Line("A gem for a rainy day.", C.say, ROLEPLAY),
+            Line("Mana in a stone. Green, this time.", C.say, ROLEPLAY),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("A hearthstone? How quaint.", C.say, ROLEPLAY),
             Line("sighs and uses the hearthstone like a commoner.", C.emote, ROLEPLAY),

@@ -319,6 +319,19 @@ BC.classDefaults.WARLOCK = {
             Line("Smell that? Sulfur.", C.say, ROLEPLAY),
         }),
 
+        -- WoW: Forever's own.
+        Trigger(713, "Summon Incubus", SOMETIMES, SOMETIMES_CD, {
+            Line("Come, darling. We have work.", C.say, ROLEPLAY),
+            Line("summons an incubus with a crooked smile.", C.emote, ROLEPLAY),
+            Line("Don't let his charm fool you.", C.say, ROLEPLAY),
+        }),
+        Bane(1225228, "Bane of Havoc", "Everything I give you, {target}, you get twice."),
+        Trigger(412758, "Incinerate", OFTEN, OFTEN_CD, {
+            Line("Burn, {target}.", C.say, ROLEPLAY),
+            Line("incinerates {target} in fel flame.", C.emote, ROLEPLAY),
+            Line("Ashes to ashes.", C.say, ROLEPLAY, For(DESTRUCTION)),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to my tower. Don't touch anything.", C.say, ROLEPLAY),
             Line("dismisses the demon and reaches for the hearthstone.", C.emote, ROLEPLAY),

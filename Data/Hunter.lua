@@ -290,6 +290,18 @@ BC.classDefaults.HUNTER = {
             Line("I see everything from here.", C.say, ROLEPLAY),
             Line("squints at the horizon.", C.emote, ROLEPLAY),
         }),
+        -- WoW: Forever's own.
+        Trigger(1293241, "Summon Hawk", SOMETIMES, SOMETIMES_CD, {
+            Line("/whistle", C.game, ROLEPLAY),
+            Line("whistles, and a hawk dives at {target}.", C.emote, ROLEPLAY),
+            Line("From above, {target}!", C.say, ROLEPLAY),
+        }),
+        Trigger(1317257, "Strider Kick", SOMETIMES, SOMETIMES_CD, {
+            Line("Kick and run!", C.say, ROLEPLAY),
+            Line("kicks {target} away and sprints off.", C.emote, ROLEPLAY),
+            Line("Keep up if you can, {target}.", C.say, ROLEPLAY),
+        }),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to go home. The pet's hungry anyway.", C.say, ROLEPLAY),
             Line("rubs the hearthstone and thinks of a warm fire and a full bowl.", C.emote, ROLEPLAY),
