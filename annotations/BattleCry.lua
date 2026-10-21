@@ -82,6 +82,8 @@
 ---@field SELDOM_CD number
 ---@field OTHER BattleCryConditions the cast went on someone else
 ---@field SELF BattleCryConditions the cast went on the player
+---@field FRIEND BattleCryConditions the cast went on a friend, the player too
+---@field ENEMY BattleCryConditions the cast went on an enemy
 
 ---Where a line goes: say, yell or emote (roleplay), or a group's chat (a callout): smart picks it,
 ---party, raid and instance are that chat only.

@@ -17,7 +17,7 @@ local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
-local OTHER, SELF = D.OTHER, D.SELF
+local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -96,6 +96,11 @@ BC.classDefaults.PALADIN = {
             Line("The Light strikes like lightning.", C.say, ROLEPLAY),
             Line("snaps a bolt of holy light at {target}.", C.emote, ROLEPLAY),
             Line("Quick as a prayer, {target}.", C.say, ROLEPLAY),
+            -- Holy Shock heals a friend and hurts an enemy.
+            Line("Light, mend {target}. Now.", C.say, ROLEPLAY, FRIEND),
+            Line("sends a jolt of healing light into {target}.", C.emote, ROLEPLAY, FRIEND),
+            Line("Taste the Light, {target}!", C.say, ROLEPLAY, ENEMY),
+            Line("hurls a crackling bolt of holy light at {target}.", C.emote, ROLEPLAY, ENEMY),
         }),
         Trigger(4987, "Cleanse", OFTEN, OFTEN_CD, {
             Line("Be cleansed, {target}. All of it.", C.say, ROLEPLAY, OTHER),

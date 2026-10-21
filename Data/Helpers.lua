@@ -47,3 +47,5 @@ data.SELDOM, data.SELDOM_CD = 100, 0
 -- Conditions on whom the cast went to.
 data.OTHER = { on = { ON.other } }
 data.SELF = { on = { ON.self } }
+data.FRIEND = { on = { ON.friend } }
+data.ENEMY = { on = { ON.enemy } }
