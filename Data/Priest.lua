@@ -66,6 +66,7 @@ BC.classDefaults.PRIEST = {
             Line("Everyone gets some.", C.say, ROLEPLAY),
         }),
         Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
+            Line("/plead", C.game, ROLEPLAY),
             Line("Light, please!", C.yell, SOLO),
             Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
             Line("Not like this.", C.say, ROLEPLAY),
@@ -77,6 +78,7 @@ BC.classDefaults.PRIEST = {
             Line("Lightwell down, click it", C.smart, CALLOUT),
         }),
         Trigger(2006, "Resurrection", SELDOM, SELDOM_CD, {
+            Line("/pray", C.game, ROLEPLAY),
             Line("Come back to us, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and prays.", C.emote, ROLEPLAY),
             Line("Your work is not done, {target}.", C.say, ROLEPLAY),
@@ -126,18 +128,21 @@ BC.classDefaults.PRIEST = {
             Line("The Light burns within.", C.say, ROLEPLAY),
         }),
         Trigger(6346, "Fear Ward", SELDOM, SELDOM_CD, {
+            Line("/comfort", C.game, ROLEPLAY),
             Line("Fear has no hold on you, {target}.", C.say, ROLEPLAY, OTHER),
             Line("wards {target} against fear.", C.emote, ROLEPLAY, OTHER),
             Line("Be brave. The Light is with you.", C.say, ROLEPLAY),
             Line("Fear Ward on {target}", C.smart, CALLOUT),
         }),
         Trigger(10060, "Power Infusion", SELDOM, SELDOM_CD, {
+            Line("/cheer", C.game, ROLEPLAY),
             Line("Go, {target}! Burn bright!", C.say, ROLEPLAY, OTHER),
             Line("floods {target} with power.", C.emote, ROLEPLAY, OTHER),
             Line("Make it count, {target}.", C.say, ROLEPLAY, OTHER),
             Line("PI on {target}", C.smart, CALLOUT),
         }),
         Trigger(14751, "Inner Focus", SOMETIMES, SOMETIMES_CD, {
+            Line("/ponder", C.game, ROLEPLAY),
             Line("closes their eyes and focuses.", C.emote, ROLEPLAY),
             Line("Quiet. I need to think.", C.say, ROLEPLAY),
             Line("breathes in slowly.", C.emote, ROLEPLAY),
@@ -239,11 +244,13 @@ BC.classDefaults.PRIEST = {
             Line("Share the pain.", C.say, ROLEPLAY),
         }),
         Trigger(15473, "Shadowform", SELDOM, SELDOM_CD, {
+            Line("/gloat", C.game, ROLEPLAY),
             Line("melts into living shadow.", C.emote, ROLEPLAY),
             Line("Embrace the shadow.", C.say, ROLEPLAY),
             Line("The Light? It's overrated.", C.say, ROLEPLAY),
         }),
         Trigger(586, "Fade", OFTEN, OFTEN_CD, {
+            Line("/shy", C.game, ROLEPLAY),
             Line("fades into the background.", C.emote, ROLEPLAY),
             Line("You did not see me.", C.say, ROLEPLAY),
             Line("Nothing to see here.", C.say, ROLEPLAY),
@@ -251,12 +258,14 @@ BC.classDefaults.PRIEST = {
 
         -- Control.
         Trigger(8122, "Psychic Scream", SELDOM, SELDOM_CD, {
+            Line("/shoo", C.game, ROLEPLAY),
             Line("screams a scream that is not quite sound.", C.emote, ROLEPLAY),
             Line("Get away from me!", C.yell, SOLO),
             Line("Run. All of you.", C.say, ROLEPLAY),
             Line("Fearing, mind the adds", C.smart, CALLOUT),
         }),
         Trigger(605, "Mind Control", SELDOM, SELDOM_CD, {
+            Line("/cackle", C.game, ROLEPLAY),
             Line("You belong to me now, {target}.", C.say, ROLEPLAY),
             Line("takes hold of {target}'s mind.", C.emote, ROLEPLAY),
             Line("Dance for me, {target}.", C.say, ROLEPLAY),
@@ -275,6 +284,7 @@ BC.classDefaults.PRIEST = {
             Line("Shackled {target}", C.smart, CALLOUT),
         }),
         Trigger(453, "Mind Soothe", SOMETIMES, SOMETIMES_CD, {
+            Line("/soothe", C.game, ROLEPLAY),
             Line("Calm, {target}. Calm.", C.say, ROLEPLAY),
             Line("soothes {target}'s mind.", C.emote, ROLEPLAY),
             Line("Nothing to fight about here, {target}.", C.say, ROLEPLAY),
@@ -286,6 +296,7 @@ BC.classDefaults.PRIEST = {
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),
             Line("bows their head and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("May the Light keep you all until next time.", C.say, ROLEPLAY),

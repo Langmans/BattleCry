@@ -59,6 +59,7 @@ BC.classDefaults.PALADIN = {
             Line("Light, keep me on my feet. I am not finished.", C.say, ROLEPLAY, For(RETRIBUTION, ON.self)),
         }),
         Trigger(633, "Lay on Hands", SELDOM, SELDOM_CD, {
+            Line("/kneel", C.game, ROLEPLAY),
             Line("Rise, {target}. Your time has not yet come.", C.say, ROLEPLAY, OTHER),
             Line("Not on my watch, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays hands on themself. The Light provides.", C.emote, ROLEPLAY, SELF),
@@ -74,6 +75,7 @@ BC.classDefaults.PALADIN = {
             Line("draws the sickness out of {target}.", C.emote, ROLEPLAY, OTHER),
         }),
         Trigger(7328, "Redemption", SELDOM, SELDOM_CD, {
+            Line("/pray", C.game, ROLEPLAY),
             Line("Return to us, {target}.", C.say, ROLEPLAY),
             Line("The Light is not done with you, {target}.", C.say, ROLEPLAY),
             Line("Up you get, {target}. Walk it off.", C.say, ROLEPLAY),
@@ -104,6 +106,7 @@ BC.classDefaults.PALADIN = {
 
         -- Seals and Judgement.
         Trigger(20271, "Judgement", OFTEN, 60, {
+            Line("/point", C.game, ROLEPLAY),
             Line("By the Light, {target}, you are judged!", C.yell, SOLO),
             Line("The Light has weighed you, {target}. You are found wanting.", C.say, ROLEPLAY),
             Line("Judgement comes for all, {target}.", C.say, ROLEPLAY),
@@ -131,6 +134,7 @@ BC.classDefaults.PALADIN = {
             Line("A paladin's strength is the people behind them.", C.say, ROLEPLAY),
         }),
         Trigger(21082, "Seal of the Crusader", OFTEN, OFTEN_CD, {
+            Line("/forthe{faction}", C.game, ROLEPLAY),
             Line("For the crusade!", C.say, ROLEPLAY),
             Line("For the {faction}!", C.yell, SOLO),
             Line("burns with crusading zeal.", C.emote, ROLEPLAY),
@@ -159,6 +163,7 @@ BC.classDefaults.PALADIN = {
 
         -- Combat.
         Trigger(853, "Hammer of Justice", SOMETIMES, SOMETIMES_CD, {
+            Line("/threaten", C.game, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
             Line("brings the hammer down on {target}.", C.emote, ROLEPLAY),
             Line("Justice is swift, {target}.", C.say, ROLEPLAY),
@@ -173,6 +178,7 @@ BC.classDefaults.PALADIN = {
             Line("The power of the Light compels you, {target}!", C.say, ROLEPLAY),
         }),
         Trigger(2878, "Turn Undead", SOMETIMES, SOMETIMES_CD, {
+            Line("/shoo", C.game, ROLEPLAY),
             Line("Flee, {target}. Flee from the Light.", C.say, ROLEPLAY),
             Line("raises a holy symbol at {target}.", C.emote, ROLEPLAY),
             Line("The dead do not belong here.", C.say, ROLEPLAY),
@@ -187,6 +193,7 @@ BC.classDefaults.PALADIN = {
             Line("Burn.", C.say, ROLEPLAY, For(RETRIBUTION)),
         }),
         Trigger(25780, "Righteous Fury", SOMETIMES, 120, {
+            Line("/roar", C.game, ROLEPLAY),
             Line("Come at me. All of you.", C.say, ROLEPLAY),
             Line("blazes with righteous fury.", C.emote, ROLEPLAY),
             Line("Face me, not them!", C.say, ROLEPLAY),
@@ -216,11 +223,13 @@ BC.classDefaults.PALADIN = {
 
         -- Protection.
         Trigger(498, "Divine Protection", 50, 60, {
+            Line("/flex", C.game, ROLEPLAY),
             Line("The Light shields me!", C.say, ROLEPLAY),
             Line("is wrapped in a shimmer of holy light.", C.emote, ROLEPLAY),
             Line("steadies themself behind a veil of Light.", C.emote, ROLEPLAY),
         }),
         Trigger(642, "Divine Shield", SELDOM, SELDOM_CD, {
+            Line("/dance", C.game, ROLEPLAY),
             Line("is wrapped in a golden bubble. Not today.", C.emote, ROLEPLAY),
             Line("You cannot touch me.", C.say, ROLEPLAY),
             Line("Can't touch this.", C.say, ROLEPLAY),
@@ -246,6 +255,7 @@ BC.classDefaults.PALADIN = {
             Line("Freedom on {target}", C.smart, CALLOUT),
         }),
         Trigger(19752, "Divine Intervention", SELDOM, SELDOM_CD, {
+            Line("/salute", C.game, ROLEPLAY),
             Line("Go with the Light, {target}. I will hold here.", C.say, ROLEPLAY),
             Line("gives their life to the Light so {target} may live.", C.emote, ROLEPLAY),
             Line("Remember me, {target}.", C.say, ROLEPLAY),
@@ -265,6 +275,7 @@ BC.classDefaults.PALADIN = {
 
         -- Blessings.
         Trigger(19740, "Blessing of Might", OFTEN, 120, {
+            Line("/flex", C.game, ROLEPLAY),
             Line("Strength to your arm, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with might.", C.emote, ROLEPLAY, OTHER),
             Line("Hit them hard, {target}.", C.say, ROLEPLAY, OTHER),
@@ -277,6 +288,7 @@ BC.classDefaults.PALADIN = {
             Line("takes a moment to pray for clarity.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(20217, "Blessing of Kings", OFTEN, 120, {
+            Line("/bow", C.game, ROLEPLAY),
             Line("Stand tall, {target}. The kings of old are with you.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} in the name of the kings.", C.emote, ROLEPLAY, OTHER),
             Line("For the kings, {target}.", C.say, ROLEPLAY, OTHER),
@@ -376,6 +388,7 @@ BC.classDefaults.PALADIN = {
             Line("We ride for the Light.", C.say, ROLEPLAY),
         }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
             Line("Time to go home. The Light will keep.", C.say, ROLEPLAY),
             Line("rubs the hearthstone and thinks of a warm hearth.", C.emote, ROLEPLAY),
             Line("A strategic retreat. The Light understands.", C.say, SOLO),

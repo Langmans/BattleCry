@@ -83,6 +83,7 @@ BC.classDefaults.WARRIOR = {
             Line("Too slow.", C.say, ROLEPLAY),
         }),
         Trigger(5308, "Execute", SOMETIMES, SOMETIMES_CD, {
+            Line("/victory", C.game, ROLEPLAY),
             Line("Finish it!", C.yell, SOLO),
             Line("brings the blade down on {target}. It is over.", C.emote, ROLEPLAY),
             Line("Your time is up, {target}.", C.say, ROLEPLAY),
@@ -121,11 +122,14 @@ BC.classDefaults.WARRIOR = {
 
         -- Tanking.
         Trigger(355, "Taunt", OFTEN, OFTEN_CD, {
+            Line("/chicken", C.game, ROLEPLAY),
+            Line("/taunt", C.game, ROLEPLAY),
             Line("Hey, {target}! Over here!", C.yell, SOLO),
             Line("I am the one you want, {target}.", C.say, ROLEPLAY),
             Line("bangs their shield at {target}.", C.emote, ROLEPLAY),
         }),
         Trigger(694, "Mocking Blow", SOMETIMES, SOMETIMES_CD, {
+            Line("/mock", C.game, ROLEPLAY),
             Line("Is that all, {target}?", C.say, ROLEPLAY),
             Line("laughs at {target}.", C.emote, ROLEPLAY),
             Line("My grandmother hits harder, {target}.", C.say, ROLEPLAY),
@@ -156,6 +160,7 @@ BC.classDefaults.WARRIOR = {
             Line("Ha! Take that!", C.yell, SOLO),
         }),
         Trigger(871, "Shield Wall", SELDOM, SELDOM_CD, {
+            Line("/ready", C.game, ROLEPLAY),
             Line("becomes a wall of steel.", C.emote, ROLEPLAY),
             Line("They shall not pass!", C.yell, SOLO),
             Line("Hold. Hold!", C.say, ROLEPLAY),
@@ -168,12 +173,14 @@ BC.classDefaults.WARRIOR = {
             Line("Last Stand up, heal me", C.smart, CALLOUT),
         }),
         Trigger(1161, "Challenging Shout", SELDOM, SELDOM_CD, {
+            Line("/threaten", C.game, ROLEPLAY),
             Line("Face me! All of you!", C.yell, SOLO),
             Line("roars a challenge at every enemy in sight.", C.emote, ROLEPLAY),
             Line("Come on, then!", C.say, ROLEPLAY),
             Line("Challenging Shout: all on me", C.smart, CALLOUT),
         }),
         Trigger(676, "Disarm", SOMETIMES, SOMETIMES_CD, {
+            Line("/laugh", C.game, ROLEPLAY),
             Line("I'll take that, {target}.", C.say, ROLEPLAY),
             Line("knocks the weapon from {target}'s hands.", C.emote, ROLEPLAY),
             Line("Looking for this, {target}?", C.say, ROLEPLAY),
@@ -188,11 +195,13 @@ BC.classDefaults.WARRIOR = {
             Line("/roar", C.game, ROLEPLAY),
         }),
         Trigger(1160, "Demoralizing Shout", OFTEN, OFTEN_CD, {
+            Line("/gloat", C.game, ROLEPLAY),
             Line("bellows until the enemy flinches.", C.emote, ROLEPLAY),
             Line("You are all going to lose.", C.say, ROLEPLAY),
             Line("Look at you. Pathetic.", C.say, ROLEPLAY),
         }),
         Trigger(5246, "Intimidating Shout", SELDOM, SELDOM_CD, {
+            Line("/roar", C.game, ROLEPLAY),
             Line("Run!", C.yell, SOLO),
             Line("roars so loud the enemies scatter.", C.emote, ROLEPLAY),
             Line("BOO.", C.yell, SOLO),
@@ -219,6 +228,7 @@ BC.classDefaults.WARRIOR = {
             Line("RAAAH!", C.yell, SOLO),
         }),
         Trigger(1719, "Recklessness", SELDOM, SELDOM_CD, {
+            Line("/flex", C.game, ROLEPLAY),
             Line("throws all caution away.", C.emote, ROLEPLAY),
             Line("Defense is for the weak!", C.yell, SOLO),
             Line("All in.", C.say, ROLEPLAY),
@@ -234,12 +244,14 @@ BC.classDefaults.WARRIOR = {
             Line("Who's next?", C.say, ROLEPLAY),
         }),
         Trigger(12328, "Death Wish", SELDOM, SELDOM_CD, {
+            Line("/forthe{faction}", C.game, ROLEPLAY),
             Line("fights like there is no tomorrow.", C.emote, ROLEPLAY),
             Line("If I go, I go swinging!", C.yell, SOLO),
             Line("Today is a good day to die.", C.say, ROLEPLAY),
         }),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
             Line("Time for an ale. Or five.", C.say, ROLEPLAY),
             Line("wipes the blade clean and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("Done fighting. For today.", C.say, ROLEPLAY),

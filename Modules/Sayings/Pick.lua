@@ -183,11 +183,14 @@ local function Pick(trigger, pool)
 end
 
 ---A game emote's token from its line's text, as the player types the command: "/charge" and
----"charge" both give "CHARGE".
+---"charge" both give "CHARGE". {faction} becomes the faction's English name, as the tokens have
+---it: "/forthe{faction}" gives "FORTHEHORDE" or "FORTHEALLIANCE".
 ---@param text string
 ---@return string
 local function EmoteToken(text)
-    return (strtrim(text):gsub("^/", ""):match("^%S*") or ""):upper()
+    local faction = UnitFactionGroup("player") or ""
+    local command = strtrim(text):gsub("{faction}", faction)
+    return (command:gsub("^/", ""):match("^%S*") or ""):upper()
 end
 
 ---The line's text with {target} filled in, and {faction} with the player's faction as the client

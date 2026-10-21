@@ -147,11 +147,13 @@ BC.classDefaults.HUNTER = {
             Line("Not today.", C.say, ROLEPLAY),
         }),
         Trigger(781, "Disengage", SOMETIMES, SOMETIMES_CD, {
+            Line("/flee", C.game, ROLEPLAY),
             Line("slips back out of {target}'s reach.", C.emote, ROLEPLAY),
             Line("Too close for comfort.", C.say, ROLEPLAY),
             Line("You are not my problem, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(5384, "Feign Death", SELDOM, SELDOM_CD, {
+            Line("/laydown", C.game, ROLEPLAY),
             Line("collapses dramatically. Very convincingly.", C.emote, ROLEPLAY),
             Line("Tell my pet I loved it...", C.say, ROLEPLAY),
             Line("drops to the ground, peeking through one eye.", C.emote, ROLEPLAY),
@@ -159,6 +161,7 @@ BC.classDefaults.HUNTER = {
 
         -- Traps.
         Trigger(1499, "Freezing Trap", SELDOM, SELDOM_CD, {
+            Line("/wait", C.game, ROLEPLAY),
             Line("sets a freezing trap and steps back carefully.", C.emote, ROLEPLAY),
             Line("Bring them to me.", C.say, ROLEPLAY),
             Line("Mind your feet.", C.say, ROLEPLAY),
@@ -220,6 +223,7 @@ BC.classDefaults.HUNTER = {
 
         -- The pet.
         Trigger(883, "Call Pet", SOMETIMES, SOMETIMES_CD, {
+            Line("/whistle", C.game, ROLEPLAY),
             Line("whistles for their companion.", C.emote, ROLEPLAY),
             Line("Here, friend!", C.say, ROLEPLAY),
             Line("Who's ready to hunt?", C.say, ROLEPLAY),
@@ -230,6 +234,7 @@ BC.classDefaults.HUNTER = {
             Line("scratches their pet behind the ears before it goes.", C.emote, ROLEPLAY),
         }),
         Trigger(982, "Revive Pet", SELDOM, SELDOM_CD, {
+            Line("/kneel", C.game, ROLEPLAY),
             Line("Come back to me, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and waits for a heartbeat.", C.emote, ROLEPLAY),
             Line("Not yet, old friend. Not yet.", C.say, ROLEPLAY),
@@ -242,11 +247,13 @@ BC.classDefaults.HUNTER = {
             Line("Hold still, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(1515, "Tame Beast", SELDOM, SELDOM_CD, {
+            Line("/soothe", C.game, ROLEPLAY),
             Line("holds out a hand to {target}, slowly.", C.emote, ROLEPLAY),
             Line("Easy... easy. I won't hurt you.", C.say, ROLEPLAY),
             Line("Come with me, {target}. We will hunt together.", C.say, ROLEPLAY),
         }),
         Trigger(1513, "Scare Beast", SELDOM, SELDOM_CD, {
+            Line("/shoo", C.game, ROLEPLAY),
             Line("Shoo!", C.yell, SOLO),
             Line("stares {target} down until it bolts.", C.emote, ROLEPLAY),
             Line("Run along, {target}.", C.say, ROLEPLAY),
@@ -263,12 +270,14 @@ BC.classDefaults.HUNTER = {
             Line("goes very still, somewhere else entirely.", C.emote, ROLEPLAY),
         }),
         Trigger(19577, "Intimidation", SELDOM, SELDOM_CD, {
+            Line("/growl", C.game, ROLEPLAY),
             Line("Get them, {target}!", C.yell, SOLO),
             Line("points, and the pet roars.", C.emote, ROLEPLAY),
             Line("Show them your teeth.", C.say, ROLEPLAY),
             Line("Stunned {target}", C.smart, CALLOUT),
         }),
         Trigger(19574, "Bestial Wrath", SELDOM, SELDOM_CD, {
+            Line("/roar", C.game, ROLEPLAY),
             Line("Unleash it!", C.yell, SOLO),
             Line("looses the beast within their companion.", C.emote, ROLEPLAY),
             Line("No mercy. Not today.", C.say, ROLEPLAY),
@@ -281,6 +290,7 @@ BC.classDefaults.HUNTER = {
             Line("squints at the horizon.", C.emote, ROLEPLAY),
         }),
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
             Line("Time to go home. The pet's hungry anyway.", C.say, ROLEPLAY),
             Line("rubs the hearthstone and thinks of a warm fire and a full bowl.", C.emote, ROLEPLAY),
             Line("That's enough hunting for one day.", C.say, ROLEPLAY),

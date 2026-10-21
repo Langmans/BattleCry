@@ -108,6 +108,16 @@ describe("the sayings", function()
         assert.is_true(client:printedContains("[Game emote] /charge"))
     end)
 
+    it("does the faction's own game emote: /forthe{faction}", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", { { text = "/forthe{faction}", channel = "game", where = ALL } }),
+        })
+        client:castAt(JUDGEMENT, "Bob"):pressKey()
+        client.faction = "Horde"
+        client:castAt(JUDGEMENT, "Bob"):pressKey()
+        assert.are.same({ "FORTHEALLIANCE", "FORTHEHORDE" }, client.emotesDone)
+    end)
+
     it("fills {faction} with the player's faction", function()
         local client = withoutGlobal({
             trigger(JUDGEMENT, "Judgement", { { text = "For the {faction}!", channel = "yell", where = ALL } }),
@@ -883,6 +893,32 @@ describe("every class's defaults", function()
                     if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
                 end
                 assert.is_true(roleplay >= 3, class .. ": " .. t.name .. " has fewer than three roleplay lines")
+            end
+        end
+    end)
+
+    it("do only game emotes the client has", function()
+        -- Tokens from Blizzard's ChatEmoteConstants.lua (EMOTE1_TOKEN to EMOTE171_TOKEN, those of the
+        -- old clients, and the faction speech emotes), as far as the defaults use them.
+        local known = {}
+        for token in
+            ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
+            LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
+            COMFORT CACKLE SHY PONDER FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
+        do
+            known[token] = true
+        end
+        local client = NewClient():login()
+        for class, set in pairs(client.addon.classDefaults) do
+            for _, t in ipairs(set.triggers) do
+                for _, line in ipairs(t.lines) do
+                    if line.channel == "game" then
+                        for _, faction in ipairs({ "Alliance", "Horde" }) do
+                            local token = line.text:gsub("{faction}", faction):gsub("^/", ""):upper()
+                            assert.is_true(known[token] == true, class .. ": " .. t.name .. ": " .. line.text)
+                        end
+                    end
+                end
             end
         end
     end)
