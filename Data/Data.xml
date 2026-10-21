@@ -3,6 +3,7 @@
          class says (the Hearthstone, racials); then one line per class. -->
     <Script file="Helpers.lua"/>
     <Script file="Common.lua"/>
+    <Script file="Accents.lua"/>
     <Script file="Paladin.lua"/>
     <Script file="Hunter.lua"/>
     <Script file="Warrior.lua"/>

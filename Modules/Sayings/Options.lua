@@ -135,6 +135,15 @@ function M:AddOptions(root)
         get = get,
         set = set,
     }
+    get, set = Setting("accent")
+    args.accent = {
+        type = "toggle",
+        name = L.ACCENT,
+        desc = L.ACCENT_DESC,
+        order = 2.5,
+        get = get,
+        set = set,
+    }
     get, set = Setting("globalCooldown")
     args.globalCooldown = {
         type = "range",

@@ -15,6 +15,9 @@ L.ROLEPLAY_DESC = "Off: only the callouts to your group's chat go out, for raidi
 -- Settings window, BattleCry's page: no roleplay lines in a city or an inn.
 L.QUIET_RESTING = "Quiet while resting"
 L.QUIET_RESTING_DESC = "No roleplay lines in a city or an inn."
+-- Settings window, BattleCry's page: said and yelled lines in the player's race's dialect.
+L.ACCENT = "Speak with your race's accent"
+L.ACCENT_DESC = "Said and yelled lines take your race's way of speaking: a troll's \"the\" becomes \"da\", an orc now and then adds \"Zug zug.\" Emotes and callouts stay as written."
 -- Settings window, BattleCry's page: the least time between two roleplay lines, of any spell.
 L.GLOBAL_COOLDOWN = "Global cooldown"
 L.GLOBAL_COOLDOWN_DESC = "Seconds between two roleplay lines, whatever spell they belong to. Callouts do not wait for it."

@@ -54,6 +54,9 @@
   For the Horde, or the Alliance.
 - A trigger can speak on a buff's stacks instead of a cast: once when your
   buff of that name reaches them, again after they dropped.
+- Said and yelled lines speak with your race's accent: a troll's "da" and
+  ", mon", a dwarf's "ye" and "aye", an orc's "Zug zug.", a tauren's
+  ancestors. It can be switched off on the General page.
 - The lines of a spell go in rounds: each once, in a random order, then a
   new round in a new order.
 - One global cooldown for roleplay lines, quiet while resting, and

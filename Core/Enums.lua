@@ -35,6 +35,8 @@ BC.castOn = SelfKeyedEnum({ "self", "other", "friend", "enemy", "duel" }) --[[@a
 BC.classDefaults = {}
 -- What every class says, from Data\Common.lua: the Hearthstone, the racials.
 BC.commonDefaults = { triggers = {} }
+-- Each race's accent by race file, from Data\Accents.lua.
+BC.accents = {}
 BC.classTrees = {}
 BC.classSpecTrees = {}
 BC.classTreeSpells = {}

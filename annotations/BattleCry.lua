@@ -25,6 +25,7 @@
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field commonDefaults BattleCryClassSet what every class says (Hearthstone, racials), from Data\Common.lua
+---@field accents table<string, BattleCryAccent> each race's accent by race file, from Data\Accents.lua
 ---@field classTrees table<string, table<string, number>> by class file: talent tree indexes by lower-case English name, from Data\
 ---@field classSpecTrees table<string, table<number, number>> by class file: the tree each of the game's specialization IDs means
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
@@ -139,6 +140,17 @@
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field lines BattleCryLine[]
 
+---Something an accent adds to a line now and then.
+---@class BattleCryAccentExtra
+---@field kind "tag"|"before"|"after" before the closing punctuation, in front of the line, behind it
+---@field text string
+
+---A race's way of speaking (Data\Accents.lua).
+---@class BattleCryAccent
+---@field chance number percent of the lines that get an extra
+---@field words table<string, string> lower-case word to its swap
+---@field extras BattleCryAccentExtra[]
+
 ---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.
 ---@class BattleCryClassSet
 ---@field triggers BattleCryTrigger[]
@@ -162,6 +174,8 @@
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
+---@field PlayerRace fun(): string the player's race file
+---@field Accent fun(text: string): string a said or yelled line in the player's race's accent (Accent.lua)
 ---@field TreeTitle fun(name: string): string a talent tree's name with each word capitalized
 ---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?, opponent: BattleCryOpponent?) reaction: friend, enemy, nil unknown; opponent: at an attackable player
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)

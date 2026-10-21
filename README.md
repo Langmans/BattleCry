@@ -137,6 +137,16 @@ Callouts still go: only your group reads them. Two marks let a line through:
 - **Also when hidden**: always, for one meant for the opponent: the rogue's
   Sap emotes (/bonk, /poke, /violin...) at a duel opponent only.
 
+### Accents
+
+A said or yelled line takes your race's accent as it goes out
+(`Data\Accents.lua`), so the data stays plain English. Words are swapped:
+a troll's "the" becomes "da", a dwarf's "you" becomes "ye". Now and then a
+tag or cry is added: ", mon", "Zug zug.", "The ancestors watch over us."
+Emotes, game emotes and callouts stay as written, and so does the
+`{target}`'s name. "Speak with your race's accent" on the General page
+switches it off.
+
 ### Variation
 
 The lines go in rounds: each once, in a random order, then a new round in

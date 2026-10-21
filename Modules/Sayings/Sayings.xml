@@ -3,6 +3,7 @@
          settings: TriggerOptions.lua the Triggers page, Share.lua the Export / Import tab,
          Options.lua the rest and all of them together. -->
     <Script file="Sayings.lua"/>
+    <Script file="Accent.lua"/>
     <Script file="Pick.lua"/>
     <Script file="SpellBox.lua"/>
     <Script file="Summary.lua"/>

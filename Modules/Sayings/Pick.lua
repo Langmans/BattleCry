@@ -227,6 +227,15 @@ local function Fill(text, target)
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end
 
+---A line's text as the player speaks it: a said or yelled line in their race's accent (Accent.lua),
+---anything else as written.
+---@param line BattleCryLine
+---@return string
+local function Spoken(line)
+    if line.channel == C.say or line.channel == C.yell then return M.Accent(line.text) end
+    return line.text
+end
+
 ---The tree the automatic choice finds: the one the game's chosen specialization means (a starter
 ---spec or an ID the class data lacks means none), else one whose own spell the player knows (the
 ---first in tree order), else the one the group role means; nil for none of them.
@@ -295,7 +304,7 @@ function M:Say(trigger, target, reaction, opponent)
         -- At the cast's target: "You point at Defias Pillager."
         BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, StealthToo(line))
     else
-        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel], nil, StealthToo(line))
+        BC:SendOnInput(Fill(Spoken(line), target), CHAT_TYPES[line.channel], nil, StealthToo(line))
     end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now
@@ -324,5 +333,5 @@ end
 ---Shows this one line as it would go out, in the player's own chat only.
 ---@param line BattleCryLine
 function M:TestLine(line)
-    BC:Print(("[%s] %s"):format(LABELS[line.channel], Fill(line.text, TEST_TARGET)))
+    BC:Print(("[%s] %s"):format(LABELS[line.channel], Fill(Spoken(line), TEST_TARGET)))
 end

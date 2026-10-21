@@ -15,7 +15,7 @@ local M = BC:NewModule("Sayings")
 -- the group role, else the points), "points" the points only, a number that tree (a retribution
 -- paladin at level 20 has most of its points in Holy).
 M.defaults = {
-    profile = { roleplay = true, globalCooldown = 20, quietResting = true, classes = {} },
+    profile = { roleplay = true, globalCooldown = 20, quietResting = true, accent = true, classes = {} },
     char = { trees = {} },
 }
 
@@ -80,9 +80,15 @@ local function Copy(value)
     return copy
 end
 
--- The player's race file, as the data's Races marks name it.
+-- The player's race file, as the data's Races marks and the accents name it.
 ---@type string
 local playerRace = select(2, UnitRace("player"))
+
+---The player's race file (UnitRace's second return: "Dwarf", "Scourge").
+---@return string
+function M.PlayerRace()
+    return playerRace
+end
 
 ---Whether a trigger or line of the data is for the player's race: one without races is for all.
 ---@param item BattleCryTrigger|BattleCryLine
