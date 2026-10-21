@@ -71,58 +71,62 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 
 ## How a line is chosen
 
-Each spell is a **trigger** with its own chance, cooldown and lines; every
-rank of the spell counts. Each **line** has:
+Each spell is a **trigger** with its own chance, cooldown and lines (every
+rank counts). Each **line** has:
 
-- a **channel**: say, yell, emote or a **game emote** for roleplay (a game
-  emote's text is its command, such as `/charge` or `/openfire`, which the
-  game then does with its own text, animation and sound); smart, party, raid or
-  instance for a callout. **Smart** picks the chat: instance chat in a group
-  the group finder made (everyone you fight beside, also when you are in a
-  group with a friend elsewhere), else raid, else party. **Party**, **raid**
-  and **instance** go only to that chat, and the line only fits where it is
-  there; instance only on a client with group finder groups;
-- **where** it may go out: solo, in a group, in an instance;
-- optional **conditions**. Within one kind any value will do; every kind
-  named must hold:
-  - **talent tree**: as `/battlecry tree` decides it;
-  - **known spell**: you know one of these spells;
-  - **role**: the group's; without one, tank while Bear Form, Righteous
-    Fury, Defensive Stance or another tank aura is on, solo too;
-  - **cast on**: yourself, someone else, a friend (yourself too), an enemy,
-    or your duel opponent (a player of your own faction you can attack,
-    outside a battleground or arena). Friend or enemy is read as the cast
-    starts, from the group, your target, mouseover or focus by name;
-  - **buff**: one of these is on you as the cast starts (a bubble still
-    counts when it runs out during a Hearthstone's ten second cast);
-- **Also when hidden**: it goes out even where other roleplay lines keep
-  quiet (see below);
-- `{faction}` for your faction, Horde or Alliance (in a game emote the
-  English name, as `/forthe{faction}` needs);
-- `{target}` for the name of whom the spell went to. Without a target (or
-  one the client hides in combat) only lines without `{target}` fit. A game
-  emote goes at the target by itself ("You point at Defias Pillager.").
+- a **channel**:
+  - roleplay: **say**, **yell**, **emote**, or a **game emote** (its
+    command as the text, such as `/charge`; the game adds animation and
+    sound, aimed at your target);
+  - callout: **smart** (group finder group, else raid, else party),
+    **party**, **raid** or **instance**;
+- **where**: solo, in a group, in an instance;
+- **conditions** (optional; any value within a kind, every kind must hold):
+  - **talent tree**, as `/battlecry tree` decides it;
+  - **known spell**;
+  - **role**: the group's, or tank while a tank aura is on;
+  - **cast on**: yourself, someone else, a friend, an enemy, your duel
+    opponent;
+  - **buff** on you as the cast starts;
+- **Also when hidden** (see below);
+- placeholders: `{target}` (whom the spell went to) and `{faction}` (Horde
+  or Alliance; `/forthe{faction}` works as a game emote).
 
-Callouts are only on spells the group needs to know about: a cooldown spent
-on someone (Lay on Hands, Blessing of Protection, Power Infusion, Fear
-Ward), crowd control (a trap, a sting, Sap, Blind, Mind Control, Shackle),
-a stun, a rez, a tank's last resort (Shield Wall, Last Stand). When
-you cast one, a fitting **callout** goes out, always: no chance, no
-cooldown. A **roleplay** line goes out when roleplay is on, the trigger's
-cooldown and the global cooldown (20 s, for every trigger) have passed, the
-chance hits, and you are not resting in a city or inn (that can be switched
-off). A roleplay line never goes out where others around could see or hear
-where you are: in stealth (Shadowmeld and Prowl too, any class), in a
-battleground or an arena, or when the spell went to another player you can
-attack (a duel, world PvP). Callouts still do: only your group reads them.
-A line marked "Also when hidden" goes out even then: one meant for your
-opponent, as the rogue's game emotes on a Sap (/bonk, /yawn, /poke,
-/violin, /laugh and more), which go only at your duel opponent: in a duel
-they know who you are anyway. A spell can have both: in a group, Blessing of Protection always says
-"BoP on Bob" in group chat, and now and then a roleplay line too. What a
-paladin casts all the time (heals, seals, blessings) has a low chance. The
-lines go in rounds: each fitting line once, in a random order, then a new
-round in a new order, which never starts with the line that went out last.
+### Callouts
+
+- **Always** go out: no chance, no cooldown.
+- Only on spells the group needs to know about: a cooldown spent on someone
+  (Lay on Hands, Blessing of Protection, Power Infusion), crowd control
+  (a trap, Sap, Polymorph, Banish), a stun, a rez, a tank's last resort.
+
+### Roleplay lines
+
+A roleplay line goes out when all of these hold:
+
+- roleplay is on (`/battlecry roleplay`);
+- the spell's cooldown and the global cooldown (20 s) have passed;
+- the chance hits (low for what you cast all the time);
+- you are not resting in a city or inn (can be switched off).
+
+A spell can have both: Blessing of Protection always says "BoP on Bob" in
+group chat, and now and then a roleplay line too.
+
+### Staying hidden
+
+A roleplay line stays quiet where it would give you away:
+
+- in **stealth** (Shadowmeld and Prowl too);
+- in a **battleground** or **arena**;
+- at another **player** you can attack (world PvP, a duel).
+
+Callouts still go: only your group reads them. A line marked **Also when
+hidden** goes anyway, for one meant for the opponent: the rogue's Sap
+emotes (/bonk, /poke, /violin...) at a duel opponent only.
+
+### Variation
+
+The lines go in rounds: each once, in a random order, then a new round in
+a new order, never starting with the last one.
 
 The class's set lives in your profile, copied from `Data\<Class>.lua` the
 first time; your changes stay there.
