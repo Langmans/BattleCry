@@ -37,3 +37,6 @@
   right-click to switch the roleplay lines.
 - A filter over the spell list; talent points per tree read from WoW:
   Forever's talent tree.
+- Lines on a friend or an enemy (Holy Shock has both).
+- The hunter's set: shots, stings, traps, aspects, the pet's spells and
+  the Hearthstone; callouts for crowd control and Tranquilizing Shot.

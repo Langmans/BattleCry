@@ -49,3 +49,11 @@ data.OTHER = { on = { ON.other } }
 data.SELF = { on = { ON.self } }
 data.FRIEND = { on = { ON.friend } }
 data.ENEMY = { on = { ON.enemy } }
+
+---The conditions of a line for one talent tree, and if given whom the cast went to.
+---@param tree number the tree's index in the client's order
+---@param on BattleCryCastOn?
+---@return BattleCryConditions
+function data.For(tree, on)
+    return { tree = { tree }, on = on and { on } or nil }
+end

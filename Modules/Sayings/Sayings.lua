@@ -35,6 +35,21 @@ local playerClass = select(2, UnitClass("player"))
 function M.PlayerClass()
     return playerClass
 end
+
+---A talent tree's name as the options show it: each word capitalized ("beast mastery" gives
+---"Beast Mastery").
+---@param name string the lower-case name, as BC.classTrees keys it
+---@return string
+function M.TreeTitle(name)
+    ---A word with its first letter capitalized.
+    ---@param first string
+    ---@param rest string
+    ---@return string
+    local function Capitalize(first, rest)
+        return first:upper() .. rest
+    end
+    return (name:gsub("(%a)(%a*)", Capitalize))
+end
 -- The triggers by their spell's name in lower case, rebuilt when the set changes.
 ---@type table<string, BattleCryTrigger>
 local byName = {}

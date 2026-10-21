@@ -2,4 +2,5 @@
     <!-- Helpers.lua first: every class file builds its set with ns.data. One line per class. -->
     <Script file="Helpers.lua"/>
     <Script file="Paladin.lua"/>
+    <Script file="Hunter.lua"/>
 </Ui>

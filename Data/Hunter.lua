@@ -1,0 +1,294 @@
+local _, ns = ...
+
+-- The hunter's starting set: every trainer spell and talent spell (as Classic has them) and the
+-- Hearthstone; not Feed Pet, which Kennel's feed emotes already speak for, nor Auto Shot and the
+-- tracking spells, cast too often to say anything. Spell IDs are any rank's (every rank counts,
+-- matched by name). Every trigger has at least three roleplay lines. Callouts only where the group
+-- needs to know: crowd control (a trap, a sting, a scatter, a scare) and a tranquilizing shot.
+-- What a hunter casts all the time (shots, stings, aspects) has a low chance. A pet spell's
+-- {target} is the pet.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local For = D.For
+
+-- Talent trees in the client's order.
+local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
+
+BC.classDefaults.HUNTER = {
+    triggers = {
+        -- Shots.
+        Trigger(1130, "Hunter's Mark", OFTEN, OFTEN_CD, {
+            Line("marks {target} for the hunt.", C.emote, ROLEPLAY),
+            Line("You are prey now, {target}.", C.say, ROLEPLAY),
+            Line("Nowhere to hide, {target}.", C.say, ROLEPLAY),
+            Line("narrows their eyes at {target}. Marked.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
+        }),
+        Trigger(3044, "Arcane Shot", OFTEN, OFTEN_CD, {
+            Line("looses an arrow crackling with arcane light at {target}.", C.emote, ROLEPLAY),
+            Line("A little something extra on this one.", C.say, ROLEPLAY),
+            Line("Quick shot, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(5116, "Concussive Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("Slow down, {target}.", C.say, ROLEPLAY),
+            Line("puts an arrow in {target}'s leg. That will slow them.", C.emote, ROLEPLAY),
+            Line("You are not running anywhere, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(2643, "Multi-Shot", OFTEN, OFTEN_CD, {
+            Line("nocks three arrows at once.", C.emote, ROLEPLAY),
+            Line("One for each of you.", C.say, ROLEPLAY),
+            Line("fans a volley of arrows across the pack.", C.emote, ROLEPLAY),
+        }),
+        Trigger(19434, "Aimed Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("draws the bowstring all the way back and holds their breath.", C.emote, ROLEPLAY),
+            Line("Steady... steady...", C.say, ROLEPLAY),
+            Line("One shot. One kill, {target}.", C.say, ROLEPLAY),
+            Line("lets out a slow breath and releases.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
+        }),
+        Trigger(1510, "Volley", SOMETIMES, SOMETIMES_CD, {
+            Line("Rain of arrows!", C.yell, SOLO),
+            Line("darkens the sky with arrows.", C.emote, ROLEPLAY),
+            Line("Look up.", C.say, ROLEPLAY),
+        }),
+        Trigger(3045, "Rapid Fire", SELDOM, SELDOM_CD, {
+            Line("fires faster than the eye can follow.", C.emote, ROLEPLAY),
+            Line("Now we hurry.", C.say, ROLEPLAY),
+            Line("Keep them coming!", C.yell, SOLO),
+        }),
+        Trigger(20736, "Distracting Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("Over here, {target}!", C.yell, SOLO),
+            Line("Eyes on me, {target}.", C.say, ROLEPLAY),
+            Line("whistles sharply at {target}.", C.emote, ROLEPLAY),
+        }),
+        Trigger(19503, "Scatter Shot", SELDOM, SELDOM_CD, {
+            Line("Not so close, {target}.", C.say, ROLEPLAY),
+            Line("knocks {target} senseless with a blunt arrow.", C.emote, ROLEPLAY),
+            Line("Take a moment, {target}.", C.say, ROLEPLAY),
+            Line("Scattered {target}", C.smart, CALLOUT),
+        }),
+        Trigger(19801, "Tranquilizing Shot", SELDOM, SELDOM_CD, {
+            Line("Calm down, {target}.", C.say, ROLEPLAY),
+            Line("puts {target} to rights with a soothing dart.", C.emote, ROLEPLAY),
+            Line("Easy now, big one.", C.say, ROLEPLAY),
+            Line("Tranq on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(1543, "Flare", SOMETIMES, SOMETIMES_CD, {
+            Line("fires a flare into the sky.", C.emote, ROLEPLAY),
+            Line("Nothing hides from me.", C.say, ROLEPLAY),
+            Line("Come out, come out.", C.say, ROLEPLAY),
+        }),
+
+        -- Stings.
+        Trigger(1978, "Serpent Sting", OFTEN, OFTEN_CD, {
+            Line("Feel the venom, {target}.", C.say, ROLEPLAY),
+            Line("dips an arrowhead in serpent venom.", C.emote, ROLEPLAY),
+            Line("It will not be quick, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(3043, "Scorpid Sting", OFTEN, OFTEN_CD, {
+            Line("Your aim will fail you, {target}.", C.say, ROLEPLAY),
+            Line("stings {target} with scorpid venom.", C.emote, ROLEPLAY),
+            Line("Shaky hands, {target}?", C.say, ROLEPLAY),
+        }),
+        Trigger(3034, "Viper Sting", SOMETIMES, SOMETIMES_CD, {
+            Line("No more spells for you, {target}.", C.say, ROLEPLAY),
+            Line("drains {target}'s mana with a viper's bite.", C.emote, ROLEPLAY),
+            Line("Casters. Always casters.", C.say, ROLEPLAY),
+        }),
+        Trigger(19386, "Wyvern Sting", SELDOM, SELDOM_CD, {
+            Line("Sleep, {target}.", C.say, ROLEPLAY),
+            Line("puts {target} to sleep with wyvern venom.", C.emote, ROLEPLAY),
+            Line("Sweet dreams, {target}.", C.say, ROLEPLAY),
+            Line("Sleeping {target}", C.smart, CALLOUT),
+        }),
+
+        -- Melee.
+        Trigger(2973, "Raptor Strike", OFTEN, OFTEN_CD, {
+            Line("Too close, {target}.", C.say, ROLEPLAY),
+            Line("lashes out at {target} with the blade.", C.emote, ROLEPLAY),
+            Line("The bow is not my only claw.", C.say, ROLEPLAY, For(SURVIVAL)),
+        }),
+        Trigger(1495, "Mongoose Bite", SOMETIMES, SOMETIMES_CD, {
+            Line("Missed me, {target}. My turn.", C.say, ROLEPLAY),
+            Line("strikes back as quick as a mongoose.", C.emote, ROLEPLAY),
+            Line("Dodge this.", C.say, ROLEPLAY),
+        }),
+        Trigger(2974, "Wing Clip", SOMETIMES, SOMETIMES_CD, {
+            Line("Stay right there, {target}.", C.say, ROLEPLAY),
+            Line("hamstrings {target} and steps back.", C.emote, ROLEPLAY),
+            Line("Room to breathe.", C.say, ROLEPLAY),
+        }),
+        Trigger(19306, "Counterattack", SOMETIMES, SOMETIMES_CD, {
+            Line("Not this time, {target}.", C.say, ROLEPLAY),
+            Line("turns {target}'s blow aside and strikes back.", C.emote, ROLEPLAY),
+            Line("Saw that coming.", C.say, ROLEPLAY),
+        }),
+        Trigger(19263, "Deterrence", SELDOM, SELDOM_CD, {
+            Line("spins aside from every blow.", C.emote, ROLEPLAY),
+            Line("Try to hit me. Go on.", C.say, ROLEPLAY),
+            Line("Not today.", C.say, ROLEPLAY),
+        }),
+        Trigger(781, "Disengage", SOMETIMES, SOMETIMES_CD, {
+            Line("slips back out of {target}'s reach.", C.emote, ROLEPLAY),
+            Line("Too close for comfort.", C.say, ROLEPLAY),
+            Line("You are not my problem, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(5384, "Feign Death", SELDOM, SELDOM_CD, {
+            Line("collapses dramatically. Very convincingly.", C.emote, ROLEPLAY),
+            Line("Tell my pet I loved it...", C.say, ROLEPLAY),
+            Line("drops to the ground, peeking through one eye.", C.emote, ROLEPLAY),
+        }),
+
+        -- Traps.
+        Trigger(1499, "Freezing Trap", SELDOM, SELDOM_CD, {
+            Line("sets a freezing trap and steps back carefully.", C.emote, ROLEPLAY),
+            Line("Bring them to me.", C.say, ROLEPLAY),
+            Line("Mind your feet.", C.say, ROLEPLAY),
+            Line("Freezing trap down", C.smart, CALLOUT),
+        }),
+        Trigger(13809, "Frost Trap", SOMETIMES, SOMETIMES_CD, {
+            Line("scatters ice across the ground.", C.emote, ROLEPLAY),
+            Line("Slippery out here.", C.say, ROLEPLAY),
+            Line("Cold feet, anyone?", C.say, ROLEPLAY),
+        }),
+        Trigger(13795, "Immolation Trap", SOMETIMES, SOMETIMES_CD, {
+            Line("buries a trap that smells of pitch and sulfur.", C.emote, ROLEPLAY),
+            Line("Step right up.", C.say, ROLEPLAY),
+            Line("This one burns.", C.say, ROLEPLAY),
+        }),
+        Trigger(13813, "Explosive Trap", SOMETIMES, SOMETIMES_CD, {
+            Line("sets a trap and covers their ears.", C.emote, ROLEPLAY),
+            Line("Stand back.", C.say, ROLEPLAY),
+            Line("This is going to be loud.", C.say, ROLEPLAY, For(SURVIVAL)),
+            Line("Whoever steps there will not step again.", C.say, ROLEPLAY),
+        }),
+
+        -- Aspects.
+        Trigger(13165, "Aspect of the Hawk", OFTEN, OFTEN_CD, {
+            Line("takes on the eyes of the hawk.", C.emote, ROLEPLAY),
+            Line("Sharp eyes, steady hands.", C.say, ROLEPLAY),
+            Line("Hunting time.", C.say, ROLEPLAY),
+        }),
+        Trigger(13163, "Aspect of the Monkey", OFTEN, OFTEN_CD, {
+            Line("moves with a monkey's quickness.", C.emote, ROLEPLAY),
+            Line("Catch me if you can.", C.say, ROLEPLAY),
+            Line("hops lightly from foot to foot.", C.emote, ROLEPLAY),
+        }),
+        Trigger(5118, "Aspect of the Cheetah", OFTEN, OFTEN_CD, {
+            Line("breaks into a cheetah's sprint.", C.emote, ROLEPLAY),
+            Line("Road trip.", C.say, ROLEPLAY),
+            Line("Keep up, everyone.", C.say, ROLEPLAY),
+        }),
+        Trigger(13159, "Aspect of the Pack", SOMETIMES, SOMETIMES_CD, {
+            Line("Run with the pack!", C.yell, SOLO),
+            Line("lends the whole group a cheetah's speed.", C.emote, ROLEPLAY),
+            Line("Do not get hit while it lasts.", C.say, ROLEPLAY),
+        }),
+        Trigger(13161, "Aspect of the Beast", SOMETIMES, SOMETIMES_CD, {
+            Line("goes quiet and wild as a beast.", C.emote, ROLEPLAY),
+            Line("No one sees the wolf among wolves.", C.say, ROLEPLAY),
+            Line("sniffs the air.", C.emote, ROLEPLAY),
+        }),
+        Trigger(20043, "Aspect of the Wild", SOMETIMES, SOMETIMES_CD, {
+            Line("calls on the wild to guard the group.", C.emote, ROLEPLAY),
+            Line("Nature has our backs.", C.say, ROLEPLAY),
+            Line("Let the wild protect you.", C.say, ROLEPLAY),
+        }),
+        Trigger(19506, "Trueshot Aura", SELDOM, SELDOM_CD, {
+            Line("Aim true, everyone.", C.say, ROLEPLAY),
+            Line("steadies every hand around them.", C.emote, ROLEPLAY),
+            Line("Hit what you aim at.", C.say, ROLEPLAY),
+        }),
+
+        -- The pet.
+        Trigger(883, "Call Pet", SOMETIMES, SOMETIMES_CD, {
+            Line("whistles for their companion.", C.emote, ROLEPLAY),
+            Line("Here, friend!", C.say, ROLEPLAY),
+            Line("Who's ready to hunt?", C.say, ROLEPLAY),
+        }),
+        Trigger(2641, "Dismiss Pet", SOMETIMES, SOMETIMES_CD, {
+            Line("sends their companion home.", C.emote, ROLEPLAY),
+            Line("Go on, rest. You earned it.", C.say, ROLEPLAY),
+            Line("scratches their pet behind the ears before it goes.", C.emote, ROLEPLAY),
+        }),
+        Trigger(982, "Revive Pet", SELDOM, SELDOM_CD, {
+            Line("Come back to me, {target}.", C.say, ROLEPLAY),
+            Line("kneels by {target} and waits for a heartbeat.", C.emote, ROLEPLAY),
+            Line("Not yet, old friend. Not yet.", C.say, ROLEPLAY),
+            Line("I am not leaving without you, {target}.", C.say, ROLEPLAY, For(BEAST_MASTERY)),
+        }),
+        Trigger(136, "Mend Pet", OFTEN, OFTEN_CD, {
+            Line("Easy, {target}. I have you.", C.say, ROLEPLAY),
+            Line("tends to {target}'s wounds.", C.emote, ROLEPLAY),
+            Line("Hold still, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(1515, "Tame Beast", SELDOM, SELDOM_CD, {
+            Line("holds out a hand to {target}, slowly.", C.emote, ROLEPLAY),
+            Line("Easy... easy. I won't hurt you.", C.say, ROLEPLAY),
+            Line("Come with me, {target}. We will hunt together.", C.say, ROLEPLAY),
+        }),
+        Trigger(1513, "Scare Beast", SELDOM, SELDOM_CD, {
+            Line("Shoo!", C.yell, SOLO),
+            Line("stares {target} down until it bolts.", C.emote, ROLEPLAY),
+            Line("Run along, {target}.", C.say, ROLEPLAY),
+            Line("Scared {target}", C.smart, CALLOUT),
+        }),
+        Trigger(1462, "Beast Lore", SOMETIMES, SOMETIMES_CD, {
+            Line("studies {target} closely.", C.emote, ROLEPLAY),
+            Line("Interesting, {target}. Very interesting.", C.say, ROLEPLAY),
+            Line("Let us see what you are made of, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(1002, "Eyes of the Beast", SOMETIMES, SOMETIMES_CD, {
+            Line("closes their eyes and sees through {target}'s.", C.emote, ROLEPLAY),
+            Line("Show me, {target}.", C.say, ROLEPLAY),
+            Line("goes very still, somewhere else entirely.", C.emote, ROLEPLAY),
+        }),
+        Trigger(19577, "Intimidation", SELDOM, SELDOM_CD, {
+            Line("Get them, {target}!", C.yell, SOLO),
+            Line("points, and the pet roars.", C.emote, ROLEPLAY),
+            Line("Show them your teeth.", C.say, ROLEPLAY),
+            Line("Stunned {target}", C.smart, CALLOUT),
+        }),
+        Trigger(19574, "Bestial Wrath", SELDOM, SELDOM_CD, {
+            Line("Unleash it!", C.yell, SOLO),
+            Line("looses the beast within their companion.", C.emote, ROLEPLAY),
+            Line("No mercy. Not today.", C.say, ROLEPLAY),
+        }),
+
+        -- Utility.
+        Trigger(6197, "Eagle Eye", SOMETIMES, SOMETIMES_CD, {
+            Line("looks far, far away.", C.emote, ROLEPLAY),
+            Line("I see everything from here.", C.say, ROLEPLAY),
+            Line("squints at the horizon.", C.emote, ROLEPLAY),
+        }),
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("Time to go home. The pet's hungry anyway.", C.say, ROLEPLAY),
+            Line("rubs the hearthstone and thinks of a warm fire and a full bowl.", C.emote, ROLEPLAY),
+            Line("That's enough hunting for one day.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.HUNTER = { ["beast mastery"] = BEAST_MASTERY, marksmanship = MARKSMANSHIP, survival = SURVIVAL }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.HUNTER = {
+    [BEAST_MASTERY] = "Interface\\Icons\\Ability_Hunter_BeastTaming",
+    [MARKSMANSHIP] = "Interface\\Icons\\Ability_Marksmanship",
+    [SURVIVAL] = "Interface\\Icons\\Ability_Hunter_SwiftStrike",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give. Every hunter is a damage dealer, so a group role tells nothing.
+BC.classSpecTrees.HUNTER = { [253] = BEAST_MASTERY, [254] = MARKSMANSHIP, [255] = SURVIVAL }
+BC.classTreeSpells.HUNTER = {
+    [BEAST_MASTERY] = { 19577, 19574 }, -- Intimidation, Bestial Wrath
+    [MARKSMANSHIP] = { 19434, 19503, 19506 }, -- Aimed Shot, Scatter Shot, Trueshot Aura
+    [SURVIVAL] = { 19306, 19263, 19386 }, -- Counterattack, Deterrence, Wyvern Sting
+}

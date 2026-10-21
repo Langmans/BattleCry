@@ -25,7 +25,7 @@ local function TreeValues()
     ---@type table<string, string>
     local values = { [AUTO] = L.TREE_AUTO, [POINTS] = L.TREE_POINTS }
     for name in pairs(Trees() or {}) do
-        values[name] = name:sub(1, 1):upper() .. name:sub(2)
+        values[name] = M.TreeTitle(name)
     end
     return values
 end

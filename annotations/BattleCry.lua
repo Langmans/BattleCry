@@ -84,6 +84,7 @@
 ---@field SELF BattleCryConditions the cast went on the player
 ---@field FRIEND BattleCryConditions the cast went on a friend, the player too
 ---@field ENEMY BattleCryConditions the cast went on an enemy
+---@field For fun(tree: number, on: BattleCryCastOn?): BattleCryConditions a line for one talent tree
 
 ---Where a line goes: say, yell or emote (roleplay), or a group's chat (a callout): smart picks it,
 ---party, raid and instance are that chat only.
@@ -139,6 +140,7 @@
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
+---@field TreeTitle fun(name: string): string a talent tree's name with each word capitalized
 ---@field Say fun(self: BattleCrySayings, trigger: BattleCryTrigger, target: string?, reaction: BattleCryCastOn?) reaction: friend, enemy, nil unknown
 ---@field Test fun(self: BattleCrySayings, trigger: BattleCryTrigger)
 ---@field NoteAuras fun(self: BattleCrySayings, trigger: BattleCryTrigger)

@@ -300,7 +300,7 @@ local function TreeEntries()
     ---@type { [1]: string, [2]: string }[]
     local entries = {}
     for name, treeIndex in pairs(trees) do
-        entries[treeIndex] = { name, name:sub(1, 1):upper() .. name:sub(2) }
+        entries[treeIndex] = { name, M.TreeTitle(name) }
     end
     return entries, trees
 end

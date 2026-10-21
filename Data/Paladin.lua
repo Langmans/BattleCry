@@ -22,14 +22,7 @@ local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
 local ON = BC.castOn
-
----The conditions of a line for one talent tree, and if given whom the cast went to.
----@param tree number
----@param on BattleCryCastOn?
----@return BattleCryConditions
-local function For(tree, on)
-    return { tree = { tree }, on = on and { on } or nil }
-end
+local For = D.For
 
 -- While a bubble is up: Divine Protection (a full bubble in Classic) or Divine Shield. Durations
 -- as Classic has them; a Hearthstone's 10 s cast outlasts most, hence the check at cast start.

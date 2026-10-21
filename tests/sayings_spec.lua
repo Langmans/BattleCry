@@ -830,34 +830,64 @@ describe("the sayings", function()
     end)
 end)
 
-describe("the paladin's defaults", function()
-    it("name each spell as the client does, and give every trigger room to vary", function()
+describe("every class's defaults", function()
+    it("are there for the paladin and the hunter", function()
         local client = NewClient():login()
-        for _, t in ipairs(client.addon.classDefaults.PALADIN.triggers) do
-            assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), t.name)
-            local roleplay = 0
-            for _, line in ipairs(t.lines) do
-                assert.is_truthy(client.addon.channels[line.channel], line.text)
-                -- The client puts the player's name and a space in front of an emote.
-                if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
-                if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
+        assert.is_table(client.addon.classDefaults.PALADIN)
+        assert.is_table(client.addon.classDefaults.HUNTER)
+    end)
+
+    it("name each spell as the client does, once, and give every trigger room to vary", function()
+        local client = NewClient():login()
+        for class, set in pairs(client.addon.classDefaults) do
+            local seen = {}
+            for _, t in ipairs(set.triggers) do
+                assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+                assert.is_nil(seen[t.name], class .. ": " .. t.name .. " twice")
+                seen[t.name] = true
+                local roleplay = 0
+                for _, line in ipairs(t.lines) do
+                    assert.is_truthy(client.addon.channels[line.channel], line.text)
+                    -- The client puts the player's name and a space in front of an emote.
+                    if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
+                    if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
+                end
+                assert.is_true(roleplay >= 3, class .. ": " .. t.name .. " has fewer than three roleplay lines")
             end
-            assert.is_true(roleplay >= 3, t.name .. " has fewer than three roleplay lines")
         end
     end)
 
-    it("ask only for talent trees the class has", function()
+    it("ask only for talent trees the class has, each with an icon and its own spells", function()
         local client = NewClient():login()
-        local trees = {}
-        for _, index in pairs(client.addon.classTrees.PALADIN) do
-            trees[index] = true
-        end
-        for _, t in ipairs(client.addon.classDefaults.PALADIN.triggers) do
-            for _, line in ipairs(t.lines) do
-                for _, tree in ipairs(line.conditions and line.conditions.tree or {}) do
-                    assert.is_true(trees[tree], line.text)
+        for class, set in pairs(client.addon.classDefaults) do
+            local trees = {}
+            for _, index in pairs(client.addon.classTrees[class]) do
+                trees[index] = true
+                assert.is_string(client.addon.classTreeIcons[class][index], class .. " tree " .. index)
+                assert.is_table(client.addon.classTreeSpells[class][index], class .. " tree " .. index)
+            end
+            for _, t in ipairs(set.triggers) do
+                for _, line in ipairs(t.lines) do
+                    for _, tree in ipairs(line.conditions and line.conditions.tree or {}) do
+                        assert.is_true(trees[tree], line.text)
+                    end
                 end
             end
         end
+    end)
+end)
+
+describe("the hunter", function()
+    it("says its own lines, and its trees by name", function()
+        local client = NewClient({ class = "HUNTER" }):login()
+        local sayings = client.addon:GetModule("Sayings")
+        sayings.db.profile.globalCooldown = 0
+        client:castAt(19801, "Core Hound") -- Tranquilizing Shot, solo: roleplay only
+        client:pressKey()
+        assert.are.equal(1, #client.chatSent)
+        client:slash("tree beast mastery")
+        assert.is_true(client:printedContains("fixed to beast mastery"))
+        local tree = client.addon:GetOptionsTable().args.general.args.trees.args.spec1
+        assert.are.equal("Beast Mastery", tree.values()["beast mastery"])
     end)
 end)

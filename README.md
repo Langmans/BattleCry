@@ -1,18 +1,19 @@
 # BattleCry
 
 Says a line in chat when you cast a spell: a paladin's Judgement, Divine
-Shield, Lay on Hands. Per class a set of lines, with a chance and a cooldown
-per spell, so it stays fun instead of spam. Made for WoW: Forever.
+Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
+Per class a set of lines, with a chance and a cooldown per spell, so it
+stays fun instead of spam. Made for WoW: Forever.
 
-Early days: the sayings work with the paladin's set, and the options page
-changes every spell and line. Dragging a spell in and export/import come
-next.
+Early days: the paladin and the hunter have their sets, and the options
+page changes every spell and line. Export/import comes next.
 
 ## Use
 
-- Cast a spell and BattleCry may say a line: the paladin's set covers every
+- Cast a spell and BattleCry may say a line. The paladin's set covers every
   trainer and talent spell as Classic has them, the mounts and your
-  Hearthstone. The line
+  Hearthstone; the hunter's likewise, except Feed Pet (Kennel's feed emotes
+  speak for that), Auto Shot and tracking. The line
   goes out on your next key press or click: WoW: Forever only lets an addon
   chat then. An instant spell speaks as it goes through; a spell with a cast
   time two seconds before its end, so a key press while you still cast sends
