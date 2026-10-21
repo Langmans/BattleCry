@@ -71,7 +71,7 @@ L.ADD_LINE = "Add a line"
 
 -- Settings window, a line's box: its text, where it goes, and its buttons.
 L.TEXT = "Text"
-L.TEXT_DESC = "{target} becomes the name of whom the spell went to. An emote starts after your name: \"raises a shield.\""
+L.TEXT_DESC = "{target} becomes the name of whom the spell went to, {faction} your faction (Horde or Alliance). An emote starts after your name: \"raises a shield.\""
 L.CHANNEL = "Channel"
 L.CHANNEL_DESC = "Say, yell or emote: a roleplay line. Smart, party, raid or instance: a callout to your group, which always goes out. Smart picks the group finder's group first, then raid, then party."
 L.CHANNEL_SAY = "Say"

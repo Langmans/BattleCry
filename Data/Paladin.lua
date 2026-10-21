@@ -132,6 +132,7 @@ BC.classDefaults.PALADIN = {
         }),
         Trigger(21082, "Seal of the Crusader", OFTEN, OFTEN_CD, {
             Line("For the crusade!", C.say, ROLEPLAY),
+            Line("For the {faction}!", C.yell, SOLO),
             Line("burns with crusading zeal.", C.emote, ROLEPLAY),
             Line("feels the fervor of the old crusaders.", C.emote, ROLEPLAY),
         }),

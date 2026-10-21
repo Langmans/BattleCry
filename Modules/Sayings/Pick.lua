@@ -181,11 +181,16 @@ local function Pick(trigger, pool)
     return trigger.lines[chosen]
 end
 
----The line's text with {target} filled in.
+---The line's text with {target} filled in, and {faction} with the player's faction as the client
+---names it ("Horde", "Alliance").
 ---@param text string
 ---@param target string?
 ---@return string
 local function Fill(text, target)
+    if text:find("{faction}", 1, true) then
+        local _, faction = UnitFactionGroup("player")
+        text = text:gsub("{faction}", ((faction or ""):gsub("%%", "%%%%")))
+    end
     if not target then return text end
     return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
 end

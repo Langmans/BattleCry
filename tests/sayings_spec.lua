@@ -96,6 +96,17 @@ describe("the sayings", function()
         assert.are.same({}, registrations("UNIT_SPELLCAST_SUCCEEDED"), "switched off")
     end)
 
+    it("fills {faction} with the player's faction", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", { { text = "For the {faction}!", channel = "yell", where = ALL } }),
+        })
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "For the Alliance!", "YELL" } }, said(client))
+        client.faction = "Horde"
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "For the Horde!", "YELL" } }, said(client))
+    end)
+
     it("takes every rank of a spell, matched by name", function()
         local client = with({
             trigger(HOLY_LIGHT, "Holy Light", { { text = "Be healed.", channel = "say", where = ALL } }),

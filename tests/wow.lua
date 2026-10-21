@@ -520,8 +520,10 @@ function NewClient(opts)
     function UnitRace()
         return "Human", "Human", 1
     end
+    -- client.faction: the player's faction, Alliance unless a test says Horde.
     function UnitFactionGroup()
-        return "Alliance", "Alliance"
+        local faction = client.faction or "Alliance"
+        return faction, faction
     end
     function GetRealmName()
         return "Doomhowl"

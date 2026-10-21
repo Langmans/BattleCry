@@ -43,6 +43,7 @@ BC.classDefaults.WARRIOR = {
         -- Getting there.
         Trigger(100, "Charge", SOMETIMES, SOMETIMES_CD, {
             Line("Charge!", C.yell, SOLO),
+            Line("For the {faction}!", C.yell, SOLO),
             Line("Here I come, {target}!", C.say, ROLEPLAY),
             Line("lowers their shoulder and runs at {target}.", C.emote, ROLEPLAY),
             Line("For glory!", C.yell, SOLO),
@@ -179,6 +180,7 @@ BC.classDefaults.WARRIOR = {
         -- Shouts and rage.
         Trigger(6673, "Battle Shout", OFTEN, OFTEN_CD, {
             Line("For the fight!", C.yell, SOLO),
+            Line("For the {faction}!", C.yell, SOLO),
             Line("lets out a rousing battle cry.", C.emote, ROLEPLAY),
             Line("On your feet! Swing hard!", C.say, ROLEPLAY),
         }),
