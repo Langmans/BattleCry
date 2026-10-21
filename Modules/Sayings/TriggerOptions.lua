@@ -686,6 +686,24 @@ local function TriggerPage(trigger, index)
                 trigger.cooldown = value
             end,
         },
+        stacks = {
+            type = "range",
+            name = L.STACKS,
+            desc = L.STACKS_DESC,
+            order = 3.5,
+            min = 0,
+            max = 100,
+            step = 1,
+            get = function()
+                return trigger.stacks or 0
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param value number
+            set = function(_, value)
+                trigger.stacks = value > 0 and value or nil
+                M:Rebuild()
+            end,
+        },
         addLine = {
             type = "execute",
             name = L.ADD_LINE,

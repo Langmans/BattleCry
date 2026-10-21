@@ -92,6 +92,9 @@ L.CHANCE = "Chance"
 L.CHANCE_DESC = "Percent of the casts that say a roleplay line. Callouts always go out."
 L.COOLDOWN = "Cooldown"
 L.COOLDOWN_DESC = "Seconds before this spell says another roleplay line."
+-- Settings window, a trigger's page: speak when the spell's buff reaches this many stacks instead of on a cast.
+L.STACKS = "Stacks"
+L.STACKS_DESC = "0: speaks when you cast the spell. More: speaks once when its buff on you reaches this many stacks (Plainsrunning), and again only after they dropped."
 L.REMOVE_TRIGGER = "Remove spell"
 L.REMOVE_TRIGGER_CONFIRM = "Remove this spell and its lines?"
 -- Settings window, a trigger's page: the button adding an empty line.

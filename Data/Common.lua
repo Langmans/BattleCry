@@ -12,6 +12,7 @@ local BC = ns.BC
 local D = ns.data
 local C = BC.channels
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
+local OnStacks = D.OnStacks
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
 local SOMETIMES, SOMETIMES_CD, SELDOM, SELDOM_CD = D.SOMETIMES, D.SOMETIMES_CD, D.SELDOM, D.SELDOM_CD
 
@@ -122,6 +123,21 @@ BC.commonDefaults = {
                 Line("stamps a hoof and the ground trembles.", C.emote, ROLEPLAY),
                 Line("Stay down.", C.say, ROLEPLAY),
             }),
+            "Tauren"
+        ),
+
+        -- Plainsrunning is passive: it speaks at full speed, 30 stacks of its buff (1% each five
+        -- seconds of running, as the beta guides had it; to be checked in the game).
+        Racial(
+            OnStacks(
+                Trigger(1259918, "Plainsrunning", SELDOM, SELDOM_CD, {
+                    Line("/train", C.game, ROLEPLAY),
+                    Line("thunders across the plains at full gallop.", C.emote, ROLEPLAY),
+                    Line("Nothing stops a stampede!", C.yell, SOLO),
+                    Line("The plains are wide, and I am fast.", C.say, ROLEPLAY),
+                }),
+                30
+            ),
             "Tauren"
         ),
 

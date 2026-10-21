@@ -120,6 +120,7 @@ local function RaceCopy(trigger)
         chance = trigger.chance,
         cooldown = trigger.cooldown,
         unlessLoaded = Copy(trigger.unlessLoaded) --[[@as string[]? ]],
+        stacks = trigger.stacks,
         lines = lines,
     }
 end
@@ -204,11 +205,56 @@ local function SpokenForElsewhere(trigger)
     return false
 end
 
----Rebuilds the lookup by spell name, leaving out triggers another loaded addon speaks for.
+-- The player's events: the casts, and UNIT_AURA while a trigger asks for a buff's stacks. Registered
+-- through a frame of its own, because AceEvent has no unit events, and the client would otherwise
+-- hand over every cast and buff of every unit near by.
+local CAST_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }
+local casts = CreateFrame("Frame")
+
+-- The triggers on a buff's stacks (those with stacks): they speak as the player's buff of their
+-- spell's name reaches that many, not on a cast. Rebuilt with byName.
+---@type BattleCryTrigger[]
+local stackTriggers = {}
+-- The stack triggers whose buff has reached its stacks and not dropped below them since, so each
+-- climb speaks once. Weak keys: a replaced set's triggers go.
+---@type table<BattleCryTrigger, true>
+local reached = setmetatable({}, { __mode = "k" })
+
+---Rebuilds the lookups by spell name and of the stack triggers, leaving out triggers another loaded
+---addon speaks for, and listens to the player's buffs only while a stack trigger is there.
 function M:Rebuild()
     wipe(byName)
+    wipe(stackTriggers)
     for _, trigger in ipairs(self:ClassSet().triggers) do
-        if not SpokenForElsewhere(trigger) then byName[TriggerName(trigger):lower()] = trigger end
+        if SpokenForElsewhere(trigger) then
+            -- Another addon has it.
+        elseif trigger.stacks then
+            stackTriggers[#stackTriggers + 1] = trigger
+        else
+            byName[TriggerName(trigger):lower()] = trigger
+        end
+    end
+    if #stackTriggers > 0 and self:IsEnabled() then
+        casts:RegisterUnitEvent("UNIT_AURA", "player")
+    else
+        casts:UnregisterEvent("UNIT_AURA")
+    end
+end
+
+---A buff of the player changed: a stack trigger speaks as its buff reaches its stacks, once, until
+---they drop below them (a hit, standing still) or the buff goes. Hidden stacks change nothing.
+function M:UNIT_AURA()
+    for _, trigger in ipairs(stackTriggers) do
+        local aura = C_UnitAuras.GetAuraDataBySpellName("player", TriggerName(trigger), "HELPFUL")
+        local stacks = aura and aura.applications or 0
+        if issecretvalue(stacks) then
+            -- Unknown: neither reached nor dropped.
+        elseif stacks < trigger.stacks then
+            reached[trigger] = nil
+        elseif not reached[trigger] and not trigger.off then
+            reached[trigger] = true
+            self:Say(trigger)
+        end
     end
 end
 
@@ -355,11 +401,6 @@ function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
     Speak(trigger, castGUID, TargetOf(castGUID), ReactionAt(castGUID))
 end
 
--- The cast events, for the player only: registered through a frame of its own, because AceEvent
--- has no unit events, and the client would otherwise hand over every cast of every unit near by.
-local CAST_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }
-local casts = CreateFrame("Frame")
-
 ---@param _ Frame
 ---@param event string
 ---@param ... GameValue the event's own arguments
@@ -379,6 +420,7 @@ function M:OnDisable()
     for _, event in ipairs(CAST_EVENTS) do
         casts:UnregisterEvent(event)
     end
+    casts:UnregisterEvent("UNIT_AURA")
 end
 
 ---@param rest string a trigger's name

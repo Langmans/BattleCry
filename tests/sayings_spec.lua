@@ -1128,6 +1128,93 @@ describe("the sayings", function()
     end)
 end)
 
+describe("a trigger on a buff's stacks", function()
+    local PLAINSRUNNING = 1259918
+
+    local function plainsrunning()
+        return withoutGlobal({
+            trigger(PLAINSRUNNING, "Plainsrunning", {
+                { text = "/train", channel = "game", where = ALL },
+            }, { stacks = 30 }),
+        })
+    end
+
+    it("speaks once as the buff reaches its stacks, and again after they dropped", function()
+        local client = plainsrunning()
+        client:setStacks("Plainsrunning", 29)
+        assert.are.same({}, client.emotesDone, "not yet")
+        client:setStacks("Plainsrunning", 30)
+        client:pressKey()
+        assert.are.same({ "TRAIN" }, client.emotesDone)
+        client:setStacks("Plainsrunning", 30)
+        client:pressKey()
+        assert.are.equal(1, #client.emotesDone, "still at full stacks: once")
+        client:setStacks("Plainsrunning", 24) -- a hit takes six
+        client:setStacks("Plainsrunning", 30)
+        client:pressKey()
+        assert.are.equal(2, #client.emotesDone, "full again")
+        client:setStacks("Plainsrunning", nil)
+        client:setStacks("Plainsrunning", 31)
+        client:pressKey()
+        assert.are.equal(3, #client.emotesDone, "gone, then over the stacks")
+    end)
+
+    it("says nothing for hidden stacks, or a trigger switched off", function()
+        local client, sayings = plainsrunning()
+        client:setStacks("Plainsrunning", SECRET)
+        client:pressKey()
+        assert.are.same({}, client.emotesDone)
+        sayings:ClassSet().triggers[1].off = true
+        client:setStacks("Plainsrunning", 30)
+        client:pressKey()
+        assert.are.same({}, client.emotesDone)
+    end)
+
+    it("is no cast trigger: casting its spell says nothing", function()
+        local client = plainsrunning()
+        client:castAt(PLAINSRUNNING, "")
+        client:pressKey()
+        assert.are.same({}, client.emotesDone)
+    end)
+
+    it("listens to the player's buffs only while a trigger asks for stacks", function()
+        local client, sayings = with({ trigger(JUDGEMENT, "Judgement", {}) })
+        local function listening()
+            for _, frame in ipairs(client.frames) do
+                if frame.events.UNIT_AURA == "player" then return true end
+            end
+            return false
+        end
+        assert.is_false(listening())
+        sayings:SetClassSet({ triggers = { trigger(PLAINSRUNNING, "Plainsrunning", {}, { stacks = 30 }) } })
+        assert.is_true(listening())
+        sayings:Disable()
+        assert.is_false(listening())
+    end)
+
+    it("sets a trigger's stacks on its page: 0 for a cast", function()
+        local client, sayings = plainsrunning()
+        local stacks = client.addon:GetOptionsTable().args.triggers.args.t1.args.stacks
+        assert.are.equal(30, stacks.get())
+        stacks.set({}, 0)
+        assert.is_nil(sayings:ClassSet().triggers[1].stacks)
+        assert.are.equal(0, stacks.get())
+        stacks.set({}, 10)
+        assert.are.equal(10, sayings:ClassSet().triggers[1].stacks)
+    end)
+
+    it("gives the tauren Plainsrunning at 30 stacks", function()
+        local client = NewClient({ race = "Tauren" }):login()
+        local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+        sayings.db.profile.globalCooldown = 0
+        local found
+        for _, t in ipairs(sayings:ClassSet().triggers) do
+            if t.name == "Plainsrunning" then found = t end
+        end
+        assert.are.equal(30, found.stacks)
+    end)
+end)
+
 describe("every class's defaults", function()
     it("are there for every class of the old clients", function()
         local client = NewClient():login()
@@ -1183,7 +1270,7 @@ describe("every class's defaults", function()
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
             COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
             GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT HUG SLEEP PURR SNARL
-            FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
+            FORTHEALLIANCE FORTHEHORDE TRAIN]]):gmatch("%u+")
         do
             known[token] = true
         end

@@ -94,6 +94,7 @@ local SPELLS = {
     [1259416] = "Walk on Air",
     [1259705] = "Read Ley Line",
     [1259686] = "Skysight",
+    [1259918] = "Plainsrunning",
     [20600] = "Perception",
     [20594] = "Stoneform",
     [20580] = "Shadowmeld",
@@ -702,11 +703,24 @@ function NewClient(opts)
     function GetSpecializationSystem()
         return client.specSystem
     end
+    -- client.auraStacks: the stacks of a buff on the player by its name (a number, or SECRET);
+    -- client:setStacks changes them and fires UNIT_AURA, as the client does.
+    client.auraStacks = {}
     C_UnitAuras = {
         GetPlayerAuraBySpellID = function(spellID)
             if client.auras[spellID] then return { spellId = spellID } end
         end,
+        GetAuraDataBySpellName = function(unit, name)
+            local stacks = unit == "player" and client.auraStacks[name]
+            if stacks then return { name = name, applications = stacks } end
+        end,
     }
+    ---@param name string
+    ---@param stacks any a number, SECRET, or nil for the buff gone
+    function client:setStacks(name, stacks)
+        self.auraStacks[name] = stacks
+        return self:fire("UNIT_AURA", "player")
+    end
     C_SpecializationInfo = {
         GetActiveSpecGroup = function()
             return client.specGroup

@@ -33,7 +33,8 @@
   Survive, Stoneform, Shadowmeld, Elune's Light, Eureka!, Blood Fury,
   Shatter Curse, War Stomp, Berserking, Rapid Regeneration, Will of the
   Forsaken, Cannibalize, and the Skyborne's), and Hearthstone lines per race
-  beside the class's own.
+  beside the class's own. The tauren's Plainsrunning speaks at full speed
+  (/train).
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 
@@ -51,6 +52,8 @@
   starts.
 - `{target}` becomes whom the spell went to, `{faction}` your faction:
   For the Horde, or the Alliance.
+- A trigger can speak on a buff's stacks instead of a cast: once when your
+  buff of that name reaches them, again after they dropped.
 - The lines of a spell go in rounds: each once, in a random order, then a
   new round in a new order.
 - One global cooldown for roleplay lines, quiet while resting, and

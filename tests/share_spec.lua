@@ -175,6 +175,7 @@ describe("export and import", function()
                     name = "Hammer of Justice",
                     chance = 500,
                     cooldown = -5,
+                    stacks = 30.5,
                     off = "yes",
                     unlessLoaded = { "Kennel", 7 },
                     sneaky = { run = "code" },
@@ -207,6 +208,7 @@ describe("export and import", function()
             name = "Hammer of Justice",
             chance = 100,
             cooldown = 0,
+            stacks = 30,
             unlessLoaded = { "Kennel" },
             lines = {
                 {

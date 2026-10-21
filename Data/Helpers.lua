@@ -91,6 +91,16 @@ function data.Racial(trigger, ...)
     return trigger
 end
 
+---A trigger that speaks when the player's buff of its spell's name reaches this many stacks, not
+---on a cast: Plainsrunning at full speed.
+---@param trigger BattleCryTrigger
+---@param stacks number
+---@return BattleCryTrigger
+function data.OnStacks(trigger, stacks)
+    trigger.stacks = stacks
+    return trigger
+end
+
 ---The conditions of a line for one talent tree, and if given whom the cast went to.
 ---@param tree number the tree's index in the client's order
 ---@param on BattleCryCastOn?

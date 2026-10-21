@@ -94,6 +94,7 @@
 ---@field EvenInStealth fun(line: BattleCryLine): BattleCryLine marks a line to go out in stealth too, never in PvP
 ---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
+---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -135,6 +136,7 @@
 ---@field off boolean? switched off: it says nothing
 ---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
+---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field lines BattleCryLine[]
 
 ---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.

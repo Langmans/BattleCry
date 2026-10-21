@@ -75,7 +75,13 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 ## How a line is chosen
 
 Each spell is a **trigger** with its own chance, cooldown and lines (every
-rank counts). Each **line** has:
+rank counts).
+
+A trigger with **stacks** does not speak when you cast. It speaks once when
+your buff of that name reaches that many stacks, and again only after they
+dropped. The tauren's Plainsrunning uses it: `/train` at full speed.
+
+Each **line** has:
 
 - a **channel**:
   - roleplay: **say**, **yell**, **emote**, or a **game emote** (its
@@ -216,7 +222,9 @@ gives four kinds of line:
 - `EvenHidden(line)`: marks a line to go out even in stealth or PvP, for
   one meant for the opponent (the rogue's Sap emotes, with `DUEL`);
 - `EvenInStealth(line)`: marks a line to go out in stealth too, never in
-  PvP (the rogue's Vanish).
+  PvP (the rogue's Vanish);
+- `OnStacks(trigger, n)`: the trigger speaks when the player's buff of its
+  spell's name reaches `n` stacks, not on a cast.
 
 A trigger may name addons that speak for its spell themselves
 (`trigger.unlessLoaded = { "Kennel", "FeedPetEmotes" }` on the hunter's
