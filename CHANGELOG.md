@@ -26,6 +26,8 @@
   Prowl (in stealth too, never in PvP), Teleport: Moonglade; callouts for a
   battle rez, Innervate, Tranquility, Hibernate, Roots, Bash and
   Challenging Roar.
+- **Shaman**: heals, shocks and lightning, weapon imbues, every totem, Ghost
+  Wolf and Astral Recall; callouts for a rez, Mana Tide and Tremor Totem.
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 

@@ -766,8 +766,8 @@ describe("the sayings", function()
             local client = with({})
             client:slash("tree shadow")
             assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
-            client = NewClient({ class = "SHAMAN" }):login()
-            client:slash("tree elemental")
+            client = NewClient({ class = "DEATHKNIGHT" }):login() -- a class BattleCry has no data for
+            client:slash("tree blood")
             assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
 
@@ -918,7 +918,7 @@ describe("the sayings", function()
         end)
 
         it("is empty for a class without defaults", function()
-            local client = NewClient({ class = "SHAMAN" }):login()
+            local client = NewClient({ class = "DEATHKNIGHT" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             assert.are.same({}, sayings:ClassSet().triggers)
             client:castAt(JUDGEMENT, "Bob")
@@ -981,9 +981,19 @@ describe("the sayings", function()
 end)
 
 describe("every class's defaults", function()
-    it("are there for the paladin, hunter, warrior, priest, rogue, mage, warlock and druid", function()
+    it("are there for every class of the old clients", function()
         local client = NewClient():login()
-        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE", "MAGE", "WARLOCK", "DRUID" }) do
+        for _, class in ipairs({
+            "PALADIN",
+            "HUNTER",
+            "WARRIOR",
+            "PRIEST",
+            "ROGUE",
+            "MAGE",
+            "WARLOCK",
+            "DRUID",
+            "SHAMAN",
+        }) do
             assert.is_table(client.addon.classDefaults[class], class)
         end
     end)
@@ -993,6 +1003,7 @@ describe("every class's defaults", function()
         assert.are.same({ TANK = 3 }, addon.classTreeRoles.WARRIOR)
         assert.are.same({ HEALER = 2, DAMAGER = 3 }, addon.classTreeRoles.PRIEST)
         assert.are.same({ TANK = 2, HEALER = 3 }, addon.classTreeRoles.DRUID)
+        assert.are.same({ HEALER = 3 }, addon.classTreeRoles.SHAMAN)
     end)
 
     it("name each spell as the client does, once, and give every trigger room to vary", function()

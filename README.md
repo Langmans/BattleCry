@@ -5,7 +5,7 @@ Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
 Per class a set of lines, with a chance and a cooldown per spell, so it
 stays fun instead of spam. Made for WoW: Forever.
 
-Early days: every class but the shaman has its set,
+Early days: every class has its set,
 and the options page changes every spell and line. Export/import comes
 next.
 
