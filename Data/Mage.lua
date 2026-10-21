@@ -122,11 +122,12 @@ BC.classDefaults.MAGE = {
             Line("drifts down gently.", C.emote, ROLEPLAY, SELF),
             Line("Gravity is a suggestion.", C.say, ROLEPLAY),
         }),
-        Trigger(2855, "Detect Magic", SOMETIMES, SOMETIMES_CD, {
-            Line("squints at {target}.", C.emote, ROLEPLAY),
-            Line("Let's see what you're hiding, {target}.", C.say, ROLEPLAY),
-            Line("Oh, that's interesting.", C.say, ROLEPLAY),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(2855, "Detect Magic", SOMETIMES, SOMETIMES_CD, {
+        --     Line("squints at {target}.", C.emote, ROLEPLAY),
+        --     Line("Let's see what you're hiding, {target}.", C.say, ROLEPLAY),
+        --     Line("Oh, that's interesting.", C.say, ROLEPLAY),
+        -- }),
         Trigger(12043, "Presence of Mind", SELDOM, SELDOM_CD, {
             Line("casts without a moment's pause.", C.emote, ROLEPLAY),
             Line("Instant gratification.", C.say, ROLEPLAY),

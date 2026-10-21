@@ -85,14 +85,17 @@ BC.classDefaults.WARLOCK = {
             Line("lets corruption seep into {target}.", C.emote, ROLEPLAY),
             Line("Slowly. Very slowly.", C.say, ROLEPLAY, For(AFFLICTION)),
         }),
-        Curse(980, "Curse of Agony", "Agony, {target}. Lots of it."),
+        -- WoW: Forever calls Classic's Curse of Agony and Curse of Doom banes.
+        Curse(980, "Bane of Agony", "Agony, {target}. Lots of it."),
         Curse(702, "Curse of Weakness", "Weak arms, {target}."),
         Curse(704, "Curse of Recklessness", "Go on, {target}. Charge in."),
         Curse(1714, "Curse of Tongues", "Mind your tongue, {target}."),
-        Curse(1490, "Curse of the Elements", "Every element will hurt you, {target}."),
-        Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}."),
+        -- WoW: Forever's own spell ID; Classic's is 1490.
+        Curse(440892, "Curse of the Elements", "Every element will hurt you, {target}."),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}."),
         Curse(18223, "Curse of Exhaustion", "Tired already, {target}?"),
-        Curse(603, "Curse of Doom", "Doom is coming, {target}. Count the seconds."),
+        Curse(603, "Bane of Doom", "Doom is coming, {target}. Count the seconds."),
         Trigger(18288, "Amplify Curse", SOMETIMES, SOMETIMES_CD, {
             Line("Louder, curse.", C.say, ROLEPLAY),
             Line("whispers a curse into a scream.", C.emote, ROLEPLAY),
@@ -125,11 +128,12 @@ BC.classDefaults.WARLOCK = {
             Line("Health is just mana you have not spent.", C.say, ROLEPLAY),
             Line("Healer? A little help?", C.say, ROLEPLAY),
         }),
-        Trigger(18220, "Dark Pact", SOMETIMES, SOMETIMES_CD, {
-            Line("Your mana, pet. Now.", C.say, ROLEPLAY),
-            Line("drains their demon's power.", C.emote, ROLEPLAY),
-            Line("A deal is a deal.", C.say, ROLEPLAY),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(18220, "Dark Pact", SOMETIMES, SOMETIMES_CD, {
+        --     Line("Your mana, pet. Now.", C.say, ROLEPLAY),
+        --     Line("drains their demon's power.", C.emote, ROLEPLAY),
+        --     Line("A deal is a deal.", C.say, ROLEPLAY),
+        -- }),
         Trigger(6789, "Death Coil", SELDOM, SELDOM_CD, {
             Line("/cackle", C.game, ROLEPLAY),
             Line("Run, {target}!", C.yell, SOLO),
@@ -158,7 +162,8 @@ BC.classDefaults.WARLOCK = {
             Line("Time out, {target}.", C.say, ROLEPLAY),
             Line("Banished {target}", C.smart, CALLOUT),
         }),
-        Trigger(1098, "Enslave Demon", SELDOM, SELDOM_CD, {
+        -- Classic's Enslave Demon.
+        Trigger(1098, "Subjugate Demon", SELDOM, SELDOM_CD, {
             Line("/threaten", C.game, ROLEPLAY),
             Line("You serve me now, {target}.", C.say, ROLEPLAY),
             Line("binds {target} with a fel chain.", C.emote, ROLEPLAY),
@@ -283,7 +288,8 @@ BC.classDefaults.WARLOCK = {
             Line("gives {target} lungs like a fish.", C.emote, ROLEPLAY, OTHER),
             Line("Who needs air?", C.say, ROLEPLAY),
         }),
-        Trigger(132, "Detect Lesser Invisibility", SOMETIMES, SOMETIMES_CD, {
+        -- Classic's Detect Lesser Invisibility.
+        Trigger(132, "Detect Invisibility", SOMETIMES, SOMETIMES_CD, {
             Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
             Line("narrows their eyes and sees the unseen.", C.emote, ROLEPLAY),
             Line("I see you.", C.say, ROLEPLAY),
@@ -319,7 +325,7 @@ BC.classTreeIcons.WARLOCK = {
 -- only that tree's talents give. Every warlock deals damage, so a group role tells nothing.
 BC.classSpecTrees.WARLOCK = { [265] = AFFLICTION, [266] = DEMONOLOGY, [267] = DESTRUCTION }
 BC.classTreeSpells.WARLOCK = {
-    [AFFLICTION] = { 18265, 18288, 18220 }, -- Siphon Life, Amplify Curse, Dark Pact
+    [AFFLICTION] = { 18265, 18288 }, -- Siphon Life, Amplify Curse (Classic: Dark Pact 18220 too)
     [DEMONOLOGY] = { 18708, 18788, 19028 }, -- Fel Domination, Demonic Sacrifice, Soul Link
     [DESTRUCTION] = { 17962, 17877 }, -- Conflagrate, Shadowburn
 }

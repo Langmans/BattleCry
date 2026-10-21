@@ -113,12 +113,13 @@ BC.classDefaults.HUNTER = {
             Line("drains {target}'s mana with a viper's bite.", C.emote, ROLEPLAY),
             Line("Casters. Always casters.", C.say, ROLEPLAY),
         }),
-        Trigger(19386, "Wyvern Sting", SELDOM, SELDOM_CD, {
-            Line("Sleep, {target}.", C.say, ROLEPLAY),
-            Line("puts {target} to sleep with wyvern venom.", C.emote, ROLEPLAY),
-            Line("Sweet dreams, {target}.", C.say, ROLEPLAY),
-            Line("Sleeping {target}", C.smart, CALLOUT),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(19386, "Wyvern Sting", SELDOM, SELDOM_CD, {
+        --     Line("Sleep, {target}.", C.say, ROLEPLAY),
+        --     Line("puts {target} to sleep with wyvern venom.", C.emote, ROLEPLAY),
+        --     Line("Sweet dreams, {target}.", C.say, ROLEPLAY),
+        --     Line("Sleeping {target}", C.smart, CALLOUT),
+        -- }),
 
         -- Melee.
         Trigger(2973, "Raptor Strike", OFTEN, OFTEN_CD, {
@@ -310,6 +311,7 @@ BC.classTreeIcons.HUNTER = {
 BC.classSpecTrees.HUNTER = { [253] = BEAST_MASTERY, [254] = MARKSMANSHIP, [255] = SURVIVAL }
 BC.classTreeSpells.HUNTER = {
     [BEAST_MASTERY] = { 19577, 19574 }, -- Intimidation, Bestial Wrath
-    [MARKSMANSHIP] = { 19434, 19503, 19506 }, -- Aimed Shot, Scatter Shot, Trueshot Aura
-    [SURVIVAL] = { 19306, 19263, 19386 }, -- Counterattack, Deterrence, Wyvern Sting
+    -- Aimed Shot is a trainer spell in WoW: Forever, so it says nothing about the tree there.
+    [MARKSMANSHIP] = { 19503, 19506 }, -- Scatter Shot, Trueshot Aura
+    [SURVIVAL] = { 19306, 19263 }, -- Counterattack, Deterrence (Classic: Wyvern Sting 19386 too)
 }

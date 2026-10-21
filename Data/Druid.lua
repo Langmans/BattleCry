@@ -253,11 +253,12 @@ BC.classDefaults.DRUID = {
             Line("Here comes the bear!", C.yell, SOLO),
             Line("Stay put, {target}.", C.say, ROLEPLAY),
         }),
-        Trigger(16857, "Faerie Fire (Feral)", OFTEN, OFTEN_CD, {
-            Line("glows {target} up with a swipe of the paw.", C.emote, ROLEPLAY),
-            Line("There you are, {target}.", C.say, ROLEPLAY),
-            Line("No sneaking, {target}.", C.say, ROLEPLAY),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(16857, "Faerie Fire (Feral)", OFTEN, OFTEN_CD, {
+        --     Line("glows {target} up with a swipe of the paw.", C.emote, ROLEPLAY),
+        --     Line("There you are, {target}.", C.say, ROLEPLAY),
+        --     Line("No sneaking, {target}.", C.say, ROLEPLAY),
+        -- }),
 
         -- Cat.
         Trigger(1082, "Claw", OFTEN, OFTEN_CD, {

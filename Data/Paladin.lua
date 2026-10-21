@@ -293,16 +293,18 @@ BC.classDefaults.PALADIN = {
             Line("blesses {target} in the name of the kings.", C.emote, ROLEPLAY, OTHER),
             Line("For the kings, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        Trigger(1038, "Blessing of Salvation", OFTEN, 120, {
+        -- Classic's Blessing of Salvation; WoW: Forever calls it Salvation, no blessing.
+        Trigger(1038, "Salvation", OFTEN, 120, {
             Line("Easy now, {target}. Let them look elsewhere.", C.say, ROLEPLAY, OTHER),
-            Line("blesses {target} with a quiet calm.", C.emote, ROLEPLAY, OTHER),
+            Line("wraps {target} in a quiet calm.", C.emote, ROLEPLAY, OTHER),
             Line("Fewer eyes on you, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        Trigger(20911, "Blessing of Sanctuary", OFTEN, 120, {
-            Line("Find sanctuary in the Light, {target}.", C.say, ROLEPLAY, OTHER),
-            Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
-            Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(20911, "Blessing of Sanctuary", OFTEN, 120, {
+        --     Line("Find sanctuary in the Light, {target}.", C.say, ROLEPLAY, OTHER),
+        --     Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
+        --     Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
+        -- }),
         Trigger(19977, "Blessing of Light", OFTEN, 120, {
             Line("May the Light find you easily, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with light.", C.emote, ROLEPLAY, OTHER),
@@ -323,9 +325,10 @@ BC.classDefaults.PALADIN = {
             Line("blesses a whole company in the name of the kings.", C.emote, ROLEPLAY),
             Line("The kings of old march with us.", C.say, ROLEPLAY),
         }),
-        Trigger(25895, "Greater Blessing of Salvation", OFTEN, 300, {
+        -- Classic's Greater Blessing of Salvation.
+        Trigger(25895, "Mass Salvation", OFTEN, 300, {
             Line("Quiet now, all of you.", C.say, ROLEPLAY),
-            Line("blesses a whole company with calm.", C.emote, ROLEPLAY),
+            Line("wraps a whole company in calm.", C.emote, ROLEPLAY),
             Line("Let the tank keep their eyes.", C.say, ROLEPLAY),
         }),
         Trigger(25890, "Greater Blessing of Light", OFTEN, 300, {
@@ -333,11 +336,12 @@ BC.classDefaults.PALADIN = {
             Line("blesses a whole company with light.", C.emote, ROLEPLAY),
             Line("Healers, they are ready for you.", C.say, ROLEPLAY),
         }),
-        Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
-            Line("Sanctuary for all of you.", C.say, ROLEPLAY),
-            Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
-            Line("Let them break on all of us.", C.say, ROLEPLAY),
-        }),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
+        --     Line("Sanctuary for all of you.", C.say, ROLEPLAY),
+        --     Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
+        --     Line("Let them break on all of us.", C.say, ROLEPLAY),
+        -- }),
 
         -- Auras.
         Trigger(465, "Devotion Aura", 50, 60, {
@@ -370,11 +374,12 @@ BC.classDefaults.PALADIN = {
             Line("glows with a cool light against the heat.", C.emote, ROLEPLAY),
             Line("Walk through the fire. I have you.", C.say, ROLEPLAY),
         }),
-        Trigger(20218, "Sanctity Aura", 50, 60, {
-            Line("Holy ground walks with me.", C.say, ROLEPLAY),
-            Line("radiates a fierce, sanctified light.", C.emote, ROLEPLAY),
-            Line("Strike with the Light behind you.", C.say, ROLEPLAY),
-        }),
+        -- Not in WoW: Forever's talents or class spells, kept for Classic.
+        -- Trigger(20218, "Sanctity Aura", 50, 60, {
+        --     Line("Holy ground walks with me.", C.say, ROLEPLAY),
+        --     Line("radiates a fierce, sanctified light.", C.emote, ROLEPLAY),
+        --     Line("Strike with the Light behind you.", C.say, ROLEPLAY),
+        -- }),
 
         -- Away.
         Trigger(13819, "Summon Warhorse", SOMETIMES, 300, {

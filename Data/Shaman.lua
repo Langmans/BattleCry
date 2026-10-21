@@ -181,7 +181,8 @@ BC.classDefaults.SHAMAN = {
         Totem(8075, "Strength of Earth Totem", "earth", "The earth makes you strong."),
         -- Fire.
         Totem(3599, "Searing Totem", "fire", "Burn them, little one."),
-        Totem(1535, "Fire Nova Totem", "fire", "Stand back from that one."),
+        -- Not in WoW: Forever (its Fire Nova is a spell around a fire totem), kept for Classic.
+        -- Totem(1535, "Fire Nova Totem", "fire", "Stand back from that one."),
         Totem(8190, "Magma Totem", "fire", "The ground burns."),
         Totem(8181, "Frost Resistance Totem", "fire", "No more chill."),
         Totem(8227, "Flametongue Totem", "fire", "Fire in every blade."),
@@ -198,7 +199,8 @@ BC.classDefaults.SHAMAN = {
         Totem(6495, "Sentry Totem", "air", "A spirit on watch."),
         Totem(15107, "Windwall Totem", "air", "The wind will turn their arrows."),
         Totem(8835, "Grace of Air Totem", "air", "Light on your feet, all of you."),
-        Totem(25908, "Tranquil Air Totem", "air", "Calm air. Quiet threat."),
+        -- Not in WoW: Forever, kept for Classic.
+        -- Totem(25908, "Tranquil Air Totem", "air", "Calm air. Quiet threat."),
 
         -- Utility.
         Trigger(6196, "Far Sight", SOMETIMES, SOMETIMES_CD, {
