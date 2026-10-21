@@ -741,8 +741,8 @@ describe("the sayings", function()
             local client = with({})
             client:slash("tree shadow")
             assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
-            client = NewClient({ class = "MAGE" }):login()
-            client:slash("tree fire")
+            client = NewClient({ class = "SHAMAN" }):login()
+            client:slash("tree elemental")
             assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
 
@@ -893,7 +893,7 @@ describe("the sayings", function()
         end)
 
         it("is empty for a class without defaults", function()
-            local client = NewClient({ class = "MAGE" }):login()
+            local client = NewClient({ class = "SHAMAN" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             assert.are.same({}, sayings:ClassSet().triggers)
             client:castAt(JUDGEMENT, "Bob")
@@ -956,9 +956,9 @@ describe("the sayings", function()
 end)
 
 describe("every class's defaults", function()
-    it("are there for the paladin, hunter, warrior, priest and rogue", function()
+    it("are there for the paladin, hunter, warrior, priest, rogue, mage and warlock", function()
         local client = NewClient():login()
-        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE" }) do
+        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE", "MAGE", "WARLOCK" }) do
             assert.is_table(client.addon.classDefaults[class], class)
         end
     end)
@@ -997,7 +997,8 @@ describe("every class's defaults", function()
             ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
             COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
-            GOLFCLAP PAT GIGGLE CHUCKLE FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
+            GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT FORTHEALLIANCE
+            FORTHEHORDE]]):gmatch("%u+")
         do
             known[token] = true
         end

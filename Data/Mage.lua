@@ -1,0 +1,301 @@
+local _, ns = ...
+
+-- The mage's starting set: every trainer spell and talent spell (as Classic has them, every city's
+-- teleport and portal) and the Hearthstone. Spell IDs are any rank's (every rank counts, matched
+-- by name). Every trigger has at least three roleplay lines. Callouts only where the group needs
+-- to know: Polymorph and a portal going up. What a mage casts all the time (bolts, armors) has a
+-- low chance.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local OTHER, SELF = D.OTHER, D.SELF
+local For = D.For
+
+-- Talent trees in the client's order.
+local ARCANE, FIRE, FROST = 1, 2, 3
+
+---A teleport to a city: the same lines for each, the city named.
+---@param spell number
+---@param city string
+---@return BattleCryTrigger
+local function Teleport(spell, city)
+    return Trigger(spell, "Teleport: " .. city, SELDOM, SELDOM_CD, {
+        Line("/wave", C.game, ROLEPLAY),
+        Line("Off to " .. city .. ". Don't wait up.", C.say, ROLEPLAY),
+        Line("folds space and steps through to " .. city .. ".", C.emote, ROLEPLAY),
+        Line("Walking is for other people.", C.say, ROLEPLAY),
+    })
+end
+
+---A portal to a city: the group needs to know it is up.
+---@param spell number
+---@param city string
+---@return BattleCryTrigger
+local function Portal(spell, city)
+    return Trigger(spell, "Portal: " .. city, SELDOM, SELDOM_CD, {
+        Line("/beckon", C.game, ROLEPLAY),
+        Line("Portal to " .. city .. ". Step in, mind the edges.", C.say, ROLEPLAY),
+        Line("tears open a shimmering door to " .. city .. ".", C.emote, ROLEPLAY),
+        Line("No refunds.", C.say, ROLEPLAY),
+        Line("Portal to " .. city .. " up", C.smart, CALLOUT),
+    })
+end
+
+BC.classDefaults.MAGE = {
+    triggers = {
+        -- Arcane.
+        Trigger(5143, "Arcane Missiles", OFTEN, OFTEN_CD, {
+            Line("sends a stream of arcane bolts at {target}.", C.emote, ROLEPLAY),
+            Line("Pew pew pew.", C.say, ROLEPLAY),
+            Line("Hold still, {target}. This takes a moment.", C.say, ROLEPLAY),
+        }),
+        Trigger(1449, "Arcane Explosion", OFTEN, OFTEN_CD, {
+            Line("goes off like a firework.", C.emote, ROLEPLAY),
+            Line("Everyone back!", C.say, ROLEPLAY),
+            Line("Boom.", C.say, ROLEPLAY),
+        }),
+        Trigger(1459, "Arcane Intellect", OFTEN, OFTEN_CD, {
+            Line("Think faster, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("taps {target} on the forehead. Smarter now.", C.emote, ROLEPLAY, OTHER),
+            Line("A little light reading for the mind.", C.say, ROLEPLAY),
+        }),
+        Trigger(23028, "Arcane Brilliance", SOMETIMES, SOMETIMES_CD, {
+            Line("Smart pills for everyone.", C.say, ROLEPLAY),
+            Line("brightens every mind in the group.", C.emote, ROLEPLAY),
+            Line("You're welcome.", C.say, ROLEPLAY),
+        }),
+        Trigger(118, "Polymorph", SELDOM, SELDOM_CD, {
+            Line("/chicken", C.game, ROLEPLAY),
+            Line("Baa, {target}.", C.say, ROLEPLAY),
+            Line("turns {target} into something woolly.", C.emote, ROLEPLAY),
+            Line("You look better this way, {target}.", C.say, ROLEPLAY),
+            Line("Sheep on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(2139, "Counterspell", SOMETIMES, SOMETIMES_CD, {
+            Line("/no", C.game, ROLEPLAY),
+            Line("I don't think so, {target}.", C.say, ROLEPLAY),
+            Line("snaps the spell out of {target}'s hands.", C.emote, ROLEPLAY),
+            Line("That one was mine to cast.", C.say, ROLEPLAY),
+        }),
+        Trigger(1953, "Blink", SOMETIMES, SOMETIMES_CD, {
+            Line("/flee", C.game, ROLEPLAY),
+            Line("blinks out and back a few yards away.", C.emote, ROLEPLAY),
+            Line("Now I'm here.", C.say, ROLEPLAY),
+            Line("Personal space, please.", C.say, ROLEPLAY),
+        }),
+        Trigger(1463, "Mana Shield", SOMETIMES, SOMETIMES_CD, {
+            Line("wraps themself in crackling mana.", C.emote, ROLEPLAY),
+            Line("Hit me. It just costs me.", C.say, ROLEPLAY),
+            Line("Mana well spent.", C.say, ROLEPLAY),
+        }),
+        Trigger(12051, "Evocation", SELDOM, SELDOM_CD, {
+            Line("/ponder", C.game, ROLEPLAY),
+            Line("Give me a minute. Literally.", C.say, ROLEPLAY),
+            Line("breathes in the arcane around them.", C.emote, ROLEPLAY),
+            Line("Recharging.", C.say, ROLEPLAY),
+        }),
+        Trigger(604, "Dampen Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("Quiet down, magic.", C.say, ROLEPLAY),
+            Line("dims the magic around {target}.", C.emote, ROLEPLAY),
+            Line("Less boom, please.", C.say, ROLEPLAY),
+        }),
+        Trigger(1008, "Amplify Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("Turn it up, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("makes the magic around {target} louder.", C.emote, ROLEPLAY),
+            Line("More boom, please.", C.say, ROLEPLAY),
+        }),
+        Trigger(475, "Remove Lesser Curse", OFTEN, OFTEN_CD, {
+            Line("Let me get that, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("unpicks the curse on {target}.", C.emote, ROLEPLAY),
+            Line("Curses are just bad spellwork.", C.say, ROLEPLAY),
+        }),
+        Trigger(130, "Slow Fall", SOMETIMES, SOMETIMES_CD, {
+            Line("Like a feather, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("drifts down gently.", C.emote, ROLEPLAY, SELF),
+            Line("Gravity is a suggestion.", C.say, ROLEPLAY),
+        }),
+        Trigger(2855, "Detect Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("squints at {target}.", C.emote, ROLEPLAY),
+            Line("Let's see what you're hiding, {target}.", C.say, ROLEPLAY),
+            Line("Oh, that's interesting.", C.say, ROLEPLAY),
+        }),
+        Trigger(12043, "Presence of Mind", SELDOM, SELDOM_CD, {
+            Line("casts without a moment's pause.", C.emote, ROLEPLAY),
+            Line("Instant gratification.", C.say, ROLEPLAY),
+            Line("No time to think. Good.", C.say, ROLEPLAY),
+        }),
+        Trigger(12042, "Arcane Power", SELDOM, SELDOM_CD, {
+            Line("crackles with raw arcane power.", C.emote, ROLEPLAY),
+            Line("Unlimited power!", C.yell, SOLO),
+            Line("Everything, all at once.", C.say, ROLEPLAY, For(ARCANE)),
+        }),
+
+        -- Fire.
+        Trigger(133, "Fireball", OFTEN, OFTEN_CD, {
+            Line("Catch, {target}!", C.say, ROLEPLAY),
+            Line("hurls a ball of fire at {target}.", C.emote, ROLEPLAY),
+            Line("Hot hot hot.", C.say, ROLEPLAY),
+        }),
+        Trigger(2136, "Fire Blast", OFTEN, OFTEN_CD, {
+            Line("flicks fire at {target}.", C.emote, ROLEPLAY),
+            Line("Warm enough, {target}?", C.say, ROLEPLAY),
+            Line("Pop.", C.say, ROLEPLAY),
+        }),
+        Trigger(2948, "Scorch", OFTEN, OFTEN_CD, {
+            Line("singes {target}.", C.emote, ROLEPLAY),
+            Line("Just a little toasty, {target}.", C.say, ROLEPLAY),
+            Line("Medium rare.", C.say, ROLEPLAY, For(FIRE)),
+        }),
+        Trigger(2120, "Flamestrike", SOMETIMES, SOMETIMES_CD, {
+            Line("calls a pillar of fire down.", C.emote, ROLEPLAY),
+            Line("Stand there. Please.", C.say, ROLEPLAY),
+            Line("Burn!", C.yell, SOLO),
+        }),
+        Trigger(11366, "Pyroblast", SOMETIMES, SOMETIMES_CD, {
+            Line("/flex", C.game, ROLEPLAY),
+            Line("winds up a ball of fire the size of a cart.", C.emote, ROLEPLAY),
+            Line("This is going to hurt, {target}.", C.say, ROLEPLAY),
+            Line("Big one coming!", C.yell, SOLO),
+        }),
+        Trigger(11113, "Blast Wave", SOMETIMES, SOMETIMES_CD, {
+            Line("Back off!", C.yell, SOLO),
+            Line("blows everything away in a ring of fire.", C.emote, ROLEPLAY),
+            Line("Personal space!", C.say, ROLEPLAY),
+        }),
+        Trigger(11129, "Combustion", SELDOM, SELDOM_CD, {
+            Line("/cackle", C.game, ROLEPLAY),
+            Line("Let it all burn.", C.say, ROLEPLAY),
+            Line("bursts into flame, grinning.", C.emote, ROLEPLAY),
+        }),
+        Trigger(543, "Fire Ward", SOMETIMES, SOMETIMES_CD, {
+            Line("Fire? Not on me.", C.say, ROLEPLAY),
+            Line("raises a ward against the flames.", C.emote, ROLEPLAY),
+            Line("I've played with fire. I know.", C.say, ROLEPLAY),
+        }),
+
+        -- Frost.
+        Trigger(116, "Frostbolt", OFTEN, OFTEN_CD, {
+            Line("Chill, {target}.", C.say, ROLEPLAY),
+            Line("hurls a shard of ice at {target}.", C.emote, ROLEPLAY),
+            Line("Slow down, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(122, "Frost Nova", SOMETIMES, SOMETIMES_CD, {
+            Line("/laugh", C.game, ROLEPLAY),
+            Line("Chill out.", C.say, ROLEPLAY),
+            Line("freezes everything around them in place.", C.emote, ROLEPLAY),
+            Line("Stay frosty.", C.say, ROLEPLAY, For(FROST)),
+        }),
+        Trigger(10, "Blizzard", SOMETIMES, SOMETIMES_CD, {
+            Line("calls down a storm of ice.", C.emote, ROLEPLAY),
+            Line("Winter is here.", C.say, ROLEPLAY),
+            Line("Bundle up!", C.say, ROLEPLAY),
+        }),
+        Trigger(120, "Cone of Cold", SOMETIMES, SOMETIMES_CD, {
+            Line("breathes a cone of frost.", C.emote, ROLEPLAY),
+            Line("Cold, isn't it?", C.say, ROLEPLAY),
+            Line("Ice to meet you.", C.say, ROLEPLAY),
+        }),
+        Trigger(11958, "Ice Block", SELDOM, SELDOM_CD, {
+            Line("/cold", C.game, ROLEPLAY),
+            Line("freezes solid. Nope.", C.emote, ROLEPLAY),
+            Line("I'll be in here.", C.say, ROLEPLAY),
+            Line("Can't touch this.", C.say, ROLEPLAY),
+        }),
+        Trigger(12472, "Cold Snap", SELDOM, SELDOM_CD, {
+            Line("snaps their fingers. Everything resets.", C.emote, ROLEPLAY),
+            Line("Again!", C.say, ROLEPLAY),
+            Line("Let's do that twice.", C.say, ROLEPLAY),
+        }),
+        Trigger(11426, "Ice Barrier", SOMETIMES, SOMETIMES_CD, {
+            Line("wraps themself in a shell of ice.", C.emote, ROLEPLAY),
+            Line("Go ahead. Hit the ice.", C.say, ROLEPLAY),
+            Line("Cool as ice.", C.say, ROLEPLAY),
+        }),
+        Trigger(6143, "Frost Ward", SOMETIMES, SOMETIMES_CD, {
+            Line("Frost? I invented frost.", C.say, ROLEPLAY),
+            Line("raises a ward against the cold.", C.emote, ROLEPLAY),
+            Line("Bring the cold.", C.say, ROLEPLAY),
+        }),
+
+        -- Armors.
+        Trigger(168, "Frost Armor", OFTEN, OFTEN_CD, {
+            Line("frosts over.", C.emote, ROLEPLAY),
+            Line("Touch me and freeze.", C.say, ROLEPLAY),
+            Line("Bit nippy.", C.say, ROLEPLAY),
+        }),
+        Trigger(7302, "Ice Armor", OFTEN, OFTEN_CD, {
+            Line("wears a coat of ice.", C.emote, ROLEPLAY),
+            Line("Ice armor. Very fashionable.", C.say, ROLEPLAY),
+            Line("Cold suits me.", C.say, ROLEPLAY),
+        }),
+        Trigger(6117, "Mage Armor", OFTEN, OFTEN_CD, {
+            Line("shimmers with protective runes.", C.emote, ROLEPLAY),
+            Line("Robes are armor too.", C.say, ROLEPLAY),
+            Line("Ready.", C.say, ROLEPLAY),
+        }),
+
+        -- Conjured goods.
+        Trigger(587, "Conjure Food", SOMETIMES, SOMETIMES_CD, {
+            Line("/eat", C.game, ROLEPLAY),
+            Line("pulls bread out of thin air.", C.emote, ROLEPLAY),
+            Line("Free food. Don't ask what's in it.", C.say, ROLEPLAY),
+        }),
+        Trigger(5504, "Conjure Water", SOMETIMES, SOMETIMES_CD, {
+            Line("/drink", C.game, ROLEPLAY),
+            Line("No, I am not a vending machine.", C.say, ROLEPLAY),
+            Line("conjures a flask of water. Again.", C.emote, ROLEPLAY),
+            Line("Water's up. Form a line.", C.say, ROLEPLAY),
+        }),
+        Trigger(759, "Conjure Mana Agate", SOMETIMES, SOMETIMES_CD, {
+            Line("crystallizes a little mana for later.", C.emote, ROLEPLAY),
+            Line("Saving for a rainy day.", C.say, ROLEPLAY),
+            Line("Mana in a stone. Handy.", C.say, ROLEPLAY),
+        }),
+
+        -- Travel.
+        Teleport(3561, "Stormwind"),
+        Teleport(3562, "Ironforge"),
+        Teleport(3565, "Darnassus"),
+        Teleport(3567, "Orgrimmar"),
+        Teleport(3563, "Undercity"),
+        Teleport(3566, "Thunder Bluff"),
+        Portal(10059, "Stormwind"),
+        Portal(11416, "Ironforge"),
+        Portal(11419, "Darnassus"),
+        Portal(11417, "Orgrimmar"),
+        Portal(11418, "Undercity"),
+        Portal(11420, "Thunder Bluff"),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("A hearthstone? How quaint.", C.say, ROLEPLAY),
+            Line("sighs and uses the hearthstone like a commoner.", C.emote, ROLEPLAY),
+            Line("Could've teleported, but fine.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.MAGE = { arcane = ARCANE, fire = FIRE, frost = FROST }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.MAGE = {
+    [ARCANE] = "Interface\\Icons\\Spell_Holy_MagicalSentry",
+    [FIRE] = "Interface\\Icons\\Spell_Fire_FireBolt02",
+    [FROST] = "Interface\\Icons\\Spell_Frost_FrostBolt02",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give. Every mage deals damage, so a group role tells nothing.
+BC.classSpecTrees.MAGE = { [62] = ARCANE, [63] = FIRE, [64] = FROST }
+BC.classTreeSpells.MAGE = {
+    [ARCANE] = { 12042, 12043 }, -- Arcane Power, Presence of Mind
+    [FIRE] = { 11129, 11113, 11366 }, -- Combustion, Blast Wave, Pyroblast
+    [FROST] = { 11426, 11958, 12472 }, -- Ice Barrier, Ice Block, Cold Snap
+}

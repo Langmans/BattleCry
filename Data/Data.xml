@@ -6,4 +6,6 @@
     <Script file="Warrior.lua"/>
     <Script file="Priest.lua"/>
     <Script file="Rogue.lua"/>
+    <Script file="Mage.lua"/>
+    <Script file="Warlock.lua"/>
 </Ui>

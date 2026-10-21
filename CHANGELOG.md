@@ -16,7 +16,12 @@
 - **Priest**: heals, shields and buffs, dispels, Holy and Shadow damage,
   control, and the racial priest spells.
 - **Rogue**: strikes, finishers, stealth openers, escapes, cooldowns and
-  lockpicking; Stealth and Pick Pocket only say anything solo.
+  lockpicking; game emotes on a Sap only at a duel opponent.
+- **Mage**: arcane, fire and frost spells, armors, conjured food and water,
+  every city's teleport and portal (a portal is a callout).
+- **Warlock**: shadow and fire, curses, drains, control, demons, stones and
+  the summoning ritual; callouts for a soulstone, a summon, Banish, Fear
+  and Enslave.
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 

@@ -1,0 +1,326 @@
+local _, ns = ...
+
+-- The warlock's starting set: every trainer spell and talent spell (as Classic has them), using a
+-- soulstone on someone, and the Hearthstone. Spell IDs are any rank's (every rank counts, matched
+-- by name). Every trigger has at least three roleplay lines. Callouts only where the group needs
+-- to know: a soulstone, a summon, crowd control (Banish, Fear, Enslave) and a fear that scatters
+-- the pull. What a warlock casts all the time (bolts, curses, dots) has a low chance.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local OTHER, SELF = D.OTHER, D.SELF
+local For = D.For
+
+-- Talent trees in the client's order.
+local AFFLICTION, DEMONOLOGY, DESTRUCTION = 1, 2, 3
+
+---A curse: the same kind of lines for each, the curse's own words.
+---@param spell number
+---@param name string
+---@param words string what the warlock says with it
+---@return BattleCryTrigger
+local function Curse(spell, name, words)
+    return Trigger(spell, name, OFTEN, OFTEN_CD, {
+        Line(words, C.say, ROLEPLAY),
+        Line("mutters a curse at {target}.", C.emote, ROLEPLAY),
+        Line("Cursed, {target}. Enjoy.", C.say, ROLEPLAY),
+    })
+end
+
+BC.classDefaults.WARLOCK = {
+    triggers = {
+        -- Shadow and fire.
+        Trigger(686, "Shadow Bolt", OFTEN, OFTEN_CD, {
+            Line("Darkness, take {target}.", C.say, ROLEPLAY),
+            Line("hurls a bolt of shadow at {target}.", C.emote, ROLEPLAY),
+            Line("Feel the void, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(348, "Immolate", OFTEN, OFTEN_CD, {
+            Line("Burn, {target}.", C.say, ROLEPLAY),
+            Line("sets {target} alight with fel fire.", C.emote, ROLEPLAY),
+            Line("Smells like victory.", C.say, ROLEPLAY),
+        }),
+        Trigger(5676, "Searing Pain", OFTEN, OFTEN_CD, {
+            Line("That stings, doesn't it, {target}?", C.say, ROLEPLAY),
+            Line("sears {target} with a flick of the wrist.", C.emote, ROLEPLAY),
+            Line("Hot.", C.say, ROLEPLAY),
+        }),
+        Trigger(6353, "Soul Fire", SELDOM, SELDOM_CD, {
+            Line("Your soul will burn, {target}.", C.say, ROLEPLAY),
+            Line("burns a sliver of soul into a ball of fire.", C.emote, ROLEPLAY),
+            Line("Worth every shard.", C.say, ROLEPLAY),
+        }),
+        Trigger(5740, "Rain of Fire", SOMETIMES, SOMETIMES_CD, {
+            Line("calls fire down from the sky.", C.emote, ROLEPLAY),
+            Line("Bring an umbrella.", C.say, ROLEPLAY),
+            Line("Let it rain!", C.yell, SOLO),
+        }),
+        Trigger(1949, "Hellfire", SOMETIMES, SOMETIMES_CD, {
+            Line("burns with hellfire, themself included.", C.emote, ROLEPLAY),
+            Line("It hurts me too. Worth it.", C.say, ROLEPLAY),
+            Line("Welcome to my hell.", C.say, ROLEPLAY),
+        }),
+        Trigger(17962, "Conflagrate", SOMETIMES, SOMETIMES_CD, {
+            Line("feeds the fire on {target} until it bursts.", C.emote, ROLEPLAY),
+            Line("Boom, {target}.", C.say, ROLEPLAY),
+            Line("All of it. At once.", C.say, ROLEPLAY, For(DESTRUCTION)),
+        }),
+        Trigger(17877, "Shadowburn", SOMETIMES, SOMETIMES_CD, {
+            Line("Your soul is mine, {target}.", C.say, ROLEPLAY),
+            Line("snuffs {target} out with a burst of shadow.", C.emote, ROLEPLAY),
+            Line("Goodbye, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Affliction.
+        Trigger(172, "Corruption", OFTEN, OFTEN_CD, {
+            Line("Rot from within, {target}.", C.say, ROLEPLAY),
+            Line("lets corruption seep into {target}.", C.emote, ROLEPLAY),
+            Line("Slowly. Very slowly.", C.say, ROLEPLAY, For(AFFLICTION)),
+        }),
+        Curse(980, "Curse of Agony", "Agony, {target}. Lots of it."),
+        Curse(702, "Curse of Weakness", "Weak arms, {target}."),
+        Curse(704, "Curse of Recklessness", "Go on, {target}. Charge in."),
+        Curse(1714, "Curse of Tongues", "Mind your tongue, {target}."),
+        Curse(1490, "Curse of the Elements", "Every element will hurt you, {target}."),
+        Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}."),
+        Curse(18223, "Curse of Exhaustion", "Tired already, {target}?"),
+        Curse(603, "Curse of Doom", "Doom is coming, {target}. Count the seconds."),
+        Trigger(18288, "Amplify Curse", SOMETIMES, SOMETIMES_CD, {
+            Line("Louder, curse.", C.say, ROLEPLAY),
+            Line("whispers a curse into a scream.", C.emote, ROLEPLAY),
+            Line("Twice the misery.", C.say, ROLEPLAY),
+        }),
+        Trigger(18265, "Siphon Life", OFTEN, OFTEN_CD, {
+            Line("Your life is mine, {target}.", C.say, ROLEPLAY),
+            Line("siphons the life out of {target}.", C.emote, ROLEPLAY),
+            Line("Mmm. Fresh.", C.say, ROLEPLAY),
+        }),
+        Trigger(689, "Drain Life", OFTEN, OFTEN_CD, {
+            Line("Give me your life, {target}.", C.say, ROLEPLAY),
+            Line("draws the life out of {target}.", C.emote, ROLEPLAY),
+            Line("Delicious.", C.say, ROLEPLAY),
+        }),
+        Trigger(5138, "Drain Mana", SOMETIMES, SOMETIMES_CD, {
+            Line("Your mana is mine, {target}.", C.say, ROLEPLAY),
+            Line("drinks {target}'s mana dry.", C.emote, ROLEPLAY),
+            Line("Thirsty work.", C.say, ROLEPLAY),
+        }),
+        Trigger(1120, "Drain Soul", SOMETIMES, SOMETIMES_CD, {
+            Line("/gloat", C.game, ROLEPLAY),
+            Line("Your soul belongs to me, {target}.", C.say, ROLEPLAY),
+            Line("pulls the soul out of {target}.", C.emote, ROLEPLAY),
+            Line("Another for the collection.", C.say, ROLEPLAY),
+        }),
+        Trigger(1454, "Life Tap", OFTEN, OFTEN_CD, {
+            Line("/bleed", C.game, ROLEPLAY),
+            Line("bleeds a little for power.", C.emote, ROLEPLAY),
+            Line("Health is just mana you have not spent.", C.say, ROLEPLAY),
+            Line("Healer? A little help?", C.say, ROLEPLAY),
+        }),
+        Trigger(18220, "Dark Pact", SOMETIMES, SOMETIMES_CD, {
+            Line("Your mana, pet. Now.", C.say, ROLEPLAY),
+            Line("drains their demon's power.", C.emote, ROLEPLAY),
+            Line("A deal is a deal.", C.say, ROLEPLAY),
+        }),
+        Trigger(6789, "Death Coil", SELDOM, SELDOM_CD, {
+            Line("/cackle", C.game, ROLEPLAY),
+            Line("Run, {target}!", C.yell, SOLO),
+            Line("sends a screaming skull at {target}.", C.emote, ROLEPLAY),
+            Line("Your fear feeds me, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Control.
+        Trigger(5782, "Fear", SELDOM, SELDOM_CD, {
+            Line("/cackle", C.game, ROLEPLAY),
+            Line("Run, little {target}.", C.say, ROLEPLAY),
+            Line("fills {target}'s head with nightmares.", C.emote, ROLEPLAY),
+            Line("Boo.", C.say, ROLEPLAY),
+            Line("Fearing {target}", C.smart, CALLOUT),
+        }),
+        Trigger(5484, "Howl of Terror", SELDOM, SELDOM_CD, {
+            Line("howls a howl that is not of this world.", C.emote, ROLEPLAY),
+            Line("Scatter!", C.yell, SOLO),
+            Line("Run. All of you.", C.say, ROLEPLAY),
+            Line("Fearing, mind the adds", C.smart, CALLOUT),
+        }),
+        Trigger(710, "Banish", SELDOM, SELDOM_CD, {
+            Line("/shoo", C.game, ROLEPLAY),
+            Line("Back to the Nether, {target}.", C.say, ROLEPLAY),
+            Line("banishes {target} halfway out of this world.", C.emote, ROLEPLAY),
+            Line("Time out, {target}.", C.say, ROLEPLAY),
+            Line("Banished {target}", C.smart, CALLOUT),
+        }),
+        Trigger(1098, "Enslave Demon", SELDOM, SELDOM_CD, {
+            Line("/threaten", C.game, ROLEPLAY),
+            Line("You serve me now, {target}.", C.say, ROLEPLAY),
+            Line("binds {target} with a fel chain.", C.emote, ROLEPLAY),
+            Line("Kneel, {target}.", C.say, ROLEPLAY),
+            Line("Enslaving {target}", C.smart, CALLOUT),
+        }),
+
+        -- Demons.
+        Trigger(688, "Summon Imp", SOMETIMES, SOMETIMES_CD, {
+            Line("/sigh", C.game, ROLEPLAY),
+            Line("summons an imp. It is already complaining.", C.emote, ROLEPLAY),
+            Line("Yes, yes, you're very important.", C.say, ROLEPLAY),
+        }),
+        Trigger(697, "Summon Voidwalker", SOMETIMES, SOMETIMES_CD, {
+            Line("calls a voidwalker out of the dark.", C.emote, ROLEPLAY),
+            Line("Go stand in front of things.", C.say, ROLEPLAY),
+            Line("Protect me. That's your whole job.", C.say, ROLEPLAY),
+        }),
+        Trigger(712, "Summon Succubus", SOMETIMES, SOMETIMES_CD, {
+            Line("/flirt", C.game, ROLEPLAY),
+            Line("summons a succubus. Everyone looks away.", C.emote, ROLEPLAY),
+            Line("Behave.", C.say, ROLEPLAY),
+        }),
+        Trigger(691, "Summon Felhunter", SOMETIMES, SOMETIMES_CD, {
+            Line("calls a felhunter to heel.", C.emote, ROLEPLAY),
+            Line("Hungry for magic, boy?", C.say, ROLEPLAY),
+            Line("Sniff out the casters.", C.say, ROLEPLAY),
+        }),
+        Trigger(18708, "Fel Domination", SELDOM, SELDOM_CD, {
+            Line("snaps their fingers. A demon, now.", C.emote, ROLEPLAY),
+            Line("Come. Quickly.", C.say, ROLEPLAY),
+            Line("No time for ritual.", C.say, ROLEPLAY),
+        }),
+        Trigger(18788, "Demonic Sacrifice", SELDOM, SELDOM_CD, {
+            Line("Thank you for your service.", C.say, ROLEPLAY),
+            Line("drains their demon into themself.", C.emote, ROLEPLAY),
+            Line("Your power is mine now.", C.say, ROLEPLAY, For(DEMONOLOGY)),
+        }),
+        Trigger(19028, "Soul Link", SOMETIMES, SOMETIMES_CD, {
+            Line("links their soul to their demon.", C.emote, ROLEPLAY),
+            Line("We share the pain now.", C.say, ROLEPLAY),
+            Line("You hurt, I hurt less.", C.say, ROLEPLAY),
+        }),
+        Trigger(755, "Health Funnel", SOMETIMES, SOMETIMES_CD, {
+            Line("Stay with me, {target}.", C.say, ROLEPLAY),
+            Line("pours their own life into {target}.", C.emote, ROLEPLAY),
+            Line("Don't make me summon another one.", C.say, ROLEPLAY),
+        }),
+        Trigger(1122, "Inferno", SELDOM, SELDOM_CD, {
+            Line("/cackle", C.game, ROLEPLAY),
+            Line("calls an infernal down from the sky.", C.emote, ROLEPLAY),
+            Line("Incoming!", C.yell, SOLO),
+        }),
+        Trigger(18540, "Ritual of Doom", SELDOM, SELDOM_CD, {
+            Line("begins a ritual of doom.", C.emote, ROLEPLAY),
+            Line("Someone is going to regret this.", C.say, ROLEPLAY),
+            Line("Hold hands, everyone.", C.say, ROLEPLAY),
+        }),
+        Trigger(5784, "Summon Felsteed", SOMETIMES, SOMETIMES_CD, {
+            Line("calls a felsteed wreathed in flame.", C.emote, ROLEPLAY),
+            Line("To me, steed.", C.say, ROLEPLAY),
+            Line("Ride.", C.say, ROLEPLAY),
+        }),
+        Trigger(23161, "Summon Dreadsteed", SOMETIMES, SOMETIMES_CD, {
+            Line("summons a dreadsteed from the Nether.", C.emote, ROLEPLAY),
+            Line("Hard won. Worth it.", C.say, ROLEPLAY),
+            Line("Make way.", C.say, ROLEPLAY),
+        }),
+
+        -- Utility.
+        Trigger(698, "Ritual of Summoning", SELDOM, SELDOM_CD, {
+            Line("/beckon", C.game, ROLEPLAY),
+            Line("Click the portal, everyone. Please.", C.say, ROLEPLAY),
+            Line("opens a ritual circle.", C.emote, ROLEPLAY),
+            Line("Who wants to come along?", C.say, ROLEPLAY),
+            Line("Summoning, click the portal", C.smart, CALLOUT),
+        }),
+        Trigger(20707, "Soulstone Resurrection", SELDOM, SELDOM_CD, {
+            Line("Your soul is safe with me, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("binds {target}'s soul to a stone.", C.emote, ROLEPLAY, OTHER),
+            Line("Insurance.", C.say, ROLEPLAY),
+            Line("keeps their own soul in a stone.", C.emote, ROLEPLAY, SELF),
+            Line("Soulstone on {target}", C.smart, CALLOUT),
+        }),
+        Trigger(693, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {
+            Line("cuts a soul into a stone.", C.emote, ROLEPLAY),
+            Line("Who wants to live twice?", C.say, ROLEPLAY),
+            Line("A soul, set in stone.", C.say, ROLEPLAY),
+        }),
+        Trigger(6201, "Create Healthstone", SOMETIMES, SOMETIMES_CD, {
+            Line("Cookies! Come and get them.", C.say, ROLEPLAY),
+            Line("presses a soul into a glowing green stone.", C.emote, ROLEPLAY),
+            Line("Healthstones are up.", C.say, ROLEPLAY),
+        }),
+        Trigger(2362, "Create Spellstone", SOMETIMES, SOMETIMES_CD, {
+            Line("binds a little power into a stone.", C.emote, ROLEPLAY),
+            Line("For later.", C.say, ROLEPLAY),
+            Line("A stone for every occasion.", C.say, ROLEPLAY),
+        }),
+        Trigger(6366, "Create Firestone", SOMETIMES, SOMETIMES_CD, {
+            Line("sets a stone burning.", C.emote, ROLEPLAY),
+            Line("Hot to the touch.", C.say, ROLEPLAY),
+            Line("Fire in my pocket.", C.say, ROLEPLAY),
+        }),
+        Trigger(687, "Demon Skin", OFTEN, OFTEN_CD, {
+            Line("hardens their skin with fel power.", C.emote, ROLEPLAY),
+            Line("Thick skin.", C.say, ROLEPLAY),
+            Line("A little demon never hurt.", C.say, ROLEPLAY),
+        }),
+        Trigger(706, "Demon Armor", OFTEN, OFTEN_CD, {
+            Line("wears fel power like armor.", C.emote, ROLEPLAY),
+            Line("Armored by the Burning Legion. Ironic.", C.say, ROLEPLAY),
+            Line("Ready.", C.say, ROLEPLAY),
+        }),
+        Trigger(6229, "Shadow Ward", SOMETIMES, SOMETIMES_CD, {
+            Line("Shadow? On me? Please.", C.say, ROLEPLAY),
+            Line("draws a ward against the dark.", C.emote, ROLEPLAY),
+            Line("I know shadow. It knows me.", C.say, ROLEPLAY),
+        }),
+        Trigger(5697, "Unending Breath", SOMETIMES, SOMETIMES_CD, {
+            Line("Breathe easy, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("gives {target} lungs like a fish.", C.emote, ROLEPLAY, OTHER),
+            Line("Who needs air?", C.say, ROLEPLAY),
+        }),
+        Trigger(132, "Detect Lesser Invisibility", SOMETIMES, SOMETIMES_CD, {
+            Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
+            Line("narrows their eyes and sees the unseen.", C.emote, ROLEPLAY),
+            Line("I see you.", C.say, ROLEPLAY),
+        }),
+        Trigger(126, "Eye of Kilrogg", SOMETIMES, SOMETIMES_CD, {
+            Line("sends a floating eye ahead.", C.emote, ROLEPLAY),
+            Line("Let's have a look.", C.say, ROLEPLAY),
+            Line("goes very still, looking elsewhere.", C.emote, ROLEPLAY),
+        }),
+        Trigger(5500, "Sense Demons", SOMETIMES, SOMETIMES_CD, {
+            Line("sniffs the air for brimstone.", C.emote, ROLEPLAY),
+            Line("Demons near. I can tell.", C.say, ROLEPLAY),
+            Line("Smell that? Sulfur.", C.say, ROLEPLAY),
+        }),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("Back to my tower. Don't touch anything.", C.say, ROLEPLAY),
+            Line("dismisses the demon and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("Enough souls for one day.", C.say, ROLEPLAY),
+        }),
+    },
+}
+
+BC.classTrees.WARLOCK = { affliction = AFFLICTION, demonology = DEMONOLOGY, destruction = DESTRUCTION }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.WARLOCK = {
+    [AFFLICTION] = "Interface\\Icons\\Spell_Shadow_DeathCoil",
+    [DEMONOLOGY] = "Interface\\Icons\\Spell_Shadow_Metamorphosis",
+    [DESTRUCTION] = "Interface\\Icons\\Spell_Shadow_RainOfFire",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give. Every warlock deals damage, so a group role tells nothing.
+BC.classSpecTrees.WARLOCK = { [265] = AFFLICTION, [266] = DEMONOLOGY, [267] = DESTRUCTION }
+BC.classTreeSpells.WARLOCK = {
+    [AFFLICTION] = { 18265, 18288, 18220 }, -- Siphon Life, Amplify Curse, Dark Pact
+    [DEMONOLOGY] = { 18708, 18788, 19028 }, -- Fel Domination, Demonic Sacrifice, Soul Link
+    [DESTRUCTION] = { 17962, 17877 }, -- Conflagrate, Shadowburn
+}
