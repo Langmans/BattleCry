@@ -661,8 +661,8 @@ describe("the sayings", function()
             local client = with({})
             client:slash("tree shadow")
             assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
-            client = NewClient({ class = "ROGUE" }):login()
-            client:slash("tree combat")
+            client = NewClient({ class = "MAGE" }):login()
+            client:slash("tree fire")
             assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
 
@@ -813,7 +813,7 @@ describe("the sayings", function()
         end)
 
         it("is empty for a class without defaults", function()
-            local client = NewClient({ class = "ROGUE" }):login()
+            local client = NewClient({ class = "MAGE" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             assert.are.same({}, sayings:ClassSet().triggers)
             client:castAt(JUDGEMENT, "Bob")
@@ -876,9 +876,9 @@ describe("the sayings", function()
 end)
 
 describe("every class's defaults", function()
-    it("are there for the paladin, hunter, warrior and priest", function()
+    it("are there for the paladin, hunter, warrior, priest and rogue", function()
         local client = NewClient():login()
-        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST" }) do
+        for _, class in ipairs({ "PALADIN", "HUNTER", "WARRIOR", "PRIEST", "ROGUE" }) do
             assert.is_table(client.addon.classDefaults[class], class)
         end
     end)
@@ -916,7 +916,7 @@ describe("every class's defaults", function()
         for token in
             ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
-            COMFORT CACKLE SHY PONDER FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
+            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK FORTHEALLIANCE FORTHEHORDE]]):gmatch("%u+")
         do
             known[token] = true
         end

@@ -15,6 +15,8 @@
   rage.
 - **Priest**: heals, shields and buffs, dispels, Holy and Shadow damage,
   control, and the racial priest spells.
+- **Rogue**: strikes, finishers, stealth openers, escapes, cooldowns and
+  lockpicking; Stealth and Pick Pocket only say anything solo.
 - Callouts only where the group needs to know: a cooldown spent on someone,
   crowd control, a rez, a tank's last resort.
 

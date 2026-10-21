@@ -1,0 +1,230 @@
+local _, ns = ...
+
+-- The rogue's starting set: every trainer spell and talent spell (as Classic has them) and the
+-- Hearthstone; not the poisons, which are items put on a weapon. Spell IDs are any rank's (every
+-- rank counts, matched by name). Every trigger has at least three roleplay lines. Callouts only
+-- where the group needs to know: crowd control (Sap, Blind) and a stun (Kidney Shot). What a rogue
+-- does all the time (strikes, finishers) has a low chance; a quiet one stays quiet in stealth.
+
+---@type BattleCry
+local BC = ns.BC
+local D = ns.data
+
+local C = BC.channels
+local Trigger, Line = D.Trigger, D.Line
+local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
+local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
+local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
+local For = D.For
+
+-- Talent trees in the client's order.
+local ASSASSINATION, COMBAT, SUBTLETY = 1, 2, 3
+
+BC.classDefaults.ROGUE = {
+    triggers = {
+        -- Strikes.
+        Trigger(1752, "Sinister Strike", OFTEN, OFTEN_CD, {
+            Line("Quick and dirty.", C.say, ROLEPLAY),
+            Line("slashes at {target} with a wicked grin.", C.emote, ROLEPLAY),
+            Line("Hold still, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(53, "Backstab", OFTEN, OFTEN_CD, {
+            Line("Surprise, {target}.", C.say, ROLEPLAY),
+            Line("slips a blade between {target}'s ribs.", C.emote, ROLEPLAY),
+            Line("Never turn your back on me.", C.say, ROLEPLAY),
+        }),
+        Trigger(16511, "Hemorrhage", SOMETIMES, SOMETIMES_CD, {
+            Line("Bleed for me, {target}.", C.say, ROLEPLAY),
+            Line("opens a wound on {target} that will not close.", C.emote, ROLEPLAY),
+            Line("That will not stop on its own.", C.say, ROLEPLAY),
+        }),
+        Trigger(14278, "Ghostly Strike", SOMETIMES, SOMETIMES_CD, {
+            Line("strikes and is gone again.", C.emote, ROLEPLAY),
+            Line("Now you see me.", C.say, ROLEPLAY),
+            Line("Over here. No, here.", C.say, ROLEPLAY),
+        }),
+        Trigger(14251, "Riposte", SOMETIMES, SOMETIMES_CD, {
+            Line("Too slow, {target}.", C.say, ROLEPLAY),
+            Line("turns {target}'s blade and answers it.", C.emote, ROLEPLAY),
+            Line("Parry, and thank you.", C.say, ROLEPLAY),
+        }),
+        Trigger(1776, "Gouge", SOMETIMES, SOMETIMES_CD, {
+            Line("Eyes on the floor, {target}.", C.say, ROLEPLAY),
+            Line("jabs a thumb at {target}'s eye.", C.emote, ROLEPLAY),
+            Line("Dirty? Yes. Effective? Also yes.", C.say, ROLEPLAY),
+        }),
+        Trigger(1766, "Kick", SOMETIMES, SOMETIMES_CD, {
+            Line("Not today, {target}.", C.say, ROLEPLAY),
+            Line("kicks {target} mid-word.", C.emote, ROLEPLAY),
+            Line("Spell interrupted. You're welcome.", C.say, ROLEPLAY),
+        }),
+
+        -- Finishers.
+        Trigger(2098, "Eviscerate", OFTEN, OFTEN_CD, {
+            Line("/gloat", C.game, ROLEPLAY),
+            Line("And that's the end of that.", C.say, ROLEPLAY),
+            Line("opens {target} up like a letter.", C.emote, ROLEPLAY),
+            Line("Nothing personal, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(5171, "Slice and Dice", OFTEN, OFTEN_CD, {
+            Line("Faster now.", C.say, ROLEPLAY),
+            Line("picks up the pace.", C.emote, ROLEPLAY),
+            Line("Slice, and dice.", C.say, ROLEPLAY),
+        }),
+        Trigger(1943, "Rupture", OFTEN, OFTEN_CD, {
+            Line("That one goes deep, {target}.", C.say, ROLEPLAY),
+            Line("twists the blade in {target}.", C.emote, ROLEPLAY),
+            Line("Take your time dying, {target}.", C.say, ROLEPLAY, For(ASSASSINATION)),
+        }),
+        Trigger(8647, "Expose Armor", SOMETIMES, SOMETIMES_CD, {
+            Line("cuts the straps of {target}'s armor.", C.emote, ROLEPLAY),
+            Line("Let's see what is under there.", C.say, ROLEPLAY),
+            Line("Your armor is mine now, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(408, "Kidney Shot", SELDOM, SELDOM_CD, {
+            Line("That one's for the kidneys, {target}.", C.say, ROLEPLAY),
+            Line("drives a fist into {target}'s side.", C.emote, ROLEPLAY),
+            Line("Sit down, {target}.", C.say, ROLEPLAY),
+            Line("Kidney on {target}", C.smart, CALLOUT),
+        }),
+
+        -- From the shadows. Quiet ones: an emote or nothing, so stealth is not given away.
+        Trigger(1784, "Stealth", SOMETIMES, SOMETIMES_CD, {
+            Line("/shy", C.game, SOLO),
+            Line("melts into the shadows.", C.emote, SOLO),
+            Line("pulls up their hood.", C.emote, SOLO),
+            Line("is not here. Was never here.", C.emote, SOLO),
+        }),
+        Trigger(1856, "Vanish", SELDOM, SELDOM_CD, {
+            Line("/bye", C.game, ROLEPLAY),
+            Line("Poof.", C.say, ROLEPLAY),
+            Line("vanishes in a puff of smoke.", C.emote, ROLEPLAY),
+            Line("You never saw me.", C.say, ROLEPLAY),
+        }),
+        Trigger(8676, "Ambush", SOMETIMES, SOMETIMES_CD, {
+            Line("Boo.", C.say, ROLEPLAY),
+            Line("drops out of the shadows onto {target}.", C.emote, ROLEPLAY),
+            Line("Didn't see that coming, {target}?", C.say, ROLEPLAY),
+        }),
+        Trigger(703, "Garrote", SOMETIMES, SOMETIMES_CD, {
+            Line("Shh, {target}. Shh.", C.say, ROLEPLAY),
+            Line("loops a wire around {target}'s neck.", C.emote, ROLEPLAY),
+            Line("Not a sound, {target}.", C.say, ROLEPLAY),
+        }),
+        Trigger(1833, "Cheap Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("Cheap? Me? Always.", C.say, ROLEPLAY),
+            Line("hits {target} where it hurts.", C.emote, ROLEPLAY),
+            Line("Fair fights are for warriors.", C.say, ROLEPLAY),
+        }),
+        Trigger(6770, "Sap", SELDOM, SELDOM_CD, {
+            Line("/bonk", C.game, ROLEPLAY),
+            Line("taps {target} on the head. Goodnight.", C.emote, ROLEPLAY),
+            Line("Nap time, {target}.", C.say, ROLEPLAY),
+            Line("Sleep tight, {target}.", C.say, ROLEPLAY),
+            Line("Sapped {target}", C.smart, CALLOUT),
+        }),
+        Trigger(921, "Pick Pocket", SOMETIMES, SOMETIMES_CD, {
+            Line("/grin", C.game, SOLO),
+            Line("lifts something shiny from {target}.", C.emote, SOLO),
+            Line("Finders keepers.", C.say, SOLO),
+            Line("pats {target}'s pockets. Empty now.", C.emote, SOLO),
+        }),
+        Trigger(1725, "Distract", SOMETIMES, SOMETIMES_CD, {
+            Line("/whistle", C.game, ROLEPLAY),
+            Line("tosses a pebble the other way.", C.emote, ROLEPLAY),
+            Line("Look over there!", C.say, ROLEPLAY),
+        }),
+        Trigger(14183, "Premeditation", SOMETIMES, SOMETIMES_CD, {
+            Line("plans every cut in advance.", C.emote, ROLEPLAY),
+            Line("I've thought about this.", C.say, ROLEPLAY),
+            Line("Everything is going to plan, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Getting out.
+        Trigger(2983, "Sprint", SOMETIMES, SOMETIMES_CD, {
+            Line("/flee", C.game, ROLEPLAY),
+            Line("bolts.", C.emote, ROLEPLAY),
+            Line("Gotta go!", C.say, ROLEPLAY),
+        }),
+        Trigger(5277, "Evasion", SELDOM, SELDOM_CD, {
+            Line("/duck", C.game, ROLEPLAY),
+            Line("dodges everything.", C.emote, ROLEPLAY),
+            Line("Missed. Missed again.", C.say, ROLEPLAY),
+        }),
+        Trigger(1966, "Feint", OFTEN, OFTEN_CD, {
+            Line("/cower", C.game, ROLEPLAY),
+            Line("fakes left.", C.emote, ROLEPLAY),
+            Line("Not me. Him.", C.say, ROLEPLAY),
+        }),
+        Trigger(2094, "Blind", SELDOM, SELDOM_CD, {
+            Line("throws a pinch of powder in {target}'s face.", C.emote, ROLEPLAY),
+            Line("Can't see, {target}?", C.say, ROLEPLAY),
+            Line("Mind your eyes, {target}.", C.say, ROLEPLAY),
+            Line("Blinded {target}", C.smart, CALLOUT),
+        }),
+        Trigger(14185, "Preparation", SELDOM, SELDOM_CD, {
+            Line("resets everything with a deep breath.", C.emote, ROLEPLAY),
+            Line("Let's do that again.", C.say, ROLEPLAY),
+            Line("Round two.", C.say, ROLEPLAY),
+        }),
+
+        -- Cooldowns.
+        Trigger(13877, "Blade Flurry", SELDOM, SELDOM_CD, {
+            Line("lets both blades fly.", C.emote, ROLEPLAY),
+            Line("Everyone gets a cut.", C.say, ROLEPLAY),
+            Line("Two blades, twice the fun.", C.say, ROLEPLAY, For(COMBAT)),
+        }),
+        Trigger(13750, "Adrenaline Rush", SELDOM, SELDOM_CD, {
+            Line("Here we go!", C.yell, SOLO),
+            Line("moves in a blur.", C.emote, ROLEPLAY),
+            Line("Can't stop now.", C.say, ROLEPLAY),
+        }),
+        Trigger(14177, "Cold Blood", SELDOM, SELDOM_CD, {
+            Line("goes very, very calm.", C.emote, ROLEPLAY),
+            Line("Nothing personal. Just business.", C.say, ROLEPLAY),
+            Line("This one counts, {target}.", C.say, ROLEPLAY),
+        }),
+
+        -- Utility.
+        Trigger(1804, "Pick Lock", SOMETIMES, SOMETIMES_CD, {
+            Line("works the lock with a bent pin.", C.emote, ROLEPLAY),
+            Line("No lock keeps me out.", C.say, ROLEPLAY),
+            Line("Click. There we go.", C.say, ROLEPLAY),
+        }),
+        Trigger(1842, "Disarm Trap", SOMETIMES, SOMETIMES_CD, {
+            Line("cuts a wire, very carefully.", C.emote, ROLEPLAY),
+            Line("Hold your breath.", C.say, ROLEPLAY),
+            Line("Red wire or blue wire?", C.say, ROLEPLAY),
+        }),
+        Trigger(2836, "Detect Traps", SOMETIMES, SOMETIMES_CD, {
+            Line("watches the ground closely.", C.emote, ROLEPLAY),
+            Line("Step where I step.", C.say, ROLEPLAY),
+            Line("Somebody's been busy here.", C.say, ROLEPLAY),
+        }),
+
+        Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Line("/wave", C.game, ROLEPLAY),
+            Line("Time to count the loot.", C.say, ROLEPLAY),
+            Line("slips the hearthstone out of a hidden pocket.", C.emote, ROLEPLAY),
+            Line("Nobody saw me leave.", C.say, ROLEPLAY, For(SUBTLETY)),
+        }),
+    },
+}
+
+BC.classTrees.ROGUE = { assassination = ASSASSINATION, combat = COMBAT, subtlety = SUBTLETY }
+-- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
+BC.classTreeIcons.ROGUE = {
+    [ASSASSINATION] = "Interface\\Icons\\Ability_Rogue_Eviscerate",
+    [COMBAT] = "Interface\\Icons\\Ability_BackStab",
+    [SUBTLETY] = "Interface\\Icons\\Ability_Stealth",
+}
+
+-- The automatic tree: the game's chosen specialization (its ID as retail numbers it), else a spell
+-- only that tree's talents give. Every rogue deals damage, so a group role tells nothing.
+BC.classSpecTrees.ROGUE = { [259] = ASSASSINATION, [260] = COMBAT, [261] = SUBTLETY }
+BC.classTreeSpells.ROGUE = {
+    [ASSASSINATION] = { 14177 }, -- Cold Blood
+    [COMBAT] = { 13877, 13750, 14251 }, -- Blade Flurry, Adrenaline Rush, Riposte
+    [SUBTLETY] = { 14278, 16511, 14185, 14183 }, -- Ghostly Strike, Hemorrhage, Preparation, Premeditation
+}

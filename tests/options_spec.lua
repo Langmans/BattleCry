@@ -80,7 +80,7 @@ describe("the options", function()
         end)
 
         it("hide the tree choice for a class without known trees", function()
-            client = NewClient({ class = "ROGUE" }):login()
+            client = NewClient({ class = "MAGE" }):login()
             assert.is_true(optionsOf(client).args.general.args.trees.hidden())
         end)
 
