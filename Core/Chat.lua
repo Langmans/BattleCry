@@ -11,9 +11,10 @@ local BC = ns.BC
 local MAX_WAIT = 10 -- seconds
 local MAX_LINES = 3
 
--- The waiting lines as three parallel lists: text, chat type, and when it came (GetTime).
----@type string[], string[], number[]
-local texts, kinds, since = {}, {}, {}
+-- The waiting lines as parallel lists: text, chat type, when it came (GetTime), and a game emote's
+-- target's name (false for none, so the lists keep no holes).
+---@type string[], string[], number[], (string|false)[]
+local texts, kinds, since, targets = {}, {}, {}, {}
 
 -- Shown only while a line waits; it passes every key on. Passing keys on is restricted in combat,
 -- so loaded in combat it stays hidden until combat ends (it would swallow keys) and only clicks
@@ -44,6 +45,7 @@ local function Drop(index)
     table.remove(texts, index)
     table.remove(kinds, index)
     table.remove(since, index)
+    table.remove(targets, index)
 end
 
 ---Sends every line still fresh, unless the client locks addon chat; empties the list either way.
@@ -52,11 +54,13 @@ local function Flush()
     keys:Hide()
     local locked = C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown()
     local send = C_ChatInfo.SendChatMessage or SendChatMessage
+    -- Retail keeps DoEmote only as a deprecated fallback; older clients have only that.
+    local perform = C_ChatInfo.PerformEmote or DoEmote
     local now = GetTime()
     for i = 1, #texts do
         if not locked and now - since[i] <= MAX_WAIT then
             if kinds[i] == BC.GAME_EMOTE then
-                DoEmote(texts[i])
+                perform(texts[i], targets[i] or nil)
             else
                 send(texts[i], kinds[i])
             end
@@ -65,6 +69,7 @@ local function Flush()
     wipe(texts)
     wipe(kinds)
     wipe(since)
+    wipe(targets)
 end
 
 keys:SetScript("OnKeyDown", Flush)
@@ -82,14 +87,16 @@ local function Expire()
 end
 
 ---Sends `text` as `kind` ("SAY", "PARTY", ...) on the player's next key press or click; with kind
----BC.GAME_EMOTE, `text` is a game emote's token ("CHARGE") and DoEmote does it. With
----MAX_LINES lines waiting already, the oldest goes; a line not sent within MAX_WAIT seconds is
+---BC.GAME_EMOTE, `text` is a game emote's token ("CHARGE"), done at `target` (a name) when given.
+---With MAX_LINES lines waiting already, the oldest goes; a line not sent within MAX_WAIT seconds is
 ---dropped.
 ---@param text string
 ---@param kind string
-function BC:SendOnInput(text, kind)
+---@param target string? a game emote's target's name
+function BC:SendOnInput(text, kind, target)
     if #texts == MAX_LINES then Drop(1) end
     texts[#texts + 1], kinds[#kinds + 1], since[#since + 1] = text, kind, GetTime()
+    targets[#targets + 1] = target or false
     if MessageQueue and MessageQueue.Enqueue then
         MessageQueue.Enqueue(Flush)
     elseif propagating then

@@ -888,11 +888,15 @@ function NewClient(opts)
         end,
     }
 
-    -- The game's own emotes done (DoEmote), by token: client.emotesDone.
+    -- The game's own emotes done, client.emotesDone: the token, and the target's name after a space
+    -- when one was given ("CHARGE Bob"). C_ChatInfo.PerformEmote as retail has it; the older
+    -- global DoEmote only with opts.oldChatAPI.
     client.emotesDone = {}
-    function DoEmote(token)
-        client.emotesDone[#client.emotesDone + 1] = token
+    local function performEmote(token, targetName)
+        client.emotesDone[#client.emotesDone + 1] = targetName and (token .. " " .. targetName) or token
+        return true
     end
+    DoEmote = opts.oldChatAPI and performEmote or nil
 
     -- Chat sent: client.chatSent records { text, kind }. client.chatError: the next send raises it,
     -- as the client does for a blocked send. opts.oldChatAPI: the global SendChatMessage instead.
@@ -908,6 +912,7 @@ function NewClient(opts)
     -- client.chatLocked: the client blocks addon chat right now.
     C_ChatInfo = {
         SendChatMessage = not opts.oldChatAPI and sendChat or nil,
+        PerformEmote = not opts.oldChatAPI and performEmote or nil,
         InChatMessagingLockdown = function()
             return client.chatLocked == true
         end,

@@ -16,7 +16,7 @@
 ---@field AddCommand fun(self: BattleCry, word: string, help: string, run: fun(rest: string))
 ---@field AddCommandAlias fun(self: BattleCry, alias: string, word: string) another word for a command, left out of the list
 ---@field SetupCommands fun(self: BattleCry)
----@field SendOnInput fun(self: BattleCry, text: string, kind: string)
+---@field SendOnInput fun(self: BattleCry, text: string, kind: string, target: string?)
 ---@field channels BattleCryChannels Core\Enums.lua: channels.say is "say"
 ---@field GAME_EMOTE string Core\Enums.lua: SendOnInput's kind for a game emote (DoEmote)
 ---@field places BattleCryPlaces Core\Enums.lua: places.solo is "solo"

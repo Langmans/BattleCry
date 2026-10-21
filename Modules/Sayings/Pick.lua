@@ -13,7 +13,7 @@ local BC = ns.BC
 local M = BC:GetModule("Sayings") --[[@as BattleCrySayings]]
 
 local C, CALLOUTS = BC.channels, BC.callouts
-local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE", [C.game] = BC.GAME_EMOTE }
+local CHAT_TYPES = { [C.say] = "SAY", [C.yell] = "YELL", [C.emote] = "EMOTE" }
 local LABELS = {
     [C.say] = "Say",
     [C.yell] = "Yell",
@@ -257,8 +257,12 @@ function M:Say(trigger, target, reaction)
     if lastSaid[trigger] and now - lastSaid[trigger] < trigger.cooldown then return end
     if math.random(100) > trigger.chance then return end
     local line = Pick(trigger, roleplay)
-    local text = line.channel == C.game and EmoteToken(line.text) or Fill(line.text, target)
-    BC:SendOnInput(text, CHAT_TYPES[line.channel])
+    if line.channel == C.game then
+        -- At the cast's target: "You point at Defias Pillager."
+        BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target)
+    else
+        BC:SendOnInput(Fill(line.text, target), CHAT_TYPES[line.channel])
+    end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now
 end

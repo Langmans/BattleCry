@@ -103,18 +103,30 @@ describe("the sayings", function()
         client:castAt(JUDGEMENT, "Bob")
         assert.are.same({}, client.emotesDone, "not before the key press")
         assert.are.same({}, said(client), "no chat")
-        assert.are.same({ "CHARGE" }, client.emotesDone)
+        assert.are.same({ "CHARGE Bob" }, client.emotesDone, "at the cast's target")
+        client:castAt(JUDGEMENT, ""):pressKey()
+        assert.are.same({ "CHARGE Bob", "CHARGE" }, client.emotesDone, "a cast without a target: none")
         client:slash("test judgement")
         assert.is_true(client:printedContains("[Game emote] /charge"))
+    end)
+
+    it("does a game emote through the older DoEmote on a client without PerformEmote", function()
+        local client = NewClient({ oldChatAPI = true }):login()
+        local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+        sayings:SetClassSet({
+            triggers = { trigger(JUDGEMENT, "Judgement", { { text = "/charge", channel = "game", where = ALL } }) },
+        })
+        client:castAt(JUDGEMENT, "Bob"):pressKey()
+        assert.are.same({ "CHARGE Bob" }, client.emotesDone)
     end)
 
     it("does the faction's own game emote: /forthe{faction}", function()
         local client = withoutGlobal({
             trigger(JUDGEMENT, "Judgement", { { text = "/forthe{faction}", channel = "game", where = ALL } }),
         })
-        client:castAt(JUDGEMENT, "Bob"):pressKey()
+        client:castAt(JUDGEMENT, ""):pressKey()
         client.faction = "Horde"
-        client:castAt(JUDGEMENT, "Bob"):pressKey()
+        client:castAt(JUDGEMENT, ""):pressKey()
         assert.are.same({ "FORTHEALLIANCE", "FORTHEHORDE" }, client.emotesDone)
     end)
 
