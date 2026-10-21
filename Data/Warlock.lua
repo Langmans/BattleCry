@@ -35,6 +35,20 @@ local function Curse(spell, name, words)
     })
 end
 
+---A bane: WoW: Forever's second slot beside the one curse a warlock may keep on a target, so a
+---bane goes on top of it.
+---@param spell number
+---@param name string
+---@param words string its own say line
+---@return BattleCryTrigger
+local function Bane(spell, name, words)
+    return Trigger(spell, name, OFTEN, OFTEN_CD, {
+        Line(words, C.say, ROLEPLAY),
+        Line("lays a bane on {target}, on top of everything else.", C.emote, ROLEPLAY),
+        Line("A curse and a bane, {target}. Lucky you.", C.say, ROLEPLAY),
+    })
+end
+
 BC.classDefaults.WARLOCK = {
     triggers = {
         -- Shadow and fire.
@@ -85,8 +99,8 @@ BC.classDefaults.WARLOCK = {
             Line("lets corruption seep into {target}.", C.emote, ROLEPLAY),
             Line("Slowly. Very slowly.", C.say, ROLEPLAY, For(AFFLICTION)),
         }),
-        -- WoW: Forever calls Classic's Curse of Agony and Curse of Doom banes.
-        Curse(980, "Bane of Agony", "Agony, {target}. Lots of it."),
+        -- WoW: Forever's banes, Classic's Curse of Agony and Curse of Doom.
+        Bane(980, "Bane of Agony", "Agony, {target}. Lots of it."),
         Curse(702, "Curse of Weakness", "Weak arms, {target}."),
         Curse(704, "Curse of Recklessness", "Go on, {target}. Charge in."),
         Curse(1714, "Curse of Tongues", "Mind your tongue, {target}."),
@@ -95,7 +109,7 @@ BC.classDefaults.WARLOCK = {
         -- Not in WoW: Forever, kept for Classic.
         -- Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}."),
         Curse(18223, "Curse of Exhaustion", "Tired already, {target}?"),
-        Curse(603, "Bane of Doom", "Doom is coming, {target}. Count the seconds."),
+        Bane(603, "Bane of Doom", "Doom is coming, {target}. Count the seconds."),
         Trigger(18288, "Amplify Curse", SOMETIMES, SOMETIMES_CD, {
             Line("Louder, curse.", C.say, ROLEPLAY),
             Line("whispers a curse into a scream.", C.emote, ROLEPLAY),
