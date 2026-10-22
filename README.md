@@ -361,10 +361,18 @@ The same setup as Kennel: Lua 5.1 with busted and luacov (pinned in
   coverage check.
 - `... tests\check.lua test`, `lint`, `format` or `libs` run one part.
 
-Line coverage and type coverage are both held at 100%. luacov's line hook
-runs in C (cluacov), so the covered run takes about twenty seconds instead
-of minutes. With cluacov, luacov lists a file no test touched under its
-Windows path as well; the report merges the two records by name.
+Line coverage and type coverage are both held at 100%. The full run takes
+about ten seconds:
+
+- luacov's line hook runs in C (cluacov) instead of Lua, some eight times
+  faster;
+- the spec files are split by size over up to six busted processes at
+  once, each with its own luacov stats file and JUnit report, merged
+  afterwards;
+- a partial run (`test --filter=...`) stays one process.
+
+With cluacov, luacov lists a file no test touched under its Windows path
+as well; the report merges the two records by name.
 `tests\wow.lua` is a simulated client: `NewClient()` loads every file the
 .toc names (Ace3 included) into a fresh namespace, with `--@debug@` blocks
 commented out unless the client asks for `dev`.
