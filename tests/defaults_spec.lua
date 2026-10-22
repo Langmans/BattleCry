@@ -1,0 +1,131 @@
+-- The data every class gets (Data\): a set for every class, spell names as the client has them,
+-- enough lines per trigger, only game emotes and talent trees the client knows; and the hunter's.
+
+local H = require("tests.sayings_helpers")
+local allSets = H.allSets
+
+describe("every class's defaults", function()
+    it("are there for every class of the old clients", function()
+        local client = NewClient():login()
+        for _, class in ipairs({
+            "PALADIN",
+            "HUNTER",
+            "WARRIOR",
+            "PRIEST",
+            "ROGUE",
+            "MAGE",
+            "WARLOCK",
+            "DRUID",
+            "SHAMAN",
+        }) do
+            assert.is_table(client.addon.classDefaults[class], class)
+        end
+    end)
+
+    it("give the warrior's and priest's tree by group role", function()
+        local addon = NewClient():login().addon
+        assert.are.same({ TANK = 3 }, addon.classTreeRoles.WARRIOR)
+        assert.are.same({ HEALER = 2, DAMAGER = 3 }, addon.classTreeRoles.PRIEST)
+        assert.are.same({ TANK = 2, HEALER = 3 }, addon.classTreeRoles.DRUID)
+        assert.are.same({ HEALER = 3 }, addon.classTreeRoles.SHAMAN)
+    end)
+
+    it("name each spell as the client does, once, and give every trigger room to vary", function()
+        local client = NewClient():login()
+        for class, set in pairs(allSets(client)) do
+            local seen = {}
+            for _, t in ipairs(set.triggers) do
+                if t.event then
+                    assert.are.equal(t.event, client.addon.events[t.event], class .. ": " .. t.name)
+                else
+                    assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+                end
+                assert.is_nil(seen[t.name], class .. ": " .. t.name .. " twice")
+                seen[t.name] = true
+                local roleplay = 0
+                for _, line in ipairs(t.lines) do
+                    assert.is_truthy(client.addon.channels[line.channel], line.text)
+                    -- The client puts the player's name and a space in front of an emote.
+                    if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
+                    if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
+                end
+                assert.is_true(roleplay >= 3, class .. ": " .. t.name .. " has fewer than three roleplay lines")
+            end
+        end
+    end)
+
+    it("do only game emotes the client has", function()
+        -- Tokens from Blizzard's ChatEmoteConstants.lua (EMOTE1_TOKEN to EMOTE171_TOKEN, those of the
+        -- old clients, and the faction speech emotes), as far as the defaults use them.
+        local known = {}
+        for token in
+            ([[CHARGE ROAR OPENFIRE PRAY POINT DANCE FLEX KNEEL SALUTE BOW THREATEN SHOO WAVE
+            LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
+            COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
+            GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT HUG SLEEP PURR SNARL
+            FORTHEALLIANCE FORTHEHORDE TRAIN WINK HOWL THANK]]):gmatch("%u+")
+        do
+            known[token] = true
+        end
+        local client = NewClient():login()
+        for class, set in pairs(allSets(client)) do
+            for _, t in ipairs(set.triggers) do
+                for _, line in ipairs(t.lines) do
+                    if line.channel == "game" then
+                        for _, faction in ipairs({ "Alliance", "Horde" }) do
+                            local token = line.text:gsub("{faction}", faction):gsub("^/", ""):upper()
+                            assert.is_true(known[token] == true, class .. ": " .. t.name .. ": " .. line.text)
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    it("ask only for talent trees the class has, each with an icon and its own spells", function()
+        local client = NewClient():login()
+        for class, set in pairs(client.addon.classDefaults) do
+            local trees = {}
+            for _, index in pairs(client.addon.classTrees[class]) do
+                trees[index] = true
+                assert.is_string(client.addon.classTreeIcons[class][index], class .. " tree " .. index)
+                assert.is_table(client.addon.classTreeSpells[class][index], class .. " tree " .. index)
+            end
+            for _, t in ipairs(set.triggers) do
+                for _, line in ipairs(t.lines) do
+                    for _, tree in ipairs(line.conditions and line.conditions.tree or {}) do
+                        assert.is_true(trees[tree], line.text)
+                    end
+                end
+            end
+        end
+    end)
+end)
+
+describe("the hunter", function()
+    it("says its own lines, and its trees by name", function()
+        local client = NewClient({ class = "HUNTER" }):login()
+        local sayings = client.addon:GetModule("Sayings")
+        sayings.db.profile.globalCooldown = 0
+        client:castAt(19801, "Core Hound") -- Tranquilizing Shot, solo: roleplay only
+        client:pressKey()
+        assert.are.equal(1, #client.chatSent)
+        client:slash("tree beast mastery")
+        assert.is_true(client:printedContains("fixed to Beast Mastery"))
+        local tree = client.addon:GetOptionsTable().args.general.args.trees.args.spec1
+        assert.are.equal("Beast Mastery", tree.values()["beast mastery"])
+    end)
+
+    it("speaks on Feed Pet only while neither Kennel nor FeedPetEmotes is loaded", function()
+        local FEED_PET = 6991
+        local function fed(opts)
+            local client = NewClient(opts):login()
+            client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+            client:castAt(FEED_PET, "Fluffy"):pressKey()
+            return #client.chatSent
+        end
+        assert.are.equal(1, fed({ class = "HUNTER" }))
+        assert.are.equal(0, fed({ class = "HUNTER", loaded = { "Kennel" } }), "Kennel speaks for it")
+        assert.are.equal(0, fed({ class = "HUNTER", loaded = { "FeedPetEmotes" } }), "so does FeedPetEmotes")
+    end)
+end)

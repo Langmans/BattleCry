@@ -361,16 +361,16 @@ The same setup as Kennel: Lua 5.1 with busted and luacov (pinned in
   coverage check.
 - `... tests\check.lua test`, `lint`, `format` or `libs` run one part.
 
-Line coverage and type coverage are both held at 100%. The full run takes
-about ten seconds:
+Line coverage and type coverage are both held at 100%. The covered test
+run takes about seven seconds:
 
 - luacov's line hook runs in C (cluacov) instead of Lua, some eight times
   faster;
-- the spec files are split by size over up to six busted processes at
-  once, each with its own luacov stats file and JUnit report, merged
-  afterwards. `TEST_WORKERS` sets how many (1: one process). From three on
-  it no longer helps, because the largest spec file alone takes about ten
-  seconds;
+- the spec files are split by size over one busted process per processor
+  at most, started together, each with its own luacov stats file and JUnit
+  report, merged afterwards. `TEST_WORKERS` sets how many (1: one
+  process). The slowest file (`options_spec.lua`, about 3.5 s) and starting
+  the processes set the floor;
 - a partial run (`test --filter=...`) stays one process.
 
 With cluacov, luacov lists a file no test touched under its Windows path

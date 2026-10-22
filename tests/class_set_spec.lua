@@ -1,0 +1,223 @@
+-- A spell with a cast time (it speaks two seconds before its end), the class set the profile keeps
+-- (the class's defaults with the common ones for the player's race), and the /battlecry commands.
+
+local H = require("tests.sayings_helpers")
+local JUDGEMENT, LAY_ON_HANDS, EXORCISM, HOLY_LIGHT = H.JUDGEMENT, H.LAY_ON_HANDS, H.EXORCISM, H.HOLY_LIGHT
+local ALL, GROUPS = H.ALL, H.GROUPS
+local trigger, with, withoutGlobal, said = H.trigger, H.with, H.withoutGlobal, H.said
+
+describe("the sayings", function()
+    describe("a spell with a cast time", function()
+        local function holyLight()
+            return withoutGlobal({
+                trigger(HOLY_LIGHT, "Holy Light", {
+                    { text = "Light, mend {target}.", channel = "say", where = ALL },
+                }),
+            })
+        end
+
+        it("speaks two seconds before its end, so a key press while casting sends it", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(7.9)
+            assert.are.same({}, said(client), "not yet")
+            client:advance(0.1)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client), "two seconds before its end")
+            client:advance(2)
+            client:finishCast(guid, HOLY_LIGHT)
+            assert.are.same({}, said(client), "not again as it ends")
+        end)
+
+        it("stopped before then, says nothing", function()
+            local client = holyLight()
+            client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(5)
+            client:interruptCast(HOLY_LIGHT)
+            client:advance(5)
+            assert.are.same({}, said(client))
+        end)
+
+        it("ending sooner than its timer, speaks as it ends, once", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 10)
+            client:advance(3)
+            client:finishCast(guid, HOLY_LIGHT)
+            client:advance(7)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client))
+        end)
+
+        it("of two seconds or less, or of a hidden length, speaks as it starts", function()
+            local client = holyLight()
+            local guid = client:startCast(HOLY_LIGHT, "Bob", 1.5)
+            assert.are.same({ { "Light, mend Bob.", "SAY" } }, said(client), "as it starts")
+            client:finishCast(guid, HOLY_LIGHT)
+            assert.are.same({}, said(client), "not again as it ends")
+            client:startCast(HOLY_LIGHT, "Bob", SECRET)
+            assert.are.equal(1, #said(client), "a hidden length")
+        end)
+    end)
+
+    describe("the class set", function()
+        it("starts from the class's defaults and keeps changes in the profile", function()
+            local client = NewClient():login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local set = sayings:ClassSet()
+            assert.is_true(#set.triggers > 0)
+            set.triggers[1].chance = 42
+            client:logout()
+            client = NewClient({ saved = Saved() }):login()
+            sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            assert.are.equal(42, sayings:ClassSet().triggers[1].chance)
+        end)
+
+        it("holds only the common triggers for a class without defaults", function()
+            local client = NewClient({ class = "DEATHKNIGHT" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local names = {}
+            for i, t in ipairs(sayings:ClassSet().triggers) do
+                names[i] = t.name
+            end
+            assert.are.same({
+                "Hearthstone",
+                "Level up",
+                "Death",
+                "Back to life",
+                "Duel won",
+                "Duel lost",
+                "Killing blow",
+                "Will to Survive",
+                "Perception",
+            }, names)
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({}, said(client))
+        end)
+
+        it("takes the common triggers: a spell the class has too gets both their lines", function()
+            local client = NewClient():login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local hearthstone
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                if t.name == "Hearthstone" then
+                    assert.is_nil(hearthstone, "once")
+                    hearthstone = t
+                end
+            end
+            local texts = {}
+            for _, line in ipairs(hearthstone.lines) do
+                texts[line.text] = true
+            end
+            assert.is_true(texts["/wave"], "a common line")
+            assert.is_true(texts["Time to go home. The Light will keep."], "the paladin's own")
+            assert.are.equal(0, hearthstone.cooldown, "the class's chance and cooldown")
+        end)
+
+        it("takes only the racial of the player's race", function()
+            for race, racial in pairs({ Human = "Perception", Dwarf = "Stoneform", Scourge = "Will of the Forsaken" }) do
+                local client = NewClient({ race = race }):login()
+                local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+                local names = {}
+                for _, t in ipairs(sayings:ClassSet().triggers) do
+                    names[t.name] = true
+                    assert.is_nil(t.races, "the race list stays in the data")
+                end
+                assert.is_true(names[racial], race)
+                for _, other in ipairs({ "Perception", "Stoneform", "Will of the Forsaken", "War Stomp" }) do
+                    if other ~= racial then assert.is_nil(names[other], race .. ": " .. other) end
+                end
+            end
+        end)
+
+        it("takes a line marked for a race only for that race, common or the class's own", function()
+            local function texts(race)
+                local client = NewClient({ race = race }):login()
+                local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+                local found = {}
+                for _, t in ipairs(sayings:ClassSet().triggers) do
+                    if t.name == "Hearthstone" then
+                        for _, line in ipairs(t.lines) do
+                            found[line.text] = true
+                            assert.is_nil(line.races, "the race list stays in the data")
+                        end
+                    end
+                end
+                return found
+            end
+            local dwarf, human = texts("Dwarf"), texts("Human")
+            local COMMON_DWARF = "Back to Ironforge. The first round is mine."
+            local PALADIN_DWARF = "The Light and a cold ale. Ironforge has both."
+            assert.is_true(dwarf[COMMON_DWARF])
+            assert.is_true(dwarf[PALADIN_DWARF])
+            assert.is_nil(human[COMMON_DWARF])
+            assert.is_nil(human[PALADIN_DWARF])
+            assert.is_true(human["/wave"] and dwarf["/wave"], "a line for every race")
+        end)
+
+        it("leaves the class's own data alone when it adds the common lines", function()
+            local client = NewClient():login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            sayings:ClassSet()
+            sayings:Reset()
+            for _, t in ipairs(client.addon.classDefaults.PALADIN.triggers) do
+                if t.name == "Hearthstone" then
+                    for _, line in ipairs(t.lines) do
+                        assert.are_not.equal("/wave", line.text)
+                    end
+                end
+            end
+        end)
+    end)
+
+    describe("/battlecry", function()
+        it("test shows a fitting line in the player's own chat only", function()
+            local client = with({
+                trigger(JUDGEMENT, "Judgement", { { text = "Judged, {target}!", channel = "yell", where = ALL } }, {
+                    chance = 0,
+                }),
+            })
+            client:slash("test judgement")
+            assert.is_true(client:printedContains("[Yell] Judged, Target Dummy!"))
+            assert.are.same({}, said(client))
+            client:slash("test fireball")
+            assert.is_true(client:printedContains("No trigger named fireball."))
+        end)
+
+        it("test shows callouts too, in a group", function()
+            local client = with({
+                trigger(
+                    LAY_ON_HANDS,
+                    "Lay on Hands",
+                    { { text = "LoH on {target}", channel = "smart", where = GROUPS } }
+                ),
+            })
+            client.group = "party"
+            client:slash("test lay on hands")
+            assert.is_true(client:printedContains("[Smart] LoH on Target Dummy"))
+        end)
+
+        it("test says so when no line fits here", function()
+            local client = with({
+                trigger(JUDGEMENT, "Judgement", { { text = "Raid only.", channel = "smart", where = GROUPS } }),
+            })
+            client:slash("test Judgement")
+            assert.is_true(client:printedContains("Judgement: no line fits here."))
+        end)
+
+        it("list names the triggers and how many lines each has", function()
+            local client = with({
+                trigger(JUDGEMENT, "Judgement", { { text = "A.", channel = "say", where = ALL } }),
+                trigger(EXORCISM, "Exorcism", {}, { off = true }),
+            })
+            client:slash("list")
+            assert.is_true(client:printedContains("Judgement: 1 line"))
+            assert.is_true(client:printedContains("Exorcism: 0 lines (off)"))
+        end)
+
+        it("reset brings back the class's defaults", function()
+            local client, sayings = with({ trigger(JUDGEMENT, "Judgement", {}) })
+            client:slash("reset")
+            assert.are.same(sayings.Defaults(), sayings:ClassSet())
+            assert.are_not.equal(sayings.Defaults(), sayings:ClassSet(), "a copy")
+            assert.is_true(client:printedContains("Back to the defaults."))
+        end)
+    end)
+end)
