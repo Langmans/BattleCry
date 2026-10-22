@@ -1115,6 +1115,56 @@ describe("the sayings", function()
     end)
 end)
 
+describe("placeholders", function()
+    local function say(text, setup)
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", { { text = text, channel = "emote", where = ALL } }),
+        })
+        if setup then setup(client) end
+        client:castAt(JUDGEMENT, "Bob")
+        return said(client)
+    end
+
+    it("fill in the pet, the zone, the player's class, race and level", function()
+        assert.are.same(
+            { { "sends Fluffy at Bob, here in Elwynn Forest.", "EMOTE" } },
+            say("sends {pet} at {target}, here in {zone}.", function(client)
+                client.pet, client.zone = "Fluffy", "Elwynn Forest"
+            end)
+        )
+        assert.are.same(
+            { { "is a level 12 Human Paladin.", "EMOTE" } },
+            say("is a level {level} {race} {class}.", function(client)
+                client.level = 12
+            end)
+        )
+    end)
+
+    it("leave a line with {pet} out without a pet, or with its name hidden", function()
+        assert.are.same({}, say("pats {pet}."))
+        assert.are.same(
+            {},
+            say("pats {pet}.", function(client)
+                client.pet = SECRET
+            end)
+        )
+    end)
+
+    it("tell the spell's target from the player's own: {mytarget}, as on a mouseover cast", function()
+        assert.are.same(
+            { { "heals Bob while glaring at Hogger.", "EMOTE" } },
+            say("heals {target} while glaring at {mytarget}.", function(client)
+                client.target = { name = "Hogger", enemy = true }
+            end)
+        )
+        assert.are.same({}, say("glares at {mytarget}."), "no target of their own")
+    end)
+
+    it("leave a word in braces they do not know as it is", function()
+        assert.are.same({ { "shrugs {whatever}.", "EMOTE" } }, say("shrugs {whatever}."))
+    end)
+end)
+
 describe("a trigger on a buff's stacks", function()
     local PLAINSRUNNING = 1259918
 

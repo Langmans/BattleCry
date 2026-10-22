@@ -100,8 +100,16 @@ Each **line** has:
     opponent;
   - **buff** on you as the cast starts;
 - **Also in stealth (PvE)** and **Also when hidden** (see below);
-- placeholders: `{target}` (whom the spell went to) and `{faction}` (Horde
-  or Alliance; `/forthe{faction}` works as a game emote).
+- placeholders:
+  - `{target}`: whom the spell went to;
+  - `{mytarget}`: your own target, which differs on a mouseover cast;
+  - `{pet}`: your pet's name;
+  - `{zone}`, `{class}`, `{race}`, `{level}`: yours;
+  - `{faction}`: Horde or Alliance. `/forthe{faction}` works as a game
+    emote.
+
+  A line with `{target}`, `{mytarget}` or `{pet}` only goes out when there
+  is one.
 
 ### Callouts
 

@@ -125,6 +125,17 @@ local function Holds(conditions, context)
     return true
 end
 
+---The name of a unit when there is one and it may be read: the pet for {pet}, the player's own
+---target for {mytarget}.
+---@param unit string
+---@return string?
+local function ReadableName(unit)
+    local name = UnitName(unit)
+    if name ~= nil and not issecretvalue(name) then
+        return name --[[@as string]]
+    end
+end
+
 ---Whether a line may go out here and now.
 ---@param line BattleCryLine
 ---@param context BattleCryContext
@@ -141,6 +152,8 @@ local function Fits(line, context, target)
         if context.stealthed and not line.evenInStealth then return false end
     end
     if not target and line.text:find("{target}", 1, true) then return false end
+    if line.text:find("{pet}", 1, true) and not ReadableName("pet") then return false end
+    if line.text:find("{mytarget}", 1, true) and not ReadableName("target") then return false end
     return Holds(line.conditions, context)
 end
 
@@ -213,18 +226,38 @@ local function EmoteToken(text)
     return (command:gsub("^/", ""):match("^%S*") or ""):upper()
 end
 
----The line's text with {target} filled in, and {faction} with the player's faction as the client
----names it ("Horde", "Alliance").
+-- What each placeholder becomes, refilled for every line Fill fills.
+---@type table<string, string|number|nil>
+local placeholders = {}
+
+---The value of one placeholder; a word in braces that is none stays as it is.
+---@param name string
+---@return string?
+local function Placeholder(name)
+    local value = placeholders[name]
+    return value ~= nil and tostring(value) or nil
+end
+
+---The line's text with its placeholders filled in: {target} whom the spell went to, {mytarget} the
+---player's own target (another unit on a mouseover cast), {pet} the pet's name, {zone} where the
+---player is, {class} and {race} theirs as the client names them, {level}, and {faction} as the
+---client names it ("Horde", "Alliance"). Fits keeps out a line asking for a target, own target or
+---pet there is none of.
 ---@param text string
 ---@param target string?
 ---@return string
 local function Fill(text, target)
-    if text:find("{faction}", 1, true) then
-        local _, faction = UnitFactionGroup("player")
-        text = text:gsub("{faction}", ((faction or ""):gsub("%%", "%%%%")))
-    end
-    if not target then return text end
-    return (text:gsub("{target}", (target:gsub("%%", "%%%%"))))
+    if not text:find("{", 1, true) then return text end
+    local _, faction = UnitFactionGroup("player")
+    placeholders.target = target
+    placeholders.mytarget = ReadableName("target")
+    placeholders.pet = ReadableName("pet")
+    placeholders.zone = GetZoneText()
+    placeholders.class = UnitClass("player")
+    placeholders.race = UnitRace("player")
+    placeholders.level = UnitLevel("player")
+    placeholders.faction = faction
+    return (text:gsub("{(%a+)}", Placeholder))
 end
 
 ---A line's text as the player speaks it: a said or yelled line in their race's accent (Accent.lua),

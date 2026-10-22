@@ -652,12 +652,21 @@ function NewClient(opts)
     local function unitOf(unit)
         if unit == "target" or unit == "mouseover" or unit == "focus" then return client[unit] end
     end
+    -- client.pet: the pet's name (or SECRET), nil without a pet; client.zone, client.level: where the
+    -- player is and their level.
     function UnitNameUnmodified(unit)
         if unit == "player" then return "Langmans" end
+        if unit == "pet" then return client.pet end
         local other = unitOf(unit)
         if other then return other.name end
     end
     UnitName = UnitNameUnmodified
+    function UnitLevel(unit)
+        if unit == "player" then return client.level or 10 end
+    end
+    function GetZoneText()
+        return client.zone or "Northshire"
+    end
     function UnitCanAttack(_, unit)
         local other = unitOf(unit)
         return other ~= nil and other.enemy == true
@@ -679,7 +688,7 @@ function NewClient(opts)
     end
     function UnitClass()
         local classFile = opts.class or "PALADIN"
-        return classFile, classFile
+        return LOCALIZED_CLASS_NAMES_MALE[classFile] or classFile, classFile
     end
 
     -- Where the player is. Two groups, as on the client: client.group, the player's own (home)
@@ -839,9 +848,10 @@ function NewClient(opts)
             }
         end,
     }
+    local RACE_NAMES = { NightElf = "Night Elf", Scourge = "Undead" }
     function UnitRace()
         local raceFile = opts.race or "Human"
-        return raceFile, raceFile, 1
+        return RACE_NAMES[raceFile] or raceFile, raceFile, 1
     end
     -- client.faction: the player's faction, Alliance unless a test says Horde.
     -- The player's faction (client.faction, Alliance by default); another unit's from its table

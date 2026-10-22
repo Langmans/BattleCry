@@ -55,8 +55,11 @@
   aura, else the role your talent tree means, solo too), cast on yourself,
   someone else, a friend, an enemy or your duel opponent, a buff as the cast
   starts.
-- `{target}` becomes whom the spell went to, `{faction}` your faction:
-  For the Horde, or the Alliance.
+- Placeholders:
+  - `{target}`: whom the spell went to;
+  - `{mytarget}`: your own target (a mouseover cast goes elsewhere);
+  - `{pet}`, `{zone}`, `{class}`, `{race}`, `{level}`;
+  - `{faction}`: For the Horde, or the Alliance.
 - A trigger can speak on a buff's stacks instead of a cast: once when your
   buff of that name reaches them, again after they dropped.
 - Said and yelled lines speak with your race's accent: a troll's "da" and
