@@ -231,19 +231,56 @@ end
 ---@type table<string, string|number|nil>
 local placeholders = {}
 
----The value of one placeholder; a word in braces that is none stays as it is.
+-- Pronouns by UnitSex (2 male, 3 female); they for anyone else or not known.
+local PRONOUNS = {
+    [2] = { they = "he", them = "him", their = "his", theirs = "his", themself = "himself" },
+    [3] = { they = "she", them = "her", their = "her", theirs = "hers", themself = "herself" },
+}
+local THEY = { they = "they", them = "them", their = "their", theirs = "theirs", themself = "themself" }
+-- Units whose name the spell's target may have, for its pronouns.
+local NAMED_UNITS = { "player", "target", "focus", "mouseover", "pettarget", "party1", "party2", "party3", "party4" }
+
+---The pronouns of a unit, they when there is none or its sex is hidden or not known.
+---@param unit string?
+---@return table<string, string>
+local function PronounsOf(unit)
+    local sex = unit and UnitSex(unit)
+    if issecretvalue(sex) then return THEY end
+    return PRONOUNS[sex] or THEY
+end
+
+---The unit that has this name now, among the player, their targets and their party; nil for none.
+---@param name string?
+---@return string?
+local function UnitNamed(name)
+    if not name then return nil end
+    for _, unit in ipairs(NAMED_UNITS) do
+        local unitName = UnitName(unit)
+        if not issecretvalue(unitName) and unitName == name then return unit end
+    end
+end
+
+---The value of one placeholder; a word in braces that is none stays as it is. A capital first
+---letter gives a capital first letter: {Their} becomes "His".
 ---@param name string
 ---@return string?
 local function Placeholder(name)
     local value = placeholders[name]
-    return value ~= nil and tostring(value) or nil
+    if value == nil then
+        value = placeholders[name:sub(1, 1):lower() .. name:sub(2)]
+        if value == nil then return nil end
+        value = tostring(value)
+        return value:sub(1, 1):upper() .. value:sub(2)
+    end
+    return tostring(value)
 end
 
 ---The line's text with its placeholders filled in: {target} whom the spell went to, {mytarget} the
 ---player's own target (another unit on a mouseover cast), {pet} the pet's name, {zone} where the
----player is, {class} and {race} theirs as the client names them, {level}, and {faction} as the
----client names it ("Horde", "Alliance"). Fits keeps out a line asking for a target, own target or
----pet there is none of.
+---player is, {class} and {race} theirs as the client names them, {level}, {faction} as the client
+---names it ("Horde", "Alliance"), and pronouns: {they} {them} {their} {theirs} {themself} for the player,
+---{targetthey} and so on for the spell's target. Fits keeps out a line asking for a target, own
+---target or pet there is none of.
 ---@param text string
 ---@param target string?
 ---@return string
@@ -258,6 +295,11 @@ local function Fill(text, target)
     placeholders.race = UnitRace("player")
     placeholders.level = UnitLevel("player")
     placeholders.faction = faction
+    local own, theirs = PronounsOf("player"), PronounsOf(UnitNamed(target))
+    for word, pronoun in pairs(own) do
+        placeholders[word] = pronoun
+        placeholders["target" .. word] = theirs[word]
+    end
     return (text:gsub("{(%a+)}", Placeholder))
 end
 

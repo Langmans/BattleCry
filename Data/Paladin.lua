@@ -42,7 +42,7 @@ BC.classDefaults.PALADIN = {
             Line("Be healed, {target}.", C.say, ROLEPLAY, OTHER),
             Line("The Light mends what is broken.", C.say, ROLEPLAY),
             Line("bathes {target} in holy light.", C.emote, ROLEPLAY, OTHER),
-            Line("calls on the Light to close their own wounds.", C.emote, ROLEPLAY, SELF),
+            Line("calls on the Light to close {their} own wounds.", C.emote, ROLEPLAY, SELF),
             Line("Rest easy, {target}. I have you.", C.say, ROLEPLAY, For(HOLY, ON.other)),
             Line("tends to {target} with patient light.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
             Line("Just a scratch.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
@@ -62,9 +62,9 @@ BC.classDefaults.PALADIN = {
             Line("/kneel", C.game, ROLEPLAY),
             Line("Rise, {target}. Your time has not yet come.", C.say, ROLEPLAY, OTHER),
             Line("Not on my watch, {target}.", C.say, ROLEPLAY, OTHER),
-            Line("lays hands on themself. The Light provides.", C.emote, ROLEPLAY, SELF),
+            Line("lays hands on {themself}. The Light provides.", C.emote, ROLEPLAY, SELF),
             Line("The Light is not done with us yet.", C.say, ROLEPLAY),
-            Line("pours everything they have into {target}.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
+            Line("pours every last drop of Light into {target}.", C.emote, ROLEPLAY, For(HOLY, ON.other)),
             Line("Last resort. The Light still answers.", C.say, ROLEPLAY, For(PROTECTION, ON.self)),
             Line("Do not make me do that again, {target}.", C.say, ROLEPLAY, For(RETRIBUTION, ON.other)),
             Line("Lay on Hands on {target}", C.smart, CALLOUT),
@@ -84,7 +84,7 @@ BC.classDefaults.PALADIN = {
         }),
         Trigger(20216, "Divine Favor", SOMETIMES, SOMETIMES_CD, {
             Line("Light, lend me your favor.", C.say, ROLEPLAY),
-            Line("bows their head as the Light gathers in their hands.", C.emote, ROLEPLAY),
+            Line("bows {their} head as the Light gathers in {their} hands.", C.emote, ROLEPLAY),
             Line("This one will count.", C.say, ROLEPLAY),
         }),
         Trigger(20473, "Holy Shock", OFTEN, OFTEN_CD, {
@@ -101,7 +101,7 @@ BC.classDefaults.PALADIN = {
             Line("Be cleansed, {target}. All of it.", C.say, ROLEPLAY, OTHER),
             Line("washes the taint from {target} with clean light.", C.emote, ROLEPLAY, OTHER),
             Line("Whatever clings to you, let it go.", C.say, ROLEPLAY),
-            Line("burns the sickness out of their own blood.", C.emote, ROLEPLAY, SELF),
+            Line("burns the sickness out of {their} own blood.", C.emote, ROLEPLAY, SELF),
         }),
 
         -- Seals and Judgement.
@@ -217,7 +217,7 @@ BC.classDefaults.PALADIN = {
         Trigger(20066, "Repentance", SOMETIMES, SOMETIMES_CD, {
             Line("Repent, {target}.", C.say, ROLEPLAY),
             Line("Kneel and think on what you have done, {target}.", C.say, ROLEPLAY),
-            Line("brings {target} to their knees in quiet repentance.", C.emote, ROLEPLAY),
+            Line("brings {target} to {targettheir} knees in quiet repentance.", C.emote, ROLEPLAY),
             Line("Repentance on {target}", C.smart, CALLOUT),
         }),
 
@@ -226,7 +226,7 @@ BC.classDefaults.PALADIN = {
             Line("/flex", C.game, ROLEPLAY),
             Line("The Light shields me!", C.say, ROLEPLAY),
             Line("is wrapped in a shimmer of holy light.", C.emote, ROLEPLAY),
-            Line("steadies themself behind a veil of Light.", C.emote, ROLEPLAY),
+            Line("steadies {themself} behind a veil of Light.", C.emote, ROLEPLAY),
         }),
         Trigger(642, "Divine Shield", SELDOM, SELDOM_CD, {
             Line("/dance", C.game, ROLEPLAY),
@@ -257,7 +257,7 @@ BC.classDefaults.PALADIN = {
         Trigger(19752, "Divine Intervention", SELDOM, SELDOM_CD, {
             Line("/salute", C.game, ROLEPLAY),
             Line("Go with the Light, {target}. I will hold here.", C.say, ROLEPLAY),
-            Line("gives their life to the Light so {target} may live.", C.emote, ROLEPLAY),
+            Line("gives {their} life to the Light so {target} may live.", C.emote, ROLEPLAY),
             Line("Remember me, {target}.", C.say, ROLEPLAY),
             Line("Divine Intervention on {target}, rez me after", C.smart, CALLOUT),
         }),
@@ -268,7 +268,7 @@ BC.classDefaults.PALADIN = {
         }),
         Trigger(6940, "Blessing of Sacrifice", SELDOM, SELDOM_CD, {
             Line("Your pain is mine, {target}.", C.say, ROLEPLAY, OTHER),
-            Line("takes {target}'s wounds upon themself.", C.emote, ROLEPLAY, OTHER),
+            Line("takes {target}'s wounds upon {themself}.", C.emote, ROLEPLAY, OTHER),
             Line("Lean on me, {target}.", C.say, ROLEPLAY, OTHER),
             Line("Sacrifice on {target}", C.smart, CALLOUT, OTHER),
         }),
@@ -279,7 +279,7 @@ BC.classDefaults.PALADIN = {
             Line("Strength to your arm, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with might.", C.emote, ROLEPLAY, OTHER),
             Line("Hit them hard, {target}.", C.say, ROLEPLAY, OTHER),
-            Line("blesses their own arm. Time to work.", C.emote, ROLEPLAY, SELF),
+            Line("blesses {their} own arm. Time to work.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(19742, "Blessing of Wisdom", OFTEN, 120, {
             Line("May the Light keep your mind clear, {target}.", C.say, ROLEPLAY, OTHER),
@@ -361,7 +361,7 @@ BC.classDefaults.PALADIN = {
         }),
         Trigger(19876, "Shadow Resistance Aura", 50, 60, {
             Line("The shadows will not take us.", C.say, ROLEPLAY),
-            Line("holds back the dark around them.", C.emote, ROLEPLAY),
+            Line("holds back the dark around {them}.", C.emote, ROLEPLAY),
             Line("Stay close. The dark is cold.", C.say, ROLEPLAY),
         }),
         Trigger(19888, "Frost Resistance Aura", 50, 60, {
@@ -395,7 +395,7 @@ BC.classDefaults.PALADIN = {
         -- WoW: Forever's own.
         Trigger(1311649, "Seal of Fury", SOMETIMES, SOMETIMES_CD, {
             Line("Fury of the Light, fill my blade.", C.say, ROLEPLAY),
-            Line("seals their weapon with righteous fury.", C.emote, ROLEPLAY),
+            Line("seals {their} weapon with righteous fury.", C.emote, ROLEPLAY),
             Line("Shield up, blade bright.", C.say, ROLEPLAY, For(PROTECTION)),
         }),
         Trigger(1325499, "Revoke", SOMETIMES, SOMETIMES_CD, {

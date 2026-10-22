@@ -64,6 +64,12 @@ describe("a race's accent", function()
         assert.are.same({ { "Go", "SAY" } }, cast(client), "the roll missed")
     end)
 
+    it("leaves a placeholder alone, though its word would swap ({them}, {they})", function()
+        local client = with("Troll", { { text = "Watch {them} and {their} pet.", channel = "say", where = ALL } })
+        client.rolls = { 1, 1, 100 } -- no extra
+        assert.are.same({ { "Watch them and their pet.", "SAY" } }, cast(client))
+    end)
+
     it("leaves the target's name alone", function()
         local client = with("Troll", { { text = "Judged, {target}.", channel = "say", where = ALL } })
         assert.are.same({ { "Judged, This Guy, mon.", "SAY" } }, cast(client, "This Guy"))

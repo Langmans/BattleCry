@@ -79,7 +79,7 @@ BC.classDefaults.WARLOCK = {
             Line("Let it rain!", C.yell, SOLO),
         }),
         Trigger(1949, "Hellfire", SOMETIMES, SOMETIMES_CD, {
-            Line("burns with hellfire, themself included.", C.emote, ROLEPLAY),
+            Line("burns with hellfire, {themself} included.", C.emote, ROLEPLAY),
             Line("It hurts me too. Worth it.", C.say, ROLEPLAY),
             Line("Welcome to my hell.", C.say, ROLEPLAY),
         }),
@@ -215,7 +215,7 @@ BC.classDefaults.WARLOCK = {
             Line("{pet}, be gentle with {target}. Or don't.", C.say, ROLEPLAY),
             Line("Don't worry, {target}. She only bites if you ask nicely.", C.say, ROLEPLAY),
             Line(
-                "clears their throat as {pet} whispers something to {target} that makes them blush.",
+                "clears {their} throat as {pet} whispers something to {target} that makes {targetthem} blush.",
                 C.emote,
                 ROLEPLAY
             ),
@@ -246,7 +246,7 @@ BC.classDefaults.WARLOCK = {
         })),
         ByPet(Trigger(4511, "Phase Shift", SOMETIMES, SOMETIMES_CD, {
             Line("Hiding again, {pet}?", C.say, ROLEPLAY),
-            Line("rolls their eyes as {pet} flickers out of sight.", C.emote, ROLEPLAY),
+            Line("rolls {their} eyes as {pet} flickers out of sight.", C.emote, ROLEPLAY),
             Line("Coward.", C.say, ROLEPLAY),
         })),
         ByPet(Trigger(7812, "Sacrifice", SELDOM, SELDOM_CD, {
@@ -276,18 +276,18 @@ BC.classDefaults.WARLOCK = {
         })),
 
         Trigger(18708, "Fel Domination", SELDOM, SELDOM_CD, {
-            Line("snaps their fingers. A demon, now.", C.emote, ROLEPLAY),
+            Line("snaps {their} fingers. A demon, now.", C.emote, ROLEPLAY),
             Line("Come. Quickly.", C.say, ROLEPLAY),
             Line("No time for ritual.", C.say, ROLEPLAY),
         }),
         Trigger(18788, "Demonic Sacrifice", SELDOM, SELDOM_CD, {
             Line("Thank you for your service.", C.say, ROLEPLAY),
-            Line("drains their demon into themself.", C.emote, ROLEPLAY),
+            Line("drains {their} demon into {themself}.", C.emote, ROLEPLAY),
             Line("Your power is mine now.", C.say, ROLEPLAY, For(DEMONOLOGY)),
         }),
         Trigger(19028, "Soul Link", SOMETIMES, SOMETIMES_CD, {
             Line("Your pain is mine now, {pet}. Try not to waste it.", C.say, ROLEPLAY),
-            Line("links their soul to their demon.", C.emote, ROLEPLAY),
+            Line("links {their} soul to {their} demon.", C.emote, ROLEPLAY),
             Line("We share the pain now.", C.say, ROLEPLAY),
             Line("You hurt, I hurt less.", C.say, ROLEPLAY),
         }),
@@ -296,7 +296,7 @@ BC.classDefaults.WARLOCK = {
             Line("Don't look at me like that, {pet}. Just drink.", C.say, ROLEPLAY, { pet = { P.succubus } }),
             Line("Stop whining and drink, {pet}.", C.say, ROLEPLAY, { pet = { P.imp } }),
             Line("Stay with me, {target}.", C.say, ROLEPLAY),
-            Line("pours their own life into {target}.", C.emote, ROLEPLAY),
+            Line("pours {their} own life into {target}.", C.emote, ROLEPLAY),
             Line("Don't make me summon another one.", C.say, ROLEPLAY),
         }),
         Trigger(1122, "Inferno", SELDOM, SELDOM_CD, {
@@ -332,7 +332,7 @@ BC.classDefaults.WARLOCK = {
             Line("Your soul is safe with me, {target}.", C.say, ROLEPLAY, OTHER),
             Line("binds {target}'s soul to a stone.", C.emote, ROLEPLAY, OTHER),
             Line("Insurance.", C.say, ROLEPLAY),
-            Line("keeps their own soul in a stone.", C.emote, ROLEPLAY, SELF),
+            Line("keeps {their} own soul in a stone.", C.emote, ROLEPLAY, SELF),
             Line("Soulstone on {target}", C.smart, CALLOUT),
         }),
         Trigger(693, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {
@@ -356,7 +356,7 @@ BC.classDefaults.WARLOCK = {
             Line("Fire in my pocket.", C.say, ROLEPLAY),
         }),
         Trigger(687, "Demon Skin", OFTEN, OFTEN_CD, {
-            Line("hardens their skin with fel power.", C.emote, ROLEPLAY),
+            Line("hardens {their} skin with fel power.", C.emote, ROLEPLAY),
             Line("Thick skin.", C.say, ROLEPLAY),
             Line("A little demon never hurt.", C.say, ROLEPLAY),
         }),
@@ -378,7 +378,7 @@ BC.classDefaults.WARLOCK = {
         -- Classic's Detect Lesser Invisibility.
         Trigger(132, "Detect Invisibility", SOMETIMES, SOMETIMES_CD, {
             Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
-            Line("narrows their eyes and sees the unseen.", C.emote, ROLEPLAY),
+            Line("narrows {their} eyes and sees the unseen.", C.emote, ROLEPLAY),
             Line("I see you.", C.say, ROLEPLAY),
         }),
         Trigger(126, "Eye of Kilrogg", SOMETIMES, SOMETIMES_CD, {

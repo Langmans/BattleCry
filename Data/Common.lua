@@ -21,7 +21,7 @@ BC.commonDefaults = {
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("/wave", C.game, ROLEPLAY),
             Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY),
-            Line("holds the hearthstone up and closes their eyes.", C.emote, ROLEPLAY),
+            Line("holds the hearthstone up and closes {their} eyes.", C.emote, ROLEPLAY),
             Races(Line("Back to Ironforge. The first round is mine.", C.say, ROLEPLAY), R.Dwarf),
             Races(Line("Stormwind's bells are calling. Home.", C.say, ROLEPLAY), R.Human),
             Races(Line("Darnassus. The trees will be glad to see me.", C.say, ROLEPLAY), R.NightElf),
@@ -44,7 +44,7 @@ BC.commonDefaults = {
         Racial(
             Trigger(20600, "Perception", SELDOM, SELDOM_CD, {
                 Line("I know you're there. Come out.", C.say, ROLEPLAY),
-                Line("narrows their eyes and scans the shadows.", C.emote, ROLEPLAY),
+                Line("narrows {their} eyes and scans the shadows.", C.emote, ROLEPLAY),
                 Line("Something's watching us.", C.say, ROLEPLAY),
             }),
             R.Human
@@ -92,7 +92,7 @@ BC.commonDefaults = {
         Racial(
             Trigger(1259823, "Eureka!", SOMETIMES, SOMETIMES_CD, {
                 Line("Eureka!", C.yell, SOLO),
-                Line("snaps their fingers. They've got it!", C.emote, ROLEPLAY),
+                Line("snaps {their} fingers. Got it!", C.emote, ROLEPLAY),
                 Line("Of course! Why didn't I think of that sooner?", C.say, ROLEPLAY),
             }),
             R.Gnome
@@ -145,7 +145,7 @@ BC.commonDefaults = {
         Racial(
             Trigger(20554, "Berserking", SOMETIMES, SOMETIMES_CD, {
                 Line("Da berserker rage!", C.yell, SOLO),
-                Line("works themselves into a wild frenzy.", C.emote, ROLEPLAY),
+                Line("works {themself} into a wild frenzy.", C.emote, ROLEPLAY),
                 Line("You gonna get it now, mon!", C.say, ROLEPLAY),
             }),
             R.Troll
@@ -200,7 +200,7 @@ BC.commonDefaults = {
         Racial(
             Trigger(1259686, "Skysight", SOMETIMES, SOMETIMES_CD, {
                 Line("I see the way from up here.", C.say, ROLEPLAY),
-                Line("looks to the sky and quickens their step.", C.emote, ROLEPLAY),
+                Line("looks to the sky and quickens {their} step.", C.emote, ROLEPLAY),
                 Line("The winds show me the path.", C.say, ROLEPLAY),
             }),
             R.Skyborne

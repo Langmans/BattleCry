@@ -52,7 +52,7 @@ end
 ---@return BattleCryTrigger
 local function Imbue(spell, name, element)
     return Trigger(spell, name, OFTEN, OFTEN_CD, {
-        Line("calls " .. element .. " into their weapon.", C.emote, ROLEPLAY),
+        Line("calls " .. element .. " into {their} weapon.", C.emote, ROLEPLAY),
         Line("Spirits of " .. element .. ", guide my arm.", C.say, ROLEPLAY),
         Line("Sharper now.", C.say, ROLEPLAY),
     })
@@ -65,7 +65,7 @@ BC.classDefaults.SHAMAN = {
             Line("Spirits, mend {target}.", C.say, ROLEPLAY, OTHER),
             Line("washes {target} in a wave of healing water.", C.emote, ROLEPLAY, OTHER),
             Line("The water heals.", C.say, ROLEPLAY),
-            Line("calls the waters to close their own wounds.", C.emote, ROLEPLAY, SELF),
+            Line("calls the waters to close {their} own wounds.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(8004, "Lesser Healing Wave", OFTEN, OFTEN_CD, {
             Line("Quick, {target}.", C.say, ROLEPLAY, OTHER),
@@ -140,7 +140,7 @@ BC.classDefaults.SHAMAN = {
         }),
         Trigger(16166, "Elemental Mastery", SELDOM, SELDOM_CD, {
             Line("The elements are mine!", C.yell, SOLO),
-            Line("pulls the elements tight around them.", C.emote, ROLEPLAY),
+            Line("pulls the elements tight around {them}.", C.emote, ROLEPLAY),
             Line("This one counts.", C.say, ROLEPLAY, For(ELEMENTAL)),
         }),
 

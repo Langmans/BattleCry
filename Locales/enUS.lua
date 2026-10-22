@@ -111,7 +111,7 @@ L.ADD_LINE = "Add a line"
 
 -- Settings window, a line's box: its text, where it goes, and its buttons.
 L.TEXT = "Text"
-L.TEXT_DESC = "{target}: whom the spell went to. {mytarget}: your own target (another one on a mouseover cast). {pet}: your pet's name. {zone}, {class}, {race}, {level}, {faction} (Horde or Alliance): yours. A line with {target}, {mytarget} or {pet} waits until there is one. An emote starts after your name: \"raises a shield.\""
+L.TEXT_DESC = "{target}: whom the spell went to. {mytarget}: your own target (another one on a mouseover cast). {pet}: your pet's name. {zone}, {class}, {race}, {level}, {faction} (Horde or Alliance): yours. {their}, {them}, {they}, {themself}: his, him, he, himself or her, she, herself; {targettheir} and so on for the spell's target. A line with {target}, {mytarget} or {pet} waits until there is one. An emote starts after your name: \"raises a shield.\""
 L.CHANNEL = "Channel"
 L.CHANNEL_DESC = "Say, yell, emote or a game emote (its command as the text, such as /charge): a roleplay line. Smart, party, raid or instance: a callout to your group, which always goes out. Smart picks the group finder's group first, then raid, then party."
 L.CHANNEL_SAY = "Say"

@@ -1225,6 +1225,39 @@ describe("placeholders", function()
         assert.are.same({}, say("glares at {mytarget}."), "no target of their own")
     end)
 
+    it("speak of the player as he, she or they, as UnitSex has them", function()
+        local text =
+            "{They} clear {their} throat; nobody looks at {them}. {Their} own fault, says {themself}, not {theirs}."
+        local function as(sex)
+            return say(text, function(client)
+                client.sex = sex
+            end)[1][1]
+        end
+        assert.are.equal("He clear his throat; nobody looks at him. His own fault, says himself, not his.", as(2))
+        assert.are.equal("She clear her throat; nobody looks at her. Her own fault, says herself, not hers.", as(3))
+        assert.are.equal(
+            "They clear their throat; nobody looks at them. Their own fault, says themself, not theirs.",
+            as(1),
+            "not known"
+        )
+    end)
+
+    it("speak of the spell's target as he, she or they, by the unit of that name", function()
+        local text = "whispers to {target} until {targetthey} blush; {targettheir} cheeks, {targetthem}."
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", { { text = text, channel = "emote", where = ALL } }),
+        })
+        client.target = { name = "Bob", sex = 3 }
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "whispers to Bob until she blush; her cheeks, her.", "EMOTE" } }, said(client))
+        client:castAt(JUDGEMENT, "Stranger")
+        assert.are.same(
+            { { "whispers to Stranger until they blush; their cheeks, them.", "EMOTE" } },
+            said(client),
+            "no unit of that name: they"
+        )
+    end)
+
     it("leave a word in braces they do not know as it is", function()
         assert.are.same({ { "shrugs {whatever}.", "EMOTE" } }, say("shrugs {whatever}."))
     end)

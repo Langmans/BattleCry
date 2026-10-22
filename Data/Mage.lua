@@ -92,14 +92,14 @@ BC.classDefaults.MAGE = {
             Line("Personal space, please.", C.say, ROLEPLAY),
         }),
         Trigger(1463, "Mana Shield", SOMETIMES, SOMETIMES_CD, {
-            Line("wraps themself in crackling mana.", C.emote, ROLEPLAY),
+            Line("wraps {themself} in crackling mana.", C.emote, ROLEPLAY),
             Line("Hit me. It just costs me.", C.say, ROLEPLAY),
             Line("Mana well spent.", C.say, ROLEPLAY),
         }),
         Trigger(12051, "Evocation", SELDOM, SELDOM_CD, {
             Line("/ponder", C.game, ROLEPLAY),
             Line("Give me a minute. Literally.", C.say, ROLEPLAY),
-            Line("breathes in the arcane around them.", C.emote, ROLEPLAY),
+            Line("breathes in the arcane around {them}.", C.emote, ROLEPLAY),
             Line("Recharging.", C.say, ROLEPLAY),
         }),
         Trigger(604, "Dampen Magic", SOMETIMES, SOMETIMES_CD, {
@@ -191,7 +191,7 @@ BC.classDefaults.MAGE = {
         Trigger(122, "Frost Nova", SOMETIMES, SOMETIMES_CD, {
             Line("/laugh", C.game, ROLEPLAY),
             Line("Chill out.", C.say, ROLEPLAY),
-            Line("freezes everything around them in place.", C.emote, ROLEPLAY),
+            Line("freezes everything around {them} in place.", C.emote, ROLEPLAY),
             Line("Stay frosty.", C.say, ROLEPLAY, For(FROST)),
         }),
         Trigger(10, "Blizzard", SOMETIMES, SOMETIMES_CD, {
@@ -211,12 +211,12 @@ BC.classDefaults.MAGE = {
             Line("Can't touch this.", C.say, ROLEPLAY),
         }),
         Trigger(12472, "Cold Snap", SELDOM, SELDOM_CD, {
-            Line("snaps their fingers. Everything resets.", C.emote, ROLEPLAY),
+            Line("snaps {their} fingers. Everything resets.", C.emote, ROLEPLAY),
             Line("Again!", C.say, ROLEPLAY),
             Line("Let's do that twice.", C.say, ROLEPLAY),
         }),
         Trigger(11426, "Ice Barrier", SOMETIMES, SOMETIMES_CD, {
-            Line("wraps themself in a shell of ice.", C.emote, ROLEPLAY),
+            Line("wraps {themself} in a shell of ice.", C.emote, ROLEPLAY),
             Line("Go ahead. Hit the ice.", C.say, ROLEPLAY),
             Line("Cool as ice.", C.say, ROLEPLAY),
         }),

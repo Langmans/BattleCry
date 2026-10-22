@@ -16,10 +16,11 @@ local M = BC:GetModule("Sayings")
 local words = {}
 
 ---A word in the accent's spelling, in the word's case: all capitals stay capitals, a capital first
----letter stays one.
+---letter stays one. A placeholder in braces ({them}) stays as it is, for Fill to fill in.
 ---@param word string
 ---@return string
 local function Swap(word)
+    if word:sub(1, 1) == "{" then return word end
     local swapped = words[word:lower()]
     if not swapped then return word end
     if #word > 1 and word == word:upper() then return swapped:upper() end
@@ -47,7 +48,7 @@ function M.Accent(text)
     local accent = BC.accents[M.PlayerRace()]
     if not accent or not M.db.profile.accent then return text end
     words = accent.words
-    text = text:gsub("[%a']+", Swap)
+    text = text:gsub("{?[%a']+}?", Swap)
     if #accent.extras > 0 and math.random(100) <= accent.chance then
         local extra = accent.extras[math.random(#accent.extras)]
         if not text:lower():find(extra.text:lower(), 1, true) then text = AddExtra(text, extra) end

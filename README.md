@@ -107,7 +107,19 @@ Each **line** has:
   - `{pet}`: your pet's name;
   - `{zone}`, `{class}`, `{race}`, `{level}`: yours;
   - `{faction}`: Horde or Alliance. `/forthe{faction}` works as a game
-    emote.
+    emote;
+  - pronouns for you, by `UnitSex`, and "they" when it is not known:
+    - `{they}`: he / she;
+    - `{them}`: him / her;
+    - `{their}`: his / her;
+    - `{theirs}`: his / hers;
+    - `{themself}`: himself / herself;
+    - `{Their}`, with a capital, gives a capital;
+  - the same for the spell's target: `{targetthey}`, `{targetthem}`,
+    `{targettheir}`, from the unit of that name, or "they" for none.
+
+  A verb after a pronoun does not change with it ("he have"), so a line
+  should not need one to.
 
   A line with `{target}`, `{mytarget}` or `{pet}` only goes out when there
   is one.

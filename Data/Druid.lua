@@ -30,7 +30,7 @@ BC.classDefaults.DRUID = {
             Line("Be whole, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays a hand on {target}; green light follows.", C.emote, ROLEPLAY, OTHER),
             Line("Nature mends.", C.say, ROLEPLAY),
-            Line("closes their own wounds with a breath of the wild.", C.emote, ROLEPLAY, SELF),
+            Line("closes {their} own wounds with a breath of the wild.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(774, "Rejuvenation", OFTEN, OFTEN_CD, {
             Line("Grow strong, {target}.", C.say, ROLEPLAY, OTHER),
@@ -298,7 +298,7 @@ BC.classDefaults.DRUID = {
         }),
         Trigger(8998, "Cower", SOMETIMES, SOMETIMES_CD, {
             Line("/cower", C.game, ROLEPLAY),
-            Line("flattens their ears.", C.emote, ROLEPLAY),
+            Line("flattens {their} ears.", C.emote, ROLEPLAY),
             Line("Not me. I'm just a cat.", C.say, ROLEPLAY),
         }),
         -- Prowl leaves the druid in stealth: its lines go then too, never in PvP. The openers end it.
@@ -327,13 +327,13 @@ BC.classDefaults.DRUID = {
             Line("Reviving {target}", C.smart, CALLOUT),
         }),
         Trigger(407995, "Primal Bite", OFTEN, OFTEN_CD, {
-            Line("growls and sinks their teeth into {target}.", C.emote, ROLEPLAY),
+            Line("growls and sinks {their} teeth into {target}.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
             Line("Look at me, {target}. Only me.", C.say, ROLEPLAY, For(FERAL)),
         }),
         Trigger(1322605, "Shifting Power", SOMETIMES, SOMETIMES_CD, {
             Line("Mana to muscle.", C.say, ROLEPLAY),
-            Line("turns the last of their magic into raw cat energy.", C.emote, ROLEPLAY),
+            Line("turns the last of {their} magic into raw cat energy.", C.emote, ROLEPLAY),
             Line("Nine lives, one more pounce.", C.say, ROLEPLAY),
         }),
         Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
@@ -344,7 +344,7 @@ BC.classDefaults.DRUID = {
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to the grove.", C.say, ROLEPLAY),
-            Line("shakes the leaves out of their hair and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("shakes the leaves out of {their} hair and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("The wild can wait till tomorrow.", C.say, ROLEPLAY),
         }),
     },

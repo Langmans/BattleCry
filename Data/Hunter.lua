@@ -42,7 +42,7 @@ BC.classDefaults.HUNTER = {
             Line("You are prey now, {target}.", C.say, ROLEPLAY),
             Line("Nowhere to hide, {target}.", C.say, ROLEPLAY),
             Line("/openfire", C.game, ROLEPLAY),
-            Line("narrows their eyes at {target}. Marked.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
+            Line("narrows {their} eyes at {target}. Marked.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
         }),
         Trigger(3044, "Arcane Shot", OFTEN, OFTEN_CD, {
             Line("looses an arrow crackling with arcane light at {target}.", C.emote, ROLEPLAY),
@@ -51,7 +51,7 @@ BC.classDefaults.HUNTER = {
         }),
         Trigger(5116, "Concussive Shot", SOMETIMES, SOMETIMES_CD, {
             Line("Slow down, {target}.", C.say, ROLEPLAY),
-            Line("puts an arrow in {target}'s leg. That will slow them.", C.emote, ROLEPLAY),
+            Line("puts an arrow in {target}'s leg. That will slow {targetthem}.", C.emote, ROLEPLAY),
             Line("You are not running anywhere, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(2643, "Multi-Shot", OFTEN, OFTEN_CD, {
@@ -60,7 +60,7 @@ BC.classDefaults.HUNTER = {
             Line("fans a volley of arrows across the pack.", C.emote, ROLEPLAY),
         }),
         Trigger(19434, "Aimed Shot", SOMETIMES, SOMETIMES_CD, {
-            Line("draws the bowstring all the way back and holds their breath.", C.emote, ROLEPLAY),
+            Line("draws the bowstring all the way back and holds {their} breath.", C.emote, ROLEPLAY),
             Line("Steady... steady...", C.say, ROLEPLAY),
             Line("One shot. One kill, {target}.", C.say, ROLEPLAY),
             Line("lets out a slow breath and releases.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
@@ -180,7 +180,7 @@ BC.classDefaults.HUNTER = {
             Line("This one burns.", C.say, ROLEPLAY),
         }),
         Trigger(13813, "Explosive Trap", SOMETIMES, SOMETIMES_CD, {
-            Line("sets a trap and covers their ears.", C.emote, ROLEPLAY),
+            Line("sets a trap and covers {their} ears.", C.emote, ROLEPLAY),
             Line("Stand back.", C.say, ROLEPLAY),
             Line("This is going to be loud.", C.say, ROLEPLAY, For(SURVIVAL)),
             Line("Whoever steps there will not step again.", C.say, ROLEPLAY),
@@ -219,22 +219,22 @@ BC.classDefaults.HUNTER = {
         }),
         Trigger(19506, "Trueshot Aura", SELDOM, SELDOM_CD, {
             Line("Aim true, everyone.", C.say, ROLEPLAY),
-            Line("steadies every hand around them.", C.emote, ROLEPLAY),
+            Line("steadies every hand around {them}.", C.emote, ROLEPLAY),
             Line("Hit what you aim at.", C.say, ROLEPLAY),
         }),
 
         -- The pet.
         Trigger(883, "Call Pet", SOMETIMES, SOMETIMES_CD, {
             Line("/whistle", C.game, ROLEPLAY),
-            Line("whistles for their companion.", C.emote, ROLEPLAY),
+            Line("whistles for {their} companion.", C.emote, ROLEPLAY),
             Line("Here, friend!", C.say, ROLEPLAY),
             Line("Who's ready to hunt?", C.say, ROLEPLAY),
         }),
         Trigger(2641, "Dismiss Pet", SOMETIMES, SOMETIMES_CD, {
             Line("Rest now, {pet}. Good work today.", C.say, ROLEPLAY),
-            Line("sends their companion home.", C.emote, ROLEPLAY),
+            Line("sends {their} companion home.", C.emote, ROLEPLAY),
             Line("Go on, rest. You earned it.", C.say, ROLEPLAY),
-            Line("scratches their pet behind the ears before it goes.", C.emote, ROLEPLAY),
+            Line("scratches {their} pet behind the ears before it goes.", C.emote, ROLEPLAY),
         }),
         Trigger(982, "Revive Pet", SELDOM, SELDOM_CD, {
             Line("/kneel", C.game, ROLEPLAY),
@@ -270,7 +270,7 @@ BC.classDefaults.HUNTER = {
         }),
         Trigger(1002, "Eyes of the Beast", SOMETIMES, SOMETIMES_CD, {
             Line("Let me see through your eyes, {pet}.", C.say, ROLEPLAY),
-            Line("closes their eyes and sees through {target}'s.", C.emote, ROLEPLAY),
+            Line("closes {their} eyes and sees through {target}'s.", C.emote, ROLEPLAY),
             Line("Show me, {target}.", C.say, ROLEPLAY),
             Line("goes very still, somewhere else entirely.", C.emote, ROLEPLAY),
         }),
@@ -286,7 +286,7 @@ BC.classDefaults.HUNTER = {
             Line("Unleash it, {pet}!", C.yell, SOLO),
             Line("/roar", C.game, ROLEPLAY),
             Line("Unleash it!", C.yell, SOLO),
-            Line("looses the beast within their companion.", C.emote, ROLEPLAY),
+            Line("looses the beast within {their} companion.", C.emote, ROLEPLAY),
             Line("No mercy. Not today.", C.say, ROLEPLAY),
         }),
 
@@ -322,7 +322,7 @@ BC.classDefaults.HUNTER = {
         })),
         ByPet(Trigger(24423, "Screech", OFTEN, OFTEN_CD, {
             Line("Ow. My ears, {pet}.", C.say, ROLEPLAY),
-            Line("covers their ears as {pet} screeches at {target}.", C.emote, ROLEPLAY),
+            Line("covers {their} ears as {pet} screeches at {target}.", C.emote, ROLEPLAY),
             Line("Tell them how you really feel, {pet}.", C.say, ROLEPLAY),
         })),
         ByPet(Trigger(26064, "Shell Shield", SOMETIMES, SOMETIMES_CD, {
@@ -342,7 +342,7 @@ BC.classDefaults.HUNTER = {
         })),
         ByPet(Trigger(26090, "Thunderstomp", OFTEN, OFTEN_CD, {
             Line("Stomp them flat, {pet}!", C.yell, SOLO),
-            Line("steadies themself as {pet} pounds the ground.", C.emote, ROLEPLAY),
+            Line("steadies {themself} as {pet} pounds the ground.", C.emote, ROLEPLAY),
             Line("/flex", C.game, ROLEPLAY),
         })),
 

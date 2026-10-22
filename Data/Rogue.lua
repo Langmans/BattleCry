@@ -95,7 +95,7 @@ BC.classDefaults.ROGUE = {
         Trigger(1784, "Stealth", SOMETIMES, SOMETIMES_CD, {
             EvenInStealth(Line("/shy", C.game, SOLO)),
             EvenInStealth(Line("melts into the shadows.", C.emote, SOLO)),
-            EvenInStealth(Line("pulls up their hood.", C.emote, SOLO)),
+            EvenInStealth(Line("pulls up {their} hood.", C.emote, SOLO)),
             EvenInStealth(Line("is not here. Was never here.", C.emote, SOLO)),
         }),
         Trigger(1856, "Vanish", SELDOM, SELDOM_CD, {

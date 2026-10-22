@@ -36,7 +36,7 @@ BC.classDefaults.PRIEST = {
             Line("Be whole, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays a glowing hand on {target}.", C.emote, ROLEPLAY, OTHER),
             Line("The Light provides.", C.say, ROLEPLAY),
-            Line("mends their own wounds with a quiet prayer.", C.emote, ROLEPLAY, SELF),
+            Line("mends {their} own wounds with a quiet prayer.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(2060, "Greater Heal", OFTEN, OFTEN_CD, {
             Line("By the Light, rise and fight, {target}!", C.say, ROLEPLAY, OTHER),
@@ -95,7 +95,7 @@ BC.classDefaults.PRIEST = {
             Line("Shielded, {target}.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a shimmering shield.", C.emote, ROLEPLAY, OTHER),
             Line("Nothing gets through this.", C.say, ROLEPLAY),
-            Line("covers themself in a shield of light.", C.emote, ROLEPLAY, SELF),
+            Line("covers {themself} in a shield of light.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(1243, "Power Word: Fortitude", OFTEN, OFTEN_CD, {
             Line("Stand strong, {target}.", C.say, ROLEPLAY, OTHER),
@@ -148,7 +148,7 @@ BC.classDefaults.PRIEST = {
         }),
         Trigger(14751, "Inner Focus", SOMETIMES, SOMETIMES_CD, {
             Line("/ponder", C.game, ROLEPLAY),
-            Line("closes their eyes and focuses.", C.emote, ROLEPLAY),
+            Line("closes {their} eyes and focuses.", C.emote, ROLEPLAY),
             Line("Quiet. I need to think.", C.say, ROLEPLAY),
             Line("breathes in slowly.", C.emote, ROLEPLAY),
         }),
@@ -296,7 +296,7 @@ BC.classDefaults.PRIEST = {
         }),
         Trigger(15487, "Silence", SELDOM, SELDOM_CD, {
             Line("Hush, {target}.", C.say, ROLEPLAY),
-            Line("presses a finger to their lips at {target}.", C.emote, ROLEPLAY),
+            Line("presses a finger to {their} lips at {target}.", C.emote, ROLEPLAY),
             Line("Not another word, {target}.", C.say, ROLEPLAY),
             Line("Silenced {target}", C.smart, CALLOUT),
         }),
@@ -327,7 +327,7 @@ BC.classDefaults.PRIEST = {
         }),
         Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
             Line("One for you, {target}, one for me.", C.say, ROLEPLAY, OTHER),
-            Line("binds their own wounds and {target}'s with one prayer.", C.emote, ROLEPLAY, OTHER),
+            Line("binds {their} own wounds and {target}'s with one prayer.", C.emote, ROLEPLAY, OTHER),
             Line("We heal together.", C.say, ROLEPLAY),
         }),
         -- WoW: Forever's racial priest spells.
@@ -350,7 +350,7 @@ BC.classDefaults.PRIEST = {
         Racial(
             Trigger(1277324, "Dark Sacrifice", SOMETIMES, SOMETIMES_CD, {
                 Line("Blood for mana. A fair trade.", C.say, ROLEPLAY),
-                Line("gives up a little more of their unlife.", C.emote, ROLEPLAY),
+                Line("gives up a little more of {their} unlife.", C.emote, ROLEPLAY),
                 Line("I wasn't using it anyway.", C.say, ROLEPLAY),
             }),
             R.Scourge
@@ -376,7 +376,7 @@ BC.classDefaults.PRIEST = {
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),
-            Line("bows their head and reaches for the hearthstone.", C.emote, ROLEPLAY),
+            Line("bows {their} head and reaches for the hearthstone.", C.emote, ROLEPLAY),
             Line("May the Light keep you all until next time.", C.say, ROLEPLAY),
         }),
     },

@@ -63,7 +63,11 @@
   - `{target}`: whom the spell went to;
   - `{mytarget}`: your own target (a mouseover cast goes elsewhere);
   - `{pet}`, `{zone}`, `{class}`, `{race}`, `{level}`;
-  - `{faction}`: For the Horde, or the Alliance.
+  - `{faction}`: For the Horde, or the Alliance;
+  - pronouns: `{their}`, `{them}`, `{they}`, `{themself}` for you, and
+    `{targettheir}` and so on for the target: his or her by their sex. The
+    class lines' emotes use them.
+- A said or yelled line's accent leaves placeholders alone.
 - A trigger can speak on a spell your pet casts, and a line can ask for a
   kind of pet (a succubus, an imp, a cat...).
 - A hybrid talent tree (Discipline, Feral) takes its role from the spell:

@@ -27,17 +27,17 @@ BC.classDefaults.WARRIOR = {
         Trigger(2457, "Battle Stance", OFTEN, OFTEN_CD, {
             Line("squares up for battle.", C.emote, ROLEPLAY),
             Line("Right. Let's do this.", C.say, ROLEPLAY),
-            Line("rolls their shoulders.", C.emote, ROLEPLAY),
+            Line("rolls {their} shoulders.", C.emote, ROLEPLAY),
         }),
         Trigger(71, "Defensive Stance", OFTEN, OFTEN_CD, {
-            Line("raises their shield and plants their feet.", C.emote, ROLEPLAY),
+            Line("raises {their} shield and plants {their} feet.", C.emote, ROLEPLAY),
             Line("Behind me.", C.say, ROLEPLAY),
             Line("Nothing gets past.", C.say, ROLEPLAY, For(PROTECTION)),
         }),
         Trigger(2458, "Berserker Stance", OFTEN, OFTEN_CD, {
             Line("lets the fury take over.", C.emote, ROLEPLAY),
             Line("No more holding back.", C.say, ROLEPLAY),
-            Line("bares their teeth.", C.emote, ROLEPLAY, For(FURY)),
+            Line("bares {their} teeth.", C.emote, ROLEPLAY, For(FURY)),
         }),
 
         -- Getting there.
@@ -46,7 +46,7 @@ BC.classDefaults.WARRIOR = {
             Line("For the {faction}!", C.yell, SOLO),
             Line("/charge", C.game, ROLEPLAY),
             Line("Here I come, {target}!", C.say, ROLEPLAY),
-            Line("lowers their shoulder and runs at {target}.", C.emote, ROLEPLAY),
+            Line("lowers {their} shoulder and runs at {target}.", C.emote, ROLEPLAY),
             Line("For glory!", C.yell, SOLO),
         }),
         Trigger(20252, "Intercept", SOMETIMES, SOMETIMES_CD, {
@@ -58,7 +58,7 @@ BC.classDefaults.WARRIOR = {
 
         -- Strikes.
         Trigger(78, "Heroic Strike", OFTEN, OFTEN_CD, {
-            Line("puts their whole weight into the swing.", C.emote, ROLEPLAY),
+            Line("puts {their} whole weight into the swing.", C.emote, ROLEPLAY),
             Line("Have at you, {target}!", C.say, ROLEPLAY),
             Line("Hah!", C.say, ROLEPLAY),
         }),
@@ -90,12 +90,12 @@ BC.classDefaults.WARRIOR = {
             Line("It ends here.", C.say, ROLEPLAY, For(ARMS)),
         }),
         Trigger(1464, "Slam", OFTEN, OFTEN_CD, {
-            Line("slams their weapon into {target}.", C.emote, ROLEPLAY),
+            Line("slams {their} weapon into {target}.", C.emote, ROLEPLAY),
             Line("Down you go, {target}.", C.say, ROLEPLAY),
             Line("Heavy, isn't it?", C.say, ROLEPLAY),
         }),
         Trigger(6343, "Thunder Clap", SOMETIMES, SOMETIMES_CD, {
-            Line("brings their weapon down with a thunderous crack.", C.emote, ROLEPLAY),
+            Line("brings {their} weapon down with a thunderous crack.", C.emote, ROLEPLAY),
             Line("Feel that?", C.say, ROLEPLAY),
             Line("Everyone, slow down.", C.say, ROLEPLAY),
         }),
@@ -126,7 +126,7 @@ BC.classDefaults.WARRIOR = {
             Line("/taunt", C.game, ROLEPLAY),
             Line("Hey, {target}! Over here!", C.yell, SOLO),
             Line("I am the one you want, {target}.", C.say, ROLEPLAY),
-            Line("bangs their shield at {target}.", C.emote, ROLEPLAY),
+            Line("bangs {their} shield at {target}.", C.emote, ROLEPLAY),
         }),
         Trigger(694, "Mocking Blow", SOMETIMES, SOMETIMES_CD, {
             Line("/mock", C.game, ROLEPLAY),
@@ -141,7 +141,7 @@ BC.classDefaults.WARRIOR = {
         }),
         Trigger(6572, "Revenge", OFTEN, OFTEN_CD, {
             Line("My turn, {target}.", C.say, ROLEPLAY),
-            Line("answers {target}'s blow with one of their own.", C.emote, ROLEPLAY),
+            Line("answers {target}'s blow with one of {their} own.", C.emote, ROLEPLAY),
             Line("You missed. I won't.", C.say, ROLEPLAY),
         }),
         Trigger(72, "Shield Bash", SOMETIMES, SOMETIMES_CD, {
@@ -208,7 +208,7 @@ BC.classDefaults.WARRIOR = {
             Line("Fearing, mind the adds", C.smart, CALLOUT),
         }),
         Trigger(12323, "Piercing Howl", SOMETIMES, SOMETIMES_CD, {
-            Line("howls until their ears ring.", C.emote, ROLEPLAY),
+            Line("howls until {their} ears ring.", C.emote, ROLEPLAY),
             Line("Slow down, all of you.", C.say, ROLEPLAY),
             Line("AAAARGH!", C.yell, SOLO),
         }),
@@ -218,9 +218,9 @@ BC.classDefaults.WARRIOR = {
             Line("Shut it, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(2687, "Bloodrage", OFTEN, OFTEN_CD, {
-            Line("works themself into a rage.", C.emote, ROLEPLAY),
+            Line("works {themself} into a rage.", C.emote, ROLEPLAY),
             Line("Getting angry now.", C.say, ROLEPLAY),
-            Line("grits their teeth.", C.emote, ROLEPLAY),
+            Line("grits {their} teeth.", C.emote, ROLEPLAY),
         }),
         Trigger(18499, "Berserker Rage", SOMETIMES, SOMETIMES_CD, {
             Line("is far too angry to be afraid.", C.emote, ROLEPLAY),

@@ -676,6 +676,13 @@ function NewClient(opts)
             return client[unit]
         end
     end
+    -- client.sex: the player's (UnitSex: 1 not known, 2 male, 3 female), 1 by default; another
+    -- unit's from its table's sex.
+    function UnitSex(unit)
+        if unit == "player" then return client.sex or 1 end
+        local other = unitOf(unit)
+        return other and other.sex or 1
+    end
     -- client.petFamily: the pet's creature family ID (or SECRET), nil without a pet.
     function UnitCreatureFamily(unit)
         if unit == "pet" and client.petFamily then return "family", client.petFamily end
