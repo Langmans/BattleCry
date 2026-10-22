@@ -686,6 +686,20 @@ local function TriggerPage(trigger, index)
                 trigger.cooldown = value
             end,
         },
+        heals = {
+            type = "toggle",
+            name = L.HEALS,
+            desc = L.HEALS_DESC,
+            order = 3.4,
+            get = function()
+                return trigger.heals == true
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                trigger.heals = on or nil
+            end,
+        },
         stacks = {
             type = "range",
             name = L.STACKS,

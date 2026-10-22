@@ -895,6 +895,70 @@ describe("the sayings", function()
             assert.are.same({ { "Hitting.", "SAY" } }, said(client), "the group's role goes first")
         end)
 
+        it("group role: a hybrid tree (Discipline) heals on a healing spell, else deals damage", function()
+            local FLASH_HEAL, SMITE = 2061, 585
+            local lines = {
+                { text = "Healing.", channel = "say", where = ALL, conditions = { role = { "HEALER" } } },
+                { text = "Hitting.", channel = "say", where = ALL, conditions = { role = { "DAMAGER" } } },
+            }
+            local client = with({
+                trigger(FLASH_HEAL, "Flash Heal", lines, { heals = true }),
+                trigger(SMITE, "Smite", lines),
+            }, { class = "PRIEST" })
+            client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+            client.talents = { 11, 0, 0 } -- Discipline
+            client:slash("tree points")
+            client:castAt(FLASH_HEAL, "Bob")
+            assert.are.same({ { "Healing.", "SAY" } }, said(client))
+            client:castAt(SMITE, "Hogger")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client))
+            -- A healing spell at an enemy (Penance, Holy Nova hit too): damage.
+            client.target = { name = "Hogger", enemy = true }
+            client:castAt(FLASH_HEAL, "Hogger")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client), "a heal at an enemy")
+            client.target = nil
+            client.group, client.role = "party", "HEALER"
+            client:castAt(SMITE, "Hogger")
+            assert.are.same({ { "Healing.", "SAY" } }, said(client), "the group's role goes first")
+            local smite = client.addon:GetModule("Sayings"):ClassSet().triggers[2]
+            local heals = client.addon:GetOptionsTable().args.triggers.args.t2.args.heals
+            assert.is_false(heals.get())
+            heals.set({}, true)
+            assert.is_true(smite.heals, "ticked on its page")
+            heals.set({}, false)
+            assert.is_nil(smite.heals)
+        end)
+
+        it("group role: a feral druid tanks in bear form only, else deals damage", function()
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Tanking.", channel = "say", where = ALL, conditions = { role = { "TANK" } } },
+                    { text = "Hitting.", channel = "say", where = ALL, conditions = { role = { "DAMAGER" } } },
+                }),
+            })
+            client.addon.classHybridTrees.PALADIN = client.addon.classHybridTrees.DRUID
+            client.addon.classTreeRoles.PALADIN = client.addon.classTreeRoles.DRUID
+            client.talents = { 0, 11, 0 } -- Feral, the druid's second tree
+            client:slash("tree points")
+            client:castAt(JUDGEMENT, "Hogger")
+            assert.are.same({ { "Hitting.", "SAY" } }, said(client), "cat form")
+            client.auras[BEAR_FORM] = true
+            client:castAt(JUDGEMENT, "Hogger")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "bear form")
+        end)
+
+        it("group role: the priest's healing spells are marked in the data", function()
+            local priest = NewClient({ class = "PRIEST" }):login()
+            local heals = {}
+            for _, t in ipairs(priest.addon:GetModule("Sayings"):ClassSet().triggers) do
+                heals[t.name] = t.heals
+            end
+            assert.is_true(heals["Flash Heal"])
+            assert.is_true(heals["Penance"])
+            assert.is_true(heals["Resurrection"])
+            assert.is_nil(heals["Smite"])
+        end)
+
         it("group role: a tree no role names means damage", function()
             local client = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {

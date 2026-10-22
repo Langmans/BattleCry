@@ -127,6 +127,7 @@ local function RaceCopy(trigger)
         cooldown = trigger.cooldown,
         unlessLoaded = Copy(trigger.unlessLoaded) --[[@as string[]? ]],
         stacks = trigger.stacks,
+        heals = trigger.heals,
         lines = lines,
     }
 end

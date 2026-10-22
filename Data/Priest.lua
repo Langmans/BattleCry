@@ -399,3 +399,28 @@ BC.classTreeSpells.PRIEST = {
     [SHADOW] = { 15473, 15286, 15487, 15407 }, -- Shadowform, Vampiric Embrace, Silence, Mind Flay
 }
 BC.classTreeRoles.PRIEST = { [BC.roles.healer] = HOLY, [BC.roles.damager] = SHADOW }
+-- Discipline heals and hits alike: healer on the spells below, damage on any other.
+BC.classHybridTrees.PRIEST = { [DISCIPLINE] = true }
+
+-- The priest's spells that heal, shield or bring back: for a Discipline priest they count as a
+-- healer's.
+local HEALS = {
+    ["Lesser Heal"] = true,
+    ["Heal"] = true,
+    ["Greater Heal"] = true,
+    ["Flash Heal"] = true,
+    ["Renew"] = true,
+    ["Prayer of Healing"] = true,
+    ["Holy Nova"] = true,
+    ["Desperate Prayer"] = true,
+    ["Lightwell"] = true,
+    ["Resurrection"] = true,
+    ["Power Word: Shield"] = true,
+    ["Penance"] = true,
+    ["Binding Heal"] = true,
+    ["Divine Grace"] = true,
+    ["Contingency Plan"] = true,
+}
+for _, trigger in ipairs(BC.classDefaults.PRIEST.triggers) do
+    trigger.heals = HEALS[trigger.name]
+end

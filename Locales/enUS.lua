@@ -95,6 +95,9 @@ L.CHANCE = "Chance"
 L.CHANCE_DESC = "Percent of the casts that say a roleplay line. Callouts always go out."
 L.COOLDOWN = "Cooldown"
 L.COOLDOWN_DESC = "Seconds before this spell says another roleplay line."
+-- Settings window, a trigger's page: the spell heals, which makes a Discipline priest a healer on it.
+L.HEALS = "Heals"
+L.HEALS_DESC = "The spell heals, shields or brings back. A talent tree that heals and hits alike, as Discipline, counts as healer on it and as damage on any other spell."
 -- Settings window, a trigger's page: speak when the spell's buff reaches this many stacks instead of on a cast.
 L.STACKS = "Stacks"
 L.STACKS_DESC = "0: speaks when you cast the spell. More: speaks once when its buff on you reaches this many stacks (Plainsrunning), and again only after they dropped."

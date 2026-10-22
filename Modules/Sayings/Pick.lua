@@ -284,23 +284,35 @@ local function AutoTree(context)
     return context.role and (BC.classTreeRoles[class] or NONE)[context.role] or nil
 end
 
----The group role a talent tree means: the one the class data gives it, damage for a tree no role
----names (Arms, Shadow, every mage tree).
+---The group role a talent tree means for this cast: the one the class data gives the tree; for a
+---hybrid tree (Discipline) healer on a spell that heals unless it went to an enemy (Penance and
+---Holy Nova heal and hit alike), damage on any other; damage for a tree no role names (Arms,
+---Shadow, every mage tree).
 ---@param tree number
+---@param trigger BattleCryTrigger
+---@param reaction BattleCryCastOn? friend or enemy, nil when not known
 ---@return string
-local function RoleOfTree(tree)
-    for role, roleTree in pairs(BC.classTreeRoles[M.PlayerClass()] or NONE) do
+local function RoleOfTree(tree, trigger, reaction)
+    local class = M.PlayerClass()
+    if (BC.classHybridTrees[class] or NONE)[tree] then
+        local healing = trigger.heals and reaction ~= BC.castOn.enemy
+        return healing and BC.roles.healer or BC.roles.damager
+    end
+    for role, roleTree in pairs(BC.classTreeRoles[class] or NONE) do
         if roleTree == tree then return role end
     end
     return BC.roles.damager
 end
 
----The context now, its talent tree decided as the player set it for the active spec: a fixed
----tree, the points only, or auto (the chosen spec, else a tree's own spell, else the group role,
----else the points). Without a role from the group or a tank aura (solo, or a group that gave
----none), the role is the one that tree means, so a healer or damage line can go out solo too.
+---The context now for this trigger's spell, its talent tree decided as the player set it for the
+---active spec: a fixed tree, the points only, or auto (the chosen spec, else a tree's own spell,
+---else the group role, else the points). Without a role from the group or a tank aura (solo, or a
+---group that gave none), the role is the one that tree means for the spell, so a healer or damage
+---line can go out solo too.
+---@param trigger BattleCryTrigger
+---@param reaction BattleCryCastOn? whether the cast went to a friend or an enemy, nil when not known
 ---@return BattleCryContext
-local function Now()
+local function Now(trigger, reaction)
     local context = BC.Context()
     local setting = M.db.char.trees[M.SpecGroup()] --[[@as number|string|nil]]
     if type(setting) == "number" then
@@ -308,7 +320,7 @@ local function Now()
     elseif setting ~= "points" then
         context.tree = AutoTree(context) or context.tree
     end
-    if not context.role and context.tree then context.role = RoleOfTree(context.tree) end
+    if not context.role and context.tree then context.role = RoleOfTree(context.tree, trigger, reaction) end
     return context
 end
 
@@ -318,7 +330,7 @@ end
 ---@param reaction BattleCryCastOn? whether that target is a friend or an enemy, nil when not known
 ---@param opponent BattleCryOpponent? the target is another player the player can attack: "duel", or "player" (world PvP, a battleground)
 function M:Say(trigger, target, reaction, opponent)
-    local context = Now()
+    local context = Now(trigger, reaction)
     Sort(trigger, context, target, reaction, opponent)
     if #callouts > 0 then
         local callout = Pick(trigger, callouts)
@@ -348,7 +360,7 @@ end
 ---@param trigger BattleCryTrigger
 function M:Test(trigger)
     self:NoteAuras(trigger)
-    Sort(trigger, Now(), TEST_TARGET)
+    Sort(trigger, Now(trigger), TEST_TARGET)
     wipe(both)
     for _, index in ipairs(callouts) do
         both[#both + 1] = index

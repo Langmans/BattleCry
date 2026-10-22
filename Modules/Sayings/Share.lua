@@ -150,6 +150,7 @@ local function CleanTrigger(raw)
         chance = Within(given.chance, 0, 100, D.SOMETIMES),
         cooldown = Within(given.cooldown, 0, 3600, D.SOMETIMES_CD),
         off = given.off == true or nil,
+        heals = given.heals == true or nil,
         stacks = type(given.stacks) == "number" and given.stacks >= 1 and math.floor(given.stacks --[[@as number]]) or nil,
         unlessLoaded = OfType(given.unlessLoaded, "string") --[[@as string[]? ]],
         lines = lines,

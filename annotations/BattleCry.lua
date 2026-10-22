@@ -31,6 +31,7 @@
 ---@field classSpecTrees table<string, table<number, number>> by class file: the tree each of the game's specialization IDs means
 ---@field classTreeSpells table<string, number[][]> by class file, per tree index: spells only that tree gives
 ---@field classTreeRoles table<string, table<string, number>> by class file: the tree a group role means
+---@field classHybridTrees table<string, table<number, true>> by class file: trees that are healer on a spell that heals, damage on any other
 ---@field classTreeIcons table<string, table<number, string>> by class file, per tree index: its talent tab's icon
 ---@field Context fun(): BattleCryContext Core\Context.lua
 ---@field TreePoints fun(index: number): number Core\Talents.lua: points spent in a talent tree
@@ -151,6 +152,7 @@
 ---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
+---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
 ---@field lines BattleCryLine[]
 
 ---Something an accent adds to a line now and then.

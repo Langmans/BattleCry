@@ -368,3 +368,22 @@ BC.classTreeSpells.DRUID = {
     [RESTORATION] = { 18562, 17116 }, -- Swiftmend, Nature's Swiftness
 }
 BC.classTreeRoles.DRUID = { [BC.roles.tank] = FERAL, [BC.roles.healer] = RESTORATION }
+-- Feral tanks and hits alike: a bear's tank aura makes it a tank first; out of bear form it deals
+-- damage, or heals on a heal in caster form.
+BC.classHybridTrees.DRUID = { [FERAL] = true }
+
+-- The druid's spells that heal or bring back: for a feral druid out of bear form they count as a
+-- healer's.
+local HEALS = {
+    ["Healing Touch"] = true,
+    ["Rejuvenation"] = true,
+    ["Regrowth"] = true,
+    ["Swiftmend"] = true,
+    ["Tranquility"] = true,
+    ["Rebirth"] = true,
+    ["Revive"] = true,
+    ["Wild Growth"] = true,
+}
+for _, trigger in ipairs(BC.classDefaults.DRUID.triggers) do
+    trigger.heals = HEALS[trigger.name]
+end

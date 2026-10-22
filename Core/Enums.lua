@@ -45,4 +45,7 @@ BC.classTrees = {}
 BC.classSpecTrees = {}
 BC.classTreeSpells = {}
 BC.classTreeRoles = {}
+-- Per class file, the trees that heal and deal damage alike (Discipline): their role is healer on a
+-- spell marked heals, damage on any other.
+BC.classHybridTrees = {}
 BC.classTreeIcons = {}
