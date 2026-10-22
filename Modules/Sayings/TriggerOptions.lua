@@ -308,6 +308,14 @@ local function TreeEntries()
     return entries, trees
 end
 
+-- A line's kind on its box: ordinary, then BC.lineTagOrder.
+local TagValues = { none = L.TAG_NONE }
+local TagSorting = { "none" }
+for _, tag in ipairs(BC.lineTagOrder) do
+    TagValues[tag] = L["TAG_" .. tag:upper()]
+    TagSorting[#TagSorting + 1] = tag
+end
+
 ---The kinds of pet the player's class has, as row entries: its BC.petFamilies name and its title.
 ---Empty for a class without pets.
 ---@return { [1]: string, [2]: string }[]
@@ -588,8 +596,8 @@ local function LineBox(trigger, line, index)
             name = L.TAG,
             desc = L.TAG_DESC,
             order = 3.7,
-            values = { none = L.TAG_NONE, dadJoke = L.TAG_DADJOKE, skyrim = L.TAG_SKYRIM },
-            sorting = { "none", "dadJoke", "skyrim" },
+            values = TagValues,
+            sorting = TagSorting,
             get = function()
                 return line.tag or "none"
             end,

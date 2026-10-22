@@ -205,6 +205,7 @@ BC.classDefaults.HUNTER = {
             Line("hops lightly from foot to foot.", C.emote, ROLEPLAY),
         }),
         Trigger(5118, "Aspect of the Cheetah", OFTEN, OFTEN_CD, {
+            D.Lotr(Line("One does not simply walk. One runs.", C.say, ROLEPLAY)),
             Line("breaks into a cheetah's sprint.", C.emote, ROLEPLAY),
             Line("Road trip.", C.say, ROLEPLAY),
             Line("Keep up, everyone.", C.say, ROLEPLAY),

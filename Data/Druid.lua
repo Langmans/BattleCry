@@ -12,7 +12,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
+local Trigger, Line, DadJoke, Comics = D.Trigger, D.Line, D.DadJoke, D.Comics
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -108,6 +108,7 @@ BC.classDefaults.DRUID = {
             Line("Touch me, and regret it.", C.say, ROLEPLAY, SELF),
         }),
         Trigger(22812, "Barkskin", SOMETIMES, SOMETIMES_CD, {
+            Comics(Line("I am Groot.", C.say, ROLEPLAY)),
             Line("/flex", C.game, ROLEPLAY),
             Line("hardens into bark.", C.emote, ROLEPLAY),
             Line("Tough as an old oak.", C.say, ROLEPLAY),

@@ -12,6 +12,7 @@ local D = ns.data
 
 local C = BC.channels
 local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
+local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -32,6 +33,7 @@ local function Teleport(spell, city)
         Line("Off to " .. city .. ". Don't wait up.", C.say, ROLEPLAY),
         Line("folds space and steps through to " .. city .. ".", C.emote, ROLEPLAY),
         Line("Walking is for other people.", C.say, ROLEPLAY),
+        Lotr(Line("A wizard is never late. I arrive precisely when I mean to.", C.say, ROLEPLAY)),
     })
 end
 
@@ -58,6 +60,7 @@ BC.classDefaults.MAGE = {
             Line("Hold still, {target}. This takes a moment.", C.say, ROLEPLAY),
         }),
         Trigger(1449, "Arcane Explosion", OFTEN, OFTEN_CD, {
+            Meme(Line("More dots! More dots! Oh wait, wrong class.", C.say, ROLEPLAY)),
             Line("goes off like a firework.", C.emote, ROLEPLAY),
             Line("Everyone back!", C.say, ROLEPLAY),
             Line("Boom.", C.say, ROLEPLAY),
@@ -192,6 +195,7 @@ BC.classDefaults.MAGE = {
             Line("Slow down, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(122, "Frost Nova", SOMETIMES, SOMETIMES_CD, {
+            Lotr(Line("You shall not pass!", C.yell, SOLO)),
             DadJoke(Line("Ice to meet you. Now stay.", C.say, ROLEPLAY)),
             Line("/laugh", C.game, ROLEPLAY),
             Line("Chill out.", C.say, ROLEPLAY),
@@ -199,6 +203,7 @@ BC.classDefaults.MAGE = {
             Line("Stay frosty.", C.say, ROLEPLAY, For(FROST)),
         }),
         Trigger(10, "Blizzard", SOMETIMES, SOMETIMES_CD, {
+            Meme(Line("Many whelps! Handle it!", C.yell, SOLO)),
             Line("calls down a storm of ice.", C.emote, ROLEPLAY),
             Line("Winter is here.", C.say, ROLEPLAY),
             Line("Bundle up!", C.say, ROLEPLAY),
@@ -216,6 +221,7 @@ BC.classDefaults.MAGE = {
             Line("Can't touch this.", C.say, ROLEPLAY),
         }),
         Trigger(12472, "Cold Snap", SELDOM, SELDOM_CD, {
+            Comics(Line("Perfectly balanced, as all things should be.", C.say, ROLEPLAY)),
             Line("snaps {their} fingers. Everything resets.", C.emote, ROLEPLAY),
             Line("Again!", C.say, ROLEPLAY),
             Line("Let's do that twice.", C.say, ROLEPLAY),
@@ -250,11 +256,13 @@ BC.classDefaults.MAGE = {
 
         -- Conjured goods.
         Trigger(587, "Conjure Food", SOMETIMES, SOMETIMES_CD, {
+            Lotr(Line("Po-tay-toes! Boil 'em, mash 'em, conjure 'em.", C.say, ROLEPLAY)),
             Line("/eat", C.game, ROLEPLAY),
             Line("pulls bread out of thin air.", C.emote, ROLEPLAY),
             Line("Free food. Don't ask what's in it.", C.say, ROLEPLAY),
         }),
         Trigger(5504, "Conjure Water", SOMETIMES, SOMETIMES_CD, {
+            Comics(Line("This drink, I like it. Another!", C.say, ROLEPLAY)),
             DadJoke(Line("Water you all looking at? Grab a bottle.", C.say, ROLEPLAY)),
             Line("/drink", C.game, ROLEPLAY),
             Line("No, I am not a vending machine.", C.say, ROLEPLAY),

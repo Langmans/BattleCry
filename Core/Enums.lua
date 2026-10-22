@@ -89,8 +89,9 @@ BC.eventIcons = {
     killingBlow = "Interface\\Icons\\Ability_Rogue_Eviscerate",
 }
 
--- Kinds of line a player can switch off as a whole on the General page.
-BC.lineTags = SelfKeyedEnum({ "dadJoke", "skyrim" }) --[[@as table<string, string>]]
+-- Kinds of line a player can switch off as a whole on the General page, in the order it lists them.
+BC.lineTagOrder = { "dadJoke", "skyrim", "comics", "lotr", "memes" }
+BC.lineTags = SelfKeyedEnum(BC.lineTagOrder) --[[@as table<string, string>]]
 
 -- Whom a cast went to.
 -- duel: an attackable player of the player's own faction outside a battleground or arena, which

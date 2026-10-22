@@ -186,12 +186,19 @@ lost and Killing blow:
   warlocks): a succubus line on Health Funnel, an imp line beside it.
 - `{pet}` puts the pet's name in a line.
 
-### Dad jokes and Skyrim
+### Dad jokes, Skyrim and other kinds
 
-Some lines are a dad joke ("Ewe look different.") or a Skyrim reference
-("Then you took an arrow to the knee."). A dad joke is followed by the
-game's `/lol` on the same key press. The General page switches either
-kind off as a whole, and a line's box sets its kind.
+Some lines are a kind of their own:
+
+- a dad joke: "Ewe look different.";
+- a Skyrim reference: "Then you took an arrow to the knee.";
+- a comic book hero: "Avengers... assemble.", "Baby knife!";
+- Lord of the Rings: "You shall not pass!";
+- an old WoW meme: "LEEEROOOY JENKINS!".
+
+A dad joke is followed by the game's `/lol` on the same key press. The
+General page switches each kind off as a whole, and a line's box sets its
+kind.
 
 ### Accents
 

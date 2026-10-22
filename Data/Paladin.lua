@@ -190,6 +190,7 @@ BC.classDefaults.PALADIN = {
             Line("Turned {target}", C.smart, CALLOUT),
         }),
         Trigger(26573, "Consecration", OFTEN, OFTEN_CD, {
+            D.Meme(Line("Many whelps! Handle it!", C.yell, SOLO)),
             Line("This ground is hallowed.", C.say, ROLEPLAY),
             Line("drives the Light into the ground underfoot.", C.emote, ROLEPLAY),
             Line("Stand on holy ground, if you dare.", C.say, ROLEPLAY),

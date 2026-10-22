@@ -36,8 +36,10 @@
   Spells Forever dropped are left out.
 - **Dad jokes** for every class, the signature spells first (Divine
   Shield, Polymorph, Vanish...), each followed by `/lol`; **Skyrim
-  references** (an arrow to the knee, Fus Ro Dah, the sweetroll). The
-  General page switches either kind off.
+  references** (an arrow to the knee, Fus Ro Dah, the sweetroll), **comic
+  book heroes** (Avengers assemble, I am Groot, Baby knife), **Lord of the
+  Rings** (You shall not pass, Fly you fools) and **old WoW memes** (Leeroy
+  Jenkins, Many whelps). The General page switches each kind off.
 - **Pets**: the warlock's demons and the hunter's pet families speak on
   their own spells (Seduction, Lash of Pain, Spell Lock, Consume Shadows, a
   boar's Charge, Prowl, Furious Howl, Screech...), and some lines name the

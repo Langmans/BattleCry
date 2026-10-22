@@ -144,7 +144,7 @@ function M:AddOptions(root)
         get = get,
         set = set,
     }
-    for i, tag in ipairs({ BC.lineTags.dadJoke, BC.lineTags.skyrim }) do
+    for i, tag in ipairs(BC.lineTagOrder) do
         local name = "TAG_" .. tag:upper()
         args["tag_" .. tag] = {
             type = "toggle",

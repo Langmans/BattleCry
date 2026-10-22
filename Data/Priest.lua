@@ -12,7 +12,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C, R = BC.channels, BC.races
-local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
+local Trigger, Line, DadJoke, Skyrim, Comics = D.Trigger, D.Line, D.DadJoke, D.Skyrim, D.Comics
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -143,6 +143,7 @@ BC.classDefaults.PRIEST = {
             Line("Fear Ward on {target}", C.smart, CALLOUT),
         }),
         Trigger(10060, "Power Infusion", SELDOM, SELDOM_CD, {
+            Comics(Line("With great power comes great responsibility, {target}.", C.say, ROLEPLAY, OTHER)),
             Line("/cheer", C.game, ROLEPLAY),
             Line("Go, {target}! Burn bright!", C.say, ROLEPLAY, OTHER),
             Line("floods {target} with power.", C.emote, ROLEPLAY, OTHER),

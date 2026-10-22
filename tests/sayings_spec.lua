@@ -1273,16 +1273,24 @@ describe("kinds of line", function()
         assert.is_nil(line.tag)
     end)
 
-    it("mark the dad jokes and Skyrim references in the data", function()
+    it("mark every kind in the data, and only kinds the General page has", function()
         local client = NewClient():login()
         local tags = {}
-        for _, t in ipairs(client.addon:GetModule("Sayings"):ClassSet().triggers) do
-            for _, l in ipairs(t.lines) do
-                if l.tag then tags[l.tag] = (tags[l.tag] or 0) + 1 end
+        for _, set in pairs(allSets(client)) do
+            for _, t in ipairs(set.triggers) do
+                for _, l in ipairs(t.lines) do
+                    if l.tag then
+                        assert.are.equal(l.tag, client.addon.lineTags[l.tag], t.name .. ": " .. l.text)
+                        tags[l.tag] = true
+                    end
+                end
             end
         end
-        assert.is_true((tags.dadJoke or 0) >= 3, "the paladin's")
-        assert.is_true((tags.skyrim or 0) >= 1, "Redemption's")
+        local general = client.addon:GetOptionsTable().args.general.args
+        for _, tag in ipairs(client.addon.lineTagOrder) do
+            assert.is_true(tags[tag], tag .. " in the data")
+            assert.is_table(general["tag_" .. tag], tag .. " on the General page")
+        end
     end)
 end)
 

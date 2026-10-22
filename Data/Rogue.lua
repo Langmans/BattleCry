@@ -12,6 +12,7 @@ local D = ns.data
 
 local C = BC.channels
 local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
+local Comics, Lotr = D.Comics, D.Lotr
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -26,6 +27,7 @@ BC.classDefaults.ROGUE = {
     triggers = {
         -- Strikes.
         Trigger(1752, "Sinister Strike", OFTEN, OFTEN_CD, {
+            Comics(Line("Baby knife!", C.say, ROLEPLAY)),
             Line("Quick and dirty.", C.say, ROLEPLAY),
             Line("slashes at {target} with a wicked grin.", C.emote, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
@@ -64,6 +66,7 @@ BC.classDefaults.ROGUE = {
 
         -- Finishers.
         Trigger(2098, "Eviscerate", OFTEN, OFTEN_CD, {
+            Comics(Line("I'm the best there is at what I do.", C.say, ROLEPLAY)),
             Line("/gloat", C.game, ROLEPLAY),
             Line("And that's the end of that.", C.say, ROLEPLAY),
             Line("opens {target} up like a letter.", C.emote, ROLEPLAY),
@@ -111,6 +114,7 @@ BC.classDefaults.ROGUE = {
         Trigger(921, "Pick Pocket", SOMETIMES, SOMETIMES_CD, {
             DadJoke(Line("Your pocket, my pocket. Same thing, really.", C.say, ROLEPLAY)),
             Skyrim(Line("Let me guess, {target}. Someone stole your sweetroll.", C.say, ROLEPLAY)),
+            Lotr(Line("My precious.", C.say, ROLEPLAY)),
             EvenInStealth(Line("/grin", C.game, SOLO)),
             EvenInStealth(Line("lifts something shiny from {target}.", C.emote, SOLO)),
             EvenInStealth(Line("Finders keepers.", C.say, SOLO)),
@@ -163,6 +167,7 @@ BC.classDefaults.ROGUE = {
         -- Getting out.
         Trigger(2983, "Sprint", SOMETIMES, SOMETIMES_CD, {
             Skyrim(Line("No lollygaggin'!", C.say, ROLEPLAY)),
+            Lotr(Line("One does not simply walk out of here.", C.say, ROLEPLAY)),
             Line("/flee", C.game, ROLEPLAY),
             Line("bolts.", C.emote, ROLEPLAY),
             Line("Gotta go!", C.say, ROLEPLAY),

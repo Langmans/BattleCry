@@ -89,6 +89,30 @@ function data.Skyrim(line)
     return line
 end
 
+---A comic book hero's line ("Avengers... assemble."): switched off as a whole on the General page.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.Comics(line)
+    line.tag = BC.lineTags.comics
+    return line
+end
+
+---A Lord of the Rings line ("You shall not pass!"): switched off as a whole on the General page.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.Lotr(line)
+    line.tag = BC.lineTags.lotr
+    return line
+end
+
+---An old WoW meme ("Leeroy Jenkins!"): switched off as a whole on the General page.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.Meme(line)
+    line.tag = BC.lineTags.memes
+    return line
+end
+
 ---A line for these races only, such as "Back to Ironforge" for a dwarf.
 ---@param line BattleCryLine
 ---@param ... string race files

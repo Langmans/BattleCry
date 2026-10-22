@@ -13,6 +13,7 @@ local D = ns.data
 local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
+local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
 local SOMETIMES, SOMETIMES_CD, SELDOM, SELDOM_CD = D.SOMETIMES, D.SOMETIMES_CD, D.SELDOM, D.SELDOM_CD
@@ -21,6 +22,8 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 BC.commonDefaults = {
     triggers = {
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
+            Lotr(Line("Fly, you fools!", C.yell, SOLO)),
+            Meme(Line("Job's done!", C.say, ROLEPLAY)),
             Line("/wave", C.game, ROLEPLAY),
             Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY),
             Line("holds the hearthstone up and closes {their} eyes.", C.emote, ROLEPLAY),
@@ -43,6 +46,9 @@ BC.commonDefaults = {
             Line("Ding!", C.yell, SOLO),
         }),
         OnEvent(E.death, "Death", SOMETIMES, SOMETIMES_CD, {
+            Lotr(Line("Fool of a Took!", C.say, ROLEPLAY)),
+            Meme(Line("At least I have chicken.", C.say, ROLEPLAY)),
+            Meme(Line("Fifty DKP minus!", C.say, ROLEPLAY)),
             Line("Tell my mother... I died doing what I loved.", C.say, ROLEPLAY),
             Line("collapses in a heap.", C.emote, ROLEPLAY),
             Line("That went well.", C.say, ROLEPLAY),
@@ -68,6 +74,7 @@ BC.commonDefaults = {
             Line("I let you win, {target}. Obviously.", C.say, ROLEPLAY),
         }),
         OnEvent(E.killingBlow, "Killing blow", OFTEN, OFTEN_CD, {
+            Lotr(Line("That still only counts as one!", C.say, ROLEPLAY)),
             Line("And stay down, {target}.", C.say, ROLEPLAY),
             Line("/victory", C.game, ROLEPLAY),
             Line("stands over {target} for a moment.", C.emote, ROLEPLAY),
@@ -95,6 +102,7 @@ BC.commonDefaults = {
         -- Dwarf
         Racial(
             Trigger(20594, "Stoneform", SOMETIMES, SOMETIMES_CD, {
+                Comics(Line("I am Iron Man. Well, stone. Close enough.", C.say, ROLEPLAY)),
                 Line("Hard as the mountain!", C.yell, SOLO),
                 Line("turns grey as granite.", C.emote, ROLEPLAY),
                 Line("Go on, hit me. I'm made of rock.", C.say, ROLEPLAY),

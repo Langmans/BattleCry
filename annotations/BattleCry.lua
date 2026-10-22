@@ -26,6 +26,7 @@
 ---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
 ---@field classPetFamilies table<string, string[]> Core\Enums.lua: by class file, the petFamilies names its pets can be
 ---@field lineTags table<string, string> Core\Enums.lua: kinds of line switched off as a whole, lineTags.dadJoke is "dadJoke"
+---@field lineTagOrder string[] Core\Enums.lua: the kinds of line in the order the options list them
 ---@field events table<string, string> Core\Enums.lua: what a trigger may speak on instead of a cast, events.levelUp is "levelUp"
 ---@field eventIcons table<string, string> Core\Enums.lua: each event's icon in the Triggers list
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
@@ -116,6 +117,9 @@
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
+---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line
+---@field Lotr fun(line: BattleCryLine): BattleCryLine marks a Lord of the Rings line
+---@field Meme fun(line: BattleCryLine): BattleCryLine marks an old WoW meme
 ---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
 ---@field ByPet fun(trigger: BattleCryTrigger): BattleCryTrigger a spell the pet casts, not the player
 ---@field MarkHiding fun(set: BattleCryClassSet, ...: string) marks the triggers of these names as hiding the player

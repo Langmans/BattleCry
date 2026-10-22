@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
+local Trigger, Line, DadJoke, Comics = D.Trigger, D.Line, D.DadJoke, D.Comics
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -90,6 +90,7 @@ BC.classDefaults.WARLOCK = {
             Line("All of it. At once.", C.say, ROLEPLAY, For(DESTRUCTION)),
         }),
         Trigger(17877, "Shadowburn", SOMETIMES, SOMETIMES_CD, {
+            Comics(Line("I am inevitable.", C.say, ROLEPLAY)),
             Line("Your soul is mine, {target}.", C.say, ROLEPLAY),
             Line("snuffs {target} out with a burst of shadow.", C.emote, ROLEPLAY),
             Line("Goodbye, {target}.", C.say, ROLEPLAY),
@@ -173,6 +174,7 @@ BC.classDefaults.WARLOCK = {
             Line("Fearing, mind the adds", C.smart, CALLOUT),
         }),
         Trigger(710, "Banish", SELDOM, SELDOM_CD, {
+            Comics(Line("{target}, I've come to bargain.", C.say, ROLEPLAY)),
             Line("/shoo", C.game, ROLEPLAY),
             Line("Back to the Nether, {target}.", C.say, ROLEPLAY),
             Line("banishes {target} halfway out of this world.", C.emote, ROLEPLAY),
@@ -324,6 +326,7 @@ BC.classDefaults.WARLOCK = {
 
         -- Utility.
         Trigger(698, "Ritual of Summoning", SELDOM, SELDOM_CD, {
+            Comics(Line("Avengers... assemble.", C.say, ROLEPLAY)),
             Line("/beckon", C.game, ROLEPLAY),
             Line("Click the portal, everyone. Please.", C.say, ROLEPLAY),
             Line("opens a ritual circle.", C.emote, ROLEPLAY),

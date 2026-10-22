@@ -21,7 +21,7 @@ M.defaults = {
         quietResting = true,
         accent = true,
         -- Kinds of line (BC.lineTags) switched on: false leaves them out.
-        tags = { dadJoke = true, skyrim = true },
+        tags = { dadJoke = true, skyrim = true, comics = true, lotr = true, memes = true },
         classes = {},
     },
     char = { trees = {} },

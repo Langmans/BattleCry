@@ -12,6 +12,7 @@ local D = ns.data
 
 local C = BC.channels
 local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
+local Comics, Meme = D.Comics, D.Meme
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -42,6 +43,7 @@ BC.classDefaults.WARRIOR = {
 
         -- Getting there.
         Trigger(100, "Charge", SOMETIMES, SOMETIMES_CD, {
+            Meme(Line("LEEEROOOY JENKINS!", C.yell, SOLO)),
             DadJoke(Line("Don't worry, {target}, there's no charge for this.", C.say, ROLEPLAY)),
             Line("Charge!", C.yell, SOLO),
             Line("For the {faction}!", C.yell, SOLO),
@@ -108,6 +110,7 @@ BC.classDefaults.WARRIOR = {
             Line("Round and round!", C.yell, SOLO),
         }),
         Trigger(12294, "Mortal Strike", SOMETIMES, SOMETIMES_CD, {
+            Comics(Line("SMASH!", C.yell, SOLO)),
             Line("No healing that, {target}.", C.say, ROLEPLAY),
             Line("lands a crippling blow on {target}.", C.emote, ROLEPLAY),
             Line("That will leave a mark.", C.say, ROLEPLAY),
@@ -153,6 +156,7 @@ BC.classDefaults.WARRIOR = {
             Line("Quiet, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(2565, "Shield Block", OFTEN, OFTEN_CD, {
+            Comics(Line("I can do this all day.", C.say, ROLEPLAY)),
             DadJoke(Line("I used to hate shields. They grew on me.", C.say, ROLEPLAY)),
             Line("braces behind the shield.", C.emote, ROLEPLAY),
             Line("Hit the shield, not me.", C.say, ROLEPLAY),
@@ -224,6 +228,7 @@ BC.classDefaults.WARRIOR = {
             Line("Shut it, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(2687, "Bloodrage", OFTEN, OFTEN_CD, {
+            Comics(Line("That's my secret. I'm always angry.", C.say, ROLEPLAY)),
             Line("works {themself} into a rage.", C.emote, ROLEPLAY),
             Line("Getting angry now.", C.say, ROLEPLAY),
             Line("grits {their} teeth.", C.emote, ROLEPLAY),
@@ -250,6 +255,7 @@ BC.classDefaults.WARRIOR = {
             Line("Who's next?", C.say, ROLEPLAY),
         }),
         Trigger(12328, "Death Wish", SELDOM, SELDOM_CD, {
+            Comics(Line("Maximum effort!", C.yell, SOLO)),
             Line("/forthe{faction}", C.game, ROLEPLAY),
             Line("fights like there is no tomorrow.", C.emote, ROLEPLAY),
             Line("If I go, I go swinging!", C.yell, SOLO),
