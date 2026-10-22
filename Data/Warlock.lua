@@ -217,11 +217,13 @@ BC.classDefaults.WARLOCK = {
             Line("Your power is mine now.", C.say, ROLEPLAY, For(DEMONOLOGY)),
         }),
         Trigger(19028, "Soul Link", SOMETIMES, SOMETIMES_CD, {
+            Line("Your pain is mine now, {pet}. Try not to waste it.", C.say, ROLEPLAY),
             Line("links their soul to their demon.", C.emote, ROLEPLAY),
             Line("We share the pain now.", C.say, ROLEPLAY),
             Line("You hurt, I hurt less.", C.say, ROLEPLAY),
         }),
         Trigger(755, "Health Funnel", SOMETIMES, SOMETIMES_CD, {
+            Line("Drink, {pet}. Don't get used to it.", C.say, ROLEPLAY),
             Line("Stay with me, {target}.", C.say, ROLEPLAY),
             Line("pours their own life into {target}.", C.emote, ROLEPLAY),
             Line("Don't make me summon another one.", C.say, ROLEPLAY),

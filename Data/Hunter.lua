@@ -26,6 +26,7 @@ local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
 -- Feed Pet speaks only while neither Kennel nor FeedPetEmotes, which have feed emotes of their own,
 -- is loaded.
 local FeedPet = Trigger(6991, "Feed Pet", SOMETIMES, SOMETIMES_CD, {
+    Line("Eat up, {pet}. You earned it.", C.say, ROLEPLAY),
     Line("Dinner time, {target}.", C.say, ROLEPLAY),
     Line("tosses {target} a treat from the pack.", C.emote, ROLEPLAY),
     Line("Eat up, {target}. Long day tomorrow.", C.say, ROLEPLAY),
@@ -230,6 +231,7 @@ BC.classDefaults.HUNTER = {
             Line("Who's ready to hunt?", C.say, ROLEPLAY),
         }),
         Trigger(2641, "Dismiss Pet", SOMETIMES, SOMETIMES_CD, {
+            Line("Rest now, {pet}. Good work today.", C.say, ROLEPLAY),
             Line("sends their companion home.", C.emote, ROLEPLAY),
             Line("Go on, rest. You earned it.", C.say, ROLEPLAY),
             Line("scratches their pet behind the ears before it goes.", C.emote, ROLEPLAY),
@@ -243,6 +245,7 @@ BC.classDefaults.HUNTER = {
         }),
         FeedPet,
         Trigger(136, "Mend Pet", OFTEN, OFTEN_CD, {
+            Line("Hold still, {pet}. Almost done.", C.say, ROLEPLAY),
             Line("Easy, {target}. I have you.", C.say, ROLEPLAY),
             Line("tends to {target}'s wounds.", C.emote, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
@@ -266,11 +269,13 @@ BC.classDefaults.HUNTER = {
             Line("Let us see what you are made of, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(1002, "Eyes of the Beast", SOMETIMES, SOMETIMES_CD, {
+            Line("Let me see through your eyes, {pet}.", C.say, ROLEPLAY),
             Line("closes their eyes and sees through {target}'s.", C.emote, ROLEPLAY),
             Line("Show me, {target}.", C.say, ROLEPLAY),
             Line("goes very still, somewhere else entirely.", C.emote, ROLEPLAY),
         }),
         Trigger(19577, "Intimidation", SELDOM, SELDOM_CD, {
+            Line("Show them your teeth, {pet}!", C.say, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
             Line("Get them, {target}!", C.yell, SOLO),
             Line("points, and the pet roars.", C.emote, ROLEPLAY),
@@ -278,6 +283,7 @@ BC.classDefaults.HUNTER = {
             Line("Stunned {target}", C.smart, CALLOUT),
         }),
         Trigger(19574, "Bestial Wrath", SELDOM, SELDOM_CD, {
+            Line("Unleash it, {pet}!", C.yell, SOLO),
             Line("/roar", C.game, ROLEPLAY),
             Line("Unleash it!", C.yell, SOLO),
             Line("looses the beast within their companion.", C.emote, ROLEPLAY),
