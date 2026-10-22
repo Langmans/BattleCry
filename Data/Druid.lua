@@ -12,7 +12,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -33,6 +33,7 @@ BC.classDefaults.DRUID = {
             Line("closes {their} own wounds with a breath of the wild.", C.emote, ROLEPLAY, SELF),
         }),
         Trigger(774, "Rejuvenation", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Leaf it to me.", C.say, ROLEPLAY)),
             Line("Grow strong, {target}.", C.say, ROLEPLAY, OTHER),
             Line("leaves a soft green glow on {target}.", C.emote, ROLEPLAY, OTHER),
             Line("A little sunlight goes a long way.", C.say, ROLEPLAY),
@@ -66,6 +67,7 @@ BC.classDefaults.DRUID = {
             Line("Battle rez on {target}", C.smart, CALLOUT),
         }),
         Trigger(29166, "Innervate", SELDOM, SELDOM_CD, {
+            DadJoke(Line("Don't get innervous, {target}. It's just mana.", C.say, ROLEPLAY)),
             Line("/bow", C.game, ROLEPLAY),
             Line("Drink deep, {target}.", C.say, ROLEPLAY, OTHER),
             Line("fills {target} with the spirit of the wild.", C.emote, ROLEPLAY, OTHER),
@@ -123,6 +125,7 @@ BC.classDefaults.DRUID = {
             Line("Leave the forest, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(8921, "Moonfire", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Fly me to the moon, {target}. Then set you on fire.", C.say, ROLEPLAY)),
             Line("The moon burns, {target}.", C.say, ROLEPLAY),
             Line("calls a beam of moonlight down on {target}.", C.emote, ROLEPLAY),
             Line("Elune sees you, {target}.", C.say, ROLEPLAY),
@@ -175,6 +178,7 @@ BC.classDefaults.DRUID = {
 
         -- Forms.
         Trigger(5487, "Bear Form", OFTEN, OFTEN_CD, {
+            DadJoke(Line("I can't bear this any longer. Oh wait, yes I can.", C.say, ROLEPLAY)),
             Line("/roar", C.game, ROLEPLAY),
             Line("shifts into a great bear.", C.emote, ROLEPLAY),
             Line("Grrr.", C.say, ROLEPLAY),

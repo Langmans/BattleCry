@@ -73,6 +73,22 @@ end
 -- BC.races.Scourge). It goes into the set of a player of one of them, and is left out for any other. Data
 -- only: the set the profile keeps has no races.
 
+---A dad joke: the General page switches them off as a whole.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.DadJoke(line)
+    line.tag = BC.lineTags.dadJoke
+    return line
+end
+
+---A Skyrim reference: the General page switches them off as a whole.
+---@param line BattleCryLine
+---@return BattleCryLine
+function data.Skyrim(line)
+    line.tag = BC.lineTags.skyrim
+    return line
+end
+
 ---A line for these races only, such as "Back to Ironforge" for a dwarf.
 ---@param line BattleCryLine
 ---@param ... string race files

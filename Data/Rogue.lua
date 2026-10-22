@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -31,6 +31,7 @@ BC.classDefaults.ROGUE = {
             Line("Hold still, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(53, "Backstab", OFTEN, OFTEN_CD, {
+            DadJoke(Line("I always get my point across.", C.say, ROLEPLAY)),
             Line("Surprise, {target}.", C.say, ROLEPLAY),
             Line("slips a blade between {target}'s ribs.", C.emote, ROLEPLAY),
             Line("Never turn your back on me.", C.say, ROLEPLAY),
@@ -93,18 +94,23 @@ BC.classDefaults.ROGUE = {
         -- From the shadows. A spell that leaves the rogue in stealth speaks in stealth too, but only
         -- out of PvP (EvenInStealth): the mobs around do not read chat. The openers end stealth.
         Trigger(1784, "Stealth", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(EvenInStealth(Line("I'm not hiding. I'm just very good at being ignored.", C.say, ROLEPLAY))),
+            Skyrim(EvenInStealth(Line("Sneak 100. Don't mind me.", C.say, ROLEPLAY))),
             EvenInStealth(Line("/shy", C.game, SOLO)),
             EvenInStealth(Line("melts into the shadows.", C.emote, SOLO)),
             EvenInStealth(Line("pulls up {their} hood.", C.emote, SOLO)),
             EvenInStealth(Line("is not here. Was never here.", C.emote, SOLO)),
         }),
         Trigger(1856, "Vanish", SELDOM, SELDOM_CD, {
+            DadJoke(EvenInStealth(Line("Now you see me. Now you owe me.", C.say, ROLEPLAY))),
             EvenInStealth(Line("/bye", C.game, ROLEPLAY)),
             EvenInStealth(Line("Poof.", C.say, ROLEPLAY)),
             EvenInStealth(Line("vanishes in a puff of smoke.", C.emote, ROLEPLAY)),
             EvenInStealth(Line("You never saw me.", C.say, ROLEPLAY)),
         }),
         Trigger(921, "Pick Pocket", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Your pocket, my pocket. Same thing, really.", C.say, ROLEPLAY)),
+            Skyrim(Line("Let me guess, {target}. Someone stole your sweetroll.", C.say, ROLEPLAY)),
             EvenInStealth(Line("/grin", C.game, SOLO)),
             EvenInStealth(Line("lifts something shiny from {target}.", C.emote, SOLO)),
             EvenInStealth(Line("Finders keepers.", C.say, SOLO)),
@@ -156,11 +162,13 @@ BC.classDefaults.ROGUE = {
 
         -- Getting out.
         Trigger(2983, "Sprint", SOMETIMES, SOMETIMES_CD, {
+            Skyrim(Line("No lollygaggin'!", C.say, ROLEPLAY)),
             Line("/flee", C.game, ROLEPLAY),
             Line("bolts.", C.emote, ROLEPLAY),
             Line("Gotta go!", C.say, ROLEPLAY),
         }),
         Trigger(5277, "Evasion", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I'm not avoiding you, {target}. I'm evading you. Big difference.", C.say, ROLEPLAY)),
             Line("/duck", C.game, ROLEPLAY),
             Line("dodges everything.", C.emote, ROLEPLAY),
             Line("Missed. Missed again.", C.say, ROLEPLAY),

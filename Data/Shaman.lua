@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -62,6 +62,7 @@ BC.classDefaults.SHAMAN = {
     triggers = {
         -- Healing.
         Trigger(331, "Healing Wave", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Don't forget to wave back.", C.say, ROLEPLAY)),
             Line("Spirits, mend {target}.", C.say, ROLEPLAY, OTHER),
             Line("washes {target} in a wave of healing water.", C.emote, ROLEPLAY, OTHER),
             Line("The water heals.", C.say, ROLEPLAY),
@@ -78,6 +79,7 @@ BC.classDefaults.SHAMAN = {
             Line("Share it around.", C.say, ROLEPLAY, For(RESTORATION)),
         }),
         Trigger(2008, "Ancestral Spirit", SELDOM, SELDOM_CD, {
+            Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("The ancestors call you back, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and calls on the ancestors.", C.emote, ROLEPLAY),
@@ -107,6 +109,7 @@ BC.classDefaults.SHAMAN = {
 
         -- Elements.
         Trigger(403, "Lightning Bolt", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Shocking, isn't it, {target}?", C.say, ROLEPLAY)),
             Line("/point", C.game, ROLEPLAY),
             Line("The storm answers, {target}.", C.say, ROLEPLAY),
             Line("calls a bolt of lightning down on {target}.", C.emote, ROLEPLAY),
@@ -155,6 +158,7 @@ BC.classDefaults.SHAMAN = {
         Imbue(8033, "Frostbrand Weapon", "frost"),
         Imbue(8232, "Windfury Weapon", "wind"),
         Trigger(2645, "Ghost Wolf", OFTEN, OFTEN_CD, {
+            DadJoke(Line("I'm not running late. I'm just howl-ing along.", C.say, ROLEPLAY)),
             Line("/growl", C.game, ROLEPLAY),
             Line("becomes a ghostly wolf.", C.emote, ROLEPLAY),
             Line("Run with the spirits.", C.say, ROLEPLAY),

@@ -583,6 +583,22 @@ local function LineBox(trigger, line, index)
                 line.evenInStealth = on or nil
             end,
         },
+        tag = {
+            type = "select",
+            name = L.TAG,
+            desc = L.TAG_DESC,
+            order = 3.7,
+            values = { none = L.TAG_NONE, dadJoke = L.TAG_DADJOKE, skyrim = L.TAG_SKYRIM },
+            sorting = { "none", "dadJoke", "skyrim" },
+            get = function()
+                return line.tag or "none"
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param value string
+            set = function(_, value)
+                line.tag = BC.lineTags[value]
+            end,
+        },
         channelEnd = { type = "description", name = "", width = "full", order = 4 },
         spell = IDList(line, "spell", L.CONDITION_SPELL, L.CONDITION_SPELL_DESC, 40),
         aura = IDList(line, "aura", L.CONDITION_AURA, L.CONDITION_AURA_DESC, 41),

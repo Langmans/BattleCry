@@ -12,7 +12,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -39,6 +39,7 @@ BC.classDefaults.PALADIN = {
     triggers = {
         -- Healing.
         Trigger(635, "Holy Light", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Holy Light: now with zero calories.", C.say, ROLEPLAY)),
             Line("Be healed, {target}.", C.say, ROLEPLAY, OTHER),
             Line("The Light mends what is broken.", C.say, ROLEPLAY),
             Line("bathes {target} in holy light.", C.emote, ROLEPLAY, OTHER),
@@ -59,6 +60,7 @@ BC.classDefaults.PALADIN = {
             Line("Light, keep me on my feet. I am not finished.", C.say, ROLEPLAY, For(RETRIBUTION, ON.self)),
         }),
         Trigger(633, "Lay on Hands", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I've got you, {target}. Hands down the best spell I have.", C.say, ROLEPLAY)),
             Line("/kneel", C.game, ROLEPLAY),
             Line("Rise, {target}. Your time has not yet come.", C.say, ROLEPLAY, OTHER),
             Line("Not on my watch, {target}.", C.say, ROLEPLAY, OTHER),
@@ -75,6 +77,7 @@ BC.classDefaults.PALADIN = {
             Line("draws the sickness out of {target}.", C.emote, ROLEPLAY, OTHER),
         }),
         Trigger(7328, "Redemption", SELDOM, SELDOM_CD, {
+            Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("Return to us, {target}.", C.say, ROLEPLAY),
             Line("The Light is not done with you, {target}.", C.say, ROLEPLAY),
@@ -106,6 +109,7 @@ BC.classDefaults.PALADIN = {
 
         -- Seals and Judgement.
         Trigger(20271, "Judgement", OFTEN, 60, {
+            DadJoke(Line("I'm not judging you, {target}. Okay, I am.", C.say, ROLEPLAY)),
             Line("/point", C.game, ROLEPLAY),
             Line("By the Light, {target}, you are judged!", C.yell, SOLO),
             Line("The Light has weighed you, {target}. You are found wanting.", C.say, ROLEPLAY),
@@ -163,6 +167,7 @@ BC.classDefaults.PALADIN = {
 
         -- Combat.
         Trigger(853, "Hammer of Justice", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Stop, {target}. Hammer time.", C.say, ROLEPLAY)),
             Line("/threaten", C.game, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
             Line("brings the hammer down on {target}.", C.emote, ROLEPLAY),
@@ -223,12 +228,15 @@ BC.classDefaults.PALADIN = {
 
         -- Protection.
         Trigger(498, "Divine Protection", 50, 60, {
+            DadJoke(Line("Protection? Divine. Thanks for asking.", C.say, ROLEPLAY)),
             Line("/flex", C.game, ROLEPLAY),
             Line("The Light shields me!", C.say, ROLEPLAY),
             Line("is wrapped in a shimmer of holy light.", C.emote, ROLEPLAY),
             Line("steadies {themself} behind a veil of Light.", C.emote, ROLEPLAY),
         }),
         Trigger(642, "Divine Shield", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I'm in my bubble era.", C.say, ROLEPLAY)),
+            DadJoke(Line("Can't touch this. No, really, you can't.", C.say, ROLEPLAY)),
             Line("/dance", C.game, ROLEPLAY),
             Line("is wrapped in a golden bubble. Not today.", C.emote, ROLEPLAY),
             Line("You cannot touch me.", C.say, ROLEPLAY),
@@ -275,6 +283,7 @@ BC.classDefaults.PALADIN = {
 
         -- Blessings.
         Trigger(19740, "Blessing of Might", OFTEN, 120, {
+            DadJoke(Line("I'd tell you a joke about Might, but it might not land.", C.say, ROLEPLAY)),
             Line("/flex", C.game, ROLEPLAY),
             Line("Strength to your arm, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with might.", C.emote, ROLEPLAY, OTHER),

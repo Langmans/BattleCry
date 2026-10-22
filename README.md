@@ -182,6 +182,13 @@ lost and Killing blow:
   warlocks): a succubus line on Health Funnel, an imp line beside it.
 - `{pet}` puts the pet's name in a line.
 
+### Dad jokes and Skyrim
+
+Some lines are a dad joke ("Ewe look different.") or a Skyrim reference
+("Then you took an arrow to the knee."). A dad joke is followed by the
+game's `/lol` on the same key press. The General page switches either
+kind off as a whole, and a line's box sets its kind.
+
 ### Accents
 
 A said or yelled line takes your race's accent as it goes out

@@ -25,6 +25,8 @@ local LABELS = {
     [C.raid] = L.CHANNEL_RAID,
     [C.instance] = L.CHANNEL_INSTANCE,
 }
+-- The game emote after a dad joke: /lol, whose token is LAUGH.
+local DAD_LAUGH = "LAUGH"
 -- The {target} a test fills in.
 local TEST_TARGET = L.TEST_TARGET
 
@@ -144,6 +146,7 @@ end
 ---@return boolean
 local function Fits(line, context, target)
     if not line.where[context.place] then return false end
+    if line.tag and M.db.profile.tags[line.tag] == false then return false end
     if CALLOUTS[line.channel] and not context.chats[line.channel] then return false end
     -- Where a line others around can see or hear would give the player away, only one marked for
     -- it goes; a callout to the group always. In PvP (a battleground, an arena, at or fighting an
@@ -396,6 +399,8 @@ function M:Say(trigger, target, reaction, opponent)
         BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, StealthToo(line))
     else
         BC:SendOnInput(Fill(Spoken(line), target), CHAT_TYPES[line.channel], nil, StealthToo(line))
+        -- A dad joke laughs at itself, on the same key press.
+        if line.tag == BC.lineTags.dadJoke then BC:SendOnInput(DAD_LAUGH, BC.GAME_EMOTE, nil, StealthToo(line)) end
     end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now

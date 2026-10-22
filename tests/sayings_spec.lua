@@ -1190,6 +1190,68 @@ describe("the sayings", function()
     end)
 end)
 
+describe("kinds of line", function()
+    it("leave out dad jokes or Skyrim references when the player switched them off", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", {
+                { text = "Joke.", channel = "say", where = ALL, tag = "dadJoke" },
+                { text = "Fus.", channel = "say", where = ALL, tag = "skyrim" },
+                { text = "Plain.", channel = "say", where = ALL },
+            }),
+        })
+        local general = client.addon:GetOptionsTable().args.general.args
+        assert.is_true(general.tag_dadJoke.get())
+        assert.is_true(general.tag_skyrim.get())
+        general.tag_dadJoke.set({}, false)
+        general.tag_skyrim.set({}, false)
+        assert.is_false(client.addon:GetModule("Sayings").db.profile.tags.dadJoke)
+        for _ = 1, 3 do
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Plain.", "SAY" } }, said(client))
+        end
+        general.tag_skyrim.set({}, true)
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "Fus.", "SAY" } }, said(client), "Skyrim on again")
+    end)
+
+    it("laugh at a dad joke with the game's own /lol, on the same key press", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", {
+                { text = "Joke.", channel = "say", where = ALL, tag = "dadJoke" },
+            }),
+        })
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "Joke.", "SAY" } }, said(client))
+        assert.are.same({ "LAUGH" }, client.emotesDone)
+    end)
+
+    it("set a line's kind on its box", function()
+        local client = with({
+            trigger(JUDGEMENT, "Judgement", { { text = "Joke.", channel = "say", where = ALL } }),
+        })
+        local line = client.addon:GetModule("Sayings"):ClassSet().triggers[1].lines[1]
+        local tag = client.addon:GetOptionsTable().args.triggers.args.t1.args.l1.args.tag
+        assert.are.equal("none", tag.get())
+        tag.set({}, "dadJoke")
+        assert.are.equal("dadJoke", line.tag)
+        assert.are.equal("dadJoke", tag.get())
+        tag.set({}, "none")
+        assert.is_nil(line.tag)
+    end)
+
+    it("mark the dad jokes and Skyrim references in the data", function()
+        local client = NewClient():login()
+        local tags = {}
+        for _, t in ipairs(client.addon:GetModule("Sayings"):ClassSet().triggers) do
+            for _, l in ipairs(t.lines) do
+                if l.tag then tags[l.tag] = (tags[l.tag] or 0) + 1 end
+            end
+        end
+        assert.is_true((tags.dadJoke or 0) >= 3, "the paladin's")
+        assert.is_true((tags.skyrim or 0) >= 1, "Redemption's")
+    end)
+end)
+
 describe("placeholders", function()
     local function say(text, setup)
         local client = withoutGlobal({

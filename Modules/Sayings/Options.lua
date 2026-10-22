@@ -144,6 +144,23 @@ function M:AddOptions(root)
         get = get,
         set = set,
     }
+    for i, tag in ipairs({ BC.lineTags.dadJoke, BC.lineTags.skyrim }) do
+        local name = "TAG_" .. tag:upper()
+        args["tag_" .. tag] = {
+            type = "toggle",
+            name = L[name],
+            desc = L[name .. "_DESC"],
+            order = 2.7 + i / 100,
+            get = function()
+                return M.db.profile.tags[tag] ~= false
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                M.db.profile.tags[tag] = on
+            end,
+        }
+    end
     args.pronouns = {
         type = "select",
         name = L.PRONOUNS,

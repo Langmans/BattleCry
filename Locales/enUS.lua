@@ -18,6 +18,14 @@ L.QUIET_RESTING_DESC = "No roleplay lines in a city or an inn."
 -- Settings window, BattleCry's page: said and yelled lines in the player's race's dialect.
 L.ACCENT = "Speak with your race's accent"
 L.ACCENT_DESC = "Said and yelled lines take your race's way of speaking: a troll's \"the\" becomes \"da\", an orc now and then adds \"Zug zug.\" Emotes and callouts stay as written."
+-- Settings window, BattleCry's page: kinds of line switched on or off as a whole; a line's box: its kind.
+L.TAG_DADJOKE = "Dad jokes"
+L.TAG_DADJOKE_DESC = "Lines such as \"I'm not judging you. Okay, I am.\" Off: they never go out."
+L.TAG_SKYRIM = "Skyrim references"
+L.TAG_SKYRIM_DESC = "Lines such as \"Then you took an arrow to the knee.\" Off: they never go out."
+L.TAG = "Kind"
+L.TAG_DESC = "A dad joke or Skyrim reference goes out only while that kind is switched on, on BattleCry's page."
+L.TAG_NONE = "Ordinary"
 -- Settings window, BattleCry's page: how lines speak of this character ({their}, {them}...).
 L.PRONOUNS = "Your character's pronouns"
 L.PRONOUNS_DESC = "How emotes speak of this character, as in \"raises {their} shield\". From your character: as the game has them. Kept per character."

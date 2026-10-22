@@ -25,6 +25,7 @@
 ---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
 ---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
 ---@field classPetFamilies table<string, string[]> Core\Enums.lua: by class file, the petFamilies names its pets can be
+---@field lineTags table<string, string> Core\Enums.lua: kinds of line switched off as a whole, lineTags.dadJoke is "dadJoke"
 ---@field events table<string, string> Core\Enums.lua: what a trigger may speak on instead of a cast, events.levelUp is "levelUp"
 ---@field eventIcons table<string, string> Core\Enums.lua: each event's icon in the Triggers list
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
@@ -113,6 +114,8 @@
 ---@field EvenInStealth fun(line: BattleCryLine): BattleCryLine marks a line to go out in stealth too, never in PvP
 ---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
+---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
+---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
 ---@field ByPet fun(trigger: BattleCryTrigger): BattleCryTrigger a spell the pet casts, not the player
 ---@field OnEvent fun(event: string, name: string, chance: number, cooldown: number, lines: BattleCryLine[]): BattleCryTrigger a trigger on an event instead of a cast
@@ -148,6 +151,7 @@
 ---@field evenHidden boolean? goes out even where it gives the player away (stealth, PvP): meant for the opponent
 ---@field evenInStealth boolean? goes out in stealth too, but never in PvP (Vanish, Stealth: cast while seen)
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
+---@field tag string? a BC.lineTags kind (dadJoke, skyrim): out while the General page switches that kind off
 
 ---A spell that makes the player say something, with its lines.
 ---@class BattleCryTrigger

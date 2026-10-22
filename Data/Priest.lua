@@ -12,7 +12,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C, R = BC.channels, BC.races
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -50,6 +50,7 @@ BC.classDefaults.PRIEST = {
             Line("Fast as I can.", C.say, ROLEPLAY),
         }),
         Trigger(139, "Renew", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Renew? I hardly knew you.", C.say, ROLEPLAY)),
             Line("Be renewed, {target}.", C.say, ROLEPLAY, OTHER),
             Line("leaves a soft glow on {target}.", C.emote, ROLEPLAY, OTHER),
             Line("It will keep you going.", C.say, ROLEPLAY),
@@ -83,6 +84,7 @@ BC.classDefaults.PRIEST = {
             Line("Lightwell down, click it", C.smart, CALLOUT),
         }),
         Trigger(2006, "Resurrection", SELDOM, SELDOM_CD, {
+            Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("Come back to us, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and prays.", C.emote, ROLEPLAY),
@@ -92,6 +94,7 @@ BC.classDefaults.PRIEST = {
 
         -- Shields and buffs.
         Trigger(17, "Power Word: Shield", OFTEN, OFTEN_CD, {
+            DadJoke(Line('The power word is "please". The shield is a bonus.', C.say, ROLEPLAY)),
             Line("Shielded, {target}.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a shimmering shield.", C.emote, ROLEPLAY, OTHER),
             Line("Nothing gets through this.", C.say, ROLEPLAY),
@@ -209,6 +212,7 @@ BC.classDefaults.PRIEST = {
 
         -- Holy and Discipline damage.
         Trigger(585, "Smite", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Smite makes right.", C.say, ROLEPLAY)),
             Line("Smite!", C.yell, SOLO),
             Line("calls down holy wrath on {target}.", C.emote, ROLEPLAY),
             Line("The Light judges you, {target}.", C.say, ROLEPLAY),
@@ -281,6 +285,7 @@ BC.classDefaults.PRIEST = {
 
         -- Control.
         Trigger(8122, "Psychic Scream", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I scream, you scream, everyone runs away screaming.", C.say, ROLEPLAY)),
             Line("/shoo", C.game, ROLEPLAY),
             Line("screams a scream that is not quite sound.", C.emote, ROLEPLAY),
             Line("Get away from me!", C.yell, SOLO),

@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -54,6 +54,7 @@ BC.classDefaults.WARLOCK = {
     triggers = {
         -- Shadow and fire.
         Trigger(686, "Shadow Bolt", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Things are looking pretty dark for you, {target}.", C.say, ROLEPLAY)),
             Line("Darkness, take {target}.", C.say, ROLEPLAY),
             Line("hurls a bolt of shadow at {target}.", C.emote, ROLEPLAY),
             Line("Feel the void, {target}.", C.say, ROLEPLAY),
@@ -158,6 +159,7 @@ BC.classDefaults.WARLOCK = {
 
         -- Control.
         Trigger(5782, "Fear", SELDOM, SELDOM_CD, {
+            DadJoke(Line("Fear not, {target}. Actually, no, do fear.", C.say, ROLEPLAY)),
             Line("/cackle", C.game, ROLEPLAY),
             Line("Run, little {target}.", C.say, ROLEPLAY),
             Line("fills {target}'s head with nightmares.", C.emote, ROLEPLAY),
@@ -336,11 +338,13 @@ BC.classDefaults.WARLOCK = {
             Line("Soulstone on {target}", C.smart, CALLOUT),
         }),
         Trigger(693, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("This stone has a lot of soul. Funky, even.", C.say, ROLEPLAY)),
             Line("cuts a soul into a stone.", C.emote, ROLEPLAY),
             Line("Who wants to live twice?", C.say, ROLEPLAY),
             Line("A soul, set in stone.", C.say, ROLEPLAY),
         }),
         Trigger(6201, "Create Healthstone", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Cookies, anyone? Only a little soul in each.", C.say, ROLEPLAY)),
             Line("Cookies! Come and get them.", C.say, ROLEPLAY),
             Line("presses a soul into a glowing green stone.", C.emote, ROLEPLAY),
             Line("Healthstones are up.", C.say, ROLEPLAY),

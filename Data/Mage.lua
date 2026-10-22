@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke = D.Trigger, D.Line, D.DadJoke
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -73,6 +73,7 @@ BC.classDefaults.MAGE = {
             Line("You're welcome.", C.say, ROLEPLAY),
         }),
         Trigger(118, "Polymorph", SELDOM, SELDOM_CD, {
+            DadJoke(Line("Ewe look different, {target}.", C.say, ROLEPLAY)),
             Line("/chicken", C.game, ROLEPLAY),
             Line("Baa, {target}.", C.say, ROLEPLAY),
             Line("turns {target} into something woolly.", C.emote, ROLEPLAY),
@@ -86,6 +87,7 @@ BC.classDefaults.MAGE = {
             Line("That one was mine to cast.", C.say, ROLEPLAY),
         }),
         Trigger(1953, "Blink", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Blink and you'll miss me.", C.say, ROLEPLAY)),
             Line("/flee", C.game, ROLEPLAY),
             Line("blinks out and back a few yards away.", C.emote, ROLEPLAY),
             Line("Now I'm here.", C.say, ROLEPLAY),
@@ -141,6 +143,7 @@ BC.classDefaults.MAGE = {
 
         -- Fire.
         Trigger(133, "Fireball", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Fireball: this season's hottest trend.", C.say, ROLEPLAY)),
             Line("Catch, {target}!", C.say, ROLEPLAY),
             Line("hurls a ball of fire at {target}.", C.emote, ROLEPLAY),
             Line("Hot hot hot.", C.say, ROLEPLAY),
@@ -189,6 +192,7 @@ BC.classDefaults.MAGE = {
             Line("Slow down, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(122, "Frost Nova", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Ice to meet you. Now stay.", C.say, ROLEPLAY)),
             Line("/laugh", C.game, ROLEPLAY),
             Line("Chill out.", C.say, ROLEPLAY),
             Line("freezes everything around {them} in place.", C.emote, ROLEPLAY),
@@ -205,6 +209,7 @@ BC.classDefaults.MAGE = {
             Line("Ice to meet you.", C.say, ROLEPLAY),
         }),
         Trigger(11958, "Ice Block", SELDOM, SELDOM_CD, {
+            DadJoke(Line("Just chilling. Don't mind me.", C.say, ROLEPLAY)),
             Line("/cold", C.game, ROLEPLAY),
             Line("freezes solid. Nope.", C.emote, ROLEPLAY),
             Line("I'll be in here.", C.say, ROLEPLAY),
@@ -250,6 +255,7 @@ BC.classDefaults.MAGE = {
             Line("Free food. Don't ask what's in it.", C.say, ROLEPLAY),
         }),
         Trigger(5504, "Conjure Water", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Water you all looking at? Grab a bottle.", C.say, ROLEPLAY)),
             Line("/drink", C.game, ROLEPLAY),
             Line("No, I am not a vending machine.", C.say, ROLEPLAY),
             Line("conjures a flask of water. Again.", C.emote, ROLEPLAY),

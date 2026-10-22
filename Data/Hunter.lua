@@ -13,12 +13,14 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
+-- Too long for one line of the set below.
+local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
 -- Talent trees in the client's order.
 local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
@@ -38,6 +40,7 @@ BC.classDefaults.HUNTER = {
     triggers = {
         -- Shots.
         Trigger(1130, "Hunter's Mark", OFTEN, OFTEN_CD, {
+            DadJoke(Line("On your mark, {target}. Get set. Oh, you're already marked.", C.say, ROLEPLAY)),
             Line("marks {target} for the hunt.", C.emote, ROLEPLAY),
             Line("You are prey now, {target}.", C.say, ROLEPLAY),
             Line("Nowhere to hide, {target}.", C.say, ROLEPLAY),
@@ -45,11 +48,13 @@ BC.classDefaults.HUNTER = {
             Line("narrows {their} eyes at {target}. Marked.", C.emote, ROLEPLAY, For(MARKSMANSHIP)),
         }),
         Trigger(3044, "Arcane Shot", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Arcane Shot. Because regular arrows were too mainstream.", C.say, ROLEPLAY)),
             Line("looses an arrow crackling with arcane light at {target}.", C.emote, ROLEPLAY),
             Line("A little something extra on this one.", C.say, ROLEPLAY),
             Line("Quick shot, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(5116, "Concussive Shot", SOMETIMES, SOMETIMES_CD, {
+            Skyrim(Line(ARROW_TO_THE_KNEE, C.say, ROLEPLAY)),
             Line("Slow down, {target}.", C.say, ROLEPLAY),
             Line("puts an arrow in {target}'s leg. That will slow {targetthem}.", C.emote, ROLEPLAY),
             Line("You are not running anywhere, {target}.", C.say, ROLEPLAY),
@@ -60,6 +65,7 @@ BC.classDefaults.HUNTER = {
             Line("fans a volley of arrows across the pack.", C.emote, ROLEPLAY),
         }),
         Trigger(19434, "Aimed Shot", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("I'm a big fan of arrows. They always get to the point.", C.say, ROLEPLAY)),
             Line("draws the bowstring all the way back and holds {their} breath.", C.emote, ROLEPLAY),
             Line("Steady... steady...", C.say, ROLEPLAY),
             Line("One shot. One kill, {target}.", C.say, ROLEPLAY),
@@ -155,6 +161,7 @@ BC.classDefaults.HUNTER = {
             Line("You are not my problem, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(5384, "Feign Death", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I'm not dead. I'm just resting my eyes.", C.say, ROLEPLAY)),
             Line("/laydown", C.game, ROLEPLAY),
             Line("collapses dramatically. Very convincingly.", C.emote, ROLEPLAY),
             Line("Tell my pet I loved it...", C.say, ROLEPLAY),

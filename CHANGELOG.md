@@ -34,6 +34,10 @@
   Bane of Havoc, Wild Growth and more), its names (Salvation, the
   warlock's banes, Subjugate Demon), and its racial priest spells per race.
   Spells Forever dropped are left out.
+- **Dad jokes** for every class, the signature spells first (Divine
+  Shield, Polymorph, Vanish...), each followed by `/lol`; **Skyrim
+  references** (an arrow to the knee, Fus Ro Dah, the sweetroll). The
+  General page switches either kind off.
 - **Pets**: the warlock's demons and the hunter's pet families speak on
   their own spells (Seduction, Lash of Pain, Spell Lock, Consume Shadows, a
   boar's Charge, Prowl, Furious Howl, Screech...), and some lines name the

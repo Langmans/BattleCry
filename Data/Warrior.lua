@@ -11,7 +11,7 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line = D.Trigger, D.Line
+local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
@@ -42,6 +42,7 @@ BC.classDefaults.WARRIOR = {
 
         -- Getting there.
         Trigger(100, "Charge", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Don't worry, {target}, there's no charge for this.", C.say, ROLEPLAY)),
             Line("Charge!", C.yell, SOLO),
             Line("For the {faction}!", C.yell, SOLO),
             Line("/charge", C.game, ROLEPLAY),
@@ -58,6 +59,7 @@ BC.classDefaults.WARRIOR = {
 
         -- Strikes.
         Trigger(78, "Heroic Strike", OFTEN, OFTEN_CD, {
+            DadJoke(Line("That's what I call a strike of genius.", C.say, ROLEPLAY)),
             Line("puts {their} whole weight into the swing.", C.emote, ROLEPLAY),
             Line("Have at you, {target}!", C.say, ROLEPLAY),
             Line("Hah!", C.say, ROLEPLAY),
@@ -83,6 +85,7 @@ BC.classDefaults.WARRIOR = {
             Line("Too slow.", C.say, ROLEPLAY),
         }),
         Trigger(5308, "Execute", SOMETIMES, SOMETIMES_CD, {
+            DadJoke(Line("Execute order... ninety-nine percent damage.", C.say, ROLEPLAY)),
             Line("/victory", C.game, ROLEPLAY),
             Line("Finish it!", C.yell, SOLO),
             Line("brings the blade down on {target}. It is over.", C.emote, ROLEPLAY),
@@ -150,6 +153,7 @@ BC.classDefaults.WARRIOR = {
             Line("Quiet, {target}.", C.say, ROLEPLAY),
         }),
         Trigger(2565, "Shield Block", OFTEN, OFTEN_CD, {
+            DadJoke(Line("I used to hate shields. They grew on me.", C.say, ROLEPLAY)),
             Line("braces behind the shield.", C.emote, ROLEPLAY),
             Line("Hit the shield, not me.", C.say, ROLEPLAY),
             Line("Blocked.", C.say, ROLEPLAY),
@@ -160,6 +164,7 @@ BC.classDefaults.WARRIOR = {
             Line("Ha! Take that!", C.yell, SOLO),
         }),
         Trigger(871, "Shield Wall", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I'm putting up walls. Emotionally, too.", C.say, ROLEPLAY)),
             Line("/ready", C.game, ROLEPLAY),
             Line("becomes a wall of steel.", C.emote, ROLEPLAY),
             Line("They shall not pass!", C.yell, SOLO),
@@ -201,6 +206,7 @@ BC.classDefaults.WARRIOR = {
             Line("Look at you. Pathetic.", C.say, ROLEPLAY),
         }),
         Trigger(5246, "Intimidating Shout", SELDOM, SELDOM_CD, {
+            Skyrim(Line("FUS RO DAH!", C.yell, SOLO)),
             Line("/roar", C.game, ROLEPLAY),
             Line("Run!", C.yell, SOLO),
             Line("roars so loud the enemies scatter.", C.emote, ROLEPLAY),

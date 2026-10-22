@@ -15,7 +15,15 @@ local M = BC:NewModule("Sayings")
 -- the group role, else the points), "points" the points only, a number that tree (a retribution
 -- paladin at level 20 has most of its points in Holy).
 M.defaults = {
-    profile = { roleplay = true, globalCooldown = 20, quietResting = true, accent = true, classes = {} },
+    profile = {
+        roleplay = true,
+        globalCooldown = 20,
+        quietResting = true,
+        accent = true,
+        -- Kinds of line (BC.lineTags) switched on: false leaves them out.
+        tags = { dadJoke = true, skyrim = true },
+        classes = {},
+    },
     char = { trees = {} },
 }
 

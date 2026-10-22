@@ -129,6 +129,7 @@ local function CleanLine(raw)
         conditions = CleanConditions(given.conditions),
         evenHidden = given.evenHidden == true or nil,
         evenInStealth = given.evenInStealth == true or nil,
+        tag = BC.lineTags[given.tag] and given.tag --[[@as string]] or nil,
     }
 end
 
