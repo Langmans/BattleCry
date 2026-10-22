@@ -68,6 +68,9 @@
     `{targettheir}` and so on for the target: his or her by their sex. The
     class lines' emotes use them.
 - A said or yelled line's accent leaves placeholders alone.
+- Triggers on events instead of casts, with lines for every class: Level
+  up, Death, Back to life (thanking whoever rezzed you), Duel won, Duel
+  lost and Killing blow.
 - A trigger can speak on a spell your pet casts, and a line can ask for a
   kind of pet (a succubus, an imp, a cat...).
 - A hybrid talent tree (Discipline, Feral) takes its role from the spell:

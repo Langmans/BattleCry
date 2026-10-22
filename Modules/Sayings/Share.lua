@@ -153,6 +153,7 @@ local function CleanTrigger(raw)
         off = given.off == true or nil,
         heals = given.heals == true or nil,
         byPet = given.byPet == true or nil,
+        event = BC.events[given.event] and given.event --[[@as string]] or nil,
         stacks = type(given.stacks) == "number" and given.stacks >= 1 and math.floor(given.stacks --[[@as number]]) or nil,
         unlessLoaded = OfType(given.unlessLoaded, "string") --[[@as string[]? ]],
         lines = lines,

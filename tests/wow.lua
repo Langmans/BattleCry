@@ -1306,6 +1306,19 @@ function NewClient(opts)
         end,
     }
     LOCALIZED_CLASS_NAMES_MALE = { PALADIN = "Paladin", HUNTER = "Hunter", WARRIOR = "Warrior" }
+    -- The duel messages, as the English client has them: the winner is %1$s, the loser %2$s.
+    DUEL_WINNER_KNOCKOUT = "%1$s has defeated %2$s in a duel"
+    DUEL_WINNER_RETREAT = "%2$s has fled from %1$s in a duel"
+    -- client.dead: the player is dead or a ghost (UnitIsDeadOrGhost). GUIDs: the player's is
+    -- Player-1, another unit's its table's guid.
+    function UnitIsDeadOrGhost(unit)
+        return unit == "player" and client.dead == true
+    end
+    function UnitGUID(unit)
+        if unit == "player" then return "Player-1" end
+        local other = client[unit]
+        return type(other) == "table" and other.guid or nil
+    end
 
     -- client.timers: pending C_Timer callbacks; client:advance runs the ones that come due.
     client.timers = {}

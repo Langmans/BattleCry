@@ -1045,7 +1045,17 @@ describe("the sayings", function()
             for i, t in ipairs(sayings:ClassSet().triggers) do
                 names[i] = t.name
             end
-            assert.are.same({ "Hearthstone", "Will to Survive", "Perception" }, names)
+            assert.are.same({
+                "Hearthstone",
+                "Level up",
+                "Death",
+                "Back to life",
+                "Duel won",
+                "Duel lost",
+                "Killing blow",
+                "Will to Survive",
+                "Perception",
+            }, names)
             client:castAt(JUDGEMENT, "Bob")
             assert.are.same({}, said(client))
         end)
@@ -1473,7 +1483,11 @@ describe("every class's defaults", function()
         for class, set in pairs(allSets(client)) do
             local seen = {}
             for _, t in ipairs(set.triggers) do
-                assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+                if t.event then
+                    assert.are.equal(t.event, client.addon.events[t.event], class .. ": " .. t.name)
+                else
+                    assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+                end
                 assert.is_nil(seen[t.name], class .. ": " .. t.name .. " twice")
                 seen[t.name] = true
                 local roleplay = 0
@@ -1497,7 +1511,7 @@ describe("every class's defaults", function()
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
             COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
             GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT HUG SLEEP PURR SNARL
-            FORTHEALLIANCE FORTHEHORDE TRAIN WINK HOWL]]):gmatch("%u+")
+            FORTHEALLIANCE FORTHEHORDE TRAIN WINK HOWL THANK]]):gmatch("%u+")
         do
             known[token] = true
         end

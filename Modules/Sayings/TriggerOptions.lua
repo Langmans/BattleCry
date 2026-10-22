@@ -133,7 +133,7 @@ local function SpellOf(text)
     local spellID = C_Spell.GetSpellIDForSpellIdentifier(tonumber(text) or text)
     if not spellID then
         for _, trigger in ipairs(M.Defaults().triggers) do
-            if trigger.name:lower() == text:lower() then spellID = trigger.spell end
+            if not trigger.event and trigger.name:lower() == text:lower() then spellID = trigger.spell end
         end
     end
     if spellID then return spellID, C_Spell.GetSpellName(spellID) end
@@ -662,6 +662,11 @@ end
 ---@param index number its place in the set
 ---@return AceConfig.OptionsTable
 local function TriggerPage(trigger, index)
+    ---An event's trigger (Level up) has none of a spell's settings: stacks, pet, heals.
+    ---@return boolean
+    local function IsEvent()
+        return trigger.event ~= nil
+    end
     ---@type table<string, AceConfig.OptionsTable>
     local args = {
         on = {
@@ -717,6 +722,7 @@ local function TriggerPage(trigger, index)
             name = L.BY_PET,
             desc = L.BY_PET_DESC,
             order = 3.45,
+            hidden = IsEvent,
             get = function()
                 return trigger.byPet == true
             end,
@@ -732,6 +738,7 @@ local function TriggerPage(trigger, index)
             name = L.HEALS,
             desc = L.HEALS_DESC,
             order = 3.4,
+            hidden = IsEvent,
             get = function()
                 return trigger.heals == true
             end,
@@ -746,6 +753,7 @@ local function TriggerPage(trigger, index)
             name = L.STACKS,
             desc = L.STACKS_DESC,
             order = 3.5,
+            hidden = IsEvent,
             min = 0,
             max = 100,
             step = 1,
@@ -802,7 +810,7 @@ local function TriggerPage(trigger, index)
         type = "group",
         name = M.TriggerName(trigger),
         -- A file ID: AceConfigDialog hands it to the tree's SetTexture, which takes one.
-        icon = C_Spell.GetSpellTexture(trigger.spell) --[[@as string]],
+        icon = trigger.event and BC.eventIcons[trigger.event] or C_Spell.GetSpellTexture(trigger.spell) --[[@as string]],
         order = index,
         hidden = function()
             return not Matches(trigger)

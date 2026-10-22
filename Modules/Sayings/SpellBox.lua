@@ -45,7 +45,8 @@ local function SpellNames()
     ---@type table<string, true>
     local names = {}
     for _, trigger in ipairs(M.Defaults().triggers) do
-        names[M.TriggerName(trigger)] = true
+        -- An event (Level up) is no spell to add.
+        if not trigger.event then names[M.TriggerName(trigger)] = true end
     end
     AddSpellbook(names)
     return names

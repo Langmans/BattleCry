@@ -95,6 +95,13 @@ L.CHANCE = "Chance"
 L.CHANCE_DESC = "Percent of the casts that say a roleplay line. Callouts always go out."
 L.COOLDOWN = "Cooldown"
 L.COOLDOWN_DESC = "Seconds before this spell says another roleplay line."
+-- Settings window, the Triggers list: the triggers on events instead of spells.
+L.EVENT_LEVELUP = "Level up"
+L.EVENT_DEATH = "Death"
+L.EVENT_RESURRECTED = "Back to life"
+L.EVENT_DUELWON = "Duel won"
+L.EVENT_DUELLOST = "Duel lost"
+L.EVENT_KILLINGBLOW = "Killing blow"
 -- Settings window, a trigger's page: the pet casts this spell, not the player.
 L.BY_PET = "Cast by your pet"
 L.BY_PET_DESC = "Speaks when your pet casts the spell (a succubus's Seduction), at your pet's target, not when you do."

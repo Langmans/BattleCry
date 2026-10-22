@@ -293,7 +293,8 @@ local function Fill(text, target)
     placeholders.zone = GetZoneText()
     placeholders.class = UnitClass("player")
     placeholders.race = UnitRace("player")
-    placeholders.level = UnitLevel("player")
+    -- A level up's new level, while the client may still give the old one (Events.lua).
+    placeholders.level = M.eventLevel or UnitLevel("player")
     placeholders.faction = faction
     local own, theirs = PronounsOf("player"), PronounsOf(UnitNamed(target))
     for word, pronoun in pairs(own) do

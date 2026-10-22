@@ -25,6 +25,8 @@
 ---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
 ---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
 ---@field classPetFamilies table<string, string[]> Core\Enums.lua: by class file, the petFamilies names its pets can be
+---@field events table<string, string> Core\Enums.lua: what a trigger may speak on instead of a cast, events.levelUp is "levelUp"
+---@field eventIcons table<string, string> Core\Enums.lua: each event's icon in the Triggers list
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field commonDefaults BattleCryClassSet what every class says (Hearthstone, racials), from Data\Common.lua
@@ -113,6 +115,7 @@
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
 ---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
 ---@field ByPet fun(trigger: BattleCryTrigger): BattleCryTrigger a spell the pet casts, not the player
+---@field OnEvent fun(event: string, name: string, chance: number, cooldown: number, lines: BattleCryLine[]): BattleCryTrigger a trigger on an event instead of a cast
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -158,6 +161,7 @@
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
 ---@field byPet boolean? the pet casts the spell (Seduction), not the player
+---@field event string? a BC.events value: speaks on that event instead of a cast; its spell is 0
 ---@field lines BattleCryLine[]
 
 ---Something an accent adds to a line now and then.
@@ -205,6 +209,10 @@
 ---@field SetRoleplay fun(self: BattleCrySayings, on: boolean, announce: boolean?) roleplay lines on or off; sends BATTLECRY_ROLEPLAY
 ---@field Reset fun(self: BattleCrySayings) the class's triggers back to its defaults
 ---@field Defaults fun(): BattleCryClassSet the player's class and common triggers for their race; shared, copy before changing
+---@field EventTrigger fun(event: string): BattleCryTrigger? the switched-on trigger of an event
+---@field RegisterTriggerEvents fun(self: BattleCrySayings) registers the events the triggers on events listen to (Events.lua)
+---@field eventLevel number? a level up's new level while its event is handled
+---@field PetCast fun(self: BattleCrySayings, spellID: GameValue) the pet's cast went through
 ---@field TriggerOptions fun(): AceConfig.OptionsTable the Triggers page (TriggerOptions.lua)
 ---@field SpellSuggestions fun(text: string): string[] spells to suggest for what was typed (SpellBox.lua)
 ---@field ShareOptions fun(): AceConfig.OptionsTable the Export / Import tab (Share.lua)

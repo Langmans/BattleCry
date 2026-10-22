@@ -129,6 +129,7 @@ local function RaceCopy(trigger)
         stacks = trigger.stacks,
         heals = trigger.heals,
         byPet = trigger.byPet,
+        event = trigger.event,
         lines = lines,
     }
 end
@@ -194,10 +195,11 @@ function M:SetClassSet(set)
     self:Rebuild()
 end
 
----The trigger's spell name as the client gives it, or its English name.
+---The trigger's spell name as the client gives it, or its English name; an event's own name.
 ---@param trigger BattleCryTrigger
 ---@return string
 function M.TriggerName(trigger)
+    if trigger.event then return L["EVENT_" .. trigger.event:upper()] or trigger.name end
     return C_Spell.GetSpellName(trigger.spell) or trigger.name
 end
 local TriggerName = M.TriggerName
@@ -220,6 +222,18 @@ local CAST_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELL
 local PET_CAST_EVENTS = { UNIT_SPELLCAST_SUCCEEDED = true }
 local casts = CreateFrame("Frame")
 
+-- The triggers on events (those with an event) by their event; rebuilt with byName.
+---@type table<string, BattleCryTrigger>
+local eventTriggers = {}
+
+---The switched-on trigger of an event (BC.events), nil for none (Events.lua).
+---@param event string
+---@return BattleCryTrigger?
+function M.EventTrigger(event)
+    local trigger = eventTriggers[event]
+    if trigger and not trigger.off then return trigger end
+end
+
 -- The triggers of the pet's own spells (those with byPet) by their spell's name in lower case:
 -- Seduction, Spell Lock. Rebuilt with byName; the player's own cast of the name says nothing.
 ---@type table<string, BattleCryTrigger>
@@ -234,16 +248,19 @@ local stackTriggers = {}
 ---@type table<BattleCryTrigger, true>
 local reached = setmetatable({}, { __mode = "k" })
 
----Rebuilds the lookups by spell name, of the pet's spells and of the stack triggers, leaving out
+---Rebuilds the lookups by spell name, of the pet's spells, of the events and of the stack triggers, leaving out
 ---triggers another loaded addon speaks for, and listens to the player's buffs only while a stack
 ---trigger is there.
 function M:Rebuild()
     wipe(byName)
     wipe(petByName)
+    wipe(eventTriggers)
     wipe(stackTriggers)
     for _, trigger in ipairs(self:ClassSet().triggers) do
         if SpokenForElsewhere(trigger) then
             -- Another addon has it.
+        elseif trigger.event then
+            eventTriggers[trigger.event] = trigger
         elseif trigger.stacks then
             stackTriggers[#stackTriggers + 1] = trigger
         elseif trigger.byPet then
@@ -448,6 +465,7 @@ casts:SetScript("OnEvent", OnCastEvent)
 
 function M:OnEnable()
     self:Rebuild()
+    self:RegisterTriggerEvents()
     for _, event in ipairs(CAST_EVENTS) do
         if PET_CAST_EVENTS[event] then
             casts:RegisterUnitEvent(event, "player", "pet")

@@ -5,6 +5,7 @@
     <Script file="Sayings.lua"/>
     <Script file="Accent.lua"/>
     <Script file="Pick.lua"/>
+    <Script file="Events.lua"/>
     <Script file="SpellBox.lua"/>
     <Script file="Summary.lua"/>
     <Script file="TriggerOptions.lua"/>

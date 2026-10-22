@@ -77,6 +77,18 @@ BC.classPetFamilies = {
     },
 }
 
+-- What a trigger may speak on instead of a cast (Modules\Sayings\Events.lua), and the icon each has
+-- in the Triggers list.
+BC.events = SelfKeyedEnum({ "levelUp", "death", "resurrected", "duelWon", "duelLost", "killingBlow" }) --[[@as table<string, string>]]
+BC.eventIcons = {
+    levelUp = "Interface\\Icons\\Spell_Holy_SurgeOfLight",
+    death = "Interface\\Icons\\Ability_Rogue_FeignDeath",
+    resurrected = "Interface\\Icons\\Spell_Holy_Resurrection",
+    duelWon = "Interface\\Icons\\Ability_DualWield",
+    duelLost = "Interface\\Icons\\Ability_Rogue_Feint",
+    killingBlow = "Interface\\Icons\\Ability_Rogue_Eviscerate",
+}
+
 -- Whom a cast went to.
 -- duel: an attackable player of the player's own faction outside a battleground or arena, which
 -- in Classic is the duel's opponent.

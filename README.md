@@ -158,6 +158,20 @@ Callouts still go: only your group reads them. Two marks let a line through:
 - **Also when hidden**: always, for one meant for the opponent: the rogue's
   Sap emotes (/bonk, /poke, /violin...) at a duel opponent only.
 
+### Events
+
+Some triggers speak on something that happens instead of a cast. They
+are in the spell list as Level up, Death, Back to life, Duel won, Duel
+lost and Killing blow:
+
+- **Level up**: `{level}` is the new level.
+- **Back to life**: `{target}` is whoever rezzed you, if a rez came within
+  two minutes before. At the spirit healer there is none.
+- **Duel won / lost**: `{target}` is your opponent. It is read from the
+  game's own "has defeated ... in a duel" message, in your client's
+  language.
+- **Killing blow**: `{target}` is the victim, if it was your target.
+
 ### Pets
 
 - A trigger marked **cast by your pet** speaks when your pet casts the

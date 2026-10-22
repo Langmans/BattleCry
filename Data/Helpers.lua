@@ -91,6 +91,19 @@ function data.Racial(trigger, ...)
     return trigger
 end
 
+---A trigger on an event instead of a cast (BC.events): no spell, its name the event's English one.
+---@param event string a BC.events value
+---@param name string
+---@param chance number
+---@param cooldown number
+---@param lines BattleCryLine[]
+---@return BattleCryTrigger
+function data.OnEvent(event, name, chance, cooldown, lines)
+    local trigger = data.Trigger(0, name, chance, cooldown, lines)
+    trigger.event = event
+    return trigger
+end
+
 ---A trigger of a spell the pet casts (a succubus's Seduction), not the player: it speaks as the pet's
 ---cast goes through, at the pet's target.
 ---@param trigger BattleCryTrigger

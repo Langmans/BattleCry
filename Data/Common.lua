@@ -12,9 +12,11 @@ local BC = ns.BC
 local D = ns.data
 local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
-local OnStacks = D.OnStacks
+local OnStacks, OnEvent = D.OnStacks, D.OnEvent
+local E = BC.events
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
 local SOMETIMES, SOMETIMES_CD, SELDOM, SELDOM_CD = D.SOMETIMES, D.SOMETIMES_CD, D.SELDOM, D.SELDOM_CD
+local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 
 BC.commonDefaults = {
     triggers = {
@@ -30,6 +32,46 @@ BC.commonDefaults = {
             Races(Line("Back to Thunder Bluff. The Earth Mother waits.", C.say, ROLEPLAY), R.Tauren),
             Races(Line("Time to go home, mon. Stay away from da voodoo.", C.say, ROLEPLAY), R.Troll),
             Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), R.Scourge),
+        }),
+
+        -- Events instead of casts.
+        OnEvent(E.levelUp, "Level up", SELDOM, SELDOM_CD, {
+            Line("Ding! Level {level}.", C.say, ROLEPLAY),
+            Line("/cheer", C.game, ROLEPLAY),
+            Line("glows with new strength. Level {level}!", C.emote, ROLEPLAY),
+            Line("Level {level}. The world had better watch out.", C.say, ROLEPLAY),
+            Line("Ding!", C.yell, SOLO),
+        }),
+        OnEvent(E.death, "Death", SOMETIMES, SOMETIMES_CD, {
+            Line("Tell my mother... I died doing what I loved.", C.say, ROLEPLAY),
+            Line("collapses in a heap.", C.emote, ROLEPLAY),
+            Line("That went well.", C.say, ROLEPLAY),
+            Line("I meant to do that.", C.say, ROLEPLAY),
+        }),
+        OnEvent(E.resurrected, "Back to life", SELDOM, SELDOM_CD, {
+            Line("Thanks, {target}! I owe you one.", C.say, ROLEPLAY),
+            Line("/thank", C.game, ROLEPLAY),
+            Line("blinks and pats {themself} down. Still in one piece.", C.emote, ROLEPLAY),
+            Line("Back from the dead. Did I miss anything?", C.say, ROLEPLAY),
+            Line("Death? Merely a setback.", C.say, ROLEPLAY),
+        }),
+        OnEvent(E.duelWon, "Duel won", SELDOM, SELDOM_CD, {
+            Line("Good fight, {target}.", C.say, ROLEPLAY),
+            Line("/bow", C.game, ROLEPLAY),
+            Line("offers {target} a hand up.", C.emote, ROLEPLAY),
+            Line("Best two out of three, {target}?", C.say, ROLEPLAY),
+        }),
+        OnEvent(E.duelLost, "Duel lost", SELDOM, SELDOM_CD, {
+            Line("Well fought, {target}. Next time.", C.say, ROLEPLAY),
+            Line("/salute", C.game, ROLEPLAY),
+            Line("dusts {themself} off with what pride is left.", C.emote, ROLEPLAY),
+            Line("I let you win, {target}. Obviously.", C.say, ROLEPLAY),
+        }),
+        OnEvent(E.killingBlow, "Killing blow", OFTEN, OFTEN_CD, {
+            Line("And stay down, {target}.", C.say, ROLEPLAY),
+            Line("/victory", C.game, ROLEPLAY),
+            Line("stands over {target} for a moment.", C.emote, ROLEPLAY),
+            Line("Next!", C.say, ROLEPLAY),
         }),
 
         -- Human
