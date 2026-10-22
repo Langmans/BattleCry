@@ -354,6 +354,8 @@ BC.classDefaults.DRUID = {
     },
 }
 
+D.MarkHiding(BC.classDefaults.DRUID, "Prowl")
+
 BC.classTrees.DRUID = { balance = BALANCE, ["feral combat"] = FERAL, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.DRUID = {

@@ -85,6 +85,8 @@ function BC.Context()
     -- player can attack, for a spell without a target of its own, as Vanish).
     context.stealthed = IsStealthed() == true
     context.pvp = kind == "pvp" or kind == "arena" or (UnitIsPlayer("target") and UnitCanAttack("player", "target"))
+    -- Flagged for PvP: an enemy player may be near without being the target.
+    context.flagged = UnitIsPVP("player") == true
     if home or finder then
         context.place = (kind == "party" or kind == "raid") and BC.places.instance or BC.places.group
         local role = UnitGroupRolesAssigned("player")

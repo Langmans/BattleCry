@@ -1190,6 +1190,40 @@ describe("the sayings", function()
     end)
 end)
 
+describe("a spell that hides the player (Feign Death, Vanish)", function()
+    local FEIGN_DEATH = 5384
+
+    it("keeps its roleplay quiet while the player is flagged for PvP, callouts still go", function()
+        local client = withoutGlobal({
+            trigger(FEIGN_DEATH, "Feign Death", {
+                { text = "Resting my eyes.", channel = "say", where = ALL },
+                { text = "Feigning", channel = "party", where = ALL },
+            }, { hides = true }),
+        })
+        client.group = "party"
+        client.flagged = true
+        client:castAt(FEIGN_DEATH, "")
+        assert.are.same({ { "Feigning", "PARTY" } }, said(client), "an enemy player may be near")
+        client.flagged = false
+        client:castAt(FEIGN_DEATH, "")
+        local sent = said(client)
+        assert.are.equal(2, #sent, "not flagged: the roleplay line too")
+    end)
+
+    it("marks the spells that hide in the data", function()
+        local hides = {}
+        for _, class in ipairs({ "HUNTER", "ROGUE", "DRUID" }) do
+            for _, t in ipairs(NewClient({ class = class }):login().addon:GetModule("Sayings"):ClassSet().triggers) do
+                if t.hides then hides[t.name] = true end
+            end
+        end
+        assert.is_true(hides["Feign Death"])
+        assert.is_true(hides.Vanish)
+        assert.is_true(hides.Stealth)
+        assert.is_true(hides.Prowl)
+    end)
+end)
+
 describe("kinds of line", function()
     it("leave out dad jokes or Skyrim references when the player switched them off", function()
         local client = withoutGlobal({

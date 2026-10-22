@@ -154,6 +154,10 @@ A roleplay line stays quiet where it would give you away:
 
 Callouts still go: only your group reads them. Two marks let a line through:
 
+- A spell that **hides** you (Feign Death, Vanish, Stealth, Shadowmeld,
+  Prowl) also stays quiet while you are flagged for PvP. An enemy player
+  who is not your target could be near, and would learn you are not dead or
+  gone.
 - **Also in stealth (PvE)**: in stealth, but never in PvP. For a spell cast
   while seen that ends in stealth: the rogue's Stealth and Vanish.
 - **Also when hidden**: always, for one meant for the opponent: the rogue's

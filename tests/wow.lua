@@ -1311,6 +1311,10 @@ function NewClient(opts)
     DUEL_WINNER_RETREAT = "%2$s has fled from %1$s in a duel"
     -- client.dead: the player is dead or a ghost (UnitIsDeadOrGhost). GUIDs: the player's is
     -- Player-1, another unit's its table's guid.
+    -- client.flagged: the player is flagged for PvP (UnitIsPVP).
+    function UnitIsPVP(unit)
+        return unit == "player" and client.flagged == true
+    end
     function UnitIsDeadOrGhost(unit)
         return unit == "player" and client.dead == true
     end

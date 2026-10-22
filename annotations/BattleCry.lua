@@ -118,6 +118,7 @@
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
 ---@field ByPet fun(trigger: BattleCryTrigger): BattleCryTrigger a spell the pet casts, not the player
+---@field MarkHiding fun(set: BattleCryClassSet, ...: string) marks the triggers of these names as hiding the player
 ---@field OnEvent fun(event: string, name: string, chance: number, cooldown: number, lines: BattleCryLine[]): BattleCryTrigger a trigger on an event instead of a cast
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
@@ -166,6 +167,7 @@
 ---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
 ---@field byPet boolean? the pet casts the spell (Seduction), not the player
 ---@field event string? a BC.events value: speaks on that event instead of a cast; its spell is 0
+---@field hides boolean? the spell hides the player (Feign Death, Vanish): its roleplay counts as PvP while flagged
 ---@field lines BattleCryLine[]
 
 ---Something an accent adds to a line now and then.
@@ -194,6 +196,7 @@
 ---@field role? string the group's role, else tank while a tank aura is on; nil for neither (Pick.lua then takes the one the talent tree means)
 ---@field specID? number the ID of the specialization the game says the player has; nil for none
 ---@field petFamily? number the pet's creature family ID; nil without a pet or when hidden
+---@field flagged boolean? the player is flagged for PvP
 
 ---The sayings engine (Modules\Sayings).
 ---@class BattleCrySayings: BattleCryModule

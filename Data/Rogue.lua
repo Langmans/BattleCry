@@ -245,6 +245,8 @@ BC.classDefaults.ROGUE = {
     },
 }
 
+D.MarkHiding(BC.classDefaults.ROGUE, "Stealth", "Vanish")
+
 BC.classTrees.ROGUE = { assassination = ASSASSINATION, combat = COMBAT, subtlety = SUBTLETY }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.ROGUE = {

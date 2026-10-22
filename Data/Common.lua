@@ -249,3 +249,4 @@ BC.commonDefaults = {
         ),
     },
 }
+D.MarkHiding(BC.commonDefaults, "Shadowmeld")

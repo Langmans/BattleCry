@@ -183,7 +183,8 @@ local function Sort(trigger, context, target, reaction, opponent)
         castOnSelf = nil
     end
     castReaction = reaction
-    castInPvP = context.pvp or opponent ~= nil
+    -- A spell that hides the player (Feign Death, Vanish) counts as PvP while they are flagged.
+    castInPvP = context.pvp or opponent ~= nil or (trigger.hides == true and context.flagged == true)
     castInDuel = opponent == BC.castOn.duel
     for index, line in ipairs(trigger.lines) do
         if Fits(line, context, target) then

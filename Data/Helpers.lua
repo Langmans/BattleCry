@@ -107,6 +107,21 @@ function data.Racial(trigger, ...)
     return trigger
 end
 
+---Marks the set's triggers of these names as hiding the player (Feign Death, Vanish, Stealth):
+---their roleplay stays quiet while the player is flagged for PvP, where an unseen enemy player
+---would learn they are not dead or gone.
+---@param set BattleCryClassSet
+---@param ... string trigger names
+function data.MarkHiding(set, ...)
+    ---@type string[]
+    local names = { ... }
+    for _, trigger in ipairs(set.triggers) do
+        for _, name in ipairs(names) do
+            if trigger.name == name then trigger.hides = true end
+        end
+    end
+end
+
 ---A trigger on an event instead of a cast (BC.events): no spell, its name the event's English one.
 ---@param event string a BC.events value
 ---@param name string

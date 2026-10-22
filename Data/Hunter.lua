@@ -373,6 +373,8 @@ BC.classDefaults.HUNTER = {
     },
 }
 
+D.MarkHiding(BC.classDefaults.HUNTER, "Feign Death", "Prowl")
+
 BC.classTrees.HUNTER = { ["beast mastery"] = BEAST_MASTERY, marksmanship = MARKSMANSHIP, survival = SURVIVAL }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.HUNTER = {

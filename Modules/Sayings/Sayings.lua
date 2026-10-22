@@ -138,6 +138,7 @@ local function RaceCopy(trigger)
         heals = trigger.heals,
         byPet = trigger.byPet,
         event = trigger.event,
+        hides = trigger.hides,
         lines = lines,
     }
 end
