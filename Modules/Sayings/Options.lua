@@ -144,6 +144,22 @@ function M:AddOptions(root)
         get = get,
         set = set,
     }
+    args.pronouns = {
+        type = "select",
+        name = L.PRONOUNS,
+        desc = L.PRONOUNS_DESC,
+        order = 2.6,
+        values = { auto = L.PRONOUNS_AUTO, he = L.PRONOUNS_HE, she = L.PRONOUNS_SHE, they = L.PRONOUNS_THEY },
+        sorting = { "auto", "he", "she", "they" },
+        get = function()
+            return M.db.char.pronouns or "auto"
+        end,
+        ---@param _ table AceConfig's info about the option
+        ---@param value string
+        set = function(_, value)
+            M.db.char.pronouns = value ~= "auto" and value or nil
+        end,
+    }
     get, set = Setting("globalCooldown")
     args.globalCooldown = {
         type = "range",

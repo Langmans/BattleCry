@@ -1252,6 +1252,29 @@ describe("placeholders", function()
         )
     end)
 
+    it("speak of the player as the pronouns chosen for this character, whatever UnitSex says", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", {
+                { text = "fixes {their} hair.", channel = "emote", where = ALL },
+            }),
+        })
+        client.sex = 2
+        local option = client.addon:GetOptionsTable().args.general.args.pronouns
+        assert.are.equal("auto", option.get())
+        assert.are.same({ "auto", "he", "she", "they" }, option.sorting)
+        option.set({}, "she")
+        assert.are.equal("she", client.addon:GetModule("Sayings").db.char.pronouns)
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "fixes her hair.", "EMOTE" } }, said(client))
+        option.set({}, "they")
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "fixes their hair.", "EMOTE" } }, said(client))
+        option.set({}, "auto")
+        assert.is_nil(client.addon:GetModule("Sayings").db.char.pronouns)
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "fixes his hair.", "EMOTE" } }, said(client), "the character's sex again")
+    end)
+
     it("speak of the spell's target as he, she or they, by the unit of that name", function()
         local text = "whispers to {target} until {targetthey} blush; {targettheir} cheeks, {targetthem}."
         local client = withoutGlobal({

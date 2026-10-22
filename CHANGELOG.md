@@ -66,7 +66,8 @@
   - `{faction}`: For the Horde, or the Alliance;
   - pronouns: `{their}`, `{them}`, `{they}`, `{themself}` for you, and
     `{targettheir}` and so on for the target: his or her by their sex. The
-    class lines' emotes use them.
+    class lines' emotes use them. Your character's pronouns can be chosen
+    on the General page (he, she or they), per character.
 - A said or yelled line's accent leaves placeholders alone.
 - Triggers on events instead of casts, with lines for every class: Level
   up, Death, Back to life (thanking whoever rezzed you), Duel won, Duel

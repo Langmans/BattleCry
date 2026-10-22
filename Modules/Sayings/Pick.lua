@@ -232,11 +232,12 @@ end
 local placeholders = {}
 
 -- Pronouns by UnitSex (2 male, 3 female); they for anyone else or not known.
-local PRONOUNS = {
-    [2] = { they = "he", them = "him", their = "his", theirs = "his", themself = "himself" },
-    [3] = { they = "she", them = "her", their = "her", theirs = "hers", themself = "herself" },
-}
+local HE = { they = "he", them = "him", their = "his", theirs = "his", themself = "himself" }
+local SHE = { they = "she", them = "her", their = "her", theirs = "hers", themself = "herself" }
 local THEY = { they = "they", them = "them", their = "their", theirs = "theirs", themself = "themself" }
+local PRONOUNS = { [2] = HE, [3] = SHE }
+-- The pronouns a player may choose for their character instead (db.char.pronouns).
+local CHOSEN = { he = HE, she = SHE, they = THEY }
 -- Units whose name the spell's target may have, for its pronouns.
 local NAMED_UNITS = { "player", "target", "focus", "mouseover", "pettarget", "party1", "party2", "party3", "party4" }
 
@@ -296,7 +297,8 @@ local function Fill(text, target)
     -- A level up's new level, while the client may still give the old one (Events.lua).
     placeholders.level = M.eventLevel or UnitLevel("player")
     placeholders.faction = faction
-    local own, theirs = PronounsOf("player"), PronounsOf(UnitNamed(target))
+    local own = CHOSEN[M.db.char.pronouns] or PronounsOf("player")
+    local theirs = PronounsOf(UnitNamed(target))
     for word, pronoun in pairs(own) do
         placeholders[word] = pronoun
         placeholders["target" .. word] = theirs[word]

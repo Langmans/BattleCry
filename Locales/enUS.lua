@@ -18,6 +18,13 @@ L.QUIET_RESTING_DESC = "No roleplay lines in a city or an inn."
 -- Settings window, BattleCry's page: said and yelled lines in the player's race's dialect.
 L.ACCENT = "Speak with your race's accent"
 L.ACCENT_DESC = "Said and yelled lines take your race's way of speaking: a troll's \"the\" becomes \"da\", an orc now and then adds \"Zug zug.\" Emotes and callouts stay as written."
+-- Settings window, BattleCry's page: how lines speak of this character ({their}, {them}...).
+L.PRONOUNS = "Your character's pronouns"
+L.PRONOUNS_DESC = "How emotes speak of this character, as in \"raises {their} shield\". From your character: as the game has them. Kept per character."
+L.PRONOUNS_AUTO = "From your character"
+L.PRONOUNS_HE = "He / him"
+L.PRONOUNS_SHE = "She / her"
+L.PRONOUNS_THEY = "They / them"
 -- Settings window, BattleCry's page: the least time between two roleplay lines, of any spell.
 L.GLOBAL_COOLDOWN = "Global cooldown"
 L.GLOBAL_COOLDOWN_DESC = "Seconds between two roleplay lines, whatever spell they belong to. Callouts do not wait for it."

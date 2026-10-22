@@ -108,7 +108,8 @@ Each **line** has:
   - `{zone}`, `{class}`, `{race}`, `{level}`: yours;
   - `{faction}`: Horde or Alliance. `/forthe{faction}` works as a game
     emote;
-  - pronouns for you, by `UnitSex`, and "they" when it is not known:
+  - pronouns for you: as you choose them for this character on the General
+    page, else by `UnitSex`, and "they" when it is not known:
     - `{they}`: he / she;
     - `{them}`: him / her;
     - `{their}`: his / her;
