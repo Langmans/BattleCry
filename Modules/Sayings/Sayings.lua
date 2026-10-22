@@ -64,7 +64,7 @@ local sentGUID, sentTarget, sentReaction, sentOpponent
 local OPPONENT_PLAYER = "player"
 -- Units whose name may be the cast's target, beyond the player and the group: friend or enemy is
 -- read from the one that has it.
-local NAMED_UNITS = { "target", "mouseover", "focus" }
+local NAMED_UNITS = { "target", "mouseover", "focus", "pettarget" }
 
 ---A deep copy of plain data.
 ---@param value GameValue
@@ -128,6 +128,7 @@ local function RaceCopy(trigger)
         unlessLoaded = Copy(trigger.unlessLoaded) --[[@as string[]? ]],
         stacks = trigger.stacks,
         heals = trigger.heals,
+        byPet = trigger.byPet,
         lines = lines,
     }
 end
@@ -212,11 +213,17 @@ local function SpokenForElsewhere(trigger)
     return false
 end
 
--- The player's events: the casts, and UNIT_AURA while a trigger asks for a buff's stacks. Registered
--- through a frame of its own, because AceEvent has no unit events, and the client would otherwise
--- hand over every cast and buff of every unit near by.
+-- The player's events: the casts (a cast of the pet's that went through too), and UNIT_AURA while a
+-- trigger asks for a buff's stacks. Registered through a frame of its own, because AceEvent has no
+-- unit events, and the client would otherwise hand over every cast and buff of every unit near by.
 local CAST_EVENTS = { "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }
+local PET_CAST_EVENTS = { UNIT_SPELLCAST_SUCCEEDED = true }
 local casts = CreateFrame("Frame")
+
+-- The triggers of the pet's own spells (those with byPet) by their spell's name in lower case:
+-- Seduction, Spell Lock. Rebuilt with byName; the player's own cast of the name says nothing.
+---@type table<string, BattleCryTrigger>
+local petByName = {}
 
 -- The triggers on a buff's stacks (those with stacks): they speak as the player's buff of their
 -- spell's name reaches that many, not on a cast. Rebuilt with byName.
@@ -227,16 +234,20 @@ local stackTriggers = {}
 ---@type table<BattleCryTrigger, true>
 local reached = setmetatable({}, { __mode = "k" })
 
----Rebuilds the lookups by spell name and of the stack triggers, leaving out triggers another loaded
----addon speaks for, and listens to the player's buffs only while a stack trigger is there.
+---Rebuilds the lookups by spell name, of the pet's spells and of the stack triggers, leaving out
+---triggers another loaded addon speaks for, and listens to the player's buffs only while a stack
+---trigger is there.
 function M:Rebuild()
     wipe(byName)
+    wipe(petByName)
     wipe(stackTriggers)
     for _, trigger in ipairs(self:ClassSet().triggers) do
         if SpokenForElsewhere(trigger) then
             -- Another addon has it.
         elseif trigger.stacks then
             stackTriggers[#stackTriggers + 1] = trigger
+        elseif trigger.byPet then
+            petByName[TriggerName(trigger):lower()] = trigger
         else
             byName[TriggerName(trigger):lower()] = trigger
         end
@@ -292,7 +303,7 @@ end
 ---@return BattleCryCastOn? reaction
 ---@return BattleCryOpponent? opponent
 local function ReactionOf(name)
-    if issecretvalue(name) or name == "" then return nil, nil end
+    if name == nil or issecretvalue(name) or name == "" then return nil, nil end
     local who = name --[[@as string]]
     if who == UnitName("player") or UnitInParty(who) or UnitInRaid(who) then return BC.castOn.friend, nil end
     for _, unit in ipairs(NAMED_UNITS) do
@@ -400,12 +411,31 @@ end
 ---@param castGUID GameValue
 ---@param spellID GameValue
 function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
+    if unit == "pet" then
+        self:PetCast(spellID)
+        return
+    end
     local trigger = TriggerOf(spellID)
     if not trigger then return end
     if not issecretvalue(castGUID) and castGUID == spokenGUID then return end
     -- A cast whose start went unseen: its buffs as they are now.
     if not IsSentCast(castGUID) then self:NoteAuras(trigger) end
     Speak(trigger, castGUID, TargetOf(castGUID), ReactionAt(castGUID))
+end
+
+---The pet cast a spell, and it went through: its trigger speaks, at the pet's target as it is now
+---(the pet's casts have no UNIT_SPELLCAST_SENT), a friend or an enemy as ReactionOf finds it.
+---@param spellID GameValue
+function M:PetCast(spellID)
+    if issecretvalue(spellID) then return end
+    local name = C_Spell.GetSpellName(spellID --[[@as number]])
+    local trigger = name and petByName[name:lower()]
+    if not trigger or trigger.off then return end
+    local target = UnitName("pettarget")
+    if issecretvalue(target) then target = nil end
+    local reaction, opponent = ReactionOf(target)
+    self:NoteAuras(trigger)
+    self:Say(trigger, target --[[@as string?]], reaction, opponent)
 end
 
 ---@param _ Frame
@@ -419,7 +449,11 @@ casts:SetScript("OnEvent", OnCastEvent)
 function M:OnEnable()
     self:Rebuild()
     for _, event in ipairs(CAST_EVENTS) do
-        casts:RegisterUnitEvent(event, "player")
+        if PET_CAST_EVENTS[event] then
+            casts:RegisterUnitEvent(event, "player", "pet")
+        else
+            casts:RegisterUnitEvent(event, "player")
+        end
     end
 end
 

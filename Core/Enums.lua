@@ -27,6 +27,56 @@ BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 -- marks and the accents. Skyborne is WoW: Forever's; its race file is a guess until seen.
 BC.races = SelfKeyedEnum({ "Human", "Dwarf", "NightElf", "Gnome", "Orc", "Scourge", "Tauren", "Troll", "Skyborne" }) --[[@as BattleCryRaces]]
 
+-- The pets' creature families, by the ID UnitCreatureFamily gives as its second return (the same
+-- in every client language). As the client's CreatureFamily table numbers them; to be checked in
+-- WoW: Forever, the Incubus above all.
+BC.petFamilies = {
+    wolf = 1,
+    cat = 2,
+    spider = 3,
+    bear = 4,
+    boar = 5,
+    crocolisk = 6,
+    carrionBird = 7,
+    crab = 8,
+    gorilla = 9,
+    raptor = 11,
+    tallstrider = 12,
+    felhunter = 15,
+    voidwalker = 16,
+    succubus = 17,
+    scorpid = 20,
+    turtle = 21,
+    imp = 23,
+    bat = 24,
+    hyena = 25,
+    owl = 26,
+    windSerpent = 27,
+}
+-- Per class file, the families its pets can be, in the order the options list them.
+BC.classPetFamilies = {
+    WARLOCK = { "imp", "voidwalker", "succubus", "felhunter" },
+    HUNTER = {
+        "bat",
+        "bear",
+        "boar",
+        "carrionBird",
+        "cat",
+        "crab",
+        "crocolisk",
+        "gorilla",
+        "hyena",
+        "owl",
+        "raptor",
+        "scorpid",
+        "spider",
+        "tallstrider",
+        "turtle",
+        "windSerpent",
+        "wolf",
+    },
+}
+
 -- Whom a cast went to.
 -- duel: an attackable player of the player's own faction outside a battleground or arena, which
 -- in Classic is the duel's opponent.

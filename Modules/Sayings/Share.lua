@@ -100,6 +100,7 @@ local function CleanConditions(raw)
         tree = OfType(given.tree, "number") --[[@as number[]? ]],
         spell = OfType(given.spell, "number") --[[@as number[]? ]],
         aura = OfType(given.aura, "number") --[[@as number[]? ]],
+        pet = OfType(given.pet, "number") --[[@as number[]? ]],
         role = OneOf(given.role, ROLE_VALUES) --[[@as string[]? ]],
         on = OneOf(given.on, BC.castOn) --[[@as BattleCryCastOn[]? ]],
     }
@@ -151,6 +152,7 @@ local function CleanTrigger(raw)
         cooldown = Within(given.cooldown, 0, 3600, D.SOMETIMES_CD),
         off = given.off == true or nil,
         heals = given.heals == true or nil,
+        byPet = given.byPet == true or nil,
         stacks = type(given.stacks) == "number" and given.stacks >= 1 and math.floor(given.stacks --[[@as number]]) or nil,
         unlessLoaded = OfType(given.unlessLoaded, "string") --[[@as string[]? ]],
         lines = lines,

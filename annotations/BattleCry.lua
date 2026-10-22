@@ -23,6 +23,8 @@
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
+---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
+---@field classPetFamilies table<string, string[]> Core\Enums.lua: by class file, the petFamilies names its pets can be
 ---@field callouts table<BattleCryChannel, true> Core\Enums.lua: the callout channels
 ---@field classDefaults table<string, BattleCryClassSet> by class file (PALADIN), from Data\
 ---@field commonDefaults BattleCryClassSet what every class says (Hearthstone, racials), from Data\Common.lua
@@ -110,6 +112,7 @@
 ---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
 ---@field OnStacks fun(trigger: BattleCryTrigger, stacks: number): BattleCryTrigger speaks at a buff's stacks instead of on a cast
+---@field ByPet fun(trigger: BattleCryTrigger): BattleCryTrigger a spell the pet casts, not the player
 
 ---Where a line goes: say, yell, emote or a game emote (roleplay; game: the line's text is the
 ---emote's command, /charge), or a group's chat (a callout): smart picks it, party, raid and
@@ -131,6 +134,7 @@
 ---@field role string[]? group roles (roles.tank, ...); the player's must be one of them
 ---@field on BattleCryCastOn[]? whom the cast went to
 ---@field aura number[]? buff or debuff spell IDs; one of them must be on the player as the cast starts
+---@field pet number[]? creature family IDs (BC.petFamilies); the player's pet must be one of them
 
 ---One line a trigger may say.
 ---@class BattleCryLine
@@ -153,6 +157,7 @@
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
+---@field byPet boolean? the pet casts the spell (Seduction), not the player
 ---@field lines BattleCryLine[]
 
 ---Something an accent adds to a line now and then.
@@ -180,6 +185,7 @@
 ---@field tree? number the talent tree with the most points; nil without points
 ---@field role? string the group's role, else tank while a tank aura is on; nil for neither (Pick.lua then takes the one the talent tree means)
 ---@field specID? number the ID of the specialization the game says the player has; nil for none
+---@field petFamily? number the pet's creature family ID; nil without a pet or when hidden
 
 ---The sayings engine (Modules\Sayings).
 ---@class BattleCrySayings: BattleCryModule

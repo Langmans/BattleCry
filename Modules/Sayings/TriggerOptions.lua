@@ -308,6 +308,18 @@ local function TreeEntries()
     return entries, trees
 end
 
+---The kinds of pet the player's class has, as row entries: its BC.petFamilies name and its title.
+---Empty for a class without pets.
+---@return { [1]: string, [2]: string }[]
+local function PetEntries()
+    ---@type { [1]: string, [2]: string }[]
+    local entries = {}
+    for i, family in ipairs(BC.classPetFamilies[M.PlayerClass()] or {}) do
+        entries[i] = { family, L["PET_" .. family:upper()] }
+    end
+    return entries
+end
+
 ---A talent tree's icon as text markup: its tab's icon from the class data.
 ---@param tree number
 ---@return string
@@ -481,6 +493,20 @@ local function LineBox(trigger, line, index)
         Row(args, "tree", L.CONDITION_TREE, L.CONDITION_TREE_DESC, 20, treeEntries, GetTree, SetTree)
     end
     Row(args, "role", L.CONDITION_ROLE, L.CONDITION_ROLE_DESC, 30, ROLES, GetRole, SetRole)
+    local petEntries = PetEntries()
+    if #petEntries > 0 then
+        ---@param family string a BC.petFamilies name
+        ---@return boolean
+        local function GetPet(family)
+            return HasCondition(line, "pet", BC.petFamilies[family])
+        end
+        ---@param family string
+        ---@param on boolean
+        local function SetPet(family, on)
+            SetCondition(line, "pet", BC.petFamilies[family], on)
+        end
+        Row(args, "pet", L.CONDITION_PET, L.CONDITION_PET_DESC, 35, petEntries, GetPet, SetPet)
+    end
     for key, option in pairs({
         text = {
             type = "input",
@@ -684,6 +710,21 @@ local function TriggerPage(trigger, index)
             ---@param value number
             set = function(_, value)
                 trigger.cooldown = value
+            end,
+        },
+        byPet = {
+            type = "toggle",
+            name = L.BY_PET,
+            desc = L.BY_PET_DESC,
+            order = 3.45,
+            get = function()
+                return trigger.byPet == true
+            end,
+            ---@param _ table AceConfig's info about the option
+            ---@param on boolean
+            set = function(_, on)
+                trigger.byPet = on or nil
+                M:Rebuild()
             end,
         },
         heals = {

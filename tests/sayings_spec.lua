@@ -99,9 +99,9 @@ describe("the sayings", function()
         assert.are.same({}, client.errors)
     end)
 
-    it("hears only the player's casts: the client never hands it another unit's", function()
+    it("hears only the player's casts, and the pet's that went through: never another unit's", function()
         local client = with({})
-        ---How each frame registered `event`: "player", true for every unit.
+        ---How each frame registered `event`: "player", a set of units, true for every unit.
         local function registrations(event)
             local found = {}
             for _, frame in ipairs(client.frames) do
@@ -109,9 +109,10 @@ describe("the sayings", function()
             end
             return found
         end
-        for _, event in ipairs({ "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED" }) do
+        for _, event in ipairs({ "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_START" }) do
             assert.are.same({ "player" }, registrations(event), event)
         end
+        assert.are.same({ { player = true, pet = true } }, registrations("UNIT_SPELLCAST_SUCCEEDED"))
         client.addon:SetModuleOn("Sayings", false)
         assert.are.same({}, registrations("UNIT_SPELLCAST_SUCCEEDED"), "switched off")
     end)
@@ -1229,6 +1230,98 @@ describe("placeholders", function()
     end)
 end)
 
+describe("the pet", function()
+    local SEDUCTION, SUCCUBUS, IMP = 6358, 17, 23
+
+    local function seduction(lines)
+        local client = withoutGlobal({ trigger(SEDUCTION, "Seduction", lines, { byPet = true }) })
+        client.pet, client.petFamily = "Lashka", SUCCUBUS
+        client.pettarget = { name = "Hogger", enemy = true }
+        return client
+    end
+
+    it("speaks on a spell its pet casts, at the pet's target", function()
+        local client = seduction({ { text = "Look into her eyes, {target}.", channel = "say", where = ALL } })
+        client:petCast(SEDUCTION)
+        assert.are.same({ { "Look into her eyes, Hogger.", "SAY" } }, said(client))
+    end)
+
+    it("knows the pet's target as a friend or an enemy", function()
+        local client = seduction({
+            { text = "Not on a friend.", channel = "say", where = ALL, conditions = { on = { "friend" } } },
+            { text = "On an enemy.", channel = "say", where = ALL, conditions = { on = { "enemy" } } },
+        })
+        client:petCast(SEDUCTION)
+        assert.are.same({ { "On an enemy.", "SAY" } }, said(client))
+    end)
+
+    it("leaves a pet's spell to the pet: the player casting it says nothing, nor the pet another", function()
+        local client = seduction({ { text = "Seduced.", channel = "say", where = ALL } })
+        client:castAt(SEDUCTION, "Hogger")
+        assert.are.same({}, said(client), "the player's cast")
+        client:petCast(JUDGEMENT)
+        assert.are.same({}, said(client), "a spell of no pet trigger")
+    end)
+
+    it("says nothing for a pet's hidden spell ID, or a pet trigger switched off", function()
+        local client = seduction({ { text = "Seduced.", channel = "say", where = ALL } })
+        client:petCast(SECRET)
+        assert.are.same({}, said(client))
+        client.addon:GetModule("Sayings"):ClassSet().triggers[1].off = true
+        client:petCast(SEDUCTION)
+        assert.are.same({}, said(client))
+    end)
+
+    it("fits a line to the kind of pet out: a succubus, an imp", function()
+        local client = seduction({
+            { text = "Her.", channel = "say", where = ALL, conditions = { pet = { SUCCUBUS } } },
+            { text = "The little one.", channel = "say", where = ALL, conditions = { pet = { IMP } } },
+        })
+        client:petCast(SEDUCTION)
+        assert.are.same({ { "Her.", "SAY" } }, said(client))
+        client.petFamily = SECRET
+        client:petCast(SEDUCTION)
+        assert.are.same({}, said(client), "a hidden family fits neither")
+    end)
+
+    it("marks a spell as the pet's, and asks for a kind of pet, on the options page", function()
+        local client = with({
+            trigger(JUDGEMENT, "Judgement", {
+                { text = "Hi.", channel = "say", where = ALL },
+            }),
+        }, { class = "WARLOCK" })
+        local sayings = client.addon:GetModule("Sayings")
+        local page = client.addon:GetOptionsTable().args.triggers.args.t1.args
+        assert.is_false(page.byPet.get())
+        page.byPet.set({}, true)
+        assert.is_true(sayings:ClassSet().triggers[1].byPet)
+        page.byPet.set({}, false)
+        assert.is_nil(sayings:ClassSet().triggers[1].byPet)
+        -- A row of ticks, one per kind of pet the class has.
+        local succubus = page.l1.args.pet_succubus
+        assert.are.equal("Succubus", succubus.name)
+        assert.is_false(succubus.get())
+        succubus.set({}, true)
+        assert.are.same({ SUCCUBUS }, sayings:ClassSet().triggers[1].lines[1].conditions.pet)
+        assert.is_true(succubus.get())
+        succubus.set({}, false)
+        assert.is_nil(sayings:ClassSet().triggers[1].lines[1].conditions)
+        assert.is_nil(page.l1.args.pet_wolf, "a warlock has no wolf")
+        local paladin = with({ trigger(JUDGEMENT, "Judgement", { { text = "Hi.", channel = "say", where = ALL } }) })
+        assert.is_nil(paladin.addon:GetOptionsTable().args.triggers.args.t1.args.l1.args.pet, "no pets: no row")
+    end)
+
+    it("gives the warlock's demons their own spells", function()
+        local client = NewClient({ class = "WARLOCK" }):login()
+        local byPet = {}
+        for _, t in ipairs(client.addon:GetModule("Sayings"):ClassSet().triggers) do
+            if t.byPet then byPet[t.name] = true end
+        end
+        assert.is_true(byPet.Seduction)
+        assert.is_true(byPet["Spell Lock"])
+    end)
+end)
+
 describe("a trigger on a buff's stacks", function()
     local PLAINSRUNNING = 1259918
 
@@ -1371,7 +1464,7 @@ describe("every class's defaults", function()
             LAYDOWN FLEE WAIT WHISTLE SOOTHE GROWL CHICKEN TAUNT MOCK VICTORY READY LAUGH GLOAT PLEAD CHEER
             COMFORT CACKLE SHY PONDER BYE GRIN DUCK COWER BONK YAWN POKE TICKLE VIOLIN PITY RASP SNICKER
             GOLFCLAP PAT GIGGLE CHUCKLE NO EAT DRINK COLD BECKON BLEED SIGH FLIRT HUG SLEEP PURR SNARL
-            FORTHEALLIANCE FORTHEHORDE TRAIN]]):gmatch("%u+")
+            FORTHEALLIANCE FORTHEHORDE TRAIN WINK HOWL]]):gmatch("%u+")
         do
             known[token] = true
         end

@@ -34,6 +34,10 @@
   Bane of Havoc, Wild Growth and more), its names (Salvation, the
   warlock's banes, Subjugate Demon), and its racial priest spells per race.
   Spells Forever dropped are left out.
+- **Pets**: the warlock's demons and the hunter's pet families speak on
+  their own spells (Seduction, Lash of Pain, Spell Lock, Consume Shadows, a
+  boar's Charge, Prowl, Furious Howl, Screech...), and some lines name the
+  pet or ask for a kind of pet.
 - **Every race**: its active racials as WoW: Forever has them (Will to
   Survive, Stoneform, Shadowmeld, Elune's Light, Eureka!, Blood Fury,
   Shatter Curse, War Stomp, Berserking, Rapid Regeneration, Will of the
@@ -60,6 +64,10 @@
   - `{mytarget}`: your own target (a mouseover cast goes elsewhere);
   - `{pet}`, `{zone}`, `{class}`, `{race}`, `{level}`;
   - `{faction}`: For the Horde, or the Alliance.
+- A trigger can speak on a spell your pet casts, and a line can ask for a
+  kind of pet (a succubus, an imp, a cat...).
+- A hybrid talent tree (Discipline, Feral) takes its role from the spell:
+  healer on a heal unless it goes to an enemy, else damage; a bear tanks.
 - A trigger can speak on a buff's stacks instead of a cast: once when your
   buff of that name reaches them, again after they dropped.
 - Said and yelled lines speak with your race's accent: a troll's "da" and

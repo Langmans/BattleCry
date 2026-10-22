@@ -85,6 +85,27 @@ end
 
 -- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
 local SPELLS = {
+    -- The pets' spells: a boar's Charge, the warlock's demons'.
+    [7371] = "Charge",
+    [24450] = "Prowl",
+    [23099] = "Dash",
+    [24604] = "Furious Howl",
+    [24423] = "Screech",
+    [26064] = "Shell Shield",
+    [24640] = "Scorpid Poison",
+    [24844] = "Lightning Breath",
+    [26090] = "Thunderstomp",
+    [17767] = "Consume Shadows",
+    [6358] = "Seduction",
+    [7814] = "Lash of Pain",
+    [6360] = "Soothing Kiss",
+    [7870] = "Lesser Invisibility",
+    [2947] = "Fire Shield",
+    [4511] = "Phase Shift",
+    [7812] = "Sacrifice",
+    [17735] = "Suffering",
+    [19244] = "Spell Lock",
+    [19505] = "Devour Magic",
     -- WoW: Forever's own class spells.
     [1311649] = "Seal of Fury",
     [1325499] = "Revoke",
@@ -649,8 +670,15 @@ function NewClient(opts)
     -- client.mouseover and client.focus likewise. enemy: the player can attack it (UnitCanAttack).
     -- client.members: the names of the player's group members (UnitInParty, UnitInRaid by name).
     client.members = {}
+    -- client.pettarget: the pet's target, as client.target is the player's.
     local function unitOf(unit)
-        if unit == "target" or unit == "mouseover" or unit == "focus" then return client[unit] end
+        if unit == "target" or unit == "mouseover" or unit == "focus" or unit == "pettarget" then
+            return client[unit]
+        end
+    end
+    -- client.petFamily: the pet's creature family ID (or SECRET), nil without a pet.
+    function UnitCreatureFamily(unit)
+        if unit == "pet" and client.petFamily then return "family", client.petFamily end
     end
     -- client.pet: the pet's name (or SECRET), nil without a pet; client.zone, client.level: where the
     -- player is and their level.
@@ -999,8 +1027,9 @@ function NewClient(opts)
     function Region:RegisterEvent(event)
         self.events[event] = true
     end
-    function Region:RegisterUnitEvent(event, unit)
-        self.events[event] = unit
+    -- One unit is kept as it is, two as a set: { player = true, pet = true }.
+    function Region:RegisterUnitEvent(event, unit, unit2)
+        self.events[event] = unit2 and { [unit] = true, [unit2] = true } or unit
     end
     function Region:UnregisterEvent(event)
         self.events[event] = nil
@@ -1363,9 +1392,10 @@ function NewClient(opts)
         local unit = ...
         for _, frame in ipairs(self.frames) do
             local registered = frame.events[event]
-            if registered and (registered == true or registered == unit) and frame.scripts.OnEvent then
-                frame.scripts.OnEvent(frame, event, ...)
-            end
+            local forUnit = registered == true
+                or registered == unit
+                or (type(registered) == "table" and registered[unit] == true)
+            if registered and forUnit and frame.scripts.OnEvent then frame.scripts.OnEvent(frame, event, ...) end
         end
         return self
     end
@@ -1414,6 +1444,12 @@ function NewClient(opts)
     function client:leaveCombat()
         self.inCombat = false
         return self:fire("PLAYER_REGEN_ENABLED")
+    end
+
+    ---The pet cast a spell, and it went through.
+    ---@param spellID any a number, or SECRET
+    function client:petCast(spellID)
+        return self:fire("UNIT_SPELLCAST_SUCCEEDED", "pet", "Cast-3-1-1-1-pet", spellID)
     end
 
     ---A spell the player cast went through (or `event`, such as UNIT_SPELLCAST_FAILED).

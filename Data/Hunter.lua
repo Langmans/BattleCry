@@ -18,7 +18,7 @@ local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
-local For = D.For
+local For, ByPet = D.For, D.ByPet
 
 -- Talent trees in the client's order.
 local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
@@ -296,6 +296,56 @@ BC.classDefaults.HUNTER = {
             Line("I see everything from here.", C.say, ROLEPLAY),
             Line("squints at the horizon.", C.emote, ROLEPLAY),
         }),
+        -- The pet's own: a boar's Charge, as the boar casts it.
+        ByPet(Trigger(7371, "Charge", SOMETIMES, SOMETIMES_CD, {
+            Line("Here comes the bacon!", C.yell, SOLO),
+            Line("watches {pet} thunder toward {target} like a furry cannonball.", C.emote, ROLEPLAY),
+            Line("Pork chop express, coming through!", C.say, ROLEPLAY),
+            Line("Nobody stands in front of {pet}. Nobody.", C.say, ROLEPLAY),
+        })),
+        -- Each family's own. The ones a pet casts on its own all the time (Furious Howl, Screech,
+        -- Scorpid Poison, Lightning Breath, Thunderstomp) speak seldom.
+        ByPet(Trigger(24450, "Prowl", SOMETIMES, SOMETIMES_CD, {
+            Line("Easy, {pet}. Stalk it.", C.say, ROLEPLAY),
+            Line("watches {pet} melt into the grass.", C.emote, ROLEPLAY),
+            Line("Here, kitty kitty... no, wait. Stay hidden.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(23099, "Dash", SOMETIMES, SOMETIMES_CD, {
+            Line("Go, {pet}, go!", C.yell, SOLO),
+            Line("loses sight of {pet}, gone in a blur.", C.emote, ROLEPLAY),
+            Line("Show-off.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(24604, "Furious Howl", OFTEN, OFTEN_CD, {
+            Line("/howl", C.game, ROLEPLAY),
+            Line("howls along with {pet}.", C.emote, ROLEPLAY),
+            Line("The pack hunts together!", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(24423, "Screech", OFTEN, OFTEN_CD, {
+            Line("Ow. My ears, {pet}.", C.say, ROLEPLAY),
+            Line("covers their ears as {pet} screeches at {target}.", C.emote, ROLEPLAY),
+            Line("Tell them how you really feel, {pet}.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(26064, "Shell Shield", SOMETIMES, SOMETIMES_CD, {
+            Line("Hide, {pet}. I'll knock when it's over.", C.say, ROLEPLAY),
+            Line("watches {pet} pull into its shell.", C.emote, ROLEPLAY),
+            Line("Turtle up!", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(24640, "Scorpid Poison", OFTEN, OFTEN_CD, {
+            Line("Sting them, {pet}.", C.say, ROLEPLAY),
+            Line("watches {pet} jab {target} with its tail.", C.emote, ROLEPLAY),
+            Line("Pointy end first.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(24844, "Lightning Breath", OFTEN, OFTEN_CD, {
+            Line("Breathe on them, {pet}!", C.say, ROLEPLAY),
+            Line("watches {pet} crackle lightning at {target}.", C.emote, ROLEPLAY),
+            Line("Mind the static.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(26090, "Thunderstomp", OFTEN, OFTEN_CD, {
+            Line("Stomp them flat, {pet}!", C.yell, SOLO),
+            Line("steadies themself as {pet} pounds the ground.", C.emote, ROLEPLAY),
+            Line("/flex", C.game, ROLEPLAY),
+        })),
+
         -- WoW: Forever's own.
         Trigger(1293241, "Summon Hawk", SOMETIMES, SOMETIMES_CD, {
             Line("/whistle", C.game, ROLEPLAY),

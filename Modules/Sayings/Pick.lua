@@ -122,6 +122,7 @@ local function Holds(conditions, context)
     if conditions.role and not Has(conditions.role, context.role) then return false end
     if conditions.on and not WentToAny(conditions.on) then return false end
     if conditions.aura and not HadAny(conditions.aura) then return false end
+    if conditions.pet and not Has(conditions.pet, context.petFamily) then return false end
     return true
 end
 

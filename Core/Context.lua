@@ -97,5 +97,8 @@ function BC.Context()
     context.resting = IsResting() == true
     context.tree = MostPoints()
     context.specID = ChosenSpec()
+    -- The pet's creature family ID (Succubus 17), nil without a pet or when the client hides it.
+    local _, family = UnitCreatureFamily("pet")
+    context.petFamily = not issecretvalue(family) and family or nil
     return context
 end

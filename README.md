@@ -99,6 +99,7 @@ Each **line** has:
   - **cast on**: yourself, someone else, a friend, an enemy, your duel
     opponent;
   - **buff** on you as the cast starts;
+  - **pet**: the kind of pet you have out (hunters and warlocks);
 - **Also in stealth (PvE)** and **Also when hidden** (see below);
 - placeholders:
   - `{target}`: whom the spell went to;
@@ -144,6 +145,15 @@ Callouts still go: only your group reads them. Two marks let a line through:
   while seen that ends in stealth: the rogue's Stealth and Vanish.
 - **Also when hidden**: always, for one meant for the opponent: the rogue's
   Sap emotes (/bonk, /poke, /violin...) at a duel opponent only.
+
+### Pets
+
+- A trigger marked **cast by your pet** speaks when your pet casts the
+  spell, at your pet's target: a succubus's Seduction, a felhunter's Spell
+  Lock, a boar's Charge, a cat's Prowl.
+- A line can ask for a **kind of pet** out (a row of ticks for hunters and
+  warlocks): a succubus line on Health Funnel, an imp line beside it.
+- `{pet}` puts the pet's name in a line.
 
 ### Accents
 

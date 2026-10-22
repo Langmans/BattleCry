@@ -91,6 +91,15 @@ function data.Racial(trigger, ...)
     return trigger
 end
 
+---A trigger of a spell the pet casts (a succubus's Seduction), not the player: it speaks as the pet's
+---cast goes through, at the pet's target.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.ByPet(trigger)
+    trigger.byPet = true
+    return trigger
+end
+
 ---A trigger that speaks when the player's buff of its spell's name reaches this many stacks, not
 ---on a cast: Plainsrunning at full speed.
 ---@param trigger BattleCryTrigger

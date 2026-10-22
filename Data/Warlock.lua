@@ -17,7 +17,8 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
-local For = D.For
+local For, ByPet = D.For, D.ByPet
+local P = BC.petFamilies
 
 -- Talent trees in the client's order.
 local AFFLICTION, DEMONOLOGY, DESTRUCTION = 1, 2, 3
@@ -206,6 +207,74 @@ BC.classDefaults.WARLOCK = {
             Line("Hungry for magic, boy?", C.say, ROLEPLAY),
             Line("Sniff out the casters.", C.say, ROLEPLAY),
         }),
+        -- The demons' own spells: they speak as the demon casts them, at its target. Not Firebolt
+        -- or Torment, which a demon casts on its own every few seconds.
+        ByPet(Trigger(6358, "Seduction", SELDOM, SELDOM_CD, {
+            Line("Look into her eyes, {target}. That's it. Relax.", C.say, ROLEPLAY),
+            Line("watches {pet} sway toward {target}. Nobody resists her for long.", C.emote, ROLEPLAY),
+            Line("{pet}, be gentle with {target}. Or don't.", C.say, ROLEPLAY),
+            Line("Don't worry, {target}. She only bites if you ask nicely.", C.say, ROLEPLAY),
+            Line(
+                "clears their throat as {pet} whispers something to {target} that makes them blush.",
+                C.emote,
+                ROLEPLAY
+            ),
+            Line("{pet} has that look in her eyes again. Poor {target}.", C.say, ROLEPLAY),
+            Line("Take your time, {pet}. {target} isn't going anywhere.", C.say, ROLEPLAY),
+            Line("/wink", C.game, ROLEPLAY),
+            Line("Seduced {target}", C.smart, CALLOUT),
+        })),
+        ByPet(Trigger(7814, "Lash of Pain", OFTEN, OFTEN_CD, {
+            Line("Harder, {pet}.", C.say, ROLEPLAY),
+            Line("watches {pet} crack her whip at {target}. Someone is enjoying this.", C.emote, ROLEPLAY),
+            Line("She does love her work.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(6360, "Soothing Kiss", SOMETIMES, SOMETIMES_CD, {
+            Line("A kiss to make it all better, {target}?", C.say, ROLEPLAY),
+            Line("looks away as {pet} blows {target} a kiss.", C.emote, ROLEPLAY),
+            Line("Don't fall for it, {target}.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(7870, "Lesser Invisibility", SOMETIMES, SOMETIMES_CD, {
+            Line("Where did she go? Oh, there.", C.say, ROLEPLAY),
+            Line("loses sight of {pet}, and smiles.", C.emote, ROLEPLAY),
+            Line("Now you see her.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(2947, "Fire Shield", SOMETIMES, SOMETIMES_CD, {
+            Line("Keep {target} warm, {pet}.", C.say, ROLEPLAY),
+            Line("watches {pet} wrap {target} in flames.", C.emote, ROLEPLAY),
+            Line("Don't touch, it's hot.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(4511, "Phase Shift", SOMETIMES, SOMETIMES_CD, {
+            Line("Hiding again, {pet}?", C.say, ROLEPLAY),
+            Line("rolls their eyes as {pet} flickers out of sight.", C.emote, ROLEPLAY),
+            Line("Coward.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(7812, "Sacrifice", SELDOM, SELDOM_CD, {
+            Line("Your sacrifice is noted, {pet}.", C.say, ROLEPLAY),
+            Line("hides behind a shield of void.", C.emote, ROLEPLAY),
+            Line("Good. Now protect me.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(17767, "Consume Shadows", SOMETIMES, SOMETIMES_CD, {
+            Line("Eat your fill of the dark, {pet}.", C.say, ROLEPLAY),
+            Line("watches {pet} drink in the shadows and knit itself back together.", C.emote, ROLEPLAY),
+            Line("Patch yourself up. I'm busy.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(17735, "Suffering", SELDOM, SELDOM_CD, {
+            Line("Look at the big one, all of you.", C.say, ROLEPLAY),
+            Line("watches {pet} draw every eye in the room.", C.emote, ROLEPLAY),
+            Line("Suffer, as it should be.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(19244, "Spell Lock", SOMETIMES, SOMETIMES_CD, {
+            Line("No spells for you, {target}.", C.say, ROLEPLAY),
+            Line("grins as {pet} snaps {target}'s spell in two.", C.emote, ROLEPLAY),
+            Line("Good dog.", C.say, ROLEPLAY),
+        })),
+        ByPet(Trigger(19505, "Devour Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("Eat it up, {pet}.", C.say, ROLEPLAY),
+            Line("watches {pet} gulp down the magic on {target}.", C.emote, ROLEPLAY),
+            Line("Tasty, isn't it?", C.say, ROLEPLAY),
+        })),
+
         Trigger(18708, "Fel Domination", SELDOM, SELDOM_CD, {
             Line("snaps their fingers. A demon, now.", C.emote, ROLEPLAY),
             Line("Come. Quickly.", C.say, ROLEPLAY),
@@ -224,6 +293,8 @@ BC.classDefaults.WARLOCK = {
         }),
         Trigger(755, "Health Funnel", SOMETIMES, SOMETIMES_CD, {
             Line("Drink, {pet}. Don't get used to it.", C.say, ROLEPLAY),
+            Line("Don't look at me like that, {pet}. Just drink.", C.say, ROLEPLAY, { pet = { P.succubus } }),
+            Line("Stop whining and drink, {pet}.", C.say, ROLEPLAY, { pet = { P.imp } }),
             Line("Stay with me, {target}.", C.say, ROLEPLAY),
             Line("pours their own life into {target}.", C.emote, ROLEPLAY),
             Line("Don't make me summon another one.", C.say, ROLEPLAY),
