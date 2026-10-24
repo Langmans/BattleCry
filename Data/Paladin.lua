@@ -18,6 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
+local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -123,14 +124,14 @@ BC.classDefaults.PALADIN = {
             Line("You cannot touch me, {target}. I can touch you.", C.say, ROLEPLAY, BUBBLED),
         }),
         -- WoW: Forever's melee strike, the paladin's most cast spell: the lowest chance.
-        Trigger(679, "Holy Strike", OFTEN, OFTEN_CD, {
+        ForeverOnly(Trigger(679, "Holy Strike", OFTEN, OFTEN_CD, {
             Line("Feel the Light, {target}!", C.say, ROLEPLAY),
             Line("brings down a blow wreathed in holy light on {target}.", C.emote, ROLEPLAY),
             Line("Light, lend weight to my arm.", C.say, ROLEPLAY),
             Line("strikes {target} with a hammer's honest weight.", C.emote, ROLEPLAY),
             Line("Stand down, {target}. This is your last warning.", C.say, ROLEPLAY, For(PROTECTION)),
             Line("Every blow a prayer, {target}.", C.say, ROLEPLAY, For(RETRIBUTION)),
-        }),
+        })),
         Trigger(21084, "Seal of Righteousness", OFTEN, OFTEN_CD, {
             Line("Righteousness, guide my hand.", C.say, ROLEPLAY),
             Line("raises a weapon glowing with steady holy light.", C.emote, ROLEPLAY),
@@ -303,18 +304,16 @@ BC.classDefaults.PALADIN = {
             Line("blesses {target} in the name of the kings.", C.emote, ROLEPLAY, OTHER),
             Line("For the kings, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        -- Classic's Blessing of Salvation; WoW: Forever calls it Salvation, no blessing.
-        Trigger(1038, "Salvation", OFTEN, 120, {
+        Trigger(1038, ByClient("Salvation", "Blessing of Salvation"), OFTEN, 120, {
             Line("Easy now, {target}. Let them look elsewhere.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a quiet calm.", C.emote, ROLEPLAY, OTHER),
             Line("Fewer eyes on you, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Trigger(20911, "Blessing of Sanctuary", OFTEN, 120, {
-        --     Line("Find sanctuary in the Light, {target}.", C.say, ROLEPLAY, OTHER),
-        --     Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
-        --     Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
-        -- }),
+        ClassicOnly(Trigger(20911, "Blessing of Sanctuary", OFTEN, 120, {
+            Line("Find sanctuary in the Light, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
+            Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
+        })),
         Trigger(19977, "Blessing of Light", OFTEN, 120, {
             Line("May the Light find you easily, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with light.", C.emote, ROLEPLAY, OTHER),
@@ -335,8 +334,7 @@ BC.classDefaults.PALADIN = {
             Line("blesses a whole company in the name of the kings.", C.emote, ROLEPLAY),
             Line("The kings of old march with us.", C.say, ROLEPLAY),
         }),
-        -- Classic's Greater Blessing of Salvation.
-        Trigger(25895, "Mass Salvation", OFTEN, 300, {
+        Trigger(25895, ByClient("Mass Salvation", "Greater Blessing of Salvation"), OFTEN, 300, {
             Line("Quiet now, all of you.", C.say, ROLEPLAY),
             Line("wraps a whole company in calm.", C.emote, ROLEPLAY),
             Line("Let the tank keep their eyes.", C.say, ROLEPLAY),
@@ -346,12 +344,11 @@ BC.classDefaults.PALADIN = {
             Line("blesses a whole company with light.", C.emote, ROLEPLAY),
             Line("Healers, they are ready for you.", C.say, ROLEPLAY),
         }),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
-        --     Line("Sanctuary for all of you.", C.say, ROLEPLAY),
-        --     Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
-        --     Line("Let them break on all of us.", C.say, ROLEPLAY),
-        -- }),
+        ClassicOnly(Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
+            Line("Sanctuary for all of you.", C.say, ROLEPLAY),
+            Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
+            Line("Let them break on all of us.", C.say, ROLEPLAY),
+        })),
 
         -- Auras.
         Trigger(465, "Devotion Aura", 50, 60, {
@@ -384,12 +381,11 @@ BC.classDefaults.PALADIN = {
             Line("glows with a cool light against the heat.", C.emote, ROLEPLAY),
             Line("Walk through the fire. I have you.", C.say, ROLEPLAY),
         }),
-        -- Not in WoW: Forever's talents or class spells, kept for Classic.
-        -- Trigger(20218, "Sanctity Aura", 50, 60, {
-        --     Line("Holy ground walks with me.", C.say, ROLEPLAY),
-        --     Line("radiates a fierce, sanctified light.", C.emote, ROLEPLAY),
-        --     Line("Strike with the Light behind you.", C.say, ROLEPLAY),
-        -- }),
+        ClassicOnly(Trigger(20218, "Sanctity Aura", 50, 60, {
+            Line("Holy ground walks with me.", C.say, ROLEPLAY),
+            Line("radiates a fierce, sanctified light.", C.emote, ROLEPLAY),
+            Line("Strike with the Light behind you.", C.say, ROLEPLAY),
+        })),
 
         -- Away.
         Trigger(13819, "Summon Warhorse", SOMETIMES, 300, {
@@ -403,21 +399,21 @@ BC.classDefaults.PALADIN = {
             Line("We ride for the Light.", C.say, ROLEPLAY),
         }),
         -- WoW: Forever's own.
-        Trigger(1311649, "Seal of Fury", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Trigger(1311649, "Seal of Fury", SOMETIMES, SOMETIMES_CD, {
             Line("Fury of the Light, fill my blade.", C.say, ROLEPLAY),
             Line("seals {their} weapon with righteous fury.", C.emote, ROLEPLAY),
             Line("Shield up, blade bright.", C.say, ROLEPLAY, For(PROTECTION)),
-        }),
-        Trigger(1325499, "Revoke", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(1325499, "Revoke", SOMETIMES, SOMETIMES_CD, {
             Line("Salvation's off, {target}. Time to hold some attention.", C.say, ROLEPLAY, OTHER),
             Line("lifts the calm from {target}.", C.emote, ROLEPLAY, OTHER),
             Line("Back in the fight, {target}.", C.say, ROLEPLAY, OTHER),
-        }),
-        Trigger(1310994, "Swift Judgement", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(1310994, "Swift Judgement", SOMETIMES, SOMETIMES_CD, {
             Line("Judged twice, {target}.", C.say, ROLEPLAY),
             Line("judges again before the first verdict has cooled.", C.emote, ROLEPLAY),
             Line("The Light does not wait.", C.say, ROLEPLAY),
-        }),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to go home. The Light will keep.", C.say, ROLEPLAY),

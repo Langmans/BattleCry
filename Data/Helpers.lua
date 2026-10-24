@@ -73,6 +73,32 @@ end
 -- BC.races.Scourge). It goes into the set of a player of one of them, and is left out for any other. Data
 -- only: the set the profile keeps has no races.
 
+---A trigger only WoW: Forever has: left out of the set on Classic.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.ForeverOnly(trigger)
+    trigger.client = BC.clients.forever
+    return trigger
+end
+
+---A trigger only Classic Era has: left out of the set on WoW: Forever.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.ClassicOnly(trigger)
+    trigger.client = BC.clients.classic
+    return trigger
+end
+
+---The value for the client the addon runs on: a spell ID or name that differs between them.
+---@generic T
+---@param forever T
+---@param classic T
+---@return T
+function data.ByClient(forever, classic)
+    if BC.client == BC.clients.classic then return classic end
+    return forever
+end
+
 ---A dad joke: the General page switches them off as a whole.
 ---@param line BattleCryLine
 ---@return BattleCryLine
@@ -122,12 +148,13 @@ function data.Races(line, ...)
     return line
 end
 
----A racial: a trigger for these races only.
+---A racial: a trigger for these races only; with none given, for every race (a racial on one
+---client only: `Racial(t, unpack(ByClient({}, { R.Dwarf })))`).
 ---@param trigger BattleCryTrigger
 ---@param ... string race files
 ---@return BattleCryTrigger
 function data.Racial(trigger, ...)
-    trigger.races = { ... }
+    trigger.races = select("#", ...) > 0 and { ... } or nil
     return trigger
 end
 

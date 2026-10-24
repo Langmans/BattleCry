@@ -98,10 +98,13 @@ function M.PlayerRace()
     return playerRace
 end
 
----Whether a trigger or line of the data is for the player's race: one without races is for all.
+---Whether a trigger or line of the data is for this client (a trigger's mark) and the player's
+---race: one without a client or races is for all.
 ---@param item BattleCryTrigger|BattleCryLine
 ---@return boolean
 local function ForPlayerRace(item)
+    local client = item.client --[[@as string?]]
+    if client and client ~= BC.client then return false end
     if not item.races then return true end
     for _, race in ipairs(item.races) do
         if race == playerRace then return true end
@@ -150,7 +153,8 @@ local defaults
 
 ---The player's defaults: the class's triggers, then the common ones (Data\Common.lua) of the
 ---player's race. A spell both have keeps the class's chance and cooldown, with the common lines
----first. Only lines and triggers for the player's race come in. Shared: copy before changing it.
+---first. Only lines and triggers for this client and the player's race come in. Shared: copy
+---before changing it.
 ---@return BattleCryClassSet
 function M.Defaults()
     if defaults then return defaults end
@@ -159,9 +163,11 @@ function M.Defaults()
     ---@type table<string, BattleCryTrigger>
     local byDataName = {}
     for _, trigger in ipairs((BC.classDefaults[playerClass] or { triggers = {} }).triggers) do
-        local copy = RaceCopy(trigger)
-        triggers[#triggers + 1] = copy
-        byDataName[trigger.name] = copy
+        if ForPlayerRace(trigger) then
+            local copy = RaceCopy(trigger)
+            triggers[#triggers + 1] = copy
+            byDataName[trigger.name] = copy
+        end
     end
     for _, common in ipairs(BC.commonDefaults.triggers) do
         local own = byDataName[common.name]
@@ -302,13 +308,17 @@ function M:UNIT_AURA()
     end
 end
 
----The switched-on trigger of a spell, nil for none or a hidden ID.
+---The switched-on trigger of a spell, nil for none or a hidden ID. Classic names some ranks with
+---a word in brackets ("Create Healthstone (Major)"): without a trigger of the full name, the name
+---without the brackets counts, while Faerie Fire (Feral) keeps its own trigger.
 ---@param spellID GameValue
 ---@return BattleCryTrigger?
 local function TriggerOf(spellID)
     if issecretvalue(spellID) then return nil end
     local name = C_Spell.GetSpellName(spellID --[[@as number]])
-    local trigger = name and byName[name:lower()]
+    if not name then return nil end
+    name = name:lower()
+    local trigger = byName[name] or byName[name:gsub(" %b()$", "")]
     if trigger and not trigger.off then return trigger end
 end
 

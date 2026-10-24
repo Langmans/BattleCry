@@ -19,6 +19,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
+local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
 -- Too long for one line of the set below.
 local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
@@ -120,13 +121,12 @@ BC.classDefaults.HUNTER = {
             Line("drains {target}'s mana with a viper's bite.", C.emote, ROLEPLAY),
             Line("Casters. Always casters.", C.say, ROLEPLAY),
         }),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Trigger(19386, "Wyvern Sting", SELDOM, SELDOM_CD, {
-        --     Line("Sleep, {target}.", C.say, ROLEPLAY),
-        --     Line("puts {target} to sleep with wyvern venom.", C.emote, ROLEPLAY),
-        --     Line("Sweet dreams, {target}.", C.say, ROLEPLAY),
-        --     Line("Sleeping {target}", C.smart, CALLOUT),
-        -- }),
+        ClassicOnly(Trigger(19386, "Wyvern Sting", SELDOM, SELDOM_CD, {
+            Line("Sleep, {target}.", C.say, ROLEPLAY),
+            Line("puts {target} to sleep with wyvern venom.", C.emote, ROLEPLAY),
+            Line("Sweet dreams, {target}.", C.say, ROLEPLAY),
+            Line("Sleeping {target}", C.smart, CALLOUT),
+        })),
 
         -- Melee.
         Trigger(2973, "Raptor Strike", OFTEN, OFTEN_CD, {
@@ -328,7 +328,7 @@ BC.classDefaults.HUNTER = {
             Line("howls along with {pet}.", C.emote, ROLEPLAY),
             Line("The pack hunts together!", C.say, ROLEPLAY),
         })),
-        ByPet(Trigger(24423, "Screech", OFTEN, OFTEN_CD, {
+        ByPet(Trigger(24423, ByClient("Demoralizing Screech", "Screech"), OFTEN, OFTEN_CD, {
             Line("Ow. My ears, {pet}.", C.say, ROLEPLAY),
             Line("covers {their} ears as {pet} screeches at {target}.", C.emote, ROLEPLAY),
             Line("Tell them how you really feel, {pet}.", C.say, ROLEPLAY),
@@ -355,16 +355,16 @@ BC.classDefaults.HUNTER = {
         })),
 
         -- WoW: Forever's own.
-        Trigger(1293241, "Summon Hawk", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Trigger(1293241, "Summon Hawk", SOMETIMES, SOMETIMES_CD, {
             Line("/whistle", C.game, ROLEPLAY),
             Line("whistles, and a hawk dives at {target}.", C.emote, ROLEPLAY),
             Line("From above, {target}!", C.say, ROLEPLAY),
-        }),
-        Trigger(1317257, "Strider Kick", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(1317257, "Strider Kick", SOMETIMES, SOMETIMES_CD, {
             Line("Kick and run!", C.say, ROLEPLAY),
             Line("kicks {target} away and sprints off.", C.emote, ROLEPLAY),
             Line("Keep up if you can, {target}.", C.say, ROLEPLAY),
-        }),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to go home. The pet's hungry anyway.", C.say, ROLEPLAY),
@@ -389,7 +389,8 @@ BC.classTreeIcons.HUNTER = {
 BC.classSpecTrees.HUNTER = { [253] = BEAST_MASTERY, [254] = MARKSMANSHIP, [255] = SURVIVAL }
 BC.classTreeSpells.HUNTER = {
     [BEAST_MASTERY] = { 19577, 19574 }, -- Intimidation, Bestial Wrath
-    -- Aimed Shot is a trainer spell in WoW: Forever, so it says nothing about the tree there.
-    [MARKSMANSHIP] = { 19503, 19506 }, -- Scatter Shot, Trueshot Aura
-    [SURVIVAL] = { 19306, 19263 }, -- Counterattack, Deterrence (Classic: Wyvern Sting 19386 too)
+    -- Scatter Shot, Trueshot Aura; Classic's talent Aimed Shot too (a trainer spell in WoW: Forever).
+    [MARKSMANSHIP] = ByClient({ 19503, 19506 }, { 19503, 19506, 19434 }),
+    -- Counterattack, Deterrence; Classic's Wyvern Sting too.
+    [SURVIVAL] = ByClient({ 19306, 19263 }, { 19306, 19263, 19386 }),
 }

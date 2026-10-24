@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- What every class says: the Hearthstone's lines for anyone, and each race's active racials (WoW:
--- Forever gives most races two). A class's set gets these on top of its own (Sayings.lua): a spell
+-- Forever gives most races two, some of them its own). A class's set gets these on top of its own (Sayings.lua): a spell
 -- both have, as the Hearthstone, speaks with the lines of both, at the class's chance and cooldown.
 --
 -- A line marked with Races, or a trigger with Racial, goes only to a player of that race. Per class
@@ -13,6 +13,7 @@ local D = ns.data
 local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
+local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
 local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
@@ -82,14 +83,14 @@ BC.commonDefaults = {
         }),
 
         -- Human
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1259718, "Will to Survive", SOMETIMES, SOMETIMES_CD, {
                 Line("You won't hold me that easily.", C.say, ROLEPLAY),
                 Line("shrugs off the hold and gets back to it.", C.emote, ROLEPLAY),
                 Line("Humans don't stay down.", C.say, ROLEPLAY),
             }),
             R.Human
-        ),
+        )),
         Racial(
             Trigger(20600, "Perception", SELDOM, SELDOM_CD, {
                 Line("I know you're there. Come out.", C.say, ROLEPLAY),
@@ -110,16 +111,24 @@ BC.commonDefaults = {
             }),
             R.Dwarf
         ),
+        ClassicOnly(Racial(
+            Trigger(2481, "Find Treasure", SELDOM, SELDOM_CD, {
+                Line("I smell gold. Somewhere close.", C.say, ROLEPLAY),
+                Line("sniffs the air like a prospector.", C.emote, ROLEPLAY),
+                Line("A dwarf always knows where the treasure is.", C.say, ROLEPLAY),
+            }),
+            R.Dwarf
+        )),
 
         -- Night Elf
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1259799, "Elune's Light", SOMETIMES, SOMETIMES_CD, {
                 Line("Elune, guide my hand.", C.say, ROLEPLAY),
                 Line("shines with a pale silver light.", C.emote, ROLEPLAY),
                 Line("By the light of the moon!", C.yell, SOLO),
             }),
             R.NightElf
-        ),
+        )),
         -- Cast while seen, ends in stealth: as the rogue's Vanish, never in PvP.
         Racial(
             Trigger(20580, "Shadowmeld", SOMETIMES, SOMETIMES_CD, {
@@ -139,14 +148,14 @@ BC.commonDefaults = {
             }),
             R.Gnome
         ),
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1259823, "Eureka!", SOMETIMES, SOMETIMES_CD, {
                 Line("Eureka!", C.yell, SOLO),
                 Line("snaps {their} fingers. Got it!", C.emote, ROLEPLAY),
                 Line("Of course! Why didn't I think of that sooner?", C.say, ROLEPLAY),
             }),
             R.Gnome
-        ),
+        )),
 
         -- Orc
         Racial(
@@ -157,14 +166,14 @@ BC.commonDefaults = {
             }),
             R.Orc
         ),
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1299026, "Shatter Curse", SOMETIMES, SOMETIMES_CD, {
                 Line("Your curses mean nothing to me.", C.say, ROLEPLAY),
                 Line("shakes off the curse like water.", C.emote, ROLEPLAY),
                 Line("An orc's will is not so easily bent.", C.say, ROLEPLAY),
             }),
             R.Orc
-        ),
+        )),
 
         -- Tauren
         Racial(
@@ -178,7 +187,7 @@ BC.commonDefaults = {
 
         -- Plainsrunning is passive: it speaks at full speed, 30 stacks of its buff (1% each five
         -- seconds of running, as the beta guides had it; to be checked in the game).
-        Racial(
+        ForeverOnly(Racial(
             OnStacks(
                 Trigger(1259918, "Plainsrunning", SELDOM, SELDOM_CD, {
                     Line("/train", C.game, ROLEPLAY),
@@ -189,7 +198,7 @@ BC.commonDefaults = {
                 30
             ),
             R.Tauren
-        ),
+        )),
 
         -- Troll
         Racial(
@@ -200,14 +209,14 @@ BC.commonDefaults = {
             }),
             R.Troll
         ),
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1260270, "Rapid Regeneration", SOMETIMES, SOMETIMES_CD, {
                 Line("Dis? Dis just a scratch, mon.", C.say, ROLEPLAY),
                 Line("watches the wounds close on their own.", C.emote, ROLEPLAY),
                 Line("Trolls always come back.", C.say, ROLEPLAY),
             }),
             R.Troll
-        ),
+        )),
 
         -- Undead
         Racial(
@@ -229,32 +238,32 @@ BC.commonDefaults = {
         ),
 
         -- Skyborne, both factions. Its race file is a guess until seen in the game (Core\Enums.lua).
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1259416, "Walk on Air", SOMETIMES, SOMETIMES_CD, {
                 Line("The wind will catch me.", C.say, ROLEPLAY),
                 Line("drifts down as light as a feather.", C.emote, ROLEPLAY),
                 Line("Falling is for the earthbound.", C.say, ROLEPLAY),
             }),
             R.Skyborne
-        ),
+        )),
         -- Alliance only (High Order); a Horde Skyborne cannot cast it.
-        Racial(
-            Trigger(1259705, "Read Ley Line", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Racial(
+            Trigger(1259705, "Read Leyline", SOMETIMES, SOMETIMES_CD, {
                 Line("The ley lines run strong here.", C.say, ROLEPLAY),
                 Line("traces the ley line with a finger.", C.emote, ROLEPLAY),
                 Line("Mana flows where you know to look.", C.say, ROLEPLAY),
             }),
             R.Skyborne
-        ),
+        )),
         -- Horde only (Windshaper).
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1259686, "Skysight", SOMETIMES, SOMETIMES_CD, {
                 Line("I see the way from up here.", C.say, ROLEPLAY),
                 Line("looks to the sky and quickens {their} step.", C.emote, ROLEPLAY),
                 Line("The winds show me the path.", C.say, ROLEPLAY),
             }),
             R.Skyborne
-        ),
+        )),
     },
 }
 D.MarkHiding(BC.commonDefaults, "Shadowmeld")

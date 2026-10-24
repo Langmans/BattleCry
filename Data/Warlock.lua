@@ -18,6 +18,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
+local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
 local P = BC.petFamilies
 
 -- Talent trees in the client's order.
@@ -102,17 +103,18 @@ BC.classDefaults.WARLOCK = {
             Line("lets corruption seep into {target}.", C.emote, ROLEPLAY),
             Line("Slowly. Very slowly.", C.say, ROLEPLAY, For(AFFLICTION)),
         }),
-        -- WoW: Forever's banes, Classic's Curse of Agony and Curse of Doom.
-        Bane(980, "Bane of Agony", "Agony, {target}. Lots of it."),
+        -- WoW: Forever's banes are Classic's Curse of Agony and Curse of Doom, the same spell IDs.
+        ForeverOnly(Bane(980, "Bane of Agony", "Agony, {target}. Lots of it.")),
+        ClassicOnly(Curse(980, "Curse of Agony", "Agony, {target}. Lots of it.")),
         Curse(702, "Curse of Weakness", "Weak arms, {target}."),
         Curse(704, "Curse of Recklessness", "Go on, {target}. Charge in."),
         Curse(1714, "Curse of Tongues", "Mind your tongue, {target}."),
-        -- WoW: Forever's own spell ID; Classic's is 1490.
-        Curse(440892, "Curse of the Elements", "Every element will hurt you, {target}."),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}."),
+        -- Classic's 440892 is another spell (Mark of Chaos).
+        Curse(ByClient(440892, 1490), "Curse of the Elements", "Every element will hurt you, {target}."),
+        ClassicOnly(Curse(17862, "Curse of Shadow", "Shadow loves you now, {target}.")),
         Curse(18223, "Curse of Exhaustion", "Tired already, {target}?"),
-        Bane(603, "Bane of Doom", "Doom is coming, {target}. Count the seconds."),
+        ForeverOnly(Bane(603, "Bane of Doom", "Doom is coming, {target}. Count the seconds.")),
+        ClassicOnly(Curse(603, "Curse of Doom", "Doom is coming, {target}. Count the seconds.")),
         Trigger(18288, "Amplify Curse", SOMETIMES, SOMETIMES_CD, {
             Line("Louder, curse.", C.say, ROLEPLAY),
             Line("whispers a curse into a scream.", C.emote, ROLEPLAY),
@@ -181,8 +183,7 @@ BC.classDefaults.WARLOCK = {
             Line("Time out, {target}.", C.say, ROLEPLAY),
             Line("Banished {target}", C.smart, CALLOUT),
         }),
-        -- Classic's Enslave Demon.
-        Trigger(1098, "Subjugate Demon", SELDOM, SELDOM_CD, {
+        Trigger(1098, ByClient("Subjugate Demon", "Enslave Demon"), SELDOM, SELDOM_CD, {
             Line("/threaten", C.game, ROLEPLAY),
             Line("You serve me now, {target}.", C.say, ROLEPLAY),
             Line("binds {target} with a fel chain.", C.emote, ROLEPLAY),
@@ -340,13 +341,15 @@ BC.classDefaults.WARLOCK = {
             Line("keeps {their} own soul in a stone.", C.emote, ROLEPLAY, SELF),
             Line("Soulstone on {target}", C.smart, CALLOUT),
         }),
-        Trigger(693, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {
+        -- The stones by a rank both clients name without "(Minor)" and the like; on Classic the
+        -- other ranks match by that name too.
+        Trigger(20022, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {
             DadJoke(Line("This stone has a lot of soul. Funky, even.", C.say, ROLEPLAY)),
             Line("cuts a soul into a stone.", C.emote, ROLEPLAY),
             Line("Who wants to live twice?", C.say, ROLEPLAY),
             Line("A soul, set in stone.", C.say, ROLEPLAY),
         }),
-        Trigger(6201, "Create Healthstone", SOMETIMES, SOMETIMES_CD, {
+        Trigger(5699, "Create Healthstone", SOMETIMES, SOMETIMES_CD, {
             DadJoke(Line("Cookies, anyone? Only a little soul in each.", C.say, ROLEPLAY)),
             Line("Cookies! Come and get them.", C.say, ROLEPLAY),
             Line("presses a soul into a glowing green stone.", C.emote, ROLEPLAY),
@@ -357,7 +360,7 @@ BC.classDefaults.WARLOCK = {
             Line("For later.", C.say, ROLEPLAY),
             Line("A stone for every occasion.", C.say, ROLEPLAY),
         }),
-        Trigger(6366, "Create Firestone", SOMETIMES, SOMETIMES_CD, {
+        Trigger(17951, "Create Firestone", SOMETIMES, SOMETIMES_CD, {
             Line("sets a stone burning.", C.emote, ROLEPLAY),
             Line("Hot to the touch.", C.say, ROLEPLAY),
             Line("Fire in my pocket.", C.say, ROLEPLAY),
@@ -382,8 +385,7 @@ BC.classDefaults.WARLOCK = {
             Line("gives {target} lungs like a fish.", C.emote, ROLEPLAY, OTHER),
             Line("Who needs air?", C.say, ROLEPLAY),
         }),
-        -- Classic's Detect Lesser Invisibility.
-        Trigger(132, "Detect Invisibility", SOMETIMES, SOMETIMES_CD, {
+        Trigger(132, ByClient("Detect Invisibility", "Detect Lesser Invisibility"), SOMETIMES, SOMETIMES_CD, {
             Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
             Line("narrows {their} eyes and sees the unseen.", C.emote, ROLEPLAY),
             Line("I see you.", C.say, ROLEPLAY),
@@ -400,17 +402,17 @@ BC.classDefaults.WARLOCK = {
         }),
 
         -- WoW: Forever's own.
-        Trigger(713, "Summon Incubus", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Trigger(713, "Summon Incubus", SOMETIMES, SOMETIMES_CD, {
             Line("Come, darling. We have work.", C.say, ROLEPLAY),
             Line("summons an incubus with a crooked smile.", C.emote, ROLEPLAY),
             Line("Don't let his charm fool you.", C.say, ROLEPLAY),
-        }),
-        Bane(1225228, "Bane of Havoc", "Everything I give you, {target}, you get twice."),
-        Trigger(412758, "Incinerate", OFTEN, OFTEN_CD, {
+        })),
+        ForeverOnly(Bane(1225228, "Bane of Havoc", "Everything I give you, {target}, you get twice.")),
+        ForeverOnly(Trigger(412758, "Incinerate", OFTEN, OFTEN_CD, {
             Line("Burn, {target}.", C.say, ROLEPLAY),
             Line("incinerates {target} in fel flame.", C.emote, ROLEPLAY),
             Line("Ashes to ashes.", C.say, ROLEPLAY, For(DESTRUCTION)),
-        }),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to my tower. Don't touch anything.", C.say, ROLEPLAY),
@@ -432,7 +434,8 @@ BC.classTreeIcons.WARLOCK = {
 -- only that tree's talents give. Every warlock deals damage, so a group role tells nothing.
 BC.classSpecTrees.WARLOCK = { [265] = AFFLICTION, [266] = DEMONOLOGY, [267] = DESTRUCTION }
 BC.classTreeSpells.WARLOCK = {
-    [AFFLICTION] = { 18265, 18288 }, -- Siphon Life, Amplify Curse (Classic: Dark Pact 18220 too)
+    -- Siphon Life, Amplify Curse; Classic's Dark Pact too.
+    [AFFLICTION] = ByClient({ 18265, 18288 }, { 18265, 18288, 18220 }),
     [DEMONOLOGY] = { 18708, 18788, 19028 }, -- Fel Domination, Demonic Sacrifice, Soul Link
     [DESTRUCTION] = { 17962, 17877 }, -- Conflagrate, Shadowburn
 }

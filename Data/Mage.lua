@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
+local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
 
 -- Talent trees in the client's order.
 local ARCANE, FIRE, FROST = 1, 2, 3
@@ -127,12 +128,11 @@ BC.classDefaults.MAGE = {
             Line("drifts down gently.", C.emote, ROLEPLAY, SELF),
             Line("Gravity is a suggestion.", C.say, ROLEPLAY),
         }),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Trigger(2855, "Detect Magic", SOMETIMES, SOMETIMES_CD, {
-        --     Line("squints at {target}.", C.emote, ROLEPLAY),
-        --     Line("Let's see what you're hiding, {target}.", C.say, ROLEPLAY),
-        --     Line("Oh, that's interesting.", C.say, ROLEPLAY),
-        -- }),
+        ClassicOnly(Trigger(2855, "Detect Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("squints at {target}.", C.emote, ROLEPLAY),
+            Line("Let's see what you're hiding, {target}.", C.say, ROLEPLAY),
+            Line("Oh, that's interesting.", C.say, ROLEPLAY),
+        })),
         Trigger(12043, "Presence of Mind", SELDOM, SELDOM_CD, {
             Line("casts without a moment's pause.", C.emote, ROLEPLAY),
             Line("Instant gratification.", C.say, ROLEPLAY),
@@ -290,27 +290,28 @@ BC.classDefaults.MAGE = {
         Portal(11420, "Thunder Bluff"),
 
         -- WoW: Forever's own.
-        Trigger(1326053, "Frost Blast", OFTEN, OFTEN_CD, {
+        ForeverOnly(Trigger(1326053, "Frost Blast", OFTEN, OFTEN_CD, {
             Line("Chill out, {target}.", C.say, ROLEPLAY),
             Line("flicks a quick blast of frost at {target}.", C.emote, ROLEPLAY),
             Line("Slow down there, {target}.", C.say, ROLEPLAY, For(FROST)),
-        }),
-        Trigger(400574, "Arcane Blast", OFTEN, OFTEN_CD, {
+        })),
+        ForeverOnly(Trigger(400574, "Arcane Blast", OFTEN, OFTEN_CD, {
             Line("Arcane, unfiltered.", C.say, ROLEPLAY),
             Line("blasts {target} with raw arcane power.", C.emote, ROLEPLAY),
             Line("More. More!", C.say, ROLEPLAY, For(ARCANE)),
-        }),
-        Trigger(1326079, "Arcane Wrath", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(1326079, "Arcane Wrath", SOMETIMES, SOMETIMES_CD, {
             Line("Feel the wrath of the arcane, {target}!", C.yell, SOLO),
             Line("gathers a slow, crackling orb of arcane wrath.", C.emote, ROLEPLAY),
             Line("This one's going to hurt, {target}.", C.say, ROLEPLAY),
-        }),
+        })),
         -- A talent; any rank's ID will do (400640 is rank 2).
-        Trigger(400640, "Ice Lance", OFTEN, OFTEN_CD, {
+        ForeverOnly(Trigger(400640, "Ice Lance", OFTEN, OFTEN_CD, {
             Line("Shatter, {target}.", C.say, ROLEPLAY),
             Line("hurls a shard of ice at {target}.", C.emote, ROLEPLAY),
             Line("Frozen things break easily.", C.say, ROLEPLAY, For(FROST)),
-        }),
+        })),
+        -- Both clients'; WoW: Forever teaches it earlier.
         Trigger(3552, "Conjure Mana Jade", SOMETIMES, SOMETIMES_CD, {
             Line("crystallizes a little jade-green mana for later.", C.emote, ROLEPLAY),
             Line("A gem for a rainy day.", C.say, ROLEPLAY),

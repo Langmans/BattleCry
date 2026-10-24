@@ -127,6 +127,42 @@ describe("the sayings", function()
             end
         end)
 
+        ---The names of the set's triggers for this client, class and race.
+        ---@param opts TestClientOptions
+        ---@return table<string, true>
+        local function namesOn(opts)
+            local client = NewClient(opts):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local names = {}
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                names[t.name] = true
+                assert.is_nil(t.client, "the client mark stays in the data")
+            end
+            return names
+        end
+
+        it("takes only the spells and racials of the client it runs on", function()
+            local forever = namesOn({ class = "WARLOCK", race = "Orc" })
+            local classic = namesOn({ class = "WARLOCK", race = "Orc", client = "classic" })
+            assert.is_true(forever["Bane of Agony"] and forever.Incinerate and forever["Shatter Curse"])
+            assert.is_nil(forever["Curse of Agony"] or forever["Curse of Shadow"])
+            assert.is_true(classic["Curse of Agony"] and classic["Curse of Doom"] and classic["Curse of Shadow"])
+            assert.is_nil(classic["Bane of Agony"] or classic.Incinerate or classic["Shatter Curse"])
+            assert.is_true(classic["Enslave Demon"] and classic["Blood Fury"], "Classic's names, both clients' racial")
+        end)
+
+        it("gives a class's own racial only to its races, which can differ per client", function()
+            local foreverHuman = namesOn({ class = "PRIEST" })
+            local classicHuman = namesOn({ class = "PRIEST", client = "classic" })
+            local classicDwarf = namesOn({ class = "PRIEST", race = "Dwarf", client = "classic" })
+            assert.is_nil(foreverHuman["Desperate Prayer"], "a dwarf's on WoW: Forever")
+            assert.is_true(foreverHuman["Fear Ward"] and foreverHuman.Feedback, "every priest's Fear Ward")
+            assert.is_nil(foreverHuman["Elune's Grace"], "a night elf's")
+            assert.is_true(classicHuman["Desperate Prayer"], "a human's too on Classic")
+            assert.is_nil(classicHuman["Fear Ward"], "a dwarf's only on Classic")
+            assert.is_true(classicDwarf["Fear Ward"] and classicDwarf["Find Treasure"])
+        end)
+
         it("takes a line marked for a race only for that race, common or the class's own", function()
             local function texts(race)
                 local client = NewClient({ race = race }):login()

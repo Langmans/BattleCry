@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
+local ForeverOnly, ByClient = D.ForeverOnly, D.ByClient
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -66,8 +67,8 @@ BC.classDefaults.PRIEST = {
             Line("Light, shine!", C.yell, SOLO),
             Line("Everyone gets some.", C.say, ROLEPLAY),
         }),
-        -- WoW: Forever gives the priest racials below to other races than Classic did; Racial
-        -- marks each for its race there.
+        -- The priest racials: WoW: Forever gives some to other races than Classic does, and makes
+        -- Fear Ward and Devouring Plague every priest's.
         Racial(
             Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
                 Line("/plead", C.game, ROLEPLAY),
@@ -75,7 +76,7 @@ BC.classDefaults.PRIEST = {
                 Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
                 Line("Not like this.", C.say, ROLEPLAY),
             }),
-            R.Dwarf
+            unpack(ByClient({ R.Dwarf }, { R.Human, R.Dwarf }))
         ),
         Trigger(724, "Lightwell", SELDOM, SELDOM_CD, {
             Line("calls a well of light up out of the ground.", C.emote, ROLEPLAY),
@@ -135,13 +136,16 @@ BC.classDefaults.PRIEST = {
             Line("Faith is armor.", C.say, ROLEPLAY),
             Line("The Light burns within.", C.say, ROLEPLAY),
         }),
-        Trigger(6346, "Fear Ward", SELDOM, SELDOM_CD, {
-            Line("/comfort", C.game, ROLEPLAY),
-            Line("Fear has no hold on you, {target}.", C.say, ROLEPLAY, OTHER),
-            Line("wards {target} against fear.", C.emote, ROLEPLAY, OTHER),
-            Line("Be brave. The Light is with you.", C.say, ROLEPLAY),
-            Line("Fear Ward on {target}", C.smart, CALLOUT),
-        }),
+        Racial(
+            Trigger(6346, "Fear Ward", SELDOM, SELDOM_CD, {
+                Line("/comfort", C.game, ROLEPLAY),
+                Line("Fear has no hold on you, {target}.", C.say, ROLEPLAY, OTHER),
+                Line("wards {target} against fear.", C.emote, ROLEPLAY, OTHER),
+                Line("Be brave. The Light is with you.", C.say, ROLEPLAY),
+                Line("Fear Ward on {target}", C.smart, CALLOUT),
+            }),
+            unpack(ByClient({}, { R.Dwarf }))
+        ),
         Trigger(10060, "Power Infusion", SELDOM, SELDOM_CD, {
             Comics(Line("With great power comes great responsibility, {target}.", C.say, ROLEPLAY, OTHER)),
             Line("/cheer", C.game, ROLEPLAY),
@@ -253,11 +257,14 @@ BC.classDefaults.PRIEST = {
             Line("Shh. Let it happen.", C.say, ROLEPLAY),
             Line("The whispers are louder now, {target}.", C.say, ROLEPLAY),
         }),
-        Trigger(2944, "Devouring Plague", SOMETIMES, SOMETIMES_CD, {
-            Line("Rot, {target}.", C.say, ROLEPLAY),
-            Line("breathes a sickly plague onto {target}.", C.emote, ROLEPLAY),
-            Line("Your life feeds mine.", C.say, ROLEPLAY),
-        }),
+        Racial(
+            Trigger(2944, "Devouring Plague", SOMETIMES, SOMETIMES_CD, {
+                Line("Rot, {target}.", C.say, ROLEPLAY),
+                Line("breathes a sickly plague onto {target}.", C.emote, ROLEPLAY),
+                Line("Your life feeds mine.", C.say, ROLEPLAY),
+            }),
+            unpack(ByClient({}, { R.Scourge }))
+        ),
         Racial(
             Trigger(9035, "Hex of Weakness", SOMETIMES, SOMETIMES_CD, {
                 Line("hexes {target} with a curse of weakness.", C.emote, ROLEPLAY),
@@ -325,43 +332,43 @@ BC.classDefaults.PRIEST = {
         }),
 
         -- WoW: Forever's own.
-        Trigger(402174, "Penance", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Trigger(402174, "Penance", SOMETIMES, SOMETIMES_CD, {
             Line("Repent, {target}.", C.say, ROLEPLAY, { on = { ON.enemy } }),
             Line("Hold on, {target}. The Light mends.", C.say, ROLEPLAY, { on = { ON.friend } }),
             Line("sends a volley of holy light at {target}.", C.emote, ROLEPLAY),
             Line("Penance, given and taken.", C.say, ROLEPLAY, For(DISCIPLINE)),
-        }),
-        Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
             Line("One for you, {target}, one for me.", C.say, ROLEPLAY, OTHER),
             Line("binds {their} own wounds and {target}'s with one prayer.", C.emote, ROLEPLAY, OTHER),
             Line("We heal together.", C.say, ROLEPLAY),
-        }),
+        })),
         -- WoW: Forever's racial priest spells.
-        Racial(
+        ForeverOnly(Racial(
             Trigger(1277370, "Divine Grace", SELDOM, SELDOM_CD, {
                 Line("Grace, {target}. Hold on.", C.say, ROLEPLAY, OTHER),
                 Line("calls down divine grace on {target}.", C.emote, ROLEPLAY, OTHER),
                 Line("The Light is merciful.", C.say, ROLEPLAY),
             }),
             R.Human
-        ),
-        Racial(
+        )),
+        ForeverOnly(Racial(
             Trigger(1277331, "Chastise", SOMETIMES, SOMETIMES_CD, {
                 Line("Stay right there, {target}.", C.say, ROLEPLAY),
                 Line("chastises {target} with holy fire.", C.emote, ROLEPLAY),
                 Line("You've been very bad, {target}.", C.say, ROLEPLAY),
             }),
             R.Dwarf
-        ),
-        Racial(
+        )),
+        ForeverOnly(Racial(
             Trigger(1277324, "Dark Sacrifice", SOMETIMES, SOMETIMES_CD, {
                 Line("Blood for mana. A fair trade.", C.say, ROLEPLAY),
                 Line("gives up a little more of {their} unlife.", C.emote, ROLEPLAY),
                 Line("I wasn't using it anyway.", C.say, ROLEPLAY),
             }),
             R.Scourge
-        ),
-        Racial(
+        )),
+        ForeverOnly(Racial(
             Trigger(1277455, "Confounding Flash", SELDOM, SELDOM_CD, {
                 Line("Look, a distraction!", C.say, ROLEPLAY),
                 Line("sets off a dazzling, confusing flash.", C.emote, ROLEPLAY),
@@ -369,8 +376,8 @@ BC.classDefaults.PRIEST = {
                 Line("Flash: they're disoriented", C.smart, CALLOUT),
             }),
             R.Gnome
-        ),
-        Racial(
+        )),
+        ForeverOnly(Racial(
             Trigger(1277462, "Contingency Plan", SELDOM, SELDOM_CD, {
                 Line("I've planned for this, {target}.", C.say, ROLEPLAY, OTHER),
                 Line("wraps {target} in a ward, just in case.", C.emote, ROLEPLAY, OTHER),
@@ -378,7 +385,7 @@ BC.classDefaults.PRIEST = {
                 Line("Contingency Plan on {target}", C.smart, CALLOUT, OTHER),
             }),
             R.Gnome
-        ),
+        )),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),

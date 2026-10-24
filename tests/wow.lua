@@ -82,15 +82,17 @@ end
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 ---@field locale string? the client's language (GetLocale), enUS by default
 ---@field race string? the player's race file (Dwarf, Scourge, NightElf...), Human by default
+---@field client "forever"|"classic"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents)
 
--- The spells the simulated client knows: id -> name. Two IDs with one name are two ranks.
-local SPELLS = {
+-- The spells the simulated WoW: Forever client knows: id -> name. Two IDs with one name are two
+-- ranks. CLASSIC_SPELLS below makes Classic Era's from it.
+local FOREVER_SPELLS = {
     -- The pets' spells: a boar's Charge, the warlock's demons'.
     [7371] = "Charge",
     [24450] = "Prowl",
     [23099] = "Dash",
     [24604] = "Furious Howl",
-    [24423] = "Screech",
+    [24423] = "Demoralizing Screech",
     [26064] = "Shell Shield",
     [24640] = "Scorpid Poison",
     [24844] = "Lightning Breath",
@@ -149,7 +151,7 @@ local SPELLS = {
     [1299026] = "Shatter Curse",
     [1260270] = "Rapid Regeneration",
     [1259416] = "Walk on Air",
-    [1259705] = "Read Ley Line",
+    [1259705] = "Read Leyline",
     [1259686] = "Skysight",
     [1259918] = "Plainsrunning",
     [20600] = "Perception",
@@ -432,10 +434,10 @@ local SPELLS = {
     [23161] = "Summon Dreadsteed",
     [698] = "Ritual of Summoning",
     [20707] = "Soulstone Resurrection",
-    [693] = "Create Soulstone",
-    [6201] = "Create Healthstone",
+    [20022] = "Create Soulstone",
+    [5699] = "Create Healthstone",
     [2362] = "Create Spellstone",
-    [6366] = "Create Firestone",
+    [17951] = "Create Firestone",
     [687] = "Demon Skin",
     [706] = "Demon Armor",
     [6229] = "Shadow Ward",
@@ -484,7 +486,7 @@ local SPELLS = {
     [5211] = "Bash",
     [5229] = "Enrage",
     [22842] = "Frenzied Regeneration",
-    [16979] = "Feral Charge",
+    [16979] = "Feral Charge (Bear)",
     [16857] = "Faerie Fire (Feral)",
     [1082] = "Claw",
     [1822] = "Rake",
@@ -596,9 +598,68 @@ local SPELLS = {
     [2096] = "Mind Vision",
 }
 
+-- Classic Era's spells: WoW: Forever's, less the ones it made (false: Classic does not have the ID,
+-- or has another spell under it), with Classic's names where they differ, and its own few. As
+-- the client data of both builds (1.15.9.70003, 1.60.1.70532) has them.
+local CLASSIC_DIFFERENCES = {
+    -- WoW: Forever's own.
+    [1225228] = false,
+    [1259416] = false,
+    [1259686] = false,
+    [1259705] = false,
+    [1259718] = false,
+    [1259799] = false,
+    [1259823] = false,
+    [1259918] = false,
+    [1260270] = false,
+    [1277324] = false,
+    [1277331] = false,
+    [1277370] = false,
+    [1277455] = false,
+    [1277462] = false,
+    [1293241] = false,
+    [1299026] = false,
+    [1310222] = false,
+    [1310703] = false,
+    [1310994] = false,
+    [1311649] = false,
+    [1317257] = false,
+    [1322605] = false,
+    [1325499] = false,
+    [1326053] = false,
+    [1326079] = false,
+    [36936] = false,
+    [679] = false,
+    -- Another spell on Classic.
+    [407995] = "Mangle",
+    [425336] = "Shamanistic Rage",
+    [440892] = "Mark of Chaos",
+    -- Classic's names.
+    [980] = "Curse of Agony",
+    [603] = "Curse of Doom",
+    [1038] = "Blessing of Salvation",
+    [25895] = "Greater Blessing of Salvation",
+    [1098] = "Enslave Demon",
+    [132] = "Detect Lesser Invisibility",
+    [16979] = "Feral Charge",
+    [24423] = "Screech",
+    -- Classic's own, and ranks it names apart.
+    [1490] = "Curse of the Elements",
+    [2481] = "Find Treasure",
+    [11730] = "Create Healthstone (Major)",
+}
+local CLASSIC_SPELLS = {}
+for id, name in pairs(FOREVER_SPELLS) do
+    CLASSIC_SPELLS[id] = name
+end
+for id, name in pairs(CLASSIC_DIFFERENCES) do
+    CLASSIC_SPELLS[id] = name or nil
+end
+
 ---@param opts TestClientOptions?
 function NewClient(opts)
     opts = opts or {}
+    local SPELLS = opts.client == "classic" and CLASSIC_SPELLS or FOREVER_SPELLS
     local function noop() end
     local client = {
         time = 100,
@@ -779,7 +840,8 @@ function NewClient(opts)
         SpellBookSpellBank = { Player = 0, Pet = 1 },
         SpellBookItemType = { None = 0, Spell = 1, FutureSpell = 2, PetAction = 3, Flyout = 4 },
     }
-    client.specSystem = Enum.SpecializationSystem.ChrSpecialization
+    client.specSystem = opts.client == "classic" and Enum.SpecializationSystem.TalentTab
+        or Enum.SpecializationSystem.ChrSpecialization
     function GetSpecializationSystem()
         return client.specSystem
     end
@@ -823,11 +885,14 @@ function NewClient(opts)
     -- nodes, { posX, ranksPurchased } each; client:spendTalents sets them. client.nodeReads counts
     -- C_Traits.GetNodeInfo calls.
     client.nodeReads = 0
-    C_ClassTalents = {
-        GetActiveConfigID = function()
-            return client.traits and 16639388 or nil
-        end,
-    }
+    -- Classic Era has no trait talents: points per talent tab only.
+    C_ClassTalents = opts.client ~= "classic"
+            and {
+                GetActiveConfigID = function()
+                    return client.traits and 16639388 or nil
+                end,
+            }
+        or nil
     C_Traits = {
         GetConfigInfo = function(configID)
             if configID == 16639388 then return { ID = configID, treeIDs = { 1100 } } end
@@ -1197,8 +1262,8 @@ function NewClient(opts)
     FONT_COLOR_CODE_CLOSE, NORMAL_FONT_COLOR_CODE = "|r", "|cffffd200"
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
     ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
-    WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC = 1, 2
-    WOW_PROJECT_ID = WOW_PROJECT_CLASSIC
+    WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC, WOW_PROJECT_CAMELOT = 1, 2, 18
+    WOW_PROJECT_ID = opts.client == "classic" and WOW_PROJECT_CLASSIC or WOW_PROJECT_CAMELOT
 
     -- The settings window. client.categories: every page added, by ID; client.pageNames: their
     -- names in the order they were added, as the window lists them; client.opened: the IDs

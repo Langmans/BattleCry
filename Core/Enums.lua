@@ -7,6 +7,11 @@ local _, ns = ...
 local BC = ns.BC
 local SelfKeyedEnum = ns.SelfKeyedEnum
 
+-- The clients the data knows: WoW: Forever, and Classic Era (WOW_PROJECT_CLASSIC). A spell or racial
+-- only one of them has is marked so in the data (Data\Helpers.lua), and left out on the other.
+BC.clients = SelfKeyedEnum({ "forever", "classic" }) --[[@as BattleCryClients]]
+BC.client = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and BC.clients.classic or BC.clients.forever
+
 -- Where a line goes: say, yell or emote are roleplay; the rest are callouts to a group's chat.
 -- smart picks the chat as the game's chat box does; party, raid and instance are that chat only.
 -- game: one of the game's own emotes (/charge, /openfire), its command as the line's text.

@@ -30,29 +30,36 @@ describe("every class's defaults", function()
         assert.are.same({ HEALER = 3 }, addon.classTreeRoles.SHAMAN)
     end)
 
-    it("name each spell as the client does, once, and give every trigger room to vary", function()
-        local client = NewClient():login()
-        for class, set in pairs(allSets(client)) do
-            local seen = {}
-            for _, t in ipairs(set.triggers) do
-                if t.event then
-                    assert.are.equal(t.event, client.addon.events[t.event], class .. ": " .. t.name)
-                else
-                    assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+    for _, kind in ipairs({ "forever", "classic" }) do
+        it(kind .. ": name each spell as that client does, once, and give every trigger room to vary", function()
+            local client = NewClient({ client = kind }):login()
+            assert.are.equal(kind, client.addon.client)
+            for class, set in pairs(allSets(client)) do
+                local seen = {}
+                for _, t in ipairs(set.triggers) do
+                    -- The other client's triggers are left out of the set here.
+                    if not t.client or t.client == kind then
+                        if t.event then
+                            assert.are.equal(t.event, client.addon.events[t.event], class .. ": " .. t.name)
+                        else
+                            assert.are.equal(t.name, C_Spell.GetSpellName(t.spell), class .. ": " .. t.name)
+                        end
+                        assert.is_nil(seen[t.name], class .. ": " .. t.name .. " twice")
+                        seen[t.name] = true
+                        local roleplay = 0
+                        for _, line in ipairs(t.lines) do
+                            assert.is_truthy(client.addon.channels[line.channel], line.text)
+                            -- The client puts the player's name and a space in front of an emote.
+                            if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
+                            if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
+                        end
+                        local short = class .. ": " .. t.name .. " has fewer than three roleplay lines"
+                        assert.is_true(roleplay >= 3, short)
+                    end
                 end
-                assert.is_nil(seen[t.name], class .. ": " .. t.name .. " twice")
-                seen[t.name] = true
-                local roleplay = 0
-                for _, line in ipairs(t.lines) do
-                    assert.is_truthy(client.addon.channels[line.channel], line.text)
-                    -- The client puts the player's name and a space in front of an emote.
-                    if line.channel == "emote" then assert.is_nil(line.text:match("^'"), line.text) end
-                    if not client.addon.callouts[line.channel] then roleplay = roleplay + 1 end
-                end
-                assert.is_true(roleplay >= 3, class .. ": " .. t.name .. " has fewer than three roleplay lines")
             end
-        end
-    end)
+        end)
+    end
 
     it("do only game emotes the client has", function()
         -- Tokens from Blizzard's ChatEmoteConstants.lua (EMOTE1_TOKEN to EMOTE171_TOKEN, those of the

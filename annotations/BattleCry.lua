@@ -23,6 +23,8 @@
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
+---@field clients BattleCryClients Core\Enums.lua: the clients the data knows
+---@field client string Core\Enums.lua: the BC.clients value of the client the addon runs on
 ---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
 ---@field classPetFamilies table<string, string[]> Core\Enums.lua: by class file, the petFamilies names its pets can be
 ---@field lineTags table<string, string> Core\Enums.lua: kinds of line switched off as a whole, lineTags.dadJoke is "dadJoke"
@@ -85,6 +87,11 @@
 ---@field Troll string
 ---@field Skyborne string
 
+---BC.clients, a SelfKeyedEnum (Core\Enums.lua).
+---@class BattleCryClients
+---@field forever string
+---@field classic string
+
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
 ---@field other BattleCryCastOn
@@ -115,6 +122,9 @@
 ---@field EvenInStealth fun(line: BattleCryLine): BattleCryLine marks a line to go out in stealth too, never in PvP
 ---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
+---@field ForeverOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's only
+---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only
+---@field ByClient fun(forever: any, classic: any): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line
@@ -167,6 +177,7 @@
 ---@field off boolean? switched off: it says nothing
 ---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
+---@field client string? data only: a BC.clients value; left out of the set on any other client
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
 ---@field byPet boolean? the pet casts the spell (Seduction), not the player

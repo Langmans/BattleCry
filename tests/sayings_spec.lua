@@ -101,6 +101,19 @@ describe("the sayings", function()
         assert.are.same({ { "Be healed.", "SAY" } }, said(client))
     end)
 
+    it("on Classic, takes a rank named with a word in brackets by the name without it", function()
+        local client = with({
+            trigger(5699, "Create Healthstone", { { text = "Cookies!", channel = "say", where = ALL } }),
+            trigger(770, "Faerie Fire", { { text = "Glow.", channel = "say", where = ALL } }),
+            trigger(16857, "Faerie Fire (Feral)", { { text = "Paw glow.", channel = "say", where = ALL } }),
+        }, { client = "classic" })
+        client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+        client:castAt(11730) -- Create Healthstone (Major)
+        assert.are.same({ { "Cookies!", "SAY" } }, said(client))
+        client:castAt(16857, "Kobold")
+        assert.are.same({ { "Paw glow.", "SAY" } }, said(client), "a trigger of the full name first")
+    end)
+
     it("says nothing for a cast whose spell ID the client hides", function()
         local client = with({
             trigger(JUDGEMENT, "Judgement", { { text = "Judged.", channel = "say", where = ALL } }),

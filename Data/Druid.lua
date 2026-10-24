@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
+local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
 
 -- Talent trees in the client's order.
 local BALANCE, FERAL, RESTORATION = 1, 2, 3
@@ -253,17 +254,16 @@ BC.classDefaults.DRUID = {
             Line("Bears heal fast.", C.say, ROLEPLAY),
             Line("Not done yet.", C.say, ROLEPLAY),
         }),
-        Trigger(16979, "Feral Charge", SOMETIMES, SOMETIMES_CD, {
+        Trigger(16979, ByClient("Feral Charge (Bear)", "Feral Charge"), SOMETIMES, SOMETIMES_CD, {
             Line("crashes into {target} at full speed.", C.emote, ROLEPLAY),
             Line("Here comes the bear!", C.yell, SOLO),
             Line("Stay put, {target}.", C.say, ROLEPLAY),
         }),
-        -- Not in WoW: Forever, kept for Classic.
-        -- Trigger(16857, "Faerie Fire (Feral)", OFTEN, OFTEN_CD, {
-        --     Line("glows {target} up with a swipe of the paw.", C.emote, ROLEPLAY),
-        --     Line("There you are, {target}.", C.say, ROLEPLAY),
-        --     Line("No sneaking, {target}.", C.say, ROLEPLAY),
-        -- }),
+        ClassicOnly(Trigger(16857, "Faerie Fire (Feral)", OFTEN, OFTEN_CD, {
+            Line("glows {target} up with a swipe of the paw.", C.emote, ROLEPLAY),
+            Line("There you are, {target}.", C.say, ROLEPLAY),
+            Line("No sneaking, {target}.", C.say, ROLEPLAY),
+        })),
 
         -- Cat.
         Trigger(1082, "Claw", OFTEN, OFTEN_CD, {
@@ -325,27 +325,27 @@ BC.classDefaults.DRUID = {
         }),
 
         -- WoW: Forever's own.
-        Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
+        ForeverOnly(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
             Line("Wake up, {target}. The forest isn't done with you.", C.say, ROLEPLAY),
             Line("calls {target} back with the green of spring.", C.emote, ROLEPLAY),
             Line("Up you get, {target}.", C.say, ROLEPLAY),
             Line("Reviving {target}", C.smart, CALLOUT),
-        }),
-        Trigger(407995, "Primal Bite", OFTEN, OFTEN_CD, {
+        })),
+        ForeverOnly(Trigger(407995, "Primal Bite", OFTEN, OFTEN_CD, {
             Line("growls and sinks {their} teeth into {target}.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
             Line("Look at me, {target}. Only me.", C.say, ROLEPLAY, For(FERAL)),
-        }),
-        Trigger(1322605, "Shifting Power", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(1322605, "Shifting Power", SOMETIMES, SOMETIMES_CD, {
             Line("Mana to muscle.", C.say, ROLEPLAY),
             Line("turns the last of {their} magic into raw cat energy.", C.emote, ROLEPLAY),
             Line("Nine lives, one more pounce.", C.say, ROLEPLAY),
-        }),
-        Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
+        })),
+        ForeverOnly(Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
             Line("Grow, all of you.", C.say, ROLEPLAY),
             Line("makes healing vines sprout around the group.", C.emote, ROLEPLAY),
             Line("The wild takes care of its own.", C.say, ROLEPLAY, For(RESTORATION)),
-        }),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to the grove.", C.say, ROLEPLAY),

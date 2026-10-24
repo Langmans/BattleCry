@@ -18,6 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
+local ForeverOnly = D.ForeverOnly
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -230,17 +231,17 @@ BC.classDefaults.ROGUE = {
         }),
 
         -- WoW: Forever's own.
-        Trigger(1310703, "Venom", SOMETIMES, SOMETIMES_CD, {
+        ForeverOnly(Trigger(1310703, "Venom", SOMETIMES, SOMETIMES_CD, {
             Line("Feel the poison bite, {target}.", C.say, ROLEPLAY),
             Line("twists the blade and lets the venom run.", C.emote, ROLEPLAY),
             Line("Every drop counts.", C.say, ROLEPLAY, For(ASSASSINATION)),
-        }),
+        })),
         -- A talent; any rank's ID will do (399956 is rank 2).
-        Trigger(399956, "Mutilate", OFTEN, OFTEN_CD, {
+        ForeverOnly(Trigger(399956, "Mutilate", OFTEN, OFTEN_CD, {
             Line("Two daggers, {target}. Twice the trouble.", C.say, ROLEPLAY),
             Line("stabs {target} with both daggers at once.", C.emote, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
-        }),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to count the loot.", C.say, ROLEPLAY),
