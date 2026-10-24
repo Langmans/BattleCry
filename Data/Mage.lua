@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
-local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
+local ForeverOnly, ClassicOnly, ForeverAndSoD = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD
 
 -- Talent trees in the client's order.
 local ARCANE, FIRE, FROST = 1, 2, 3
@@ -295,7 +295,7 @@ BC.classDefaults.MAGE = {
             Line("flicks a quick blast of frost at {target}.", C.emote, ROLEPLAY),
             Line("Slow down there, {target}.", C.say, ROLEPLAY, For(FROST)),
         })),
-        ForeverOnly(Trigger(400574, "Arcane Blast", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(400574, "Arcane Blast", OFTEN, OFTEN_CD, {
             Line("Arcane, unfiltered.", C.say, ROLEPLAY),
             Line("blasts {target} with raw arcane power.", C.emote, ROLEPLAY),
             Line("More. More!", C.say, ROLEPLAY, For(ARCANE)),
@@ -306,7 +306,7 @@ BC.classDefaults.MAGE = {
             Line("This one's going to hurt, {target}.", C.say, ROLEPLAY),
         })),
         -- A talent; any rank's ID will do (400640 is rank 2).
-        ForeverOnly(Trigger(400640, "Ice Lance", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(400640, "Ice Lance", OFTEN, OFTEN_CD, {
             Line("Shatter, {target}.", C.say, ROLEPLAY),
             Line("hurls a shard of ice at {target}.", C.emote, ROLEPLAY),
             Line("Frozen things break easily.", C.say, ROLEPLAY, For(FROST)),

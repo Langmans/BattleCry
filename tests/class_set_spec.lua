@@ -136,7 +136,7 @@ describe("the sayings", function()
             local names = {}
             for _, t in ipairs(sayings:ClassSet().triggers) do
                 names[t.name] = true
-                assert.is_nil(t.client, "the client mark stays in the data")
+                assert.is_nil(t.clients, "the client marks stay in the data")
             end
             return names
         end
@@ -149,6 +149,16 @@ describe("the sayings", function()
             assert.is_true(classic["Curse of Agony"] and classic["Curse of Doom"] and classic["Curse of Shadow"])
             assert.is_nil(classic["Bane of Agony"] or classic.Incinerate or classic["Shatter Curse"])
             assert.is_true(classic["Enslave Demon"] and classic["Blood Fury"], "Classic's names, both clients' racial")
+        end)
+
+        it("in the Season of Discovery, takes Classic's spells and the runes Forever shares", function()
+            local sod = namesOn({ class = "WARLOCK", race = "Orc", client = "sod" })
+            assert.is_true(sod["Curse of Agony"] and sod["Curse of Shadow"], "Classic's")
+            assert.is_true(sod.Incinerate, "a rune's, as Forever has it")
+            assert.is_nil(sod["Bane of Agony"] or sod["Bane of Havoc"] or sod["Shatter Curse"], "Forever's only")
+            local druid = namesOn({ class = "DRUID", race = "NightElf", client = "sod" })
+            assert.is_true(druid.Mangle and druid["Wild Growth"], "the rune's name on SoD")
+            assert.is_nil(namesOn({ class = "DRUID", race = "NightElf", client = "classic" })["Wild Growth"])
         end)
 
         it("gives a class's own racial only to its races, which can differ per client", function()

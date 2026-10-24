@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
-local ForeverOnly = D.ForeverOnly
+local ForeverOnly, ForeverAndSoD = D.ForeverOnly, D.ForeverAndSoD
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -237,7 +237,7 @@ BC.classDefaults.ROGUE = {
             Line("Every drop counts.", C.say, ROLEPLAY, For(ASSASSINATION)),
         })),
         -- A talent; any rank's ID will do (399956 is rank 2).
-        ForeverOnly(Trigger(399956, "Mutilate", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(399956, "Mutilate", OFTEN, OFTEN_CD, {
             Line("Two daggers, {target}. Twice the trouble.", C.say, ROLEPLAY),
             Line("stabs {target} with both daggers at once.", C.emote, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),

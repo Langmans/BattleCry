@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
-local ForeverOnly, ByClient = D.ForeverOnly, D.ByClient
+local ForeverOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.ByClient
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -331,14 +331,14 @@ BC.classDefaults.PRIEST = {
             Line("goes still, eyes far away.", C.emote, ROLEPLAY),
         }),
 
-        -- WoW: Forever's own.
-        ForeverOnly(Trigger(402174, "Penance", SOMETIMES, SOMETIMES_CD, {
+        -- WoW: Forever's own, both a Season of Discovery rune teaches too.
+        ForeverAndSoD(Trigger(402174, "Penance", SOMETIMES, SOMETIMES_CD, {
             Line("Repent, {target}.", C.say, ROLEPLAY, { on = { ON.enemy } }),
             Line("Hold on, {target}. The Light mends.", C.say, ROLEPLAY, { on = { ON.friend } }),
             Line("sends a volley of holy light at {target}.", C.emote, ROLEPLAY),
             Line("Penance, given and taken.", C.say, ROLEPLAY, For(DISCIPLINE)),
         })),
-        ForeverOnly(Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(401937, "Binding Heal", SOMETIMES, SOMETIMES_CD, {
             Line("One for you, {target}, one for me.", C.say, ROLEPLAY, OTHER),
             Line("binds {their} own wounds and {target}'s with one prayer.", C.emote, ROLEPLAY, OTHER),
             Line("We heal together.", C.say, ROLEPLAY),

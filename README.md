@@ -3,10 +3,10 @@
 Says a line in chat when you cast a spell: a paladin's Judgement, Divine
 Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
 Per class a set of lines, with a chance and a cooldown per spell, so it
-stays fun instead of spam. Made for WoW: Forever and Classic Era: one
-download for both, each client with its own spells and racials (Classic's
-Curse of Agony where Forever has Bane of Agony, Forever's Penance and its
-new racials only there).
+stays fun instead of spam. Made for WoW: Forever and Classic Era, the
+Season of Discovery included: one download for all, each with its own
+spells and racials (Classic's Curse of Agony where Forever has Bane of
+Agony; Penance on Forever and as a Season of Discovery rune).
 
 Early days: every class has its set, the options page changes every spell
 and line, and a string shares them with other players.
@@ -287,13 +287,18 @@ Forsaken), Tauren, Troll, Skyborne. This gives four kinds of line:
 - a line in a class file is per class;
 - a `Races` line in a class file is per class and race.
 
-Spell IDs are as Classic has them. `BC.client` says which client runs,
-`forever` or `classic` (from `WOW_PROJECT_ID`), and three helpers keep a
+Spell IDs are as Classic has them. `BC.client` says which client runs:
+`forever`, `classic`, or `sod` for Classic Era in the Season of Discovery
+(from `WOW_PROJECT_ID` and `C_Seasons.GetActiveSeason()`). Helpers keep a
 client's own spells apart:
 
 - `D.ForeverOnly(trigger)` and `D.ClassicOnly(trigger)` leave a trigger out
-  of the set on the other client (Penance; Curse of Shadow);
-- `D.ByClient(forever, classic)` picks a value that differs: a name
+  of the set on the other client (Bane of Havoc; Curse of Shadow). The
+  Season of Discovery counts as Classic;
+- `D.ForeverAndSoD(trigger)`: Forever's, and a Season of Discovery rune
+  teaches it under the same ID (Penance, Lava Burst); out on plain Classic;
+- `D.ByClient(forever, classic)` picks a value that differs (Classic's for
+  the Season of Discovery too): a name
   (`ByClient("Salvation", "Blessing of Salvation")`), a spell ID, or a
   racial's races (`Racial(t, unpack(ByClient({}, { R.Dwarf })))`, Fear Ward:
   every priest's on Forever, a dwarf's on Classic).

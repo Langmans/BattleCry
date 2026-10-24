@@ -18,7 +18,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
-local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
+local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
 
 -- Talent trees in the client's order.
 local ELEMENTAL, ENHANCEMENT, RESTORATION = 1, 2, 3
@@ -227,40 +227,40 @@ BC.classDefaults.SHAMAN = {
             Line("The spirits will take me home.", C.say, ROLEPLAY),
             Line("fades into a swirl of spirit light.", C.emote, ROLEPLAY),
         }),
-        -- WoW: Forever's own.
+        -- WoW: Forever's own; most a Season of Discovery rune teaches too.
         ForeverOnly(Trigger(36936, "Totemic Recall", SOMETIMES, SOMETIMES_CD, {
             Line("Come back, little ones.", C.say, ROLEPLAY),
             Line("calls the totems home and pockets them.", C.emote, ROLEPLAY),
             Line("The spirits are done here.", C.say, ROLEPLAY),
         })),
-        ForeverOnly(Trigger(437009, "Totemic Projection", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(437009, "Totemic Projection", SOMETIMES, SOMETIMES_CD, {
             Line("Totems, over there.", C.say, ROLEPLAY),
             Line("sends the totems drifting to a new spot.", C.emote, ROLEPLAY),
             Line("Follow the fight, spirits.", C.say, ROLEPLAY),
         })),
         -- Forever's Fire Nova: a burst around the shaman's active fire totem.
-        ForeverOnly(Trigger(408341, "Fire Nova", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(408341, "Fire Nova", SOMETIMES, SOMETIMES_CD, {
             Line("Burst, little flame!", C.say, ROLEPLAY),
             Line("makes the fire totem erupt in a ring of flame.", C.emote, ROLEPLAY),
             Line("Stand back from the totem!", C.yell, SOLO),
         })),
-        ForeverOnly(Trigger(408490, "Lava Burst", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(408490, "Lava Burst", SOMETIMES, SOMETIMES_CD, {
             Line("Molten earth, {target}!", C.say, ROLEPLAY),
             Line("hurls a gout of lava at {target}.", C.emote, ROLEPLAY),
             Line("The mountain's heart burns for me.", C.say, ROLEPLAY, For(ELEMENTAL)),
         })),
-        ForeverOnly(Trigger(408510, "Water Shield", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(408510, "Water Shield", SOMETIMES, SOMETIMES_CD, {
             Line("Water, guard me.", C.say, ROLEPLAY),
             Line("is circled by orbs of clear water.", C.emote, ROLEPLAY),
             Line("The tide keeps me going.", C.say, ROLEPLAY),
         })),
-        ForeverOnly(Trigger(408521, "Riptide", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(408521, "Riptide", OFTEN, OFTEN_CD, {
             Line("The tide lifts you, {target}.", C.say, ROLEPLAY, OTHER),
             Line("washes {target} with a healing tide.", C.emote, ROLEPLAY, OTHER),
             Line("Ride the wave.", C.say, ROLEPLAY, For(RESTORATION)),
         })),
-        ForeverOnly(Trigger(425336, "Rage of the Farseer", SELDOM, SELDOM_CD, {
-            Line("The farseers' rage is mine!", C.yell, SOLO),
+        ForeverAndSoD(Trigger(425336, ByClient("Rage of the Farseer", "Shamanistic Rage"), SELDOM, SELDOM_CD, {
+            Line("The spirits' rage is mine!", C.yell, SOLO),
             Line("swings faster as an old fury takes hold.", C.emote, ROLEPLAY),
             Line("Spirits, quicken my arm!", C.say, ROLEPLAY, For(ENHANCEMENT)),
         })),

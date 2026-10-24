@@ -30,7 +30,7 @@ describe("every class's defaults", function()
         assert.are.same({ HEALER = 3 }, addon.classTreeRoles.SHAMAN)
     end)
 
-    for _, kind in ipairs({ "forever", "classic" }) do
+    for _, kind in ipairs({ "forever", "classic", "sod" }) do
         it(kind .. ": name each spell as that client does, once, and give every trigger room to vary", function()
             local client = NewClient({ client = kind }):login()
             assert.are.equal(kind, client.addon.client)
@@ -38,7 +38,7 @@ describe("every class's defaults", function()
                 local seen = {}
                 for _, t in ipairs(set.triggers) do
                     -- The other client's triggers are left out of the set here.
-                    if not t.client or t.client == kind then
+                    if not t.clients or t.clients[kind] then
                         if t.event then
                             assert.are.equal(t.event, client.addon.events[t.event], class .. ": " .. t.name)
                         else

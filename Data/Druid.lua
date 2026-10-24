@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
-local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
+local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
 
 -- Talent trees in the client's order.
 local BALANCE, FERAL, RESTORATION = 1, 2, 3
@@ -324,14 +324,14 @@ BC.classDefaults.DRUID = {
             Line("Pounce!", C.say, ROLEPLAY),
         }),
 
-        -- WoW: Forever's own.
-        ForeverOnly(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
+        -- WoW: Forever's own; some a Season of Discovery rune teaches too.
+        ForeverAndSoD(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
             Line("Wake up, {target}. The forest isn't done with you.", C.say, ROLEPLAY),
             Line("calls {target} back with the green of spring.", C.emote, ROLEPLAY),
             Line("Up you get, {target}.", C.say, ROLEPLAY),
             Line("Reviving {target}", C.smart, CALLOUT),
         })),
-        ForeverOnly(Trigger(407995, "Primal Bite", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(407995, ByClient("Primal Bite", "Mangle"), OFTEN, OFTEN_CD, {
             Line("growls and sinks {their} teeth into {target}.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
             Line("Look at me, {target}. Only me.", C.say, ROLEPLAY, For(FERAL)),
@@ -341,7 +341,7 @@ BC.classDefaults.DRUID = {
             Line("turns the last of {their} magic into raw cat energy.", C.emote, ROLEPLAY),
             Line("Nine lives, one more pounce.", C.say, ROLEPLAY),
         })),
-        ForeverOnly(Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(408120, "Wild Growth", SOMETIMES, SOMETIMES_CD, {
             Line("Grow, all of you.", C.say, ROLEPLAY),
             Line("makes healing vines sprout around the group.", C.emote, ROLEPLAY),
             Line("The wild takes care of its own.", C.say, ROLEPLAY, For(RESTORATION)),

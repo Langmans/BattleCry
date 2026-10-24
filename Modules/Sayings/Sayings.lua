@@ -103,8 +103,8 @@ end
 ---@param item BattleCryTrigger|BattleCryLine
 ---@return boolean
 local function ForPlayerRace(item)
-    local client = item.client --[[@as string?]]
-    if client and client ~= BC.client then return false end
+    local clients = item.clients --[[@as table<string, true>?]]
+    if clients and not clients[BC.client] then return false end
     if not item.races then return true end
     for _, race in ipairs(item.races) do
         if race == playerRace then return true end

@@ -82,7 +82,7 @@ end
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 ---@field locale string? the client's language (GetLocale), enUS by default
 ---@field race string? the player's race file (Dwarf, Scourge, NightElf...), Human by default
----@field client "forever"|"classic"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents)
+---@field client "forever"|"classic"|"sod"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents), plain or in the Season of Discovery
 
 -- The spells the simulated WoW: Forever client knows: id -> name. Two IDs with one name are two
 -- ranks. CLASSIC_SPELLS below makes Classic Era's from it.
@@ -659,7 +659,9 @@ end
 ---@param opts TestClientOptions?
 function NewClient(opts)
     opts = opts or {}
-    local SPELLS = opts.client == "classic" and CLASSIC_SPELLS or FOREVER_SPELLS
+    -- Classic Era, plain or in the Season of Discovery: one client, one spell data.
+    local onClassic = opts.client == "classic" or opts.client == "sod"
+    local SPELLS = onClassic and CLASSIC_SPELLS or FOREVER_SPELLS
     local function noop() end
     local client = {
         time = 100,
@@ -839,9 +841,18 @@ function NewClient(opts)
         SpecializationSystem = { TalentTab = 0, ChrSpecialization = 1 },
         SpellBookSpellBank = { Player = 0, Pet = 1 },
         SpellBookItemType = { None = 0, Spell = 1, FutureSpell = 2, PetAction = 3, Flyout = 4 },
+        SeasonID = { NoSeason = 0, SeasonOfMastery = 1, SeasonOfDiscovery = 2, Hardcore = 3 },
     }
-    client.specSystem = opts.client == "classic" and Enum.SpecializationSystem.TalentTab
-        or Enum.SpecializationSystem.ChrSpecialization
+    -- Classic Era's season: the Season of Discovery for opts.client "sod", else none. WoW: Forever
+    -- has no C_Seasons.
+    C_Seasons = onClassic
+            and {
+                GetActiveSeason = function()
+                    return opts.client == "sod" and Enum.SeasonID.SeasonOfDiscovery or Enum.SeasonID.NoSeason
+                end,
+            }
+        or nil
+    client.specSystem = onClassic and Enum.SpecializationSystem.TalentTab or Enum.SpecializationSystem.ChrSpecialization
     function GetSpecializationSystem()
         return client.specSystem
     end
@@ -886,7 +897,7 @@ function NewClient(opts)
     -- C_Traits.GetNodeInfo calls.
     client.nodeReads = 0
     -- Classic Era has no trait talents: points per talent tab only.
-    C_ClassTalents = opts.client ~= "classic"
+    C_ClassTalents = not onClassic
             and {
                 GetActiveConfigID = function()
                     return client.traits and 16639388 or nil
@@ -1263,7 +1274,7 @@ function NewClient(opts)
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
     ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
     WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC, WOW_PROJECT_CAMELOT = 1, 2, 18
-    WOW_PROJECT_ID = opts.client == "classic" and WOW_PROJECT_CLASSIC or WOW_PROJECT_CAMELOT
+    WOW_PROJECT_ID = onClassic and WOW_PROJECT_CLASSIC or WOW_PROJECT_CAMELOT
 
     -- The settings window. client.categories: every page added, by ID; client.pageNames: their
     -- names in the order they were added, as the window lists them; client.opened: the IDs

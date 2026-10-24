@@ -7,10 +7,21 @@ local _, ns = ...
 local BC = ns.BC
 local SelfKeyedEnum = ns.SelfKeyedEnum
 
--- The clients the data knows: WoW: Forever, and Classic Era (WOW_PROJECT_CLASSIC). A spell or racial
--- only one of them has is marked so in the data (Data\Helpers.lua), and left out on the other.
-BC.clients = SelfKeyedEnum({ "forever", "classic" }) --[[@as BattleCryClients]]
-BC.client = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and BC.clients.classic or BC.clients.forever
+-- The clients the data knows: WoW: Forever, Classic Era (WOW_PROJECT_CLASSIC), and Classic Era in
+-- the Season of Discovery, whose runes teach some of the spells Forever has under the same IDs. A
+-- spell or racial not every one of them has is marked so in the data (Data\Helpers.lua), and left
+-- out on the others.
+BC.clients = SelfKeyedEnum({ "forever", "classic", "sod" }) --[[@as BattleCryClients]]
+
+---The client the addon runs on.
+---@return string
+local function RunningClient()
+    if WOW_PROJECT_ID ~= WOW_PROJECT_CLASSIC then return BC.clients.forever end
+    local seasons = rawget(_G, "C_Seasons") --[[@as { GetActiveSeason: fun(): number? }?]]
+    if seasons and seasons.GetActiveSeason() == Enum.SeasonID.SeasonOfDiscovery then return BC.clients.sod end
+    return BC.clients.classic
+end
+BC.client = RunningClient()
 
 -- Where a line goes: say, yell or emote are roleplay; the rest are callouts to a group's chat.
 -- smart picks the chat as the game's chat box does; party, raid and instance are that chat only.

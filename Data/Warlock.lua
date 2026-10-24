@@ -18,7 +18,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
-local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
+local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
 local P = BC.petFamilies
 
 -- Talent trees in the client's order.
@@ -408,7 +408,7 @@ BC.classDefaults.WARLOCK = {
             Line("Don't let his charm fool you.", C.say, ROLEPLAY),
         })),
         ForeverOnly(Bane(1225228, "Bane of Havoc", "Everything I give you, {target}, you get twice.")),
-        ForeverOnly(Trigger(412758, "Incinerate", OFTEN, OFTEN_CD, {
+        ForeverAndSoD(Trigger(412758, "Incinerate", OFTEN, OFTEN_CD, {
             Line("Burn, {target}.", C.say, ROLEPLAY),
             Line("incinerates {target} in fel flame.", C.emote, ROLEPLAY),
             Line("Ashes to ashes.", C.say, ROLEPLAY, For(DESTRUCTION)),

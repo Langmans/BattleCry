@@ -91,6 +91,7 @@
 ---@class BattleCryClients
 ---@field forever string
 ---@field classic string
+---@field sod string Classic Era in the Season of Discovery
 
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
@@ -123,7 +124,8 @@
 ---@field Races fun(line: BattleCryLine, ...: string): BattleCryLine marks a line for these race files only
 ---@field Racial fun(trigger: BattleCryTrigger, ...: string): BattleCryTrigger marks a trigger for these race files only
 ---@field ForeverOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's only
----@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only
+---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only (the Season of Discovery too)
+---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
 ---@field ByClient fun(forever: any, classic: any): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
@@ -177,7 +179,7 @@
 ---@field off boolean? switched off: it says nothing
 ---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
----@field client string? data only: a BC.clients value; left out of the set on any other client
+---@field clients table<string, true>? data only: the BC.clients it is for; left out of the set on any other
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
 ---@field heals boolean? the spell heals, shields or brings back: a hybrid tree's role is healer on it
 ---@field byPet boolean? the pet casts the spell (Seduction), not the player

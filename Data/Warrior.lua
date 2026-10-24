@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
-local ForeverOnly = D.ForeverOnly
+local ForeverOnly, ForeverAndSoD = D.ForeverOnly, D.ForeverAndSoD
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -269,7 +269,7 @@ BC.classDefaults.WARRIOR = {
             Line("drives the weapon in like a spear.", C.emote, ROLEPLAY),
             Line("Giant-slayer!", C.yell, SOLO, For(ARMS)),
         })),
-        ForeverOnly(Trigger(402927, "Victory Rush", SOMETIMES, SOMETIMES_CD, {
+        ForeverAndSoD(Trigger(402927, "Victory Rush", SOMETIMES, SOMETIMES_CD, {
             Line("Winning feels good.", C.say, ROLEPLAY),
             Line("rushes on, fed by the last victory.", C.emote, ROLEPLAY),
             Line("/flex", C.game, ROLEPLAY),
