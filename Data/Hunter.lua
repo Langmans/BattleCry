@@ -366,7 +366,8 @@ BC.classDefaults.HUNTER = {
             Line("Keep up if you can, {target}.", C.say, ROLEPLAY),
         })),
 
-        -- The Season of Discovery's runes, those cast by hand; the passive ones say nothing.
+        -- The Season of Discovery's runes, those cast by hand; the passive ones say nothing. Heart
+        -- of the Lion is no rune any more, but the client still has the spell.
         -- Shots.
         SoDOnly(Trigger(409433, "Chimera Shot", OFTEN, OFTEN_CD, {
             Line("Two heads, one arrow, {target}.", C.say, ROLEPLAY),
@@ -386,7 +387,7 @@ BC.classDefaults.HUNTER = {
             Line("One last arrow, {target}.", C.say, ROLEPLAY),
             Line("The hunt is over.", C.say, ROLEPLAY, For(MARKSMANSHIP)),
         })),
-        SoDOnly(Trigger(409957, "Steady Shot", OFTEN, OFTEN_CD, {
+        SoDOnly(Trigger(437123, "Steady Shot", OFTEN, OFTEN_CD, {
             Line("Breathe in. Breathe out. Loose.", C.say, ROLEPLAY),
             Line("steadies {their} aim and fires at {target}.", C.emote, ROLEPLAY),
             Line("Slow and steady, {target}.", C.say, ROLEPLAY),
@@ -402,7 +403,7 @@ BC.classDefaults.HUNTER = {
             Line("swings a wide arc through everything in reach.", C.emote, ROLEPLAY),
             Line("Who's next for the carving?", C.say, ROLEPLAY),
         })),
-        SoDOnly(Trigger(415816, "Wyvern Strike", SOMETIMES, SOMETIMES_CD, {
+        SoDOnly(Trigger(458436, "Wyvern Strike", SOMETIMES, SOMETIMES_CD, {
             Line("Feel the wyvern's bite, {target}.", C.say, ROLEPLAY),
             Line("strikes {target} with a venom-coated blade.", C.emote, ROLEPLAY),
             Line("That sting will linger, {target}.", C.say, ROLEPLAY),

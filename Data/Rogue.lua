@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
-local ForeverOnly, ForeverAndSoD = D.ForeverOnly, D.ForeverAndSoD
+local ForeverOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -241,6 +241,74 @@ BC.classDefaults.ROGUE = {
             Line("Two daggers, {target}. Twice the trouble.", C.say, ROLEPLAY),
             Line("stabs {target} with both daggers at once.", C.emote, ROLEPLAY),
             Line("Hold still, {target}.", C.say, ROLEPLAY),
+        })),
+
+        -- The Season of Discovery's runes, those cast by hand. In stealth they stay quiet, as
+        -- every roleplay line does.
+        SoDOnly(Trigger(399963, "Envenom", OFTEN, OFTEN_CD, {
+            Line("A little something extra in the blade, {target}.", C.say, ROLEPLAY),
+            Line("drives every last drop of poison into {target}.", C.emote, ROLEPLAY),
+            Line("Feeling sick, {target}?", C.say, ROLEPLAY, For(ASSASSINATION)),
+        })),
+        SoDOnly(Trigger(424785, "Saber Slash", OFTEN, OFTEN_CD, {
+            Line("En garde, {target}!", C.say, ROLEPLAY),
+            Line("slashes at {target} with a flourish.", C.emote, ROLEPLAY),
+            Line("Another cut, and another.", C.say, ROLEPLAY, For(COMBAT)),
+        })),
+        SoDOnly(Trigger(424919, "Main Gauche", OFTEN, OFTEN_CD, {
+            Line("Left hand, {target}. Didn't see that coming.", C.say, ROLEPLAY),
+            Line("parries with the off-hand blade and strikes back at {target}.", C.emote, ROLEPLAY),
+            Line("Two blades, two chances.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(400012, "Blade Dance", SOMETIMES, SOMETIMES_CD, {
+            Line("Dance with me, {target}.", C.say, ROLEPLAY),
+            Line("whirls into a blur of steel.", C.emote, ROLEPLAY),
+            Line("/dance", C.game, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(400009, "Between the Eyes", SOMETIMES, SOMETIMES_CD, {
+            Line("Right between the eyes, {target}.", C.say, ROLEPLAY),
+            Line("draws a pistol and takes aim at {target}'s forehead.", C.emote, ROLEPLAY),
+            Line("Bang.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(398196, "Quick Draw", OFTEN, OFTEN_CD, {
+            Line("Fastest draw in Azeroth, {target}.", C.say, ROLEPLAY),
+            Line("draws and fires at {target} in one smooth motion.", C.emote, ROLEPLAY),
+            Line("Too slow, {target}.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(436564, "Blunderbuss", SOMETIMES, SOMETIMES_CD, {
+            Line("Say hello to my big friend, {target}!", C.say, ROLEPLAY),
+            Line("blasts {target} with a roaring blunderbuss.", C.emote, ROLEPLAY),
+            Line("Ears ringing yet?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(399985, "Shadowstrike", OFTEN, OFTEN_CD, {
+            Line("Surprise, {target}.", C.say, ROLEPLAY),
+            Line("steps out of the dark straight into {target}'s back.", C.emote, ROLEPLAY),
+            Line("You never saw me, {target}.", C.say, ROLEPLAY, For(SUBTLETY)),
+        })),
+        SoDOnly(Trigger(400029, "Shadowstep", SOMETIMES, SOMETIMES_CD, {
+            Line("Behind you, {target}.", C.say, ROLEPLAY),
+            Line("steps through the shadows and appears behind {target}.", C.emote, ROLEPLAY),
+            Line("Nothing is far in the dark.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(399986, "Shuriken Toss", OFTEN, OFTEN_CD, {
+            Line("Catch, {target}!", C.say, ROLEPLAY),
+            Line("flicks a spinning star at {target}.", C.emote, ROLEPLAY),
+            Line("Sharp edges, all around.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425012, "Poisoned Knife", OFTEN, OFTEN_CD, {
+            Line("Here, {target}. Keep it.", C.say, ROLEPLAY),
+            Line("throws a poisoned knife at {target}.", C.emote, ROLEPLAY),
+            Line("A little gift, coated in venom.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(409239, "Fan of Knives", SOMETIMES, SOMETIMES_CD, {
+            Line("Knives for everyone!", C.yell, SOLO),
+            Line("spins and sends knives flying in every direction.", C.emote, ROLEPLAY),
+            Line("Plenty to go around.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(412096, "Crimson Tempest", SOMETIMES, SOMETIMES_CD, {
+            Line("Bleed, all of you.", C.say, ROLEPLAY),
+            Line("lets a crimson storm of blades loose around {themself}.", C.emote, ROLEPLAY),
+            Line("A red storm is coming.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

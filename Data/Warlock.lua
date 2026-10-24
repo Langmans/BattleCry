@@ -18,7 +18,8 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
-local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
+local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local ByClient = D.ByClient
 local P = BC.petFamilies
 
 -- Talent trees in the client's order.
@@ -412,6 +413,61 @@ BC.classDefaults.WARLOCK = {
             Line("Burn, {target}.", C.say, ROLEPLAY),
             Line("incinerates {target} in fel flame.", C.emote, ROLEPLAY),
             Line("Ashes to ashes.", C.say, ROLEPLAY, For(DESTRUCTION)),
+        })),
+
+        -- The Season of Discovery's own runes, those cast by hand.
+        SoDOnly(Trigger(403629, "Chaos Bolt", SOMETIMES, SOMETIMES_CD, {
+            Line("Chaos, take {target}!", C.say, ROLEPLAY),
+            Line("hurls a bolt of raw chaos at {target}.", C.emote, ROLEPLAY),
+            Line("Nothing stops chaos, {target}.", C.say, ROLEPLAY),
+            Line("Burn it all.", C.say, ROLEPLAY, For(DESTRUCTION)),
+        })),
+        SoDOnly(Trigger(426320, "Shadowflame", SOMETIMES, SOMETIMES_CD, {
+            Line("Shadow and flame, {target}.", C.say, ROLEPLAY),
+            Line("breathes a cone of black fire at {target}.", C.emote, ROLEPLAY),
+            Line("Darkness burns too.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(403501, "Haunt", OFTEN, OFTEN_CD, {
+            Line("Something follows you now, {target}.", C.say, ROLEPLAY),
+            Line("sends a wailing soul to haunt {target}.", C.emote, ROLEPLAY),
+            Line("Boo.", C.say, ROLEPLAY),
+            Line("You'll never sleep again, {target}.", C.say, ROLEPLAY, For(AFFLICTION)),
+        })),
+        SoDOnly(Trigger(427717, "Unstable Affliction", OFTEN, OFTEN_CD, {
+            Line("Dispel that, {target}. I dare whoever tries.", C.say, ROLEPLAY),
+            Line("lays a twitching, unstable curse on {target}.", C.emote, ROLEPLAY),
+            Line("Handle with care.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(403789, "Metamorphosis", SELDOM, SELDOM_CD, {
+            Line("Behold my true form!", C.yell, SOLO),
+            Line("twists and grows into a towering demon.", C.emote, ROLEPLAY),
+            Line("You should see your face.", C.say, ROLEPLAY),
+            Line("The demon within is out.", C.say, ROLEPLAY, For(DEMONOLOGY)),
+        })),
+        SoDOnly(Trigger(427725, "Immolation Aura", SOMETIMES, SOMETIMES_CD, {
+            Line("Come closer. I'm warm.", C.say, ROLEPLAY),
+            Line("bursts into a ring of fel fire.", C.emote, ROLEPLAY),
+            Line("Everything near me burns.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(427733, "Summon Felguard", SOMETIMES, SOMETIMES_CD, {
+            Line("Rise, Felguard. We have work.", C.say, ROLEPLAY),
+            Line("summons a hulking felguard with a wicked axe.", C.emote, ROLEPLAY),
+            Line("Mind the axe.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425463, "Demonic Grace", SOMETIMES, SOMETIMES_CD, {
+            Line("Try to keep up.", C.say, ROLEPLAY),
+            Line("moves with a demon's unnatural grace.", C.emote, ROLEPLAY),
+            Line("Light on my feet. Fel on my mind.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(440882, "Infernal Armor", SOMETIMES, SOMETIMES_CD, {
+            Line("Hit me. I dare you.", C.say, ROLEPLAY),
+            Line("cloaks {themself} in burning infernal stone.", C.emote, ROLEPLAY),
+            Line("Hard as an infernal.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(426195, "Vengeance", SELDOM, SELDOM_CD, {
+            Line("You'll pay for that.", C.say, ROLEPLAY),
+            Line("feeds on {their} own wounds and grows stronger.", C.emote, ROLEPLAY),
+            Line("Vengeance is mine!", C.yell, SOLO),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -19,7 +19,8 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
-local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
+local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
 local BALANCE, FERAL, RESTORATION = 1, 2, 3
@@ -347,6 +348,67 @@ BC.classDefaults.DRUID = {
             Line("The wild takes care of its own.", C.say, ROLEPLAY, For(RESTORATION)),
         })),
 
+        -- The Season of Discovery's runes, those cast by hand.
+        SoDOnly(Trigger(408124, "Lifebloom", OFTEN, OFTEN_CD, {
+            Line("Bloom, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("wraps {target} in a slowly opening flower of light.", C.emote, ROLEPLAY, OTHER),
+            Line("Let it grow on you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Spring comes to those who wait.", C.say, ROLEPLAY, For(RESTORATION)),
+        })),
+        SoDOnly(Trigger(408247, "Nourish", OFTEN, OFTEN_CD, {
+            Line("Eat your greens, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("feeds {target} with the strength of the soil.", C.emote, ROLEPLAY, OTHER),
+            Line("Drink deep, little sapling.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(439733, "Tree of Life", SELDOM, SELDOM_CD, {
+            DadJoke(Line("I'm rooting for all of you.", C.say, ROLEPLAY)),
+            Line("puts down roots and spreads leafy branches over the group.", C.emote, ROLEPLAY),
+            Line("Shelter under my branches.", C.say, ROLEPLAY),
+            Line("I am the forest now.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(417157, "Starsurge", OFTEN, OFTEN_CD, {
+            Line("Catch a falling star, {target}.", C.say, ROLEPLAY),
+            Line("hurls a burst of starlight at {target}.", C.emote, ROLEPLAY),
+            Line("The stars answer.", C.say, ROLEPLAY, For(BALANCE)),
+        })),
+        SoDOnly(Trigger(414684, "Sunfire", OFTEN, OFTEN_CD, {
+            Line("Feel the sun, {target}.", C.say, ROLEPLAY),
+            Line("calls a ray of the noon sun down on {target}.", C.emote, ROLEPLAY),
+            Line("Moon by night, sun by day.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(429820, "Starfall", SOMETIMES, SOMETIMES_CD, {
+            Line("Look up!", C.yell, SOLO),
+            Line("calls the stars down from the sky.", C.emote, ROLEPLAY),
+            Line("Make a wish, all of you.", C.say, ROLEPLAY),
+            Line("Elune, rain down your light.", C.say, ROLEPLAY, For(BALANCE)),
+        })),
+        SoDOnly(Trigger(407988, "Savage Roar", SOMETIMES, SOMETIMES_CD, {
+            Line("/roar", C.game, ROLEPLAY),
+            Line("lets out a savage roar and bares {their} fangs.", C.emote, ROLEPLAY),
+            Line("Hear me, prey!", C.yell, SOLO),
+        })),
+        SoDOnly(Trigger(417141, "Berserk", SELDOM, SELDOM_CD, {
+            Line("No more holding back!", C.yell, SOLO),
+            Line("goes wild, all claws and teeth.", C.emote, ROLEPLAY),
+            Line("The beast is loose.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(414644, "Lacerate", OFTEN, OFTEN_CD, {
+            Line("rakes {target} with claws that leave deep cuts.", C.emote, ROLEPLAY),
+            Line("You'll be feeling that one, {target}.", C.say, ROLEPLAY),
+            Line("/growl", C.game, ROLEPLAY),
+            Line("Bleed for the pack.", C.say, ROLEPLAY, For(FERAL)),
+        })),
+        SoDOnly(Trigger(410176, "Skull Bash", SOMETIMES, SOMETIMES_CD, {
+            Line("Hush, {target}.", C.say, ROLEPLAY),
+            Line("leaps and slams {their} head into {target}.", C.emote, ROLEPLAY),
+            Line("Not another word, {target}.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(408024, "Survival Instincts", SELDOM, SELDOM_CD, {
+            Line("Not today.", C.say, ROLEPLAY),
+            Line("digs in like a cornered animal.", C.emote, ROLEPLAY),
+            Line("A wounded beast fights hardest.", C.say, ROLEPLAY),
+        })),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Back to the grove.", C.say, ROLEPLAY),
             Line("shakes the leaves out of {their} hair and reaches for the hearthstone.", C.emote, ROLEPLAY),
@@ -390,6 +452,8 @@ local HEALS = {
     ["Rebirth"] = true,
     ["Revive"] = true,
     ["Wild Growth"] = true,
+    ["Lifebloom"] = true,
+    ["Nourish"] = true,
 }
 for _, trigger in ipairs(BC.classDefaults.DRUID.triggers) do
     trigger.heals = HEALS[trigger.name]

@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
-local ForeverOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.ByClient
+local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -387,6 +387,84 @@ BC.classDefaults.PRIEST = {
             R.Gnome
         )),
 
+        -- The Season of Discovery's runes, those cast by hand. Callouts where the group needs to
+        -- know: Pain Suppression and Power Word: Barrier.
+        -- Heals.
+        SoDOnly(Trigger(401946, "Circle of Healing", OFTEN, OFTEN_CD, {
+            Line("Gather close. The Light is for all.", C.say, ROLEPLAY),
+            Line("lets a ring of healing light spread through the group.", C.emote, ROLEPLAY),
+            Line("Round and round it goes.", C.say, ROLEPLAY, For(HOLY)),
+        })),
+        SoDOnly(Trigger(401859, "Prayer of Mending", OFTEN, OFTEN_CD, {
+            Line("When the blow lands, the Light answers, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("lays a prayer on {target} that will jump to whoever needs it.", C.emote, ROLEPLAY, OTHER),
+            Line("Pass it on.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(402004, "Pain Suppression", SELDOM, SELDOM_CD, {
+            Line("Hold on, {target}. I've got you.", C.say, ROLEPLAY, OTHER),
+            Line("dulls {target}'s pain with a whispered prayer.", C.emote, ROLEPLAY, OTHER),
+            Line("You will not break, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Pain Suppression on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        SoDOnly(Trigger(425205, "Power Word: Barrier", SELDOM, SELDOM_CD, {
+            Line("Inside the barrier, everyone!", C.yell, SOLO),
+            Line("raises a dome of holy light.", C.emote, ROLEPLAY),
+            Line("Stand in the dome. Nothing gets through.", C.say, ROLEPLAY),
+            Line("Barrier down: stand in it", C.smart, CALLOUT),
+        })),
+        -- Shadow.
+        SoDOnly(Trigger(402668, "Vampiric Touch", OFTEN, OFTEN_CD, {
+            Line("Your mana feeds us all, {target}.", C.say, ROLEPLAY),
+            Line("lays a cold, draining touch on {target}.", C.emote, ROLEPLAY),
+            Line("A sip for everyone.", C.say, ROLEPLAY, For(SHADOW)),
+        })),
+        SoDOnly(Trigger(425204, "Void Plague", OFTEN, OFTEN_CD, {
+            Line("The void takes you slowly, {target}.", C.say, ROLEPLAY),
+            Line("breathes a plague of shadow onto {target}.", C.emote, ROLEPLAY),
+            Line("Rot from the inside.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(431655, "Mind Spike", OFTEN, OFTEN_CD, {
+            Line("Headache, {target}?", C.say, ROLEPLAY),
+            Line("drives a spike of shadow into {target}'s mind.", C.emote, ROLEPLAY),
+            Line("Think about that, {target}.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(413259, "Mind Sear", SOMETIMES, SOMETIMES_CD, {
+            Line("All your minds, burning.", C.say, ROLEPLAY),
+            Line("sears every mind around {target}.", C.emote, ROLEPLAY),
+            Line("Can you hear the whispers?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(401955, "Shadow Word: Death", SOMETIMES, SOMETIMES_CD, {
+            Line("Die, {target}.", C.say, ROLEPLAY),
+            Line("speaks a single word of death at {target}.", C.emote, ROLEPLAY),
+            Line("One word is enough.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(431681, "Void Zone", SOMETIMES, SOMETIMES_CD, {
+            Line("Don't stand in the void.", C.say, ROLEPLAY),
+            Line("tears open a patch of hungry darkness.", C.emote, ROLEPLAY),
+            Line("The void is patient.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425294, "Dispersion", SELDOM, SELDOM_CD, {
+            Line("fades into a cloud of shadow.", C.emote, ROLEPLAY),
+            Line("You can't hurt what isn't there.", C.say, ROLEPLAY),
+            Line("Give me a moment. I'm scattered.", C.say, ROLEPLAY),
+        })),
+        -- Summons.
+        SoDOnly(Trigger(401977, "Shadowfiend", SOMETIMES, SOMETIMES_CD, {
+            Line("Feed, little shadow.", C.say, ROLEPLAY),
+            Line("calls a shadowfiend out of the dark.", C.emote, ROLEPLAY),
+            Line("My mana, please.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(402799, "Homunculi", SOMETIMES, SOMETIMES_CD, {
+            Line("Go on, my little ones.", C.say, ROLEPLAY),
+            Line("summons three grinning homunculi.", C.emote, ROLEPLAY),
+            Line("Make yourselves useful.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(402789, "Eye of the Void", SOMETIMES, SOMETIMES_CD, {
+            Line("The void is watching you, {target}.", C.say, ROLEPLAY),
+            Line("opens an eye of the void above {target}.", C.emote, ROLEPLAY),
+            Line("It never blinks.", C.say, ROLEPLAY),
+        })),
+
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time for prayers and a warm bed.", C.say, ROLEPLAY),
             Line("bows {their} head and reaches for the hearthstone.", C.emote, ROLEPLAY),
@@ -433,6 +511,10 @@ local HEALS = {
     ["Binding Heal"] = true,
     ["Divine Grace"] = true,
     ["Contingency Plan"] = true,
+    ["Circle of Healing"] = true,
+    ["Prayer of Mending"] = true,
+    ["Pain Suppression"] = true,
+    ["Power Word: Barrier"] = true,
 }
 for _, trigger in ipairs(BC.classDefaults.PRIEST.triggers) do
     trigger.heals = HEALS[trigger.name]

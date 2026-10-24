@@ -12,13 +12,13 @@ local BC = ns.BC
 local D = ns.data
 
 local C = BC.channels
-local Trigger, Line, DadJoke, Skyrim = D.Trigger, D.Line, D.DadJoke, D.Skyrim
+local Trigger, Line, DadJoke, Skyrim, Comics = D.Trigger, D.Line, D.DadJoke, D.Skyrim, D.Comics
 local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
-local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
+local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -413,6 +413,69 @@ BC.classDefaults.PALADIN = {
             Line("Judged twice, {target}.", C.say, ROLEPLAY),
             Line("judges again before the first verdict has cooled.", C.emote, ROLEPLAY),
             Line("The Light does not wait.", C.say, ROLEPLAY),
+        })),
+
+        -- The Season of Discovery's runes, those cast by hand. Callouts where the group needs to
+        -- know: Beacon of Light, Hand of Sacrifice and Aura Mastery.
+        SoDOnly(Trigger(407676, "Crusader Strike", OFTEN, OFTEN_CD, {
+            Line("For the Light, {target}!", C.say, ROLEPLAY),
+            Line("strikes {target} with a crusader's conviction.", C.emote, ROLEPLAY),
+            Line("Every strike a prayer.", C.say, ROLEPLAY),
+            Line("Hold still, {target}. This is for your own good.", C.say, ROLEPLAY, For(RETRIBUTION)),
+        })),
+        SoDOnly(Trigger(407778, "Divine Storm", SOMETIMES, SOMETIMES_CD, {
+            Line("Light, sweep them away!", C.yell, SOLO),
+            Line("spins with a blade wreathed in holy light.", C.emote, ROLEPLAY),
+            Line("The storm heals my friends and judges my foes.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(407632, "Hammer of the Righteous", OFTEN, OFTEN_CD, {
+            DadJoke(Line("Hammer time, {target}.", C.say, ROLEPLAY)),
+            Line("brings the hammer down on {target} and everyone near.", C.emote, ROLEPLAY),
+            Line("Stand together, fall together.", C.say, ROLEPLAY),
+            Line("The righteous do not yield.", C.say, ROLEPLAY, For(PROTECTION)),
+        })),
+        SoDOnly(Trigger(407669, "Avenger's Shield", SOMETIMES, SOMETIMES_CD, {
+            Comics(Line("I can do this all day, {target}.", C.say, ROLEPLAY)),
+            Line("hurls {their} shield at {target}, and it bounces on.", C.emote, ROLEPLAY),
+            Line("Catch, {target}!", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(440658, "Shield of Righteousness", OFTEN, OFTEN_CD, {
+            Line("Meet my shield, {target}.", C.say, ROLEPLAY),
+            Line("slams {target} with a shield blazing with light.", C.emote, ROLEPLAY),
+            Line("The best defence is a shield to the face.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(407631, "Hand of Reckoning", SOMETIMES, SOMETIMES_CD, {
+            Line("/taunt", C.game, ROLEPLAY),
+            Line("Face me, {target}.", C.say, ROLEPLAY),
+            Line("points at {target}. Your reckoning is with me.", C.emote, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425609, "Rebuke", SOMETIMES, SOMETIMES_CD, {
+            Line("Silence, {target}.", C.say, ROLEPLAY),
+            Line("cuts {target}'s words short with a sharp rebuke.", C.emote, ROLEPLAY),
+            Line("Not on my watch, {target}.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(412018, "Sacred Shield", OFTEN, OFTEN_CD, {
+            Line("The Light shields you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("raises a ward of holy light around {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Let it take the blow for you.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(407613, "Beacon of Light", SOMETIMES, SOMETIMES_CD, {
+            Line("You shine for all of us, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("sets a beacon of light over {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Every heal of mine finds you too, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Beacon on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        SoDOnly(Trigger(462853, "Hand of Sacrifice", SELDOM, SELDOM_CD, {
+            Line("Your pain is mine, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("takes part of {target}'s suffering on {their} own shoulders.", C.emote, ROLEPLAY, OTHER),
+            Line("Lean on me, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Hand of Sacrifice on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        SoDOnly(Trigger(407624, "Aura Mastery", SELDOM, SELDOM_CD, {
+            Line("Stand in the Light, all of you!", C.yell, SOLO),
+            Line("lets {their} aura blaze over the whole group.", C.emote, ROLEPLAY),
+            Line("Hold on. The Light holds us.", C.say, ROLEPLAY),
+            Line("Aura Mastery up", C.smart, CALLOUT),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

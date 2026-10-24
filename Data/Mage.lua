@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
-local ForeverOnly, ClassicOnly, ForeverAndSoD = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD
+local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
 
 -- Talent trees in the client's order.
 local ARCANE, FIRE, FROST = 1, 2, 3
@@ -317,6 +317,92 @@ BC.classDefaults.MAGE = {
             Line("A gem for a rainy day.", C.say, ROLEPLAY),
             Line("Mana in a stone. Green, this time.", C.say, ROLEPLAY),
         }),
+
+        -- The Season of Discovery's runes, those cast by hand.
+        -- Arcane.
+        SoDOnly(Trigger(400610, "Arcane Barrage", OFTEN, OFTEN_CD, {
+            Line("Take all of it, {target}.", C.say, ROLEPLAY),
+            Line("lets loose a barrage of arcane missiles at {target}.", C.emote, ROLEPLAY),
+            Line("Arcane, rapid fire.", C.say, ROLEPLAY, For(ARCANE)),
+        })),
+        SoDOnly(Trigger(425124, "Arcane Surge", SOMETIMES, SOMETIMES_CD, {
+            Line("Every last drop of mana, {target}!", C.yell, SOLO),
+            Line("pours {their} whole reserve of mana into one surge.", C.emote, ROLEPLAY),
+            Line("I'll need a drink after this.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(401556, "Living Flame", SOMETIMES, SOMETIMES_CD, {
+            Line("Go on, little flame. Find {targetthem}.", C.say, ROLEPLAY),
+            Line("sets a living flame drifting toward {target}.", C.emote, ROLEPLAY),
+            Line("It has a mind of its own.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(428861, "Displacement", SOMETIMES, SOMETIMES_CD, {
+            Line("I was never here.", C.say, ROLEPLAY),
+            Line("steps back through a fold in space.", C.emote, ROLEPLAY),
+            Line("Back to where I was. Much better.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(401462, "Rewind Time", SELDOM, SELDOM_CD, {
+            Line("Let's try that again, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("turns the clock back on {target}'s wounds.", C.emote, ROLEPLAY, OTHER),
+            Line("Time is on our side.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(428885, "Temporal Anomaly", SOMETIMES, SOMETIMES_CD, {
+            Line("Time bends here. Stand in it.", C.say, ROLEPLAY),
+            Line("tears a shimmering hole in time.", C.emote, ROLEPLAY),
+            Line("A moment borrowed from tomorrow.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(401417, "Regeneration", OFTEN, OFTEN_CD, {
+            Line("Hold still, {target}. Arcane mending.", C.say, ROLEPLAY, OTHER),
+            Line("wraps {target} in threads of arcane light.", C.emote, ROLEPLAY, OTHER),
+            Line("Who says mages can't heal?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(412510, "Mass Regeneration", SOMETIMES, SOMETIMES_CD, {
+            Line("Everyone, closer. Mending for all.", C.say, ROLEPLAY),
+            Line("spreads threads of arcane light over the whole group.", C.emote, ROLEPLAY),
+            Line("Arcane healing. Don't tell the priests.", C.say, ROLEPLAY),
+        })),
+        -- Fire.
+        SoDOnly(Trigger(400613, "Living Bomb", OFTEN, OFTEN_CD, {
+            DadJoke(Line("You're the bomb, {target}. Literally.", C.say, ROLEPLAY)),
+            Line("Tick, tock, {target}.", C.say, ROLEPLAY),
+            Line("plants a smouldering curse in {target}.", C.emote, ROLEPLAY),
+            Line("Three, two, one...", C.say, ROLEPLAY, For(FIRE)),
+        })),
+        SoDOnly(Trigger(428741, "Molten Armor", OFTEN, OFTEN_CD, {
+            Line("Touch me and burn.", C.say, ROLEPLAY),
+            Line("wraps {themself} in a shell of molten fire.", C.emote, ROLEPLAY),
+            Line("Warm, isn't it?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(401502, "Frostfire Bolt", OFTEN, OFTEN_CD, {
+            Line("Fire and ice, {target}. Pick one. Too late.", C.say, ROLEPLAY),
+            Line("hurls a bolt that burns and freezes at once at {target}.", C.emote, ROLEPLAY),
+            Line("Hot and cold.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(428872, "Balefire Bolt", SOMETIMES, SOMETIMES_CD, {
+            Line("Balefire, {target}. It burns more than flesh.", C.say, ROLEPLAY),
+            Line("hurls a sickly green bolt of balefire at {target}.", C.emote, ROLEPLAY),
+            Line("This costs me too.", C.say, ROLEPLAY),
+        })),
+        -- Frost.
+        SoDOnly(Trigger(412532, "Spellfrost Bolt", OFTEN, OFTEN_CD, {
+            Line("Frost and arcane, {target}.", C.say, ROLEPLAY),
+            Line("looses a glittering bolt of spellfrost at {target}.", C.emote, ROLEPLAY),
+            Line("Cold as starlight.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(428739, "Deep Freeze", SOMETIMES, SOMETIMES_CD, {
+            Line("Chill out, {target}.", C.say, ROLEPLAY),
+            Line("locks {target} in solid ice.", C.emote, ROLEPLAY),
+            Line("Frozen to the core, {target}.", C.say, ROLEPLAY, For(FROST)),
+        })),
+        SoDOnly(Trigger(440802, "Frozen Orb", SOMETIMES, SOMETIMES_CD, {
+            Line("Roll on, little orb.", C.say, ROLEPLAY),
+            Line("sends a whirling orb of frost rolling forward.", C.emote, ROLEPLAY),
+            Line("Anyone want to build a snowman?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425121, "Icy Veins", SELDOM, SELDOM_CD, {
+            Line("Ice in my veins.", C.say, ROLEPLAY),
+            Line("goes cold and casts faster than the eye can follow.", C.emote, ROLEPLAY),
+            Line("Winter is here!", C.yell, SOLO),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("A hearthstone? How quaint.", C.say, ROLEPLAY),

@@ -17,8 +17,8 @@ local ROLEPLAY, SOLO, CALLOUT = D.ROLEPLAY, D.SOLO, D.CALLOUT
 local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
-local For = D.For
-local ForeverOnly, ForeverAndSoD = D.ForeverOnly, D.ForeverAndSoD
+local For, OTHER = D.For, D.OTHER
+local ForeverOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -274,6 +274,65 @@ BC.classDefaults.WARRIOR = {
             Line("rushes on, fed by the last victory.", C.emote, ROLEPLAY),
             Line("/flex", C.game, ROLEPLAY),
             Line("Next!", C.yell, SOLO),
+        })),
+
+        -- The Season of Discovery's own runes, those cast by hand. A callout for Rallying Cry,
+        -- which the group needs to know about.
+        SoDOnly(Trigger(402911, "Raging Blow", OFTEN, OFTEN_CD, {
+            Line("Rage, {target}! Pure rage!", C.yell, SOLO),
+            Line("hammers {target} with a furious blow.", C.emote, ROLEPLAY),
+            Line("Angry? Me? Always.", C.say, ROLEPLAY, For(FURY)),
+        })),
+        SoDOnly(Trigger(429765, "Quick Strike", OFTEN, OFTEN_CD, {
+            Line("Quick, {target}. Quicker than you.", C.say, ROLEPLAY),
+            Line("lashes out at {target} with a fast two-handed swing.", C.emote, ROLEPLAY),
+            Line("Again!", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(426940, "Rampage", SELDOM, SELDOM_CD, {
+            Line("Nothing can stop me now!", C.yell, SOLO),
+            Line("flies into a rampage.", C.emote, ROLEPLAY),
+            Line("/roar", C.game, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(403196, "Devastate", OFTEN, OFTEN_CD, {
+            Line("Break, {target}. Break!", C.say, ROLEPLAY),
+            Line("cracks {target}'s armour with a devastating blow.", C.emote, ROLEPLAY),
+            Line("Hold the line.", C.say, ROLEPLAY, For(PROTECTION)),
+        })),
+        SoDOnly(Trigger(440488, "Shockwave", SOMETIMES, SOMETIMES_CD, {
+            Line("Down, all of you!", C.yell, SOLO),
+            Line("slams the ground and sends a shockwave through {target}.", C.emote, ROLEPLAY),
+            Line("Stay down.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(403338, "Intervene", SOMETIMES, SOMETIMES_CD, {
+            Line("I've got you, {target}!", C.say, ROLEPLAY, OTHER),
+            Line("charges in between {target} and the danger.", C.emote, ROLEPLAY, OTHER),
+            Line("Get behind me, {target}.", C.say, ROLEPLAY, OTHER),
+        })),
+        SoDOnly(Trigger(426972, "Vigilance", SOMETIMES, SOMETIMES_CD, {
+            Line("I'll watch your back, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("keeps a watchful eye on {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Nobody touches you, {target}.", C.say, ROLEPLAY, OTHER),
+        })),
+        SoDOnly(Trigger(403215, "Commanding Shout", SOMETIMES, SOMETIMES_CD, {
+            Line("Stand strong, all of you!", C.yell, SOLO),
+            Line("bellows a shout that steels the whole group.", C.emote, ROLEPLAY),
+            Line("Shoulders back! Heads up!", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(426490, "Rallying Cry", SELDOM, SELDOM_CD, {
+            Line("Rally to me!", C.yell, SOLO),
+            Line("lets out a cry that puts fight back in everyone.", C.emote, ROLEPLAY),
+            Line("We are not done yet!", C.say, ROLEPLAY),
+            Line("Rallying Cry up", C.smart, CALLOUT),
+        })),
+        SoDOnly(Trigger(402913, "Enraged Regeneration", SELDOM, SELDOM_CD, {
+            Line("Pain only makes me angrier.", C.say, ROLEPLAY),
+            Line("turns {their} rage into new strength.", C.emote, ROLEPLAY),
+            Line("I'm not done yet.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(412513, "Gladiator Stance", SOMETIMES, SOMETIMES_CD, {
+            Line("Are you not entertained?", C.yell, SOLO),
+            Line("takes up a gladiator's stance, shield and blade ready.", C.emote, ROLEPLAY),
+            Line("The arena never left me.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -18,7 +18,8 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
-local ForeverOnly, ClassicOnly, ForeverAndSoD, ByClient = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.ByClient
+local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
 local ELEMENTAL, ENHANCEMENT, RESTORATION = 1, 2, 3
@@ -263,6 +264,49 @@ BC.classDefaults.SHAMAN = {
             Line("The spirits' rage is mine!", C.yell, SOLO),
             Line("swings faster as an old fury takes hold.", C.emote, ROLEPLAY),
             Line("Spirits, quicken my arm!", C.say, ROLEPLAY, For(ENHANCEMENT)),
+        })),
+
+        -- The Season of Discovery's own runes, those cast by hand.
+        SoDOnly(Trigger(408507, "Lava Lash", OFTEN, OFTEN_CD, {
+            Line("Hot hands, {target}.", C.say, ROLEPLAY),
+            Line("lashes {target} with a blade dripping molten rock.", C.emote, ROLEPLAY),
+            Line("Fire on the off-hand.", C.say, ROLEPLAY, For(ENHANCEMENT)),
+        })),
+        SoDOnly(Trigger(425339, "Molten Blast", SOMETIMES, SOMETIMES_CD, {
+            Line("Get back, all of you!", C.say, ROLEPLAY),
+            Line("blasts the ground before {themself} with molten fire.", C.emote, ROLEPLAY),
+            Line("The mountain's breath!", C.yell, SOLO),
+        })),
+        SoDOnly(Trigger(440580, "Feral Spirit", SELDOM, SELDOM_CD, {
+            Line("Spirit wolves, to me!", C.yell, SOLO),
+            Line("calls two ghostly wolves from the spirit world.", C.emote, ROLEPLAY),
+            Line("/howl", C.game, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(408696, "Spirit of the Alpha", SOMETIMES, SOMETIMES_CD, {
+            Line("Lead the pack, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("calls the spirit of the alpha wolf onto {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("The pack follows me.", C.say, ROLEPLAY, SELF),
+        })),
+        SoDOnly(Trigger(408514, "Earth Shield", OFTEN, OFTEN_CD, {
+            Line("The earth guards you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("wraps {target} in a shield of spinning stones.", C.emote, ROLEPLAY, OTHER),
+            Line("Solid as bedrock, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("The earth keeps me standing.", C.say, ROLEPLAY, SELF),
+        })),
+        SoDOnly(Trigger(415236, "Healing Rain", SOMETIMES, SOMETIMES_CD, {
+            Line("Let it rain.", C.say, ROLEPLAY),
+            Line("calls a soft, healing rain down on the group.", C.emote, ROLEPLAY),
+            Line("Stand in the rain, everyone.", C.say, ROLEPLAY, For(RESTORATION)),
+        })),
+        SoDOnly(Trigger(409324, "Ancestral Guidance", SELDOM, SELDOM_CD, {
+            Line("Ancestors, guide my hand.", C.say, ROLEPLAY),
+            Line("lets the ancestors turn every strike into healing.", C.emote, ROLEPLAY),
+            Line("The old ones walk with us.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425874, "Decoy Totem", SOMETIMES, SOMETIMES_CD, {
+            Line("Look over there!", C.say, ROLEPLAY),
+            Line("plants a totem that draws every eye.", C.emote, ROLEPLAY),
+            Line("Hit the totem, not me.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
