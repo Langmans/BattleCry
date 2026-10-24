@@ -161,6 +161,17 @@ describe("the sayings", function()
             assert.is_nil(namesOn({ class = "DRUID", race = "NightElf", client = "classic" })["Wild Growth"])
         end)
 
+        it("gives the Season of Discovery's own runes only there: a hunter's Chimera Shot", function()
+            local runes = { "Chimera Shot", "Explosive Shot", "Kill Shot", "Kill Command", "Heart of the Lion" }
+            local sod = namesOn({ class = "HUNTER", client = "sod" })
+            local classic = namesOn({ class = "HUNTER", client = "classic" })
+            local forever = namesOn({ class = "HUNTER" })
+            for _, rune in ipairs(runes) do
+                assert.is_true(sod[rune], rune)
+                assert.is_nil(classic[rune] or forever[rune], rune)
+            end
+        end)
+
         it("gives a class's own racial only to its races, which can differ per client", function()
             local foreverHuman = namesOn({ class = "PRIEST" })
             local classicHuman = namesOn({ class = "PRIEST", client = "classic" })

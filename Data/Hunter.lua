@@ -19,7 +19,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
-local ForeverOnly, ClassicOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.ByClient
+local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
 -- Too long for one line of the set below.
 local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
@@ -364,6 +364,72 @@ BC.classDefaults.HUNTER = {
             Line("Kick and run!", C.say, ROLEPLAY),
             Line("kicks {target} away and sprints off.", C.emote, ROLEPLAY),
             Line("Keep up if you can, {target}.", C.say, ROLEPLAY),
+        })),
+
+        -- The Season of Discovery's runes, those cast by hand; the passive ones say nothing.
+        -- Shots.
+        SoDOnly(Trigger(409433, "Chimera Shot", OFTEN, OFTEN_CD, {
+            Line("Two heads, one arrow, {target}.", C.say, ROLEPLAY),
+            Line("looses a shot that wakes the sting already in {target}.", C.emote, ROLEPLAY),
+            Line("The venom remembers you, {target}.", C.say, ROLEPLAY),
+            Line("Every shot counts double.", C.say, ROLEPLAY, For(MARKSMANSHIP)),
+        })),
+        SoDOnly(Trigger(409552, "Explosive Shot", OFTEN, OFTEN_CD, {
+            DadJoke(Line("This one's a real blast, {target}.", C.say, ROLEPLAY)),
+            Line("Fire in the hole!", C.yell, SOLO),
+            Line("sends an arrow into {target} that bursts into flame.", C.emote, ROLEPLAY),
+            Line("Hold still, {target}. It's about to go off.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(409593, "Kill Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("This ends now, {target}.", C.say, ROLEPLAY),
+            Line("draws slowly and puts {target} out of {targettheir} misery.", C.emote, ROLEPLAY),
+            Line("One last arrow, {target}.", C.say, ROLEPLAY),
+            Line("The hunt is over.", C.say, ROLEPLAY, For(MARKSMANSHIP)),
+        })),
+        SoDOnly(Trigger(409957, "Steady Shot", OFTEN, OFTEN_CD, {
+            Line("Breathe in. Breathe out. Loose.", C.say, ROLEPLAY),
+            Line("steadies {their} aim and fires at {target}.", C.emote, ROLEPLAY),
+            Line("Slow and steady, {target}.", C.say, ROLEPLAY),
+        })),
+        -- Melee.
+        SoDOnly(Trigger(415320, "Flanking Strike", SOMETIMES, SOMETIMES_CD, {
+            Line("From both sides, {pet}!", C.say, ROLEPLAY),
+            Line("strikes {target} as {pet} goes for the flank.", C.emote, ROLEPLAY),
+            Line("Two of us, one of you, {target}.", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(425711, "Carve", OFTEN, OFTEN_CD, {
+            Line("Back off, all of you!", C.say, ROLEPLAY),
+            Line("swings a wide arc through everything in reach.", C.emote, ROLEPLAY),
+            Line("Who's next for the carving?", C.say, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(415816, "Wyvern Strike", SOMETIMES, SOMETIMES_CD, {
+            Line("Feel the wyvern's bite, {target}.", C.say, ROLEPLAY),
+            Line("strikes {target} with a venom-coated blade.", C.emote, ROLEPLAY),
+            Line("That sting will linger, {target}.", C.say, ROLEPLAY),
+            Line("The wyvern bites deep.", C.say, ROLEPLAY, For(SURVIVAL)),
+        })),
+        -- The pet.
+        SoDOnly(Trigger(409379, "Kill Command", OFTEN, OFTEN_CD, {
+            Line("Get {targetthem}, {pet}!", C.say, ROLEPLAY),
+            Line("points at {target}, and {pet} lunges.", C.emote, ROLEPLAY),
+            Line("Sic 'em, {pet}!", C.yell, SOLO),
+            Line("{pet}, kill.", C.say, ROLEPLAY, For(BEAST_MASTERY)),
+        })),
+        SoDOnly(Trigger(428726, "Focus Fire", SOMETIMES, SOMETIMES_CD, {
+            Line("Focus, {pet}. All of it.", C.say, ROLEPLAY),
+            Line("calls {pet}'s frenzy into {their} own aim.", C.emote, ROLEPLAY),
+            Line("Your fury is mine now, {pet}.", C.say, ROLEPLAY),
+        })),
+        -- Aspects.
+        SoDOnly(Trigger(409580, "Heart of the Lion", SOMETIMES, SOMETIMES_CD, {
+            Line("The heart of the lion beats in all of us!", C.say, ROLEPLAY),
+            Line("lets out a low roar, and everyone near stands taller.", C.emote, ROLEPLAY),
+            Line("/roar", C.game, ROLEPLAY),
+        })),
+        SoDOnly(Trigger(415423, "Aspect of the Viper", OFTEN, OFTEN_CD, {
+            Line("Patience of the viper.", C.say, ROLEPLAY),
+            Line("calms {their} breathing like a coiled snake.", C.emote, ROLEPLAY),
+            Line("A moment to gather myself.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

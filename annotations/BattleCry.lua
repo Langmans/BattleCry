@@ -126,6 +126,7 @@
 ---@field ForeverOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's only
 ---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only (the Season of Discovery too)
 ---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
+---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
 ---@field ByClient fun(forever: any, classic: any): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference

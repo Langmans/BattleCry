@@ -98,6 +98,15 @@ function data.ForeverAndSoD(trigger)
     return trigger
 end
 
+---A trigger only a Season of Discovery rune teaches (Chimera Shot): left out of the set everywhere
+---else.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.SoDOnly(trigger)
+    trigger.clients = { [BC.clients.sod] = true }
+    return trigger
+end
+
 ---The value for the client the addon runs on: a spell ID or name that differs between them. The
 ---Season of Discovery is Classic Era here.
 ---@generic T

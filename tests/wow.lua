@@ -647,6 +647,18 @@ local CLASSIC_DIFFERENCES = {
     [1490] = "Curse of the Elements",
     [2481] = "Find Treasure",
     [11730] = "Create Healthstone (Major)",
+    -- The Season of Discovery's runes, in the data of every Classic Era client.
+    [409433] = "Chimera Shot",
+    [409552] = "Explosive Shot",
+    [409593] = "Kill Shot",
+    [409957] = "Steady Shot",
+    [415320] = "Flanking Strike",
+    [425711] = "Carve",
+    [415816] = "Wyvern Strike",
+    [409379] = "Kill Command",
+    [428726] = "Focus Fire",
+    [409580] = "Heart of the Lion",
+    [415423] = "Aspect of the Viper",
 }
 local CLASSIC_SPELLS = {}
 for id, name in pairs(FOREVER_SPELLS) do
