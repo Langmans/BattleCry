@@ -192,21 +192,77 @@ local function Classes()
     return M.db.profile.classes --[[@as table<string, BattleCryClassSet>]]
 end
 
+---The data names of every default trigger, as a set's `seen`.
+---@return table<string, true>
+local function AllSeen()
+    local seen = {}
+    for _, trigger in ipairs(M.Defaults().triggers) do
+        seen[trigger.name] = true
+    end
+    return seen
+end
+
+-- The sets checked for new defaults this session: once each, weak so a replaced set goes.
+---@type table<BattleCryClassSet, true>
+local checked = setmetatable({}, { __mode = "k" })
+
+---Adds to a saved set the default triggers it has not seen yet, at the end, and tells the player:
+---spells the data got after the set was saved (a new rune). One the player removed is in `seen`
+---and stays out; so does one whose spell the set already has under another data name. A set saved
+---before `seen` existed counts what it holds as seen.
+---@param set BattleCryClassSet
+local function AddNewDefaults(set)
+    checked[set] = true
+    if not set.seen then
+        set.seen = {}
+        for _, trigger in ipairs(set.triggers) do
+            set.seen[trigger.name] = true
+        end
+    end
+    local seen, have = set.seen, {}
+    for _, trigger in ipairs(set.triggers) do
+        have[M.TriggerName(trigger)] = true
+    end
+    ---@type string[]
+    local added = {}
+    for _, trigger in ipairs(M.Defaults().triggers) do
+        if not seen[trigger.name] then
+            seen[trigger.name] = true
+            local name = M.TriggerName(trigger)
+            if not have[name] then
+                set.triggers[#set.triggers + 1] = Copy(trigger) --[[@as BattleCryTrigger]]
+                added[#added + 1] = name
+            end
+        end
+    end
+    if #added > 0 then BC:Print(L.NEW_DEFAULTS:format(table.concat(added, ", "))) end
+end
+
 ---This class's set of triggers in the profile, made from the class's defaults (none: empty) the
----first time.
+---first time; a saved one gets the defaults it has not seen yet, once a session.
 ---@return BattleCryClassSet
 function M:ClassSet()
     local classes = Classes()
-    if not classes[playerClass] then
-        classes[playerClass] = Copy(M.Defaults()) --[[@as BattleCryClassSet]]
+    local set = classes[playerClass] --[[@as BattleCryClassSet?]]
+    if not set then
+        set = Copy(M.Defaults()) --[[@as BattleCryClassSet]]
+        set.seen = AllSeen()
+        classes[playerClass] = set
+        checked[set] = true
+    elseif not checked[set] then
+        AddNewDefaults(set)
     end
-    return classes[playerClass]
+    return set
 end
 
----Replaces this class's set with a copy of `set`.
+---Replaces this class's set with a copy of `set`, every default counted as seen: the set the
+---player chose (a reset, an import) gets no defaults added later but new ones.
 ---@param set BattleCryClassSet
 function M:SetClassSet(set)
-    Classes()[playerClass] = Copy(set) --[[@as BattleCryClassSet]]
+    local copy = Copy(set) --[[@as BattleCryClassSet]]
+    copy.seen = AllSeen()
+    checked[copy] = true
+    Classes()[playerClass] = copy
     self:Rebuild()
 end
 

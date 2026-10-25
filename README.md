@@ -74,6 +74,9 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 - `/battlecry test <spell>` shows a line that fits where you are in your own
   chat only, for instance `/battlecry test judgement`.
 - `/battlecry reset` puts your class's triggers back to the defaults.
+- Spells added to the defaults in a later version (a new rune) come into
+  your saved set on the next login, at the end of the list, and chat says
+  which. A trigger you removed stays removed.
 
 ## How a line is chosen
 

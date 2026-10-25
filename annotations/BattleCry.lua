@@ -202,6 +202,7 @@
 ---A class's set of triggers, as Data\<Class>.lua gives it and the profile keeps it.
 ---@class BattleCryClassSet
 ---@field triggers BattleCryTrigger[]
+---@field seen? table<string, true> profile only: the data names of the defaults this set has had, so a new one is added once and a removed one stays out
 
 ---What decides which lines fit right now (Core\Context.lua). One table, refilled on each call.
 ---@class BattleCryContext

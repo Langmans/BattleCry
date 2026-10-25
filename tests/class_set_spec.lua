@@ -70,6 +70,52 @@ describe("the sayings", function()
             assert.are.equal(42, sayings:ClassSet().triggers[1].chance)
         end)
 
+        ---The index of the set's trigger of this name, nil for none.
+        ---@param set BattleCryClassSet
+        ---@param name string
+        ---@return number?
+        local function indexOf(set, name)
+            for index, t in ipairs(set.triggers) do
+                if t.name == name then return index end
+            end
+        end
+
+        it("gets the data's new triggers on the next login, and says so; one the player removed stays out", function()
+            local client = NewClient():login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local set = sayings:ClassSet()
+            assert.is_true(set.seen.Judgement and set.seen.Exorcism, "the defaults it started from")
+            -- Exorcism removed by the player; Judgement as if the data got it after the set was saved.
+            table.remove(set.triggers, indexOf(set, "Exorcism"))
+            table.remove(set.triggers, indexOf(set, "Judgement"))
+            set.seen.Judgement = nil
+            client:logout()
+            client = NewClient({ saved = Saved() }):login()
+            sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            set = sayings:ClassSet()
+            assert.are.equal(#set.triggers, indexOf(set, "Judgement"), "added at the end")
+            assert.is_nil(indexOf(set, "Exorcism"), "removed stays removed")
+            assert.is_true(set.seen.Judgement)
+            assert.is_true(client:printedContains("Judgement"), "the player hears what came in")
+            local count = #set.triggers
+            assert.are.equal(count, #sayings:ClassSet().triggers, "once")
+        end)
+
+        it("counts what a set saved before had as seen, and a reset or import sees every default", function()
+            local client = NewClient():login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local set = sayings:ClassSet()
+            set.seen = nil
+            table.remove(set.triggers, indexOf(set, "Exorcism"))
+            client:logout()
+            client = NewClient({ saved = Saved() }):login()
+            sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            assert.is_number(indexOf(sayings:ClassSet(), "Exorcism"), "not in it, so new to it")
+            sayings:SetClassSet({ triggers = {} })
+            assert.is_true(sayings:ClassSet().seen.Exorcism, "an imported set is the one the player chose")
+            assert.are.same({}, sayings:ClassSet().triggers)
+        end)
+
         it("holds only the common triggers for a class without defaults", function()
             local client = NewClient({ class = "DEATHKNIGHT" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
@@ -281,8 +327,8 @@ describe("the sayings", function()
         it("reset brings back the class's defaults", function()
             local client, sayings = with({ trigger(JUDGEMENT, "Judgement", {}) })
             client:slash("reset")
-            assert.are.same(sayings.Defaults(), sayings:ClassSet())
-            assert.are_not.equal(sayings.Defaults(), sayings:ClassSet(), "a copy")
+            assert.are.same(sayings.Defaults().triggers, sayings:ClassSet().triggers)
+            assert.are_not.equal(sayings.Defaults().triggers, sayings:ClassSet().triggers, "a copy")
             assert.is_true(client:printedContains("Back to the defaults."))
         end)
     end)

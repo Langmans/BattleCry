@@ -255,6 +255,7 @@ L.ROLEPLAY_ON = "Roleplay lines on."
 L.ROLEPLAY_OFF = "Roleplay lines off; callouts still go out."
 -- Chat, /battlecry reset.
 L.RESET_DONE = "Back to the defaults."
+L.NEW_DEFAULTS = "New in your class's set: %s."
 -- Chat, /battlecry tree. %d: the spec of a dual spec (1 or 2), %s: a talent tree's name.
 L.TREE_NONE = "No talent trees known for your class."
 L.TREE_SET_AUTO = "Talent tree of spec %d: auto (a tree's own spell, else your role, else the points)."

@@ -142,7 +142,7 @@ describe("the options", function()
             assert.is_nil(page().t1)
             assert.are.same({}, judge(), "its casts say nothing")
             page().restore.func()
-            assert.are.same(sayings.Defaults(), sayings:ClassSet())
+            assert.are.same(sayings.Defaults().triggers, sayings:ClassSet().triggers)
         end)
 
         it("edits a line's text and channel", function()
