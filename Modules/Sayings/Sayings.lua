@@ -276,7 +276,7 @@ end
 local TriggerName = M.TriggerName
 
 ---Whether another loaded addon already speaks for this trigger's spell (its unlessLoaded), so it
----stays quiet: Feed Pet with Kennel's feed emotes.
+---stays quiet: Feed Pet with Beastkeeper's feed emotes.
 ---@param trigger BattleCryTrigger
 ---@return boolean
 local function SpokenForElsewhere(trigger)

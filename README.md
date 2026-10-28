@@ -26,7 +26,7 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 - Cast a spell and BattleCry may say a line. The paladin's set covers every
   trainer and talent spell as Classic has them, the mounts and your
   Hearthstone; the hunter's likewise, except Auto Shot and tracking. Feed
-  Pet speaks only while neither Kennel nor FeedPetEmotes, which have feed
+  Pet speaks only while neither Beastkeeper nor FeedPetEmotes, which have feed
   emotes of their own, is loaded. The line
   goes out on your next key press or click: both clients only let an addon
   chat then. An instant spell speaks as it goes through; a spell with a cast
@@ -325,7 +325,7 @@ no trigger of its full name matches the name without the brackets.
   spell's name reaches `n` stacks, not on a cast.
 
 A trigger may name addons that speak for its spell themselves
-(`trigger.unlessLoaded = { "Kennel", "FeedPetEmotes" }` on the hunter's
+(`trigger.unlessLoaded = { "Beastkeeper", "FeedPetEmotes" }` on the hunter's
 Feed Pet): while one is loaded, it says nothing.
 
 Every trigger needs at least three roleplay lines, a spell's name must be
@@ -378,7 +378,7 @@ Each list keeps its last 200.
 
 ### Tests and checks
 
-The same setup as Kennel: Lua 5.1 with busted and luacov (pinned in
+The same setup as Beastkeeper: Lua 5.1 with busted and luacov (pinned in
 `battlecry-dev-1.rockspec`), StyLua and WoW Lua LS. Once:
 `tests\setup-lua.ps1`. Then from the repository root:
 

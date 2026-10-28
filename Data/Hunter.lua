@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- The hunter's starting set: every trainer spell and talent spell (as Classic has them) and the
--- Hearthstone; Feed Pet only without Kennel or FeedPetEmotes, which speak for it; not Auto Shot
+-- Hearthstone; Feed Pet only without Beastkeeper or FeedPetEmotes, which speak for it; not Auto Shot
 -- and the tracking spells, cast too often to say anything. Spell IDs are any rank's (every rank counts,
 -- matched by name). Every trigger has at least three roleplay lines. Callouts only where the group
 -- needs to know: crowd control (a trap, a sting, a scatter, a scare) and a tranquilizing shot.
@@ -26,7 +26,7 @@ local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took
 -- Talent trees in the client's order.
 local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
 
--- Feed Pet speaks only while neither Kennel nor FeedPetEmotes, which have feed emotes of their own,
+-- Feed Pet speaks only while neither Beastkeeper nor FeedPetEmotes, which have feed emotes of their own,
 -- is loaded.
 local FeedPet = Trigger(6991, "Feed Pet", SOMETIMES, SOMETIMES_CD, {
     Line("Eat up, {pet}. You earned it.", C.say, ROLEPLAY),
@@ -35,7 +35,7 @@ local FeedPet = Trigger(6991, "Feed Pet", SOMETIMES, SOMETIMES_CD, {
     Line("Eat up, {target}. Long day tomorrow.", C.say, ROLEPLAY),
     Line("watches {target} wolf it down.", C.emote, ROLEPLAY),
 })
-FeedPet.unlessLoaded = { "Kennel", "FeedPetEmotes" }
+FeedPet.unlessLoaded = { "Beastkeeper", "FeedPetEmotes" }
 
 BC.classDefaults.HUNTER = {
     triggers = {
