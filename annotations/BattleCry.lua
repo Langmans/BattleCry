@@ -178,7 +178,7 @@
 ---@field chance number percent, for roleplay lines
 ---@field cooldown number seconds between this trigger's roleplay lines
 ---@field off boolean? switched off: it says nothing
----@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing
+---@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing; "Addon:Module" counts while that Ace3 module is on
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 ---@field clients table<string, true>? data only: the BC.clients it is for; left out of the set on any other
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
@@ -223,6 +223,7 @@
 ---@field SetClassSet fun(self: BattleCrySayings, set: BattleCryClassSet)
 ---@field Rebuild fun(self: BattleCrySayings)
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
+---@field SpokenForElsewhere fun(trigger: BattleCryTrigger): boolean another addon speaks for its spell now
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
 ---@field PlayerRace fun(): string the player's race file

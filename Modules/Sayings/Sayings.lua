@@ -275,13 +275,27 @@ function M.TriggerName(trigger)
 end
 local TriggerName = M.TriggerName
 
----Whether another loaded addon already speaks for this trigger's spell (its unlessLoaded), so it
----stays quiet: Feed Pet with Beastkeeper's feed emotes.
+---Whether one entry of unlessLoaded speaks now: an addon ("FeedPetEmotes") while it is loaded, an
+---Ace3 addon's module ("Beastkeeper:FeedEmotes") while that module is on.
+---@param entry string
+---@return boolean
+local function Speaks(entry)
+    local addon, module = entry:match("^([^:]+):(.+)$")
+    if not addon then return C_AddOns.IsAddOnLoaded(entry) == true end
+    if not C_AddOns.IsAddOnLoaded(addon) then return false end
+    local object = LibStub("AceAddon-3.0"):GetAddon(addon, true) ---@type AceAddon?
+    local found = object and object.modules[module] ---@type AceModule?
+    return found ~= nil and found:IsEnabled() == true
+end
+
+---Whether another addon already speaks for this trigger's spell (its unlessLoaded), so it stays
+---quiet: Feed Pet while Beastkeeper's Feed Emotes is on. Asked at every cast, so switching that
+---module counts at once.
 ---@param trigger BattleCryTrigger
 ---@return boolean
-local function SpokenForElsewhere(trigger)
-    for _, addon in ipairs(trigger.unlessLoaded or {}) do
-        if C_AddOns.IsAddOnLoaded(addon) then return true end
+function M.SpokenForElsewhere(trigger)
+    for _, entry in ipairs(trigger.unlessLoaded or {}) do
+        if Speaks(entry) then return true end
     end
     return false
 end
@@ -319,18 +333,15 @@ local stackTriggers = {}
 ---@type table<BattleCryTrigger, true>
 local reached = setmetatable({}, { __mode = "k" })
 
----Rebuilds the lookups by spell name, of the pet's spells, of the events and of the stack triggers, leaving out
----triggers another loaded addon speaks for, and listens to the player's buffs only while a stack
----trigger is there.
+---Rebuilds the lookups by spell name, of the pet's spells, of the events and of the stack triggers,
+---and listens to the player's buffs only while a stack trigger is there.
 function M:Rebuild()
     wipe(byName)
     wipe(petByName)
     wipe(eventTriggers)
     wipe(stackTriggers)
     for _, trigger in ipairs(self:ClassSet().triggers) do
-        if SpokenForElsewhere(trigger) then
-            -- Another addon has it.
-        elseif trigger.event then
+        if trigger.event then
             eventTriggers[trigger.event] = trigger
         elseif trigger.stacks then
             stackTriggers[#stackTriggers + 1] = trigger
@@ -397,7 +408,10 @@ end
 local function ReactionOf(name)
     if name == nil or issecretvalue(name) or name == "" then return nil, nil end
     local who = name --[[@as string]]
-    if who == UnitName("player") or UnitInParty(who) or UnitInRaid(who) then return BC.castOn.friend, nil end
+    local me = UnitName("player")
+    if (not issecretvalue(me) and who == me) or UnitInParty(who) or UnitInRaid(who) then
+        return BC.castOn.friend, nil
+    end
     for _, unit in ipairs(NAMED_UNITS) do
         local unitName = UnitName(unit)
         if not issecretvalue(unitName) and unitName == who then

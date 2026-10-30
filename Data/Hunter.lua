@@ -26,8 +26,8 @@ local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took
 -- Talent trees in the client's order.
 local BEAST_MASTERY, MARKSMANSHIP, SURVIVAL = 1, 2, 3
 
--- Feed Pet speaks only while neither Beastkeeper nor FeedPetEmotes, which have feed emotes of their own,
--- is loaded.
+-- Feed Pet speaks only while neither Beastkeeper's Feed Emotes module is on (off by default) nor
+-- FeedPetEmotes is loaded: both have feed emotes of their own.
 local FeedPet = Trigger(6991, "Feed Pet", SOMETIMES, SOMETIMES_CD, {
     Line("Eat up, {pet}. You earned it.", C.say, ROLEPLAY),
     Line("Dinner time, {target}.", C.say, ROLEPLAY),
@@ -35,7 +35,7 @@ local FeedPet = Trigger(6991, "Feed Pet", SOMETIMES, SOMETIMES_CD, {
     Line("Eat up, {target}. Long day tomorrow.", C.say, ROLEPLAY),
     Line("watches {target} wolf it down.", C.emote, ROLEPLAY),
 })
-FeedPet.unlessLoaded = { "Beastkeeper", "FeedPetEmotes" }
+FeedPet.unlessLoaded = { "Beastkeeper:FeedEmotes", "FeedPetEmotes" }
 
 BC.classDefaults.HUNTER = {
     triggers = {

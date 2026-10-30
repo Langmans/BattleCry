@@ -325,8 +325,9 @@ no trigger of its full name matches the name without the brackets.
   spell's name reaches `n` stacks, not on a cast.
 
 A trigger may name addons that speak for its spell themselves
-(`trigger.unlessLoaded = { "Beastkeeper", "FeedPetEmotes" }` on the hunter's
-Feed Pet): while one is loaded, it says nothing.
+(`trigger.unlessLoaded = { "Beastkeeper:FeedEmotes", "FeedPetEmotes" }` on
+the hunter's Feed Pet): while one is loaded, it says nothing. "Addon:Module"
+names an Ace3 addon's module, which counts only while it is on.
 
 Every trigger needs at least three roleplay lines, a spell's name must be
 the client's, and a game emote's token must be one the client has (specs

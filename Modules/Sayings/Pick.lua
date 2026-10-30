@@ -380,6 +380,7 @@ end
 ---@param reaction BattleCryCastOn? whether that target is a friend or an enemy, nil when not known
 ---@param opponent BattleCryOpponent? the target is another player the player can attack: "duel", or "player" (world PvP, a battleground)
 function M:Say(trigger, target, reaction, opponent)
+    if M.SpokenForElsewhere(trigger) then return end
     local context = Now(trigger, reaction)
     Sort(trigger, context, target, reaction, opponent)
     if #callouts > 0 then
