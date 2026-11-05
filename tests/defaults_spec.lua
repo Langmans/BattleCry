@@ -123,7 +123,7 @@ describe("the hunter", function()
         assert.are.equal("Beast Mastery", tree.values()["beast mastery"])
     end)
 
-    it("speaks on Feed Pet only while neither Beastkeeper's Feed Emotes nor FeedPetEmotes is on", function()
+    it("speaks on Feed Pet only while neither Huntsworn's Feed Emotes nor FeedPetEmotes is on", function()
         local FEED_PET = 6991
         local function feed(client)
             local before = #client.chatSent
@@ -137,13 +137,13 @@ describe("the hunter", function()
         end
         assert.are.equal(1, fed({ class = "HUNTER" }))
         assert.are.equal(0, fed({ class = "HUNTER", loaded = { "FeedPetEmotes" } }), "FeedPetEmotes speaks for it")
-        assert.are.equal(1, fed({ class = "HUNTER", loaded = { "Beastkeeper" } }), "Beastkeeper without Feed Emotes")
-        local client = NewClient({ class = "HUNTER", loaded = { "Beastkeeper" } })
-        local beastkeeper = LibStub("AceAddon-3.0"):NewAddon("Beastkeeper")
+        assert.are.equal(1, fed({ class = "HUNTER", loaded = { "Huntsworn" } }), "Huntsworn without Feed Emotes")
+        local client = NewClient({ class = "HUNTER", loaded = { "Huntsworn" } })
+        local beastkeeper = LibStub("AceAddon-3.0"):NewAddon("Huntsworn")
         local emotes = beastkeeper:NewModule("FeedEmotes")
         client:login()
         client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
-        assert.are.equal(0, feed(client), "Feed Emotes on: Beastkeeper speaks for it")
+        assert.are.equal(0, feed(client), "Feed Emotes on: Huntsworn speaks for it")
         emotes:SetEnabledState(false)
         assert.are.equal(1, feed(client), "switched off, at once")
     end)

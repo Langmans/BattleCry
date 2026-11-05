@@ -276,7 +276,7 @@ end
 local TriggerName = M.TriggerName
 
 ---Whether one entry of unlessLoaded speaks now: an addon ("FeedPetEmotes") while it is loaded, an
----Ace3 addon's module ("Beastkeeper:FeedEmotes") while that module is on.
+---Ace3 addon's module ("Huntsworn:FeedEmotes") while that module is on.
 ---@param entry string
 ---@return boolean
 local function Speaks(entry)
@@ -289,7 +289,7 @@ local function Speaks(entry)
 end
 
 ---Whether another addon already speaks for this trigger's spell (its unlessLoaded), so it stays
----quiet: Feed Pet while Beastkeeper's Feed Emotes is on. Asked at every cast, so switching that
+---quiet: Feed Pet while Huntsworn's Feed Emotes is on. Asked at every cast, so switching that
 ---module counts at once.
 ---@param trigger BattleCryTrigger
 ---@return boolean

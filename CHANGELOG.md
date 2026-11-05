@@ -9,7 +9,7 @@
   bubble jokes while Divine Protection or Divine Shield is up, Holy Shock
   for a friend and for an enemy.
 - **Hunter**: shots, stings, melee, traps, aspects, the pet's spells and
-  the Hearthstone. Feed Pet only while neither Beastkeeper's Feed Emotes
+  the Hearthstone. Feed Pet only while neither Huntsworn's Feed Emotes
   module is on nor FeedPetEmotes is loaded: both have feed emotes of their
   own. Switching Feed Emotes counts at once.
 - **Warrior**: stances, charges, strikes, the tank's spells, shouts and
