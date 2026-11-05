@@ -61,13 +61,13 @@ BC.classDefaults.DRUID = {
             Line("Stay close to me.", C.say, ROLEPLAY),
             Line("Tranquility, stay close", C.smart, CALLOUT),
         }),
-        Trigger(20484, "Rebirth", SELDOM, SELDOM_CD, {
+        D.SmartResRez(Trigger(20484, "Rebirth", SELDOM, SELDOM_CD, {
             Line("/pray", C.game, ROLEPLAY),
             Line("Rise, {target}. The fight is not over.", C.say, ROLEPLAY),
             Line("calls {target} back from the dream.", C.emote, ROLEPLAY),
             Line("Not yet, {target}.", C.say, ROLEPLAY),
             Line("Battle rez on {target}", C.smart, CALLOUT),
-        }),
+        })),
         Trigger(29166, "Innervate", SELDOM, SELDOM_CD, {
             DadJoke(Line("Don't get innervous, {target}. It's just mana.", C.say, ROLEPLAY)),
             Line("/bow", C.game, ROLEPLAY),

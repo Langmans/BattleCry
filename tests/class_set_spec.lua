@@ -101,6 +101,21 @@ describe("the sayings", function()
             assert.are.equal(count, #sayings:ClassSet().triggers, "once")
         end)
 
+        it("takes the data's word on which addon speaks for a spell, also for a trigger it already had", function()
+            local client = NewClient({ class = "PRIEST" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local set = sayings:ClassSet()
+            set.triggers[indexOf(set, "Resurrection")].unlessLoaded = nil -- as saved before SmartRes2 support
+            client:logout()
+            client = NewClient({ class = "PRIEST", saved = Saved() }):login()
+            sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            set = sayings:ClassSet()
+            assert.are.same(
+                { "SmartRes2:Chat:singleResOutput" },
+                set.triggers[indexOf(set, "Resurrection")].unlessLoaded
+            )
+        end)
+
         it("counts what a set saved before had as seen, and a reset or import sees every default", function()
             local client = NewClient():login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]

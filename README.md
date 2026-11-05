@@ -27,7 +27,9 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
   trainer and talent spell as Classic has them, the mounts and your
   Hearthstone; the hunter's likewise, except Auto Shot and tracking. Feed
   Pet speaks only while neither Huntsworn nor FeedPetEmotes, which have feed
-  emotes of their own, is loaded. The line
+  emotes of their own, is loaded. A rez (Resurrection, Redemption, Ancestral
+  Spirit, Rebirth) stays quiet while SmartRes2 announces rezzes itself, and
+  speaks when SmartRes2's rez message is set to None. The line
   goes out on your next key press or click: both clients only let an addon
   chat then. An instant spell speaks as it goes through; a spell with a cast
   time two seconds before its end, so a key press while you still cast sends
@@ -327,7 +329,10 @@ no trigger of its full name matches the name without the brackets.
 A trigger may name addons that speak for its spell themselves
 (`trigger.unlessLoaded = { "Huntsworn:FeedEmotes", "FeedPetEmotes" }` on
 the hunter's Feed Pet): while one is loaded, it says nothing. "Addon:Module"
-names an Ace3 addon's module, which counts only while it is on.
+names an Ace3 addon's module, which counts only while it is on;
+"Addon:Module:setting" only while that setting of the module's profile is
+not "NONE" (`D.SmartResRez(trigger)` sets `SmartRes2:Chat:singleResOutput`).
+The data owns this list: a saved set takes it again on every login.
 
 Every trigger needs at least three roleplay lines, a spell's name must be
 the client's, and a game emote's token must be one the client has (specs

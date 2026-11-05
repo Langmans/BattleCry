@@ -77,7 +77,7 @@ BC.classDefaults.PALADIN = {
             Line("No poison, no plague. Not while I stand.", C.say, ROLEPLAY),
             Line("draws the sickness out of {target}.", C.emote, ROLEPLAY, OTHER),
         }),
-        Trigger(7328, "Redemption", SELDOM, SELDOM_CD, {
+        D.SmartResRez(Trigger(7328, "Redemption", SELDOM, SELDOM_CD, {
             Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("Return to us, {target}.", C.say, ROLEPLAY),
@@ -85,7 +85,7 @@ BC.classDefaults.PALADIN = {
             Line("Up you get, {target}. Walk it off.", C.say, ROLEPLAY),
             Line("The Light does not abandon its own, {target}.", C.say, ROLEPLAY),
             Line("Rezzing {target}", C.smart, CALLOUT),
-        }),
+        })),
         Trigger(20216, "Divine Favor", SOMETIMES, SOMETIMES_CD, {
             Line("Light, lend me your favor.", C.say, ROLEPLAY),
             Line("bows {their} head as the Light gathers in {their} hands.", C.emote, ROLEPLAY),

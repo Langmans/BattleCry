@@ -205,6 +205,15 @@ function data.OnEvent(event, name, chance, cooldown, lines)
     return trigger
 end
 
+---A rez SmartRes2 announces itself (its spell list is LibResInfo's): quiet while SmartRes2's chat
+---module sends something on a rez, whisper or group; speaking while its rez output is "None".
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.SmartResRez(trigger)
+    trigger.unlessLoaded = { "SmartRes2:Chat:singleResOutput" }
+    return trigger
+end
+
 ---A trigger of a spell the pet casts (a succubus's Seduction), not the player: it speaks as the pet's
 ---cast goes through, at the pet's target.
 ---@param trigger BattleCryTrigger

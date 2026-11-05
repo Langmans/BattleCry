@@ -80,14 +80,14 @@ BC.classDefaults.SHAMAN = {
             Line("sends healing leaping from friend to friend.", C.emote, ROLEPLAY),
             Line("Share it around.", C.say, ROLEPLAY, For(RESTORATION)),
         }),
-        Trigger(2008, "Ancestral Spirit", SELDOM, SELDOM_CD, {
+        D.SmartResRez(Trigger(2008, "Ancestral Spirit", SELDOM, SELDOM_CD, {
             Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("The ancestors call you back, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and calls on the ancestors.", C.emote, ROLEPLAY),
             Line("Not yet, {target}. The spirits say not yet.", C.say, ROLEPLAY),
             Line("Rezzing {target}", C.smart, CALLOUT),
-        }),
+        })),
         Trigger(16188, "Nature's Swiftness", SELDOM, SELDOM_CD, {
             Line("moves with the speed of the storm.", C.emote, ROLEPLAY),
             Line("No time to waste.", C.say, ROLEPLAY),

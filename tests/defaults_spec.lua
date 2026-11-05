@@ -148,3 +148,31 @@ describe("the hunter", function()
         assert.are.equal(1, feed(client), "switched off, at once")
     end)
 end)
+
+describe("a rez", function()
+    it("speaks only while SmartRes2 announces no rez itself", function()
+        local RESURRECTION = 2006
+        local client = NewClient({ class = "PRIEST", loaded = { "SmartRes2" } })
+        local chat = LibStub("AceAddon-3.0"):NewAddon("SmartRes2"):NewModule("Chat")
+        chat.db = { profile = { singleResOutput = "WHISPER" } }
+        client:login()
+        client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+        ---How many lines went out on a rez, chat and game emotes (/pray) alike.
+        local function rez()
+            local before = #client.chatSent + #client.emotesDone
+            client:advance(60):castAt(RESURRECTION, "Bob"):pressKey()
+            return #client.chatSent + #client.emotesDone - before
+        end
+        assert.are.equal(0, rez(), "SmartRes2 whispers the dead player")
+        chat.db.profile.singleResOutput = "NONE"
+        assert.are.equal(1, rez(), "SmartRes2 says nothing on a rez: BattleCry does, at once")
+        chat.db.profile.singleResOutput = "GROUP"
+        chat:SetEnabledState(false)
+        assert.are.equal(1, rez(), "SmartRes2's chat switched off")
+        for class, name in pairs({ PALADIN = "Redemption", SHAMAN = "Ancestral Spirit", DRUID = "Rebirth" }) do
+            for _, t in ipairs(client.addon.classDefaults[class].triggers) do
+                if t.name == name then assert.are.same({ "SmartRes2:Chat:singleResOutput" }, t.unlessLoaded, name) end
+            end
+        end
+    end)
+end)

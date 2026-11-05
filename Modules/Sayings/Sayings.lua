@@ -206,10 +206,11 @@ end
 ---@type table<BattleCryClassSet, true>
 local checked = setmetatable({}, { __mode = "k" })
 
----Adds to a saved set the default triggers it has not seen yet, at the end, and tells the player:
----spells the data got after the set was saved (a new rune). One the player removed is in `seen`
----and stays out; so does one whose spell the set already has under another data name. A set saved
----before `seen` existed counts what it holds as seen.
+---Brings a saved set up to the data: adds the default triggers it has not seen yet, at the end, and
+---tells the player (a new rune). One the player removed is in `seen` and stays out; so does one
+---whose spell the set already has under another data name. A set saved before `seen` existed
+---counts what it holds as seen. A trigger it has takes the data's unlessLoaded, which the player
+---does not set: SmartRes2 support reaches a set saved before it.
 ---@param set BattleCryClassSet
 local function AddNewDefaults(set)
     checked[set] = true
@@ -219,9 +220,18 @@ local function AddNewDefaults(set)
             set.seen[trigger.name] = true
         end
     end
+    ---@type table<string, BattleCryTrigger>
+    local byDataName = {}
+    for _, trigger in ipairs(M.Defaults().triggers) do
+        byDataName[trigger.name] = trigger
+    end
     local seen, have = set.seen, {}
     for _, trigger in ipairs(set.triggers) do
         have[M.TriggerName(trigger)] = true
+        local data = byDataName[trigger.name]
+        if data then
+            trigger.unlessLoaded = Copy(data.unlessLoaded) --[[@as string[]? ]]
+        end
     end
     ---@type string[]
     local added = {}
@@ -276,16 +286,21 @@ end
 local TriggerName = M.TriggerName
 
 ---Whether one entry of unlessLoaded speaks now: an addon ("FeedPetEmotes") while it is loaded, an
----Ace3 addon's module ("Huntsworn:FeedEmotes") while that module is on.
+---Ace3 addon's module ("Huntsworn:FeedEmotes") while that module is on, and with a third part
+---("SmartRes2:Chat:singleResOutput") only while that setting of the module's profile is not "NONE".
 ---@param entry string
 ---@return boolean
 local function Speaks(entry)
     local addon, module = entry:match("^([^:]+):(.+)$")
     if not addon then return C_AddOns.IsAddOnLoaded(entry) == true end
     if not C_AddOns.IsAddOnLoaded(addon) then return false end
+    local name, setting = module:match("^([^:]+):(.+)$")
     local object = LibStub("AceAddon-3.0"):GetAddon(addon, true) ---@type AceAddon?
-    local found = object and object.modules[module] ---@type AceModule?
-    return found ~= nil and found:IsEnabled() == true
+    local found = object and object.modules[name or module] ---@type AceModule?
+    if found == nil or found:IsEnabled() ~= true then return false end
+    if not setting then return true end
+    local db = rawget(found --[[@as table]], "db") --[[@as { profile: table<string, any> }?]]
+    return db ~= nil and db.profile[setting] ~= "NONE"
 end
 
 ---Whether another addon already speaks for this trigger's spell (its unlessLoaded), so it stays

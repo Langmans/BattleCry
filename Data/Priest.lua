@@ -84,14 +84,14 @@ BC.classDefaults.PRIEST = {
             Line("Click the well. Please. Anyone.", C.say, ROLEPLAY),
             Line("Lightwell down, click it", C.smart, CALLOUT),
         }),
-        Trigger(2006, "Resurrection", SELDOM, SELDOM_CD, {
+        D.SmartResRez(Trigger(2006, "Resurrection", SELDOM, SELDOM_CD, {
             Skyrim(Line("Hey, {target}. You're finally awake.", C.say, ROLEPLAY)),
             Line("/pray", C.game, ROLEPLAY),
             Line("Come back to us, {target}.", C.say, ROLEPLAY),
             Line("kneels by {target} and prays.", C.emote, ROLEPLAY),
             Line("Your work is not done, {target}.", C.say, ROLEPLAY),
             Line("Rezzing {target}", C.smart, CALLOUT),
-        }),
+        })),
 
         -- Shields and buffs.
         Trigger(17, "Power Word: Shield", OFTEN, OFTEN_CD, {
