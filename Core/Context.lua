@@ -70,6 +70,21 @@ local function TankAura()
     return false
 end
 
+-- The player's class file, as the data's per-class tables name it.
+local playerClass = select(2, UnitClass("player"))
+
+---Whether the player knows every spell of the class's tank spells (a druid's Primal Bite and
+---Natural Reaction): a tank in any form. False for a class without them.
+---@return boolean
+local function KnowsTankSpells()
+    local spells = BC.classTankSpells[playerClass]
+    if not spells then return false end
+    for _, spellID in ipairs(spells) do
+        if not C_SpellBook.IsSpellKnown(spellID) then return false end
+    end
+    return true
+end
+
 ---Where the player is and who they are, right now.
 ---@return BattleCryContext
 function BC.Context()
@@ -94,8 +109,8 @@ function BC.Context()
     else
         context.place, context.role = BC.places.solo, nil
     end
-    -- Without a role from the group, a tank aura makes a tank, solo too.
-    if not context.role and TankAura() then context.role = BC.roles.tank end
+    -- Without a role from the group, a tank aura or the class's tank spells make a tank, solo too.
+    if not context.role and (TankAura() or KnowsTankSpells()) then context.role = BC.roles.tank end
     context.resting = IsResting() == true
     context.tree = MostPoints()
     context.specID = ChosenSpec()

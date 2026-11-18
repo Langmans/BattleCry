@@ -162,6 +162,26 @@ describe("the sayings", function()
             assert.are.same({ { "Tanking.", "SAY" } }, said(client), "an aura the client calls a tank aura")
         end)
 
+        it("group role: tank from the class's tank spells, all of them known (a bear druid in cat form)", function()
+            local PRIMAL_BITE, NATURAL_REACTION = 407995, 417051
+            local client, sayings = H.with({
+                trigger(JUDGEMENT, "Judgement", {
+                    { text = "Tanking.", channel = "say", where = ALL, conditions = { role = { "TANK" } } },
+                }),
+            }, { class = "DRUID", race = "NightElf" })
+            sayings.db.profile.globalCooldown, sayings.db.profile.accent = 0, false
+            client:slash("tree points")
+            client.known[PRIMAL_BITE] = true
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({}, said(client), "Primal Bite alone: any feral druid")
+            client.known[NATURAL_REACTION] = true
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({ { "Tanking.", "SAY" } }, said(client), "and Natural Reaction: a bear tank")
+            client.group, client.role = "party", "HEALER"
+            client:castAt(JUDGEMENT, "Bob")
+            assert.are.same({}, said(client), "the group's role goes first")
+        end)
+
         it("talent tree: each spec of a dual spec keeps its own", function()
             local client = withoutGlobal({
                 trigger(JUDGEMENT, "Judgement", {

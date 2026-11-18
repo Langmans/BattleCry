@@ -127,6 +127,8 @@ BC.classTrees = {}
 BC.classSpecTrees = {}
 BC.classTreeSpells = {}
 BC.classTreeRoles = {}
+-- Per class file, spells that together make the player a tank, in any form: all of them known.
+BC.classTankSpells = {}
 -- Per class file, the trees that heal and deal damage alike (Discipline): their role is healer on a
 -- spell marked heals, damage on any other.
 BC.classHybridTrees = {}
