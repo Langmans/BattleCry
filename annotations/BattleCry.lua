@@ -23,6 +23,7 @@
 ---@field roles table<string, string> Core\Enums.lua: roles.tank is "TANK", as UnitGroupRolesAssigned
 ---@field castOn BattleCryCastOnValues Core\Enums.lua: castOn.self is "self"
 ---@field races BattleCryRaces Core\Enums.lua: races.Dwarf is "Dwarf"
+---@field raceOrder string[] Core\Enums.lua: the race files in the order the options list them
 ---@field clients BattleCryClients Core\Enums.lua: the clients the data knows
 ---@field client string Core\Enums.lua: the BC.clients value of the client the addon runs on
 ---@field petFamilies table<string, number> Core\Enums.lua: creature family IDs by name, petFamilies.succubus is 17
@@ -128,6 +129,7 @@
 ---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only (the Season of Discovery too)
 ---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
+---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
 ---@field ByClient fun(forever: any, classic: any): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
@@ -171,6 +173,7 @@
 ---@field evenHidden boolean? goes out even where it gives the player away (stealth, PvP): meant for the opponent
 ---@field evenInStealth boolean? goes out in stealth too, but never in PvP (Vanish, Stealth: cast while seen)
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
+---@field dialects table<string, string>? by race file: the line as that race says it, instead of the accent's word swaps
 ---@field tag string? a BC.lineTags kind (dadJoke, skyrim): out while the General page switches that kind off
 
 ---A spell that makes the player say something, with its lines.

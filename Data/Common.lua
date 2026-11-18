@@ -14,6 +14,7 @@ local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
 local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
+local Dialects = D.Dialects
 local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
 local ROLEPLAY, SOLO = D.ROLEPLAY, D.SOLO
@@ -26,7 +27,12 @@ BC.commonDefaults = {
             Lotr(Line("Fly, you fools!", C.yell, SOLO)),
             Meme(Line("Job's done!", C.say, ROLEPLAY)),
             Line("/wave", C.game, ROLEPLAY),
-            Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY),
+            Dialects(Line("Right, that's me done. See you all tomorrow.", C.say, ROLEPLAY), {
+                [R.Troll] = "Dat be me done, mon. See ya tomorrow.",
+                [R.Dwarf] = "Right, that's me done, lads. The ale's waitin'.",
+                [R.Orc] = "Enough for today. Lok'tar, until tomorrow.",
+                [R.Scourge] = "That's enough for one night. The dark calls me home.",
+            }),
             Line("holds the hearthstone up and closes {their} eyes.", C.emote, ROLEPLAY),
             Races(Line("Back to Ironforge. The first round is mine.", C.say, ROLEPLAY), R.Dwarf),
             Races(Line("Stormwind's bells are calling. Home.", C.say, ROLEPLAY), R.Human),
@@ -43,7 +49,12 @@ BC.commonDefaults = {
             Line("Ding! Level {level}.", C.say, ROLEPLAY),
             Line("/cheer", C.game, ROLEPLAY),
             Line("glows with new strength. Level {level}!", C.emote, ROLEPLAY),
-            Line("Level {level}. The world had better watch out.", C.say, ROLEPLAY),
+            Dialects(Line("Level {level}. The world had better watch out.", C.say, ROLEPLAY), {
+                [R.Troll] = "Level {level}, mon. Da world better watch out.",
+                [R.Dwarf] = "Level {level}! The world had better hold on tae its beard.",
+                [R.Orc] = "Level {level}. Stronger. The Horde grows stronger.",
+                [R.Scourge] = "Level {level}. Death made me stronger, it seems.",
+            }),
             Line("Ding!", C.yell, SOLO),
         }),
         OnEvent(E.death, "Death", SOMETIMES, SOMETIMES_CD, {
@@ -52,18 +63,33 @@ BC.commonDefaults = {
             Meme(Line("Fifty DKP minus!", C.say, ROLEPLAY)),
             Line("Tell my mother... I died doing what I loved.", C.say, ROLEPLAY),
             Line("collapses in a heap.", C.emote, ROLEPLAY),
-            Line("That went well.", C.say, ROLEPLAY),
+            Dialects(Line("That went well.", C.say, ROLEPLAY), {
+                [R.Troll] = "Dat went well, mon.",
+                [R.Dwarf] = "Well, that didnae go tae plan.",
+                [R.Orc] = "A warrior's death. Almost.",
+                [R.Scourge] = "Dead again. How very familiar.",
+            }),
             Line("I meant to do that.", C.say, ROLEPLAY),
         }),
         OnEvent(E.resurrected, "Back to life", SELDOM, SELDOM_CD, {
             Line("Thanks, {target}! I owe you one.", C.say, ROLEPLAY),
             Line("/thank", C.game, ROLEPLAY),
             Line("blinks and pats {themself} down. Still in one piece.", C.emote, ROLEPLAY),
-            Line("Back from the dead. Did I miss anything?", C.say, ROLEPLAY),
+            Dialects(Line("Back from the dead. Did I miss anything?", C.say, ROLEPLAY), {
+                [R.Troll] = "Back from da dead, mon. What I miss?",
+                [R.Dwarf] = "Back on me feet! Did I miss the drinkin'?",
+                [R.Orc] = "I return! The fight is not over.",
+                [R.Scourge] = "Back from the dead. Again. I'm getting good at this.",
+            }),
             Line("Death? Merely a setback.", C.say, ROLEPLAY),
         }),
         OnEvent(E.duelWon, "Duel won", SELDOM, SELDOM_CD, {
-            Line("Good fight, {target}.", C.say, ROLEPLAY),
+            Dialects(Line("Good fight, {target}.", C.say, ROLEPLAY), {
+                [R.Troll] = "Good fight, {target}, mon.",
+                [R.Dwarf] = "Good scrap, {target}! First round's on you.",
+                [R.Orc] = "You fought with honor, {target}.",
+                [R.Scourge] = "Good fight, {target}. You'll live. For now.",
+            }),
             Line("/bow", C.game, ROLEPLAY),
             Line("offers {target} a hand up.", C.emote, ROLEPLAY),
             Line("Best two out of three, {target}?", C.say, ROLEPLAY),
@@ -76,7 +102,12 @@ BC.commonDefaults = {
         }),
         OnEvent(E.killingBlow, "Killing blow", OFTEN, OFTEN_CD, {
             Lotr(Line("That still only counts as one!", C.say, ROLEPLAY)),
-            Line("And stay down, {target}.", C.say, ROLEPLAY),
+            Dialects(Line("And stay down, {target}.", C.say, ROLEPLAY), {
+                [R.Troll] = "An' stay down, {target}, mon.",
+                [R.Dwarf] = "An' stay down, {target}, ye great lump.",
+                [R.Orc] = "Stay down, {target}. Weakling.",
+                [R.Scourge] = "Stay down, {target}. You'll be joining us soon.",
+            }),
             Line("/victory", C.game, ROLEPLAY),
             Line("stands over {target} for a moment.", C.emote, ROLEPLAY),
             Line("Next!", C.say, ROLEPLAY),

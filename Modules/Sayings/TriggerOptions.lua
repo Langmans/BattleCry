@@ -455,6 +455,58 @@ local function Details(line, index)
     return table.concat(rows, "\n")
 end
 
+---A line's dialect versions in its box: a dropdown adding a version for a race that has none yet
+---(starting from the line's text), and an edit box per race that has one; emptied, the version goes,
+---and the table with the last one.
+---@param args table<string, AceConfig.OptionsTable>
+---@param line BattleCryLine
+local function DialectOptions(args, line)
+    args.dialectAdd = {
+        type = "select",
+        name = L.DIALECT_ADD,
+        desc = L.DIALECT_ADD_DESC,
+        order = 41.1,
+        values = function()
+            ---@type table<string, string>
+            local values = {}
+            for _, race in ipairs(BC.raceOrder) do
+                if not (line.dialects and line.dialects[race]) then values[race] = L["RACE_" .. race] end
+            end
+            return values
+        end,
+        get = function()
+            return nil
+        end,
+        ---@param _ table AceConfig's info about the option
+        ---@param race string
+        set = function(_, race)
+            line.dialects = line.dialects or {}
+            line.dialects[race] = line.text
+        end,
+    }
+    for index, race in ipairs(BC.raceOrder) do
+        if line.dialects and line.dialects[race] then
+            args["dialect_" .. race] = {
+                type = "input",
+                name = L.DIALECT:format(L["RACE_" .. race]),
+                desc = L.DIALECT_DESC,
+                width = "full",
+                order = 41.1 + index / 100,
+                get = function()
+                    return line.dialects and line.dialects[race] or ""
+                end,
+                ---@param _ table AceConfig's info about the option
+                ---@param text string
+                set = function(_, text)
+                    local dialects = line.dialects or {}
+                    dialects[race] = text:find("%S") and text or nil
+                    line.dialects = next(dialects) and dialects or nil
+                end,
+            }
+        end
+    end
+end
+
 ---The box of one line.
 ---@param trigger BattleCryTrigger
 ---@param line BattleCryLine
@@ -515,6 +567,7 @@ local function LineBox(trigger, line, index)
         end
         Row(args, "pet", L.CONDITION_PET, L.CONDITION_PET_DESC, 35, petEntries, GetPet, SetPet)
     end
+    DialectOptions(args, line)
     for key, option in pairs({
         text = {
             type = "input",

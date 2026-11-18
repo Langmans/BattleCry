@@ -158,6 +158,16 @@ function data.Meme(line)
     return line
 end
 
+---A said or yelled line's own version per race, written out ("Dis be da end, mon." for a troll):
+---said instead of the accent's word swaps while the accent is on.
+---@param line BattleCryLine
+---@param versions table<string, string> by race file (BC.races)
+---@return BattleCryLine
+function data.Dialects(line, versions)
+    line.dialects = versions
+    return line
+end
+
 ---A line for these races only, such as "Back to Ironforge" for a dwarf.
 ---@param line BattleCryLine
 ---@param ... string race files

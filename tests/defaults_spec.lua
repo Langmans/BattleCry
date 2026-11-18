@@ -61,6 +61,26 @@ describe("every class's defaults", function()
         end)
     end
 
+    it("write out dialect versions for races BattleCry knows: trolls, dwarves, orcs, the Forsaken", function()
+        local client = NewClient():login()
+        local count = {}
+        for class, set in pairs(allSets(client)) do
+            for _, t in ipairs(set.triggers) do
+                for _, line in ipairs(t.lines) do
+                    for race, text in pairs(line.dialects or {}) do
+                        assert.are.equal(race, client.addon.races[race], class .. ": " .. line.text)
+                        assert.is_string(text)
+                        assert.is_true(line.channel == "say" or line.channel == "yell", line.text)
+                        count[race] = (count[race] or 0) + 1
+                    end
+                end
+            end
+        end
+        for _, race in ipairs({ "Troll", "Dwarf", "Orc", "Scourge" }) do
+            assert.is_true((count[race] or 0) >= 5, race .. " has fewer than five")
+        end
+    end)
+
     it("do only game emotes the client has", function()
         -- Tokens from Blizzard's ChatEmoteConstants.lua (EMOTE1_TOKEN to EMOTE171_TOKEN, those of the
         -- old clients, and the faction speech emotes), as far as the defaults use them.

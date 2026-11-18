@@ -18,6 +18,36 @@ L.QUIET_RESTING_DESC = "No roleplay lines in a city or an inn."
 -- Settings window, BattleCry's page: said and yelled lines in the player's race's dialect.
 L.ACCENT = "Speak with your race's accent"
 L.ACCENT_DESC = "Said and yelled lines take your race's way of speaking: a troll's \"the\" becomes \"da\", an orc now and then adds \"Zug zug.\" Emotes and callouts stay as written."
+-- The accents' tags and cries, said with a line now and then (Data\Accents.lua). A tag goes before
+-- the line's closing punctuation (", mon" in "Stay down, mon."); a cry before or after the line.
+-- Each race's own words: translate them as that race would say them in your language.
+L.ACCENT_TROLL_TAG = ", mon"
+L.ACCENT_TROLL_1 = "Stay away from da voodoo."
+L.ACCENT_DWARF_TAG = ", lad"
+L.ACCENT_DWARF_1 = "By me beard!"
+L.ACCENT_DWARF_2 = "Light be with ye."
+-- Orcish: Lok'tar ogar is "victory or death", Dabu "as you wish"; keep them as they are.
+L.ACCENT_ORC_1 = "Zug zug."
+L.ACCENT_ORC_2 = "Lok'tar ogar!"
+L.ACCENT_ORC_3 = "Dabu."
+L.ACCENT_ORC_4 = "Blood and thunder!"
+L.ACCENT_TAUREN_1 = "The ancestors watch over us."
+L.ACCENT_TAUREN_2 = "Ancestors, guide me."
+L.ACCENT_TAUREN_3 = "Earth Mother willing."
+L.ACCENT_TAUREN_4 = "Walk with the Earth Mother."
+L.ACCENT_GNOME_1 = "Fascinating!"
+L.ACCENT_GNOME_2 = "Simple engineering!"
+L.ACCENT_GNOME_3 = "By my calculations, anyway."
+L.ACCENT_GNOME_4 = "For Gnomeregan!"
+L.ACCENT_SCOURGE_1 = "Not that I care."
+L.ACCENT_SCOURGE_2 = "How... delightful."
+L.ACCENT_SCOURGE_3 = "Death is only the beginning."
+L.ACCENT_SCOURGE_4 = "The Dark Lady watches over us."
+L.ACCENT_SCOURGE_5 = "Our time will come."
+-- Darnassian: Ishnu-alah is "good fortune to you", Elune-adore "Elune be with you"; keep them.
+L.ACCENT_NIGHTELF_1 = "Ishnu-alah."
+L.ACCENT_NIGHTELF_2 = "Elune-adore."
+L.ACCENT_NIGHTELF_3 = "Elune be with us."
 -- Settings window, BattleCry's page: kinds of line switched on or off as a whole; a line's box: its kind.
 L.TAG_DADJOKE = "Dad jokes"
 L.TAG_DADJOKE_DESC = "Lines such as \"I'm not judging you. Okay, I am.\" Off: they never go out."
@@ -160,6 +190,21 @@ L.EVEN_HIDDEN_DESC = "Goes out even in stealth, a battleground, an arena or a du
 -- Settings window, a line's box: the switch letting it go out in stealth, but never in PvP.
 L.EVEN_IN_STEALTH = "Also in stealth (PvE)"
 L.EVEN_IN_STEALTH_DESC = "Goes out in stealth too, but never in a battleground, an arena or while fighting a player. For a spell cast while seen, as Vanish."
+-- Settings window, a line's box: its own version per race. %s: the race.
+L.DIALECT_ADD = "Add a version for race"
+L.DIALECT_ADD_DESC = "Write how a race says this line, instead of the accent's word swaps. Starts from the line's text."
+L.DIALECT = "As a %s says it"
+L.DIALECT_DESC = "Said instead of the line while the accent is on. Empty the box to remove this version."
+-- The races, as a line's dialect versions name them.
+L.RACE_Human = "Human"
+L.RACE_Dwarf = "Dwarf"
+L.RACE_NightElf = "Night Elf"
+L.RACE_Gnome = "Gnome"
+L.RACE_Orc = "Orc"
+L.RACE_Scourge = "Forsaken"
+L.RACE_Tauren = "Tauren"
+L.RACE_Troll = "Troll"
+L.RACE_Skyborne = "Skyborne"
 -- Settings window, a line's summary tooltip: a switch that is on.
 L.YES = "yes"
 L.TEST = "Test"

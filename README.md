@@ -218,6 +218,13 @@ Emotes, game emotes and callouts stay as written, and so does the
 `{target}`'s name. "Speak with your race's accent" on the General page
 switches it off.
 
+A line can also have its own version per race, written out ("Dat be me
+done, mon. See ya tomorrow."): that race says it instead of the swapped
+line. In a line's settings, "Add a version for race" starts one from the
+line's text; empty its box to remove it. The versions travel along in an
+export string. The tags and cries are in the locale files, so they can be
+translated.
+
 ### Variation
 
 The lines go in rounds: each once, in a random order, then a new round in
@@ -324,7 +331,9 @@ no trigger of its full name matches the name without the brackets.
 - `EvenInStealth(line)`: marks a line to go out in stealth too, never in
   PvP (the rogue's Vanish);
 - `OnStacks(trigger, n)`: the trigger speaks when the player's buff of its
-  spell's name reaches `n` stacks, not on a cast.
+  spell's name reaches `n` stacks, not on a cast;
+- `Dialects(line, { [R.Troll] = "...", [R.Dwarf] = "..." })`: a said or
+  yelled line's own version per race, instead of the accent's word swaps.
 
 A trigger may name addons that speak for its spell themselves
 (`trigger.unlessLoaded = { "Huntsworn:FeedEmotes", "FeedPetEmotes" }` on

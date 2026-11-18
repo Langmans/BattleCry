@@ -202,6 +202,22 @@ local function AllSeen()
     return seen
 end
 
+---Gives the saved trigger's lines without dialect versions the data's, where the data has a line of
+---the same text: a line the player rewrote keeps their own words, plain.
+---@param trigger BattleCryTrigger the saved one
+---@param data BattleCryTrigger the data's of the same name
+local function AddDialects(trigger, data)
+    for _, line in ipairs(trigger.lines) do
+        if not line.dialects then
+            for _, dataLine in ipairs(data.lines) do
+                if dataLine.dialects and dataLine.text == line.text then
+                    line.dialects = Copy(dataLine.dialects) --[[@as table<string, string>]]
+                end
+            end
+        end
+    end
+end
+
 -- The sets checked for new defaults this session: once each, weak so a replaced set goes.
 ---@type table<BattleCryClassSet, true>
 local checked = setmetatable({}, { __mode = "k" })
@@ -210,7 +226,8 @@ local checked = setmetatable({}, { __mode = "k" })
 ---tells the player (a new rune). One the player removed is in `seen` and stays out; so does one
 ---whose spell the set already has under another data name. A set saved before `seen` existed
 ---counts what it holds as seen. A trigger it has takes the data's unlessLoaded, which the player
----does not set: SmartRes2 support reaches a set saved before it.
+---does not set (SmartRes2 support reaches a set saved before it), and its lines the data's dialect
+---versions.
 ---@param set BattleCryClassSet
 local function AddNewDefaults(set)
     checked[set] = true
@@ -231,6 +248,7 @@ local function AddNewDefaults(set)
         local data = byDataName[trigger.name]
         if data then
             trigger.unlessLoaded = Copy(data.unlessLoaded) --[[@as string[]? ]]
+            AddDialects(trigger, data)
         end
     end
     ---@type string[]

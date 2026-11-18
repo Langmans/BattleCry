@@ -109,6 +109,25 @@ local function CleanConditions(raw)
     end
 end
 
+---A line's dialect versions as an import may hold them: text for races BattleCry knows; nil for none.
+---@param raw GameValue
+---@return table<string, string>?
+local function CleanDialects(raw)
+    if type(raw) ~= "table" then return nil end
+    ---@type table<string, string>
+    local dialects = {}
+    for race, text in
+        pairs(raw --[[@as table<GameValue, GameValue>]])
+    do
+        if BC.races[race] and type(text) == "string" and text:find("%S") then
+            dialects[
+                race --[[@as string]]
+            ] = text --[[@as string]]
+        end
+    end
+    return next(dialects) and dialects or nil
+end
+
 ---A line as an import may hold it; nil for one without text or a channel BattleCry has.
 ---@param raw GameValue
 ---@return BattleCryLine?
@@ -129,6 +148,7 @@ local function CleanLine(raw)
         conditions = CleanConditions(given.conditions),
         evenHidden = given.evenHidden == true or nil,
         evenInStealth = given.evenInStealth == true or nil,
+        dialects = CleanDialects(given.dialects),
         tag = BC.lineTags[given.tag] and given.tag --[[@as string]] or nil,
     }
 end

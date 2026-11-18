@@ -10,11 +10,15 @@ local _, ns = ...
 --   - Before: a cry in front of the line;
 --   - After: a cry behind it.
 --
+-- A line with its own version for the race (Dialects in Data\Helpers.lua) says that instead.
+--
 -- A race without an entry (Human) speaks as written.
 
 ---@type BattleCry
 local BC = ns.BC
 local R = BC.races
+-- The tags and cries are locale strings (ACCENT_*), so translators can give them in their language.
+local L = BC.L
 
 ---@param text string
 ---@return BattleCryAccentExtra
@@ -52,7 +56,7 @@ BC.accents = {
             is = "be",
             are = "be",
         },
-        extras = { Tag(", mon"), After("Stay away from da voodoo.") },
+        extras = { Tag(L.ACCENT_TROLL_TAG), After(L.ACCENT_TROLL_1) },
     },
     [R.Dwarf] = {
         chance = 30,
@@ -68,49 +72,49 @@ BC.accents = {
             little = "wee",
             my = "me",
         },
-        extras = { Tag(", lad"), Before("By me beard!"), After("Light be with ye.") },
+        extras = { Tag(L.ACCENT_DWARF_TAG), Before(L.ACCENT_DWARF_1), After(L.ACCENT_DWARF_2) },
     },
     [R.Orc] = {
         chance = 30,
         words = {},
         -- Lok'tar ogar: victory or death. Dabu: as you wish.
-        extras = { Before("Zug zug."), After("Lok'tar ogar!"), After("Dabu."), After("Blood and thunder!") },
+        extras = { Before(L.ACCENT_ORC_1), After(L.ACCENT_ORC_2), After(L.ACCENT_ORC_3), After(L.ACCENT_ORC_4) },
     },
     [R.Tauren] = {
         chance = 30,
         words = {},
         extras = {
-            After("The ancestors watch over us."),
-            Before("Ancestors, guide me."),
-            After("Earth Mother willing."),
-            After("Walk with the Earth Mother."),
+            After(L.ACCENT_TAUREN_1),
+            Before(L.ACCENT_TAUREN_2),
+            After(L.ACCENT_TAUREN_3),
+            After(L.ACCENT_TAUREN_4),
         },
     },
     [R.Gnome] = {
         chance = 30,
         words = {},
         extras = {
-            Before("Fascinating!"),
-            After("Simple engineering!"),
-            After("By my calculations, anyway."),
-            After("For Gnomeregan!"),
+            Before(L.ACCENT_GNOME_1),
+            After(L.ACCENT_GNOME_2),
+            After(L.ACCENT_GNOME_3),
+            After(L.ACCENT_GNOME_4),
         },
     },
     [R.Scourge] = {
         chance = 30,
         words = {},
         extras = {
-            After("Not that I care."),
-            Before("How... delightful."),
-            After("Death is only the beginning."),
-            After("The Dark Lady watches over us."),
-            After("Our time will come."),
+            After(L.ACCENT_SCOURGE_1),
+            Before(L.ACCENT_SCOURGE_2),
+            After(L.ACCENT_SCOURGE_3),
+            After(L.ACCENT_SCOURGE_4),
+            After(L.ACCENT_SCOURGE_5),
         },
     },
     [R.NightElf] = {
         chance = 30,
         words = {},
         -- Ishnu-alah: good fortune to you. Elune-adore: Elune be with you.
-        extras = { Before("Ishnu-alah."), Before("Elune-adore."), After("Elune be with us.") },
+        extras = { Before(L.ACCENT_NIGHTELF_1), Before(L.ACCENT_NIGHTELF_2), After(L.ACCENT_NIGHTELF_3) },
     },
 }

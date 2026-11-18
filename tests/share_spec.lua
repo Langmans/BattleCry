@@ -192,6 +192,7 @@ describe("export and import", function()
                             },
                             evenHidden = true,
                             evenInStealth = 1,
+                            dialects = { Troll = "Stop, mon.", Murloc = "Mrgl.", Dwarf = 4 },
                         },
                         { text = "To the guild.", channel = "guild", where = { solo = true } },
                         { text = 5, channel = "say", where = {} },
@@ -217,6 +218,7 @@ describe("export and import", function()
                     where = { solo = true },
                     conditions = { tree = { 2 }, role = { "TANK" }, on = { "enemy" } },
                     evenHidden = true,
+                    dialects = { Troll = "Stop, mon." },
                 },
             },
         }, hammer)

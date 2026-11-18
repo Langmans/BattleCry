@@ -116,6 +116,35 @@ describe("the sayings", function()
             )
         end)
 
+        it("gives a saved line the data's dialect versions, unless the player changed its text", function()
+            local client = NewClient({ race = "Troll" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            local set = sayings:ClassSet()
+            local lines = set.triggers[indexOf(set, "Hearthstone")].lines
+            ---The saved Hearthstone line of this text.
+            local function find(text)
+                for _, line in ipairs(lines) do
+                    if line.text == text then return line end
+                end
+            end
+            local DONE, DEATH = "Right, that's me done. See you all tomorrow.", "That went well."
+            -- The player's own text, and the data's line as saved before dialects.
+            local own = find(DONE)
+            own.text, own.dialects = "My own words.", nil
+            lines[#lines + 1] = { text = DONE, channel = "say", where = { solo = true } }
+            client:logout()
+            client = NewClient({ race = "Troll", saved = Saved() }):login()
+            sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            set = sayings:ClassSet()
+            lines = set.triggers[indexOf(set, "Hearthstone")].lines
+            assert.is_string(find(DONE).dialects.Troll, "same text: the data's versions")
+            assert.is_nil(find("My own words.").dialects, "changed by the player: left alone")
+            local death = set.triggers[indexOf(set, "Death")].lines
+            for _, line in ipairs(death) do
+                if line.text == DEATH then assert.is_string(line.dialects.Troll) end
+            end
+        end)
+
         it("counts what a set saved before had as seen, and a reset or import sees every default", function()
             local client = NewClient():login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]

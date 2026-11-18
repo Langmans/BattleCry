@@ -310,13 +310,15 @@ local function Fill(text, target)
     return (text:gsub("{(%a+)}", Placeholder))
 end
 
----A line's text as the player speaks it: a said or yelled line in their race's accent (Accent.lua),
----anything else as written.
+---A line's text as the player speaks it: a said or yelled line in their race's accent, its own
+---version for that race if it has one, else with the accent's word swaps (Accent.lua); anything
+---else as written.
 ---@param line BattleCryLine
 ---@return string
 local function Spoken(line)
-    if line.channel == C.say or line.channel == C.yell then return M.Accent(line.text) end
-    return line.text
+    if line.channel ~= C.say and line.channel ~= C.yell then return line.text end
+    local own = M.db.profile.accent and line.dialects and line.dialects[M.PlayerRace()] --[[@as string?]]
+    return own or M.Accent(line.text)
 end
 
 ---The tree the automatic choice finds: the one the game's chosen specialization means (a starter

@@ -100,6 +100,30 @@ describe("a race's accent", function()
         assert.are.same({ { "This is the end.", "SAY" } }, cast(client))
     end)
 
+    it("says a line's own version for the player's race instead of the word swaps", function()
+        local lines = {
+            {
+                text = "This is the end, {target}.",
+                channel = "say",
+                where = ALL,
+                dialects = { Troll = "Dis da end for ya, {target}." },
+            },
+        }
+        local client, sayings = with("Troll", lines)
+        assert.are.same({ { "Dis da end for ya, Bob.", "SAY" } }, cast(client, "Bob"), "as written, no extra")
+        sayings.db.profile.accent = false
+        assert.are.same({ { "This is the end, Bob.", "SAY" } }, cast(client, "Bob"), "accent off: plain")
+        client = with("Human", lines)
+        assert.are.same({ { "This is the end, Bob.", "SAY" } }, cast(client, "Bob"), "another race: as before")
+    end)
+
+    it("takes its tags and cries from the locale, for translators", function()
+        local client = with("Troll", {})
+        local L = client.addon.L
+        assert.are.equal(L.ACCENT_TROLL_TAG, client.addon.accents.Troll.extras[1].text)
+        assert.are.equal(", mon", L.ACCENT_TROLL_TAG)
+    end)
+
     it("shows the accent in a test line", function()
         local client = with("Troll", { { text = "This is the end.", channel = "say", where = ALL } })
         client:slash("test judgement")

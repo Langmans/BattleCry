@@ -41,7 +41,9 @@ BC.roles = { tank = "TANK", healer = "HEALER", damager = "DAMAGER" }
 
 -- The races, by UnitRace's race file (the Forsaken are Scourge), for the data's Races and Racial
 -- marks and the accents. Skyborne is WoW: Forever's; its race file is a guess until seen.
-BC.races = SelfKeyedEnum({ "Human", "Dwarf", "NightElf", "Gnome", "Orc", "Scourge", "Tauren", "Troll", "Skyborne" }) --[[@as BattleCryRaces]]
+-- raceOrder: the same, in the order the options list them.
+BC.raceOrder = { "Human", "Dwarf", "NightElf", "Gnome", "Orc", "Scourge", "Tauren", "Troll", "Skyborne" }
+BC.races = SelfKeyedEnum(BC.raceOrder) --[[@as BattleCryRaces]]
 
 -- The pets' creature families, by the ID UnitCreatureFamily gives as its second return (the same
 -- in every client language). As the client's CreatureFamily table numbers them; to be checked in
