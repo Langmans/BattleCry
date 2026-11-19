@@ -459,6 +459,15 @@ BC.classDefaults.DRUID = {
 D.MarkHiding(BC.classDefaults.DRUID, "Prowl")
 
 D.AlsoTbc(BC.classDefaults.DRUID, { Lifebloom = 33763, ["Tree of Life"] = 33891, Lacerate = 33745 })
+D.AlsoWrath(BC.classDefaults.DRUID, {
+    Berserk = 50334,
+    Nourish = 50464,
+    ["Savage Roar"] = 52610,
+    Starfall = 48505,
+    ["Survival Instincts"] = 50322,
+    ["Wild Growth"] = 48438,
+    Revive = 50763,
+})
 D.OnWrath(BC.classDefaults.DRUID, {
     ["Feral Charge"] = { name = "Feral Charge - Bear" },
     Swipe = { name = "Swipe (Bear)" },

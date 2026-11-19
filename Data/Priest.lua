@@ -517,6 +517,7 @@ D.AlsoTbc(BC.classDefaults.PRIEST, {
     Shadowfiend = 34433,
 })
 
+D.AlsoWrath(BC.classDefaults.PRIEST, { Dispersion = 47585, ["Mind Sear"] = 48045, Penance = 47540 })
 -- Wrath dropped the racial priest spells; Desperate Prayer became every priest's talent.
 D.OnWrath(BC.classDefaults.PRIEST, {
     ["Desperate Prayer"] = { spell = 19236 },

@@ -134,6 +134,7 @@
 ---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
 ---@field FromTbc fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Burning Crusade Classic's and the later Classic clients'
+---@field AlsoWrath fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Wrath Classic's too, under Wrath's IDs
 ---@field OnWrath fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Wrath Classic changed, by trigger name
 ---@field Until fun(trigger: BattleCryTrigger, client: string): BattleCryTrigger drops a trigger from the Classic clients after this one
 ---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's and later too, under TBC's IDs

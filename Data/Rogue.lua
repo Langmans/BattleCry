@@ -340,6 +340,8 @@ D.MarkHiding(BC.classDefaults.ROGUE, "Stealth", "Vanish")
 
 D.AlsoTbc(BC.classDefaults.ROGUE, { Mutilate = 1329, Envenom = 32645, Shadowstep = 36554 })
 
+D.AlsoWrath(BC.classDefaults.ROGUE, { ["Fan of Knives"] = 51723 })
+
 BC.classTrees.ROGUE = { assassination = ASSASSINATION, combat = COMBAT, subtlety = SUBTLETY }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.ROGUE = {

@@ -527,6 +527,15 @@ BC.classDefaults.PALADIN = {
 
 D.AlsoTbc(BC.classDefaults.PALADIN, { ["Crusader Strike"] = 35395, ["Avenger's Shield"] = 31935 })
 
+D.AlsoWrath(BC.classDefaults.PALADIN, {
+    ["Aura Mastery"] = 31821,
+    ["Beacon of Light"] = 53563,
+    ["Divine Storm"] = 53385,
+    ["Hammer of the Righteous"] = 53595,
+    ["Hand of Reckoning"] = 62124,
+    ["Sacred Shield"] = 53601,
+    ["Shield of Righteousness"] = 53600,
+})
 -- Wrath turned the single blessings into Hands, split Judgement in three (Light keeps its ID) and
 -- dropped the rest.
 D.OnWrath(BC.classDefaults.PALADIN, {

@@ -457,6 +457,12 @@ D.AlsoTbc(BC.classDefaults.MAGE, {
     ["Icy Veins"] = 12472,
 })
 
+D.AlsoWrath(BC.classDefaults.MAGE, {
+    ["Arcane Barrage"] = 44425,
+    ["Deep Freeze"] = 44572,
+    ["Frostfire Bolt"] = 44614,
+    ["Living Bomb"] = 44457,
+})
 -- Wrath has one Conjure Mana Gem for every rank of the old gems.
 D.OnWrath(BC.classDefaults.MAGE, {
     ["Conjure Mana Agate"] = { name = "Conjure Mana Gem" },

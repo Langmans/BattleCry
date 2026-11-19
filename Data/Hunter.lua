@@ -473,6 +473,7 @@ D.AlsoTbc(BC.classDefaults.HUNTER, {
     ["Aspect of the Viper"] = 34074,
 })
 
+D.AlsoWrath(BC.classDefaults.HUNTER, { ["Chimera Shot"] = 53209, ["Explosive Shot"] = 53301, ["Kill Shot"] = 53351 })
 -- Wrath gave the pets' spells new IDs.
 D.OnWrath(BC.classDefaults.HUNTER, {
     Charge = { spell = 61685 },

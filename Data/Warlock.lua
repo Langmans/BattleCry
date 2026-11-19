@@ -519,6 +519,13 @@ D.AlsoTbc(BC.classDefaults.WARLOCK, {
     ["Summon Felguard"] = 30146,
 })
 
+D.AlsoWrath(BC.classDefaults.WARLOCK, {
+    ["Chaos Bolt"] = 50796,
+    Haunt = 48181,
+    Metamorphosis = 47241,
+    Shadowflame = 47897,
+    ["Immolation Aura"] = 50589,
+})
 D.OnWrath(BC.classDefaults.WARLOCK, {
     ["Summon Felsteed"] = { name = "Felsteed" },
     ["Summon Dreadsteed"] = { name = "Dreadsteed" },

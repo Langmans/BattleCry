@@ -342,6 +342,14 @@ D.AlsoTbc(BC.classDefaults.SHAMAN, {
     ["Shamanistic Rage"] = 30823,
 })
 
+D.AlsoWrath(BC.classDefaults.SHAMAN, {
+    ["Feral Spirit"] = 51533,
+    ["Fire Nova"] = 1535,
+    ["Lava Burst"] = 51505,
+    ["Lava Lash"] = 60103,
+    Riptide = 61295,
+    ["Totemic Recall"] = 36936,
+})
 D.OnWrath(BC.classDefaults.SHAMAN, {
     ["Cure Poison"] = { name = "Cure Toxins" },
     ["Disease Cleansing Totem"] = { name = "Cleansing Totem" },

@@ -151,20 +151,42 @@ function data.FromTbc(trigger)
     return trigger
 end
 
+---Marks the set's triggers of these names as this Classic client's and the later ones' too, under
+---the client's own spell ID.
+---@param set BattleCryClassSet
+---@param ids table<string, number> the client's spell ID by trigger name
+---@param from string a BC.clients value
+local function Also(set, ids, from)
+    for _, trigger in ipairs(set.triggers) do
+        local id, clients = ids[trigger.name], trigger.clients
+        -- A trigger without clients is on every client already.
+        if id and clients then
+            clients[from] = true
+            local here = BC.client == from
+            for _, later in ipairs(LATER[from]) do
+                clients[later] = true
+                here = here or BC.client == later
+            end
+            if here then trigger.spell = id end
+        end
+    end
+end
+
 ---Marks the set's triggers of these names as Burning Crusade Classic's and the later Classic
 ---clients' too: SoD runes' and WoW: Forever's spells (Prayer of Mending, Ice Lance) that TBC teaches
 ---as well, under TBC's own spell ID (the later clients keep it).
 ---@param set BattleCryClassSet
 ---@param ids table<string, number> TBC's spell ID by trigger name
 function data.AlsoTbc(set, ids)
-    for _, trigger in ipairs(set.triggers) do
-        local id, clients = ids[trigger.name], trigger.clients
-        -- A trigger without clients is on every client already.
-        if id and clients then
-            clients[BC.clients.tbc], clients[BC.clients.wrath] = true, true
-            if BC.client == BC.clients.tbc or BC.client == BC.clients.wrath then trigger.spell = id end
-        end
-    end
+    Also(set, ids, BC.clients.tbc)
+end
+
+---As AlsoTbc, for spells Wrath of the Lich King Classic brought (Divine Storm, Living Bomb), under
+---Wrath's spell ID.
+---@param set BattleCryClassSet
+---@param ids table<string, number> Wrath's spell ID by trigger name
+function data.AlsoWrath(set, ids)
+    Also(set, ids, BC.clients.wrath)
 end
 
 ---What Wrath of the Lich King Classic changed in a set, by trigger name: false for a spell it no

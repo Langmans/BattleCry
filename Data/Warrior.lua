@@ -360,6 +360,12 @@ D.AlsoTbc(BC.classDefaults.WARRIOR, {
     ["Commanding Shout"] = 469,
 })
 
+D.AlsoWrath(BC.classDefaults.WARRIOR, {
+    ["Enraged Regeneration"] = 55694,
+    Shockwave = 46968,
+    Vigilance = 50720,
+})
+
 BC.classTrees.WARRIOR = { arms = ARMS, fury = FURY, protection = PROTECTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.WARRIOR = {
