@@ -387,6 +387,20 @@ describe("the sayings", function()
             end
         end)
 
+        it("gives Mists Classic's Monk a set of every specialization, and its trees and roles", function()
+            local mists = namesOn({ class = "MONK", race = "Pandaren", client = "mists" })
+            for _, spell in ipairs({ "Jab", "Keg Smash", "Soothing Mist", "Fists of Fury", "Leg Sweep", "Hearthstone" }) do
+                assert.is_true(mists[spell], spell)
+            end
+            local client = NewClient({ class = "MONK", race = "Pandaren", client = "mists" }):login()
+            assert.are.same({ brewmaster = 1, mistweaver = 2, windwalker = 3 }, client.addon.classTrees.MONK)
+            assert.are.same({ [268] = 1, [270] = 2, [269] = 3 }, client.addon.classSpecTrees.MONK)
+            assert.are.same(
+                { [client.addon.roles.tank] = 1, [client.addon.roles.healer] = 2 },
+                client.addon.classTreeRoles.MONK
+            )
+        end)
+
         it("gives Mists Classic's Pandaren their racial", function()
             assert.is_true(namesOn({ class = "MONK", race = "Pandaren", client = "mists" })["Quaking Palm"])
             assert.is_nil(namesOn({ class = "MONK", race = "Pandaren", client = "wrath" })["Quaking Palm"])

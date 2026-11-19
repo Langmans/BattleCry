@@ -14,4 +14,4 @@
     <Script file="Druid.lua"/>
     <Script file="Shaman.lua"/>
     <Script file="DeathKnight.lua"/>
-</Ui>
+    <Script file="Monk.lua"/></Ui>
