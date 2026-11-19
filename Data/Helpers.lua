@@ -151,6 +151,15 @@ function data.FromTbc(trigger)
     return trigger
 end
 
+---A trigger Wrath of the Lich King Classic brought (Bladestorm, Hex): Wrath's and the later Classic
+---clients', left out everywhere else.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.FromWrath(trigger)
+    trigger.clients = { [BC.clients.wrath] = true }
+    return trigger
+end
+
 ---Marks the set's triggers of these names as this Classic client's and the later ones' too, under
 ---the client's own spell ID.
 ---@param set BattleCryClassSet

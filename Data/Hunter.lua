@@ -20,7 +20,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
-local FromTbc, OTHER = D.FromTbc, D.OTHER
+local FromTbc, FromWrath, OTHER = D.FromTbc, D.FromWrath, D.OTHER
 -- Too long for one line of the set below.
 local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
@@ -455,6 +455,18 @@ BC.classDefaults.HUNTER = {
             Line("Again!", C.yell, SOLO),
             Line("shakes off the fatigue and draws again.", C.emote, ROLEPLAY),
             Line("Reloaded. Everything.", C.say, ROLEPLAY),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(53271, "Master's Call", SOMETIMES, SOMETIMES_CD, {
+            Line("Go, {pet}! Free {targetthem}!", C.say, ROLEPLAY, OTHER),
+            Line("sends {pet} to tear {target} loose.", C.emote, ROLEPLAY, OTHER),
+            Line("Nothing holds my friends.", C.say, ROLEPLAY),
+        })),
+        FromWrath(Trigger(60192, "Freezing Arrow", SOMETIMES, SOMETIMES_CD, {
+            Line("Chill out, {target}.", C.say, ROLEPLAY),
+            Line("fires a trap from the bow, and the ice blooms.", C.emote, ROLEPLAY),
+            Line("Trap from range. Easy.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

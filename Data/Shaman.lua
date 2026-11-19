@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -327,6 +327,19 @@ BC.classDefaults.SHAMAN = {
         FromTbc(Totem(2894, "Fire Elemental Totem", "fire", "Burn, great one. Burn it all.")),
         FromTbc(Totem(3738, "Wrath of Air Totem", "air", "Let the storm speed your spells.")),
         FromTbc(Totem(30706, "Totem of Wrath", "fire", "The spirits' wrath is with us.")),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(51514, "Hex", SELDOM, SELDOM_CD, {
+            Line("Ribbit, {target}.", C.say, ROLEPLAY),
+            Line("turns {target} into a very confused frog.", C.emote, ROLEPLAY),
+            Line("Hop along, {target}.", C.say, ROLEPLAY),
+            Line("Hexed {target}", C.smart, CALLOUT),
+        })),
+        FromWrath(Trigger(51490, "Thunderstorm", SOMETIMES, SOMETIMES_CD, {
+            Line("Thunder, clear the way!", C.yell, SOLO),
+            Line("calls down a crack of thunder that hurls everything back.", C.emote, ROLEPLAY),
+            Line("The sky has a temper.", C.say, ROLEPLAY, For(ELEMENTAL)),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to rest the totems.", C.say, ROLEPLAY),

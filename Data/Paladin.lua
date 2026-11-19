@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
 local ForeverOnly, ClassicOnly, SoDOnly, FromTbc = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.FromTbc
+local FromWrath = D.FromWrath
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -510,6 +511,19 @@ BC.classDefaults.PALADIN = {
             Line("turns the Light on {target} until it flees.", C.emote, ROLEPLAY),
             Line("Back to the dark, {target}.", C.say, ROLEPLAY),
             Line("Turning {target}", C.smart, CALLOUT),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(54428, "Divine Plea", SOMETIMES, SOMETIMES_CD, {
+            Line("Light, a little more. Please.", C.say, ROLEPLAY),
+            Line("bows {their} head and asks the Light for strength.", C.emote, ROLEPLAY),
+            Line("/pray", C.game, ROLEPLAY),
+        })),
+        FromWrath(Trigger(64205, "Divine Sacrifice", SELDOM, SELDOM_CD, {
+            Line("Your pain is mine, all of you.", C.say, ROLEPLAY),
+            Line("takes the group's wounds on {their} own shoulders.", C.emote, ROLEPLAY),
+            Line("Hold on. I've got this.", C.say, ROLEPLAY),
+            Line("Divine Sacrifice up", C.smart, CALLOUT),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
 local ForeverOnly, ForeverAndSoD, SoDOnly, FromTbc = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.FromTbc
+local FromWrath, OTHER = D.FromWrath, D.OTHER
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -326,6 +327,29 @@ BC.classDefaults.ROGUE = {
             Line("Catch, {target}.", C.say, ROLEPLAY),
             Line("hurls a blade that drags {target} to a crawl.", C.emote, ROLEPLAY),
             Line("You're not going anywhere, {target}.", C.say, ROLEPLAY),
+        })),
+
+        -- Wrath of the Lich King Classic's own. In stealth these stay quiet, as every roleplay line does.
+        FromWrath(Trigger(57933, "Tricks of the Trade", SOMETIMES, SOMETIMES_CD, {
+            Line("All yours, {target}. Make it count.", C.say, ROLEPLAY, OTHER),
+            Line("passes a few dirty tricks to {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("Trade secrets, {target}. Don't tell anyone.", C.say, ROLEPLAY, OTHER),
+            Line("Tricks on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        FromWrath(Trigger(51713, "Shadow Dance", SELDOM, SELDOM_CD, {
+            Line("/dance", C.game, ROLEPLAY),
+            Line("dances in and out of the shadows.", C.emote, ROLEPLAY),
+            Line("Now you see me.", C.say, ROLEPLAY, For(SUBTLETY)),
+        })),
+        FromWrath(Trigger(51690, "Killing Spree", SELDOM, SELDOM_CD, {
+            Line("Who's next? All of you!", C.yell, SOLO),
+            Line("blinks from foe to foe in a blur of blades.", C.emote, ROLEPLAY),
+            Line("Can't catch me.", C.say, ROLEPLAY, For(COMBAT)),
+        })),
+        FromWrath(Trigger(51722, "Dismantle", SOMETIMES, SOMETIMES_CD, {
+            Line("Lose something, {target}?", C.say, ROLEPLAY),
+            Line("twists the weapon right out of {target}'s hands.", C.emote, ROLEPLAY),
+            Line("Finders keepers.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -4,10 +4,11 @@ Says a line in chat when you cast a spell: a paladin's Judgement, Divine
 Shield, Lay on Hands; a hunter's Freezing Trap, Feign Death, Revive Pet.
 Per class a set of lines, with a chance and a cooldown per spell, so it
 stays fun instead of spam. Made for WoW: Forever, Classic Era (the
-Season of Discovery included) and Burning Crusade Classic: one download
-for all, each with its own spells and racials (Classic's Curse of Agony
-where Forever has Bane of Agony; Penance on Forever and as a Season of
-Discovery rune; TBC's Shadowfury, Draenei and Blood Elves).
+Season of Discovery included), Burning Crusade Classic and Wrath of the
+Lich King Classic: one download for all, each with its own spells and
+racials (Classic's Curse of Agony where Forever has Bane of Agony;
+Penance on Forever and as a Season of Discovery rune; TBC's Shadowfury,
+Draenei and Blood Elves; Wrath's Hands and Bladestorm).
 
 Early days: every class has its set, the options page changes every spell
 and line, and a string shares them with other players.

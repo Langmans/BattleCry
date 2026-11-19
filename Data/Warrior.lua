@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, OTHER = D.For, D.OTHER
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -342,6 +342,23 @@ BC.classDefaults.WARRIOR = {
             Line("Right back at you.", C.say, ROLEPLAY),
             Line("raises {their} shield, and the spell comes back.", C.emote, ROLEPLAY),
             Line("Return to sender!", C.yell, SOLO),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(46924, "Bladestorm", SELDOM, SELDOM_CD, {
+            Line("Spin to win!", C.yell, SOLO),
+            Line("becomes a whirlwind of steel.", C.emote, ROLEPLAY),
+            Line("Stand back. Way back.", C.say, ROLEPLAY, For(ARMS)),
+        })),
+        FromWrath(Trigger(64380, "Shattering Throw", SOMETIMES, SOMETIMES_CD, {
+            Line("Your shield, {target}? Gone.", C.say, ROLEPLAY),
+            Line("hurls {their} weapon and shatters {target}'s protection.", C.emote, ROLEPLAY),
+            Line("Bubble's popped.", C.say, ROLEPLAY),
+        })),
+        FromWrath(Trigger(57755, "Heroic Throw", SOMETIMES, SOMETIMES_CD, {
+            Line("Catch, {target}!", C.say, ROLEPLAY),
+            Line("hurls {their} weapon at {target}.", C.emote, ROLEPLAY),
+            Line("Get over here, {target}.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -446,6 +446,13 @@ BC.classDefaults.DRUID = {
             Line("Rise, little ones. Fight for the forest.", C.say, ROLEPLAY),
             Line("calls three treants up out of the earth.", C.emote, ROLEPLAY),
             Line("The trees have had enough.", C.say, ROLEPLAY, For(BALANCE)),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(50516, "Typhoon", SOMETIMES, SOMETIMES_CD, {
+            Line("Away with you!", C.yell, SOLO),
+            Line("summons a roaring typhoon that throws everything back.", C.emote, ROLEPLAY),
+            Line("The storm answers.", C.say, ROLEPLAY, For(BALANCE)),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

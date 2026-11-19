@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -497,6 +497,30 @@ BC.classDefaults.PRIEST = {
             Line("All of it. Gone.", C.say, ROLEPLAY),
             Line("sweeps every spell in the area away in a flash of light.", C.emote, ROLEPLAY),
             Line("Let the Light wipe the slate clean.", C.say, ROLEPLAY),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(47788, "Guardian Spirit", SELDOM, SELDOM_CD, {
+            Line("You won't fall, {target}. Not on my watch.", C.say, ROLEPLAY, OTHER),
+            Line("calls a guardian spirit to watch over {target}.", C.emote, ROLEPLAY, OTHER),
+            Line("An angel on your shoulder, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Guardian Spirit on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        FromWrath(Trigger(64843, "Divine Hymn", SELDOM, SELDOM_CD, {
+            Line("Sing with me, all of you.", C.say, ROLEPLAY),
+            Line("raises {their} voice in a hymn of healing light.", C.emote, ROLEPLAY),
+            Line("Let the Light hear us!", C.yell, SOLO),
+        })),
+        FromWrath(Trigger(64901, "Hymn of Hope", SELDOM, SELDOM_CD, {
+            Line("Hope, for every caster here.", C.say, ROLEPLAY),
+            Line("sings a slow, hopeful hymn.", C.emote, ROLEPLAY),
+            Line("Drink from the song.", C.say, ROLEPLAY),
+            Line("Hymn of Hope up", C.smart, CALLOUT),
+        })),
+        FromWrath(Trigger(64044, "Psychic Horror", SOMETIMES, SOMETIMES_CD, {
+            Line("Look into the void, {target}.", C.say, ROLEPLAY),
+            Line("fills {target}'s mind with nightmares.", C.emote, ROLEPLAY),
+            Line("Terrified yet, {target}?", C.say, ROLEPLAY, For(SHADOW)),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

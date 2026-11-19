@@ -294,6 +294,26 @@ describe("the sayings", function()
             assert.is_nil(namesOn({ class = "PRIEST", race = "Dwarf", client = "classic" }).Chastise, "not on Era")
         end)
 
+        it("gives Wrath Classic's own spells only there, to every class", function()
+            for class, spell in pairs({
+                DRUID = "Typhoon",
+                HUNTER = "Master's Call",
+                MAGE = "Mirror Image",
+                PALADIN = "Divine Plea",
+                PRIEST = "Guardian Spirit",
+                ROGUE = "Tricks of the Trade",
+                SHAMAN = "Hex",
+                WARLOCK = "Demonic Circle: Teleport",
+                WARRIOR = "Bladestorm",
+            }) do
+                local race = (class == "SHAMAN" or class == "WARLOCK") and "Orc" or "Human"
+                if class == "DRUID" then race = "NightElf" end
+                assert.is_true(namesOn({ class = class, race = race, client = "wrath" })[spell], class .. ": " .. spell)
+                assert.is_nil(namesOn({ class = class, race = race, client = "tbc" })[spell], class .. ": " .. spell)
+                assert.is_nil(namesOn({ class = class, race = race })[spell], class .. ": " .. spell)
+            end
+        end)
+
         it("gives Burning Crusade Classic's own spells only there, to every class", function()
             for class, spell in pairs({
                 DRUID = "Cyclone",

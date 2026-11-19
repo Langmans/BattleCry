@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -441,6 +441,18 @@ BC.classDefaults.MAGE = {
         })),
         FromTbc(Teleport(33690, "Shattrath")),
         FromTbc(Portal(33691, "Shattrath")),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(55342, "Mirror Image", SELDOM, SELDOM_CD, {
+            Line("splits into three.", C.emote, ROLEPLAY),
+            Line("Which one of us is real? Guess.", C.say, ROLEPLAY),
+            Line("More of me. Exactly what this fight needed.", C.say, ROLEPLAY),
+        })),
+        FromWrath(Trigger(54646, "Focus Magic", SOMETIMES, SOMETIMES_CD, {
+            Line("Think sharper, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("links {their} mind to {target}'s.", C.emote, ROLEPLAY, OTHER),
+            Line("We crit together, {target}.", C.say, ROLEPLAY, OTHER),
+        })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("A hearthstone? How quaint.", C.say, ROLEPLAY),

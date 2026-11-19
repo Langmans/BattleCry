@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc = D.FromTbc
+local FromTbc, FromWrath = D.FromTbc, D.FromWrath
 local ByClient = D.ByClient
 local P = BC.petFamilies
 
@@ -503,6 +503,18 @@ BC.classDefaults.WARLOCK = {
             Line("raises a soulwell with grim ceremony.", C.emote, ROLEPLAY),
             Line("Two clicks, I need two helpers.", C.say, ROLEPLAY),
             Line("Soulwell ritual: two clicks please", C.smart, CALLOUT),
+        })),
+
+        -- Wrath of the Lich King Classic's own.
+        FromWrath(Trigger(48018, "Demonic Circle: Summon", SOMETIMES, SOMETIMES_CD, {
+            Line("draws a glowing circle on the ground.", C.emote, ROLEPLAY),
+            Line("A way out. Always have a way out.", C.say, ROLEPLAY),
+            Line("Remember this spot.", C.say, ROLEPLAY),
+        })),
+        FromWrath(Trigger(48020, "Demonic Circle: Teleport", SOMETIMES, SOMETIMES_CD, {
+            Line("Not here anymore.", C.say, ROLEPLAY),
+            Line("vanishes and reappears in {their} circle.", C.emote, ROLEPLAY),
+            Line("Told you. Always a way out.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
