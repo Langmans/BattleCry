@@ -568,6 +568,45 @@ D.OnWrath(BC.classDefaults.PALADIN, {
     ["Turn Undead"] = false,
 })
 
+-- Mists of Pandaria Classic: the spells its paladin no longer has, and the new names and IDs. Its
+-- 20925 is Sacred Shield, no longer Holy Shield.
+D.OnMists(BC.classDefaults.PALADIN, {
+    ["Aura Mastery"] = { name = "Devotion Aura", spell = 31821 },
+    ["Blessing of Sanctuary"] = false,
+    ["Blessing of Wisdom"] = false,
+    Charger = { name = "Summon Charger", spell = 23214 },
+    ["Concentration Aura"] = false,
+    ["Crusader Aura"] = false,
+    ["Devotion Aura"] = false,
+    ["Divine Favor"] = { spell = 31842 },
+    ["Divine Illumination"] = false,
+    ["Divine Intervention"] = false,
+    ["Divine Sacrifice"] = false,
+    ["Fire Resistance Aura"] = false,
+    ["Frost Resistance Aura"] = false,
+    ["Greater Blessing of Kings"] = false,
+    ["Greater Blessing of Might"] = false,
+    ["Greater Blessing of Sanctuary"] = false,
+    ["Greater Blessing of Wisdom"] = false,
+    ["Hand of Reckoning"] = { name = "Reckoning", spell = 62124 },
+    ["Holy Shield"] = false,
+    ["Holy Wrath"] = { spell = 55110 },
+    ["Judgement of Light"] = { name = "Judgment", spell = 20271 },
+    Purify = false,
+    ["Retribution Aura"] = false,
+    ["Sacred Shield"] = { spell = 20925 },
+    ["Seal of Blood"] = { spell = 58246 },
+    ["Seal of Command"] = { spell = 105361 },
+    ["Seal of Light"] = { name = "Seal of Insight", spell = 20165 },
+    ["Seal of Righteousness"] = { spell = 20154 },
+    ["Seal of Vengeance"] = { name = "Seal of Truth", spell = 31801 },
+    ["Seal of Wisdom"] = false,
+    ["Sense Undead"] = false,
+    ["Shadow Resistance Aura"] = false,
+    ["Shield of Righteousness"] = { name = "Shield of the Righteous", spell = 53600 },
+    Warhorse = { name = "Summon Warhorse", spell = 13819 },
+})
+
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.PALADIN = {

@@ -383,6 +383,21 @@ D.AlsoWrath(BC.classDefaults.WARRIOR, {
     Vigilance = 50720,
 })
 
+-- Mists of Pandaria Classic: the spells its warrior no longer has. Its 12292 is Bloodbath.
+D.OnMists(BC.classDefaults.WARRIOR, {
+    Bloodrage = false,
+    ["Challenging Shout"] = false,
+    ["Concussion Blow"] = false,
+    ["Death Wish"] = false,
+    Intercept = false,
+    ["Mocking Blow"] = false,
+    Rampage = false,
+    Rend = false,
+    Retaliation = false,
+    ["Shield Bash"] = false,
+    Vigilance = false,
+})
+
 BC.classTrees.WARRIOR = { arms = ARMS, fury = FURY, protection = PROTECTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.WARRIOR = {

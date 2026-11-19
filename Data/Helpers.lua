@@ -84,23 +84,31 @@ end
 -- The Classic clients after each one, in the order of their expansions (the Season of Discovery
 -- is Classic Era's): a spell a client has, the later ones have too, unless Until says otherwise.
 local LATER = {
-    [BC.clients.classic] = { BC.clients.tbc, BC.clients.wrath },
-    [BC.clients.sod] = { BC.clients.tbc, BC.clients.wrath },
-    [BC.clients.tbc] = { BC.clients.wrath },
-    [BC.clients.wrath] = {},
+    [BC.clients.classic] = { BC.clients.tbc, BC.clients.wrath, BC.clients.mists },
+    [BC.clients.sod] = { BC.clients.tbc, BC.clients.wrath, BC.clients.mists },
+    [BC.clients.tbc] = { BC.clients.wrath, BC.clients.mists },
+    [BC.clients.wrath] = { BC.clients.mists },
+    [BC.clients.mists] = {},
 }
 
----A trigger the Classic clients have (Classic Era, the Season of Discovery, Burning Crusade and
----Wrath Classic) and WoW: Forever does not.
+---The clients from this Classic client on: it and every later one.
+---@param client string a BC.clients value
+---@return table<string, true>
+local function From(client)
+    local clients = { [client] = true }
+    for _, later in ipairs(LATER[client]) do
+        clients[later] = true
+    end
+    return clients
+end
+
+---A trigger the Classic clients have (Classic Era, the Season of Discovery and every later Classic
+---client) and WoW: Forever does not.
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.ClassicOnly(trigger)
-    trigger.clients = {
-        [BC.clients.classic] = true,
-        [BC.clients.sod] = true,
-        [BC.clients.tbc] = true,
-        [BC.clients.wrath] = true,
-    }
+    trigger.clients = From(BC.clients.classic)
+    trigger.clients[BC.clients.sod] = true
     return trigger
 end
 
@@ -147,7 +155,7 @@ end
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.FromTbc(trigger)
-    trigger.clients = { [BC.clients.tbc] = true, [BC.clients.wrath] = true }
+    trigger.clients = From(BC.clients.tbc)
     return trigger
 end
 
@@ -156,7 +164,7 @@ end
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.FromWrath(trigger)
-    trigger.clients = { [BC.clients.wrath] = true }
+    trigger.clients = From(BC.clients.wrath)
     return trigger
 end
 
@@ -198,37 +206,56 @@ function data.AlsoWrath(set, ids)
     Also(set, ids, BC.clients.wrath)
 end
 
----What Wrath of the Lich King Classic changed in a set, by trigger name: false for a spell it no
----longer has (the priest racials, Seal of the Crusader), else the spell's name or ID there
----(Blessing of Freedom became Hand of Freedom; Shadowmeld moved to 58984).
+---What a Classic client changed in a set, by trigger name, for it and the later ones: false for a
+---spell it no longer has, else the spell's name or ID there.
 ---@param set BattleCryClassSet
 ---@param changes table<string, false|{ name: string?, spell: number? }>
-function data.OnWrath(set, changes)
+---@param client string the BC.clients value that changed them
+---@param before string the one before it, the last that still has a spell it dropped
+local function Changes(set, changes, client, before)
+    local here = From(client)[BC.client]
     for _, trigger in ipairs(set.triggers) do
         local change = changes[trigger.name]
         if change == false then
-            data.Until(trigger, BC.clients.tbc)
-        elseif change and BC.client == BC.clients.wrath then
+            data.Until(trigger, before)
+        elseif change and here then
             trigger.name = change.name or trigger.name
             trigger.spell = change.spell or trigger.spell
         end
     end
 end
 
+---What Wrath of the Lich King Classic changed in a set (and Mists keeps): the priest racials and
+---Seal of the Crusader gone, Blessing of Freedom became Hand of Freedom, Shadowmeld moved to 58984.
+---@param set BattleCryClassSet
+---@param changes table<string, false|{ name: string?, spell: number? }>
+function data.OnWrath(set, changes)
+    Changes(set, changes, BC.clients.wrath, BC.clients.tbc)
+end
+
+---What Mists of Pandaria Classic changed in a set, as OnWrath.
+---@param set BattleCryClassSet
+---@param changes table<string, false|{ name: string?, spell: number? }>
+function data.OnMists(set, changes)
+    Changes(set, changes, BC.clients.mists, BC.clients.wrath)
+end
+
 ---The value for the client the addon runs on: a spell ID or name that differs between them. The
 ---Season of Discovery is Classic Era here; a later Classic client takes the value before it unless
----its own is given (Wrath: `wrath`, else `tbc`, else `classic`).
+---its own is given (Mists: `mists`, else `wrath`, else `tbc`, else `classic`).
 ---@generic T
 ---@param forever T
 ---@param classic T
 ---@param tbc T?
 ---@param wrath T?
+---@param mists T?
 ---@return T
-function data.ByClient(forever, classic, tbc, wrath)
+function data.ByClient(forever, classic, tbc, wrath, mists)
     local client = BC.client
     if client == BC.clients.forever then return forever end
-    if client == BC.clients.wrath and wrath ~= nil then return wrath end
-    if (client == BC.clients.tbc or client == BC.clients.wrath) and tbc ~= nil then return tbc end
+    if client == BC.clients.mists and mists ~= nil then return mists end
+    if From(BC.clients.wrath)[client] and wrath ~= nil then return wrath end
+    if From(BC.clients.tbc)[client] and tbc ~= nil then return tbc end
     return classic
 end
 

@@ -546,6 +546,44 @@ D.OnWrath(BC.classDefaults.WARLOCK, {
     ["Siphon Life"] = false,
 })
 
+-- Mists of Pandaria Classic: the spells its warlock no longer has, and the new names and IDs.
+D.OnMists(BC.classDefaults.WARLOCK, {
+    ["Amplify Curse"] = false,
+    ["Chaos Bolt"] = { spell = 116858 },
+    ["Consume Shadows"] = { name = "Shadow Bulwark", spell = 17767 },
+    ["Create Firestone"] = false,
+    ["Create Healthstone"] = { spell = 6201 },
+    ["Create Soulstone"] = false,
+    ["Create Spellstone"] = false,
+    ["Curse of Agony"] = { name = "Agony", spell = 980 },
+    ["Curse of Doom"] = false,
+    ["Curse of Tongues"] = false,
+    ["Curse of Weakness"] = false,
+    ["Death Coil"] = { name = "Mortal Coil", spell = 108396 },
+    ["Demon Armor"] = false,
+    ["Demon Skin"] = false,
+    ["Demonic Sacrifice"] = false,
+    ["Detect Invisibility"] = false,
+    ["Drain Mana"] = false,
+    ["Fel Armor"] = false,
+    ["Fel Domination"] = false,
+    ["Fire Shield"] = false,
+    ["Immolation Aura"] = false,
+    Inferno = { name = "Summon Infernal", spell = 1122 },
+    Metamorphosis = { spell = 103958 },
+    ["Phase Shift"] = false,
+    ["Ritual of Doom"] = { name = "Summon Doomguard", spell = 18540 },
+    ["Ritual of Souls"] = { name = "Create Soulwell", spell = 29893 },
+    ["Searing Pain"] = false,
+    ["Sense Demons"] = false,
+    ["Shadow Ward"] = { name = "Twilight Ward", spell = 6229 },
+    Shadowflame = false,
+    ["Soothing Kiss"] = false,
+    ["Soul Link"] = false,
+    ["Soulstone Resurrection"] = { name = "Soulstone", spell = 20707 },
+    ["Spell Lock"] = { spell = 19647 },
+})
+
 BC.classTrees.WARLOCK = { affliction = AFFLICTION, demonology = DEMONOLOGY, destruction = DESTRUCTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.WARLOCK = {

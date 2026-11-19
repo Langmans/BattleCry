@@ -294,6 +294,23 @@ describe("the sayings", function()
             assert.is_nil(namesOn({ class = "PRIEST", race = "Dwarf", client = "classic" }).Chastise, "not on Era")
         end)
 
+        it("on Mists Classic, takes Wrath's spells under Mists' names and IDs, and drops what it dropped", function()
+            local client = NewClient({ class = "PALADIN", race = "Human", client = "mists" }):login()
+            assert.are.equal("mists", client.addon.client)
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            ---@type table<string, number>
+            local spells = {}
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                spells[t.name] = t.spell
+            end
+            assert.are.equal(31801, spells["Seal of Truth"], "Seal of Vengeance's new name")
+            assert.are.equal(20271, spells.Judgment, "Wrath's Judgement of Light, renamed again")
+            assert.are.equal(1044, spells["Hand of Freedom"], "a Wrath name Mists keeps")
+            assert.are.equal(20925, spells["Sacred Shield"], "its 20925 is Sacred Shield, no longer Holy Shield")
+            assert.is_nil(spells["Holy Shield"] or spells["Blessing of Wisdom"], "gone in Mists")
+            assert.are.equal(31821, spells["Devotion Aura"], "Aura Mastery's ID, once")
+        end)
+
         it("gives Wrath Classic's own spells only there, to every class", function()
             for class, spell in pairs({
                 DRUID = "Typhoon",

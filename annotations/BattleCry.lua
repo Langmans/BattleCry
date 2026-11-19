@@ -98,6 +98,7 @@
 ---@field sod string Classic Era in the Season of Discovery
 ---@field tbc string Burning Crusade Classic (Anniversary)
 ---@field wrath string Wrath of the Lich King Classic (Titan Reforged)
+---@field mists string Mists of Pandaria Classic
 
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
@@ -141,7 +142,8 @@
 ---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's and later too, under TBC's IDs
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
----@field ByClient fun(forever: any, classic: any, tbc: any?, wrath: any?): any the value for the client the addon runs on
+---@field ByClient fun(forever: any, classic: any, tbc: any?, wrath: any?, mists: any?): any the value for the client the addon runs on
+---@field OnMists fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Mists Classic changed, by trigger name
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line

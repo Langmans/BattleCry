@@ -494,6 +494,27 @@ D.OnWrath(BC.classDefaults.HUNTER, {
     Thunderstomp = { spell = 63900 },
 })
 
+-- Mists of Pandaria Classic: the spells its hunter no longer has, and the new names and IDs.
+D.OnMists(BC.classDefaults.HUNTER, {
+    ["Aspect of the Beast"] = { spell = 124415 },
+    ["Aspect of the Monkey"] = false,
+    ["Aspect of the Viper"] = false,
+    ["Aspect of the Wild"] = false,
+    ["Call Pet"] = { name = "Call Pet 1", spell = 883 },
+    Counterattack = false,
+    ["Eyes of the Beast"] = false,
+    ["Freezing Arrow"] = false,
+    ["Frost Trap"] = { name = "Ice Trap", spell = 13809 },
+    ["Mongoose Bite"] = false,
+    ["Raptor Strike"] = false,
+    Readiness = false,
+    ["Scorpid Sting"] = false,
+    ["Steady Shot"] = { spell = 56641 },
+    ["Viper Sting"] = false,
+    Volley = false,
+    ["Wing Clip"] = false,
+})
+
 BC.classTrees.HUNTER = { ["beast mastery"] = BEAST_MASTERY, marksmanship = MARKSMANSHIP, survival = SURVIVAL }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.HUNTER = {

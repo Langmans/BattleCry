@@ -327,3 +327,4 @@ BC.commonDefaults = {
 }
 D.MarkHiding(BC.commonDefaults, "Shadowmeld")
 D.OnWrath(BC.commonDefaults, { Berserking = { spell = 26297 }, Shadowmeld = { spell = 58984 } })
+D.OnMists(BC.commonDefaults, { Perception = false })

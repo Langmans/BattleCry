@@ -482,6 +482,24 @@ D.OnWrath(BC.classDefaults.MAGE, {
     ["Remove Lesser Curse"] = { name = "Remove Curse" },
 })
 
+-- Mists of Pandaria Classic: the spells its mage no longer has, and the new names and IDs.
+D.OnMists(BC.classDefaults.MAGE, {
+    ["Amplify Magic"] = false,
+    ["Arcane Brilliance"] = false,
+    ["Arcane Intellect"] = { name = "Arcane Brilliance", spell = 1459 },
+    ["Conjure Food"] = false,
+    ["Conjure Water"] = false,
+    ["Dampen Magic"] = false,
+    ["Detect Magic"] = false,
+    ["Fire Ward"] = false,
+    ["Focus Magic"] = false,
+    ["Frost Armor"] = false,
+    ["Frost Ward"] = false,
+    ["Ice Armor"] = { name = "Frost Armor", spell = 7302 },
+    ["Mana Shield"] = false,
+    ["Ritual of Refreshment"] = { name = "Conjure Refreshment Table", spell = 43987 },
+})
+
 BC.classTrees.MAGE = { arcane = ARCANE, fire = FIRE, frost = FROST }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.MAGE = {

@@ -480,6 +480,32 @@ D.OnWrath(BC.classDefaults.DRUID, {
     Swipe = { name = "Swipe (Bear)" },
 })
 
+-- Mists of Pandaria Classic: the spells its druid no longer has, and the new names and IDs; its two
+-- Mangles are one.
+D.OnMists(BC.classDefaults.DRUID, {
+    ["Abolish Poison"] = false,
+    Bash = false,
+    ["Challenging Roar"] = false,
+    Claw = false,
+    Cower = false,
+    ["Cure Poison"] = false,
+    ["Demoralizing Roar"] = false,
+    ["Dire Bear Form"] = false,
+    ["Faerie Fire (Feral)"] = false,
+    ["Feral Charge - Bear"] = false,
+    ["Gift of the Wild"] = false,
+    ["Mangle (Bear)"] = { name = "Mangle", spell = 33876 },
+    ["Mangle (Cat)"] = false,
+    ["Nature's Swiftness"] = false,
+    ["Remove Curse"] = { name = "Remove Corruption", spell = 2782 },
+    Revive = { spell = 50769 },
+    ["Soothe Animal"] = { name = "Soothe", spell = 2908 },
+    ["Swipe (Bear)"] = { name = "Swipe", spell = 779 },
+    Thorns = false,
+    ["Tree of Life"] = { name = "Incarnation: Tree of Life", spell = 81098 },
+    Typhoon = { spell = 61391 },
+})
+
 BC.classTrees.DRUID = { balance = BALANCE, ["feral combat"] = FERAL, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.DRUID = {

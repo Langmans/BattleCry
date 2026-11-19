@@ -374,6 +374,28 @@ D.OnWrath(BC.classDefaults.SHAMAN, {
     ["Windwall Totem"] = false,
 })
 
+-- Mists of Pandaria Classic: the spells its shaman no longer has, and the new names and IDs.
+D.OnMists(BC.classDefaults.SHAMAN, {
+    ["Cleansing Totem"] = false,
+    ["Cure Toxins"] = false,
+    ["Fire Resistance Totem"] = false,
+    ["Flametongue Totem"] = false,
+    ["Frost Resistance Totem"] = false,
+    ["Lesser Healing Wave"] = { name = "Healing Surge", spell = 8004 },
+    ["Mana Spring Totem"] = false,
+    ["Nature Resistance Totem"] = false,
+    ["Nature's Swiftness"] = false,
+    ["Sentry Totem"] = false,
+    ["Stoneclaw Totem"] = false,
+    ["Stoneskin Totem"] = false,
+    ["Strength of Earth Totem"] = false,
+    ["Totem of Wrath"] = false,
+    ["Water Breathing"] = false,
+    ["Water Shield"] = { spell = 52127 },
+    ["Windfury Totem"] = false,
+    ["Wrath of Air Totem"] = false,
+})
+
 BC.classTrees.SHAMAN = { elemental = ELEMENTAL, enhancement = ENHANCEMENT, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.SHAMAN = {

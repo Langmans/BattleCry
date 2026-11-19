@@ -763,7 +763,11 @@ function NewClient(opts)
     -- Classic Era, plain or in the Season of Discovery: one client, one spell data.
     -- tbc (Burning Crusade Classic) shares them too here: its own names are only checked against the
     -- game's spell data (tests\spelldata_spec.lua).
-    local onClassic = opts.client == "classic" or opts.client == "sod" or opts.client == "tbc" or opts.client == "wrath"
+    local onClassic = opts.client == "classic"
+        or opts.client == "sod"
+        or opts.client == "tbc"
+        or opts.client == "wrath"
+        or opts.client == "mists"
     local SPELLS = onClassic and CLASSIC_SPELLS or FOREVER_SPELLS
     local function noop() end
     local client = {
@@ -955,7 +959,9 @@ function NewClient(opts)
                 end,
             }
         or nil
-    client.specSystem = onClassic and Enum.SpecializationSystem.TalentTab or Enum.SpecializationSystem.ChrSpecialization
+    -- Mists of Pandaria Classic has specializations, the older Classic clients talent tabs.
+    client.specSystem = (onClassic and opts.client ~= "mists") and Enum.SpecializationSystem.TalentTab
+        or Enum.SpecializationSystem.ChrSpecialization
     function GetSpecializationSystem()
         return client.specSystem
     end
@@ -1377,9 +1383,10 @@ function NewClient(opts)
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
     ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
     WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC, WOW_PROJECT_CAMELOT = 1, 2, 18
-    WOW_PROJECT_BURNING_CRUSADE_CLASSIC, WOW_PROJECT_WRATH_CLASSIC = 5, 11
+    WOW_PROJECT_BURNING_CRUSADE_CLASSIC, WOW_PROJECT_WRATH_CLASSIC, WOW_PROJECT_MISTS_CLASSIC = 5, 11, 19
     WOW_PROJECT_ID = opts.client == "tbc" and WOW_PROJECT_BURNING_CRUSADE_CLASSIC
         or opts.client == "wrath" and WOW_PROJECT_WRATH_CLASSIC
+        or opts.client == "mists" and WOW_PROJECT_MISTS_CLASSIC
         or onClassic and WOW_PROJECT_CLASSIC
         or WOW_PROJECT_CAMELOT
 

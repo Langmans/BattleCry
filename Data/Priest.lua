@@ -556,6 +556,25 @@ D.OnWrath(BC.classDefaults.PRIEST, {
     ["Symbol of Hope"] = false,
 })
 
+-- Mists of Pandaria Classic: the spells its priest no longer has, and the new names and IDs.
+D.OnMists(BC.classDefaults.PRIEST, {
+    ["Abolish Disease"] = false,
+    ["Cure Disease"] = false,
+    ["Dispel Magic"] = { name = "Purify", spell = 527 },
+    ["Divine Spirit"] = false,
+    Heal = false,
+    ["Holy Nova"] = { spell = 23455 },
+    ["Inner Focus"] = { spell = 89485 },
+    ["Lesser Heal"] = { name = "Heal", spell = 2050 },
+    ["Mind Control"] = false,
+    ["Mind Soothe"] = false,
+    ["Power Word: Fortitude"] = false,
+    ["Prayer of Fortitude"] = { name = "Power Word: Fortitude", spell = 21562 },
+    ["Prayer of Shadow Protection"] = false,
+    ["Prayer of Spirit"] = false,
+    ["Shadow Protection"] = false,
+})
+
 BC.classTrees.PRIEST = { discipline = DISCIPLINE, holy = HOLY, shadow = SHADOW }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.PRIEST = {

@@ -13,6 +13,7 @@ local PRODUCTS = {
     sod = "wow_classic_era",
     tbc = "wow_anniversary",
     wrath = "wow_classic_titan",
+    mists = "wow_classic",
 }
 
 ---The spell names of a product's newest build, by spell ID; nil without the spell data.
