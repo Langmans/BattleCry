@@ -20,6 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
 local ARCANE, FIRE, FROST = 1, 2, 3
@@ -213,14 +214,15 @@ BC.classDefaults.MAGE = {
             Line("Cold, isn't it?", C.say, ROLEPLAY),
             Line("Ice to meet you.", C.say, ROLEPLAY),
         }),
-        Trigger(11958, "Ice Block", SELDOM, SELDOM_CD, {
+        -- Burning Crusade Classic gave Ice Block and Cold Snap other IDs; its 11958 is Cold Snap.
+        Trigger(ByClient(11958, 11958, 45438), "Ice Block", SELDOM, SELDOM_CD, {
             DadJoke(Line("Just chilling. Don't mind me.", C.say, ROLEPLAY)),
             Line("/cold", C.game, ROLEPLAY),
             Line("freezes solid. Nope.", C.emote, ROLEPLAY),
             Line("I'll be in here.", C.say, ROLEPLAY),
             Line("Can't touch this.", C.say, ROLEPLAY),
         }),
-        Trigger(12472, "Cold Snap", SELDOM, SELDOM_CD, {
+        Trigger(ByClient(12472, 12472, 11958), "Cold Snap", SELDOM, SELDOM_CD, {
             Comics(Line("Perfectly balanced, as all things should be.", C.say, ROLEPLAY)),
             Line("snaps {their} fingers. Everything resets.", C.emote, ROLEPLAY),
             Line("Again!", C.say, ROLEPLAY),

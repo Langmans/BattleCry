@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, OTHER = D.For, D.OTHER
-local ForeverOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly
+local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -250,12 +250,13 @@ BC.classDefaults.WARRIOR = {
             Line("answers every blow with another.", C.emote, ROLEPLAY),
             Line("Every hit comes back to you.", C.say, ROLEPLAY),
         }),
-        Trigger(12292, "Sweeping Strikes", SOMETIMES, SOMETIMES_CD, {
+        -- Burning Crusade Classic swapped the IDs of Sweeping Strikes and Death Wish.
+        Trigger(ByClient(12292, 12292, 12328), "Sweeping Strikes", SOMETIMES, SOMETIMES_CD, {
             Line("sweeps the blade wide.", C.emote, ROLEPLAY),
             Line("Plenty to go around.", C.say, ROLEPLAY),
             Line("Who's next?", C.say, ROLEPLAY),
         }),
-        Trigger(12328, "Death Wish", SELDOM, SELDOM_CD, {
+        Trigger(ByClient(12328, 12328, 12292), "Death Wish", SELDOM, SELDOM_CD, {
             Comics(Line("Maximum effort!", C.yell, SOLO)),
             Line("/forthe{faction}", C.game, ROLEPLAY),
             Line("fights like there is no tomorrow.", C.emote, ROLEPLAY),

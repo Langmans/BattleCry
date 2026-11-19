@@ -73,7 +73,7 @@ end
 -- BC.races.Scourge). It goes into the set of a player of one of them, and is left out for any other. Data
 -- only: the set the profile keeps has no races.
 
----A trigger only WoW: Forever has: left out of the set on Classic Era and in the Season of Discovery.
+---A trigger only WoW: Forever has: left out of the set on the Classic clients.
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.ForeverOnly(trigger)
@@ -81,11 +81,12 @@ function data.ForeverOnly(trigger)
     return trigger
 end
 
----A trigger only Classic Era has, the Season of Discovery too: left out of the set on WoW: Forever.
+---A trigger the Classic clients have (Classic Era, the Season of Discovery, Burning Crusade Classic)
+---and WoW: Forever does not.
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.ClassicOnly(trigger)
-    trigger.clients = { [BC.clients.classic] = true, [BC.clients.sod] = true }
+    trigger.clients = { [BC.clients.classic] = true, [BC.clients.sod] = true, [BC.clients.tbc] = true }
     return trigger
 end
 
@@ -108,13 +109,15 @@ function data.SoDOnly(trigger)
 end
 
 ---The value for the client the addon runs on: a spell ID or name that differs between them. The
----Season of Discovery is Classic Era here.
+---Season of Discovery is Classic Era here; Burning Crusade Classic too, unless `tbc` is given.
 ---@generic T
 ---@param forever T
 ---@param classic T
+---@param tbc T?
 ---@return T
-function data.ByClient(forever, classic)
+function data.ByClient(forever, classic, tbc)
     if BC.client == BC.clients.forever then return forever end
+    if BC.client == BC.clients.tbc and tbc ~= nil then return tbc end
     return classic
 end
 

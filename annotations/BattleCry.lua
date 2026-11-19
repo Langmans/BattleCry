@@ -94,6 +94,7 @@
 ---@field forever string
 ---@field classic string
 ---@field sod string Classic Era in the Season of Discovery
+---@field tbc string Burning Crusade Classic (Anniversary)
 
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
@@ -131,7 +132,7 @@
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
----@field ByClient fun(forever: any, classic: any): any the value for the client the addon runs on
+---@field ByClient fun(forever: any, classic: any, tbc: any?): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line

@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
-local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
+local ForeverOnly, ClassicOnly, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.SoDOnly
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -304,21 +304,22 @@ BC.classDefaults.PALADIN = {
             Line("blesses {target} in the name of the kings.", C.emote, ROLEPLAY, OTHER),
             Line("For the kings, {target}.", C.say, ROLEPLAY, OTHER),
         }),
-        Trigger(1038, ByClient("Salvation", "Blessing of Salvation"), OFTEN, 120, {
+        -- WoW: Forever's live client has neither Salvation nor Blessing of Light.
+        ClassicOnly(Trigger(1038, "Blessing of Salvation", OFTEN, 120, {
             Line("Easy now, {target}. Let them look elsewhere.", C.say, ROLEPLAY, OTHER),
             Line("wraps {target} in a quiet calm.", C.emote, ROLEPLAY, OTHER),
             Line("Fewer eyes on you, {target}.", C.say, ROLEPLAY, OTHER),
-        }),
+        })),
         ClassicOnly(Trigger(20911, "Blessing of Sanctuary", OFTEN, 120, {
             Line("Find sanctuary in the Light, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with sanctuary.", C.emote, ROLEPLAY, OTHER),
             Line("Let their blows break on you, {target}.", C.say, ROLEPLAY, OTHER),
         })),
-        Trigger(19977, "Blessing of Light", OFTEN, 120, {
+        ClassicOnly(Trigger(19977, "Blessing of Light", OFTEN, 120, {
             Line("May the Light find you easily, {target}.", C.say, ROLEPLAY, OTHER),
             Line("blesses {target} with light.", C.emote, ROLEPLAY, OTHER),
             Line("Let every heal land true on you, {target}.", C.say, ROLEPLAY, OTHER),
-        }),
+        })),
         Trigger(25782, "Greater Blessing of Might", OFTEN, 300, {
             Line("Strength to all of you!", C.say, ROLEPLAY),
             Line("raises a hand and blesses a whole company with might.", C.emote, ROLEPLAY),
@@ -334,16 +335,16 @@ BC.classDefaults.PALADIN = {
             Line("blesses a whole company in the name of the kings.", C.emote, ROLEPLAY),
             Line("The kings of old march with us.", C.say, ROLEPLAY),
         }),
-        Trigger(25895, ByClient("Mass Salvation", "Greater Blessing of Salvation"), OFTEN, 300, {
+        ClassicOnly(Trigger(25895, "Greater Blessing of Salvation", OFTEN, 300, {
             Line("Quiet now, all of you.", C.say, ROLEPLAY),
             Line("wraps a whole company in calm.", C.emote, ROLEPLAY),
             Line("Let the tank keep their eyes.", C.say, ROLEPLAY),
-        }),
-        Trigger(25890, "Greater Blessing of Light", OFTEN, 300, {
+        })),
+        ClassicOnly(Trigger(25890, "Greater Blessing of Light", OFTEN, 300, {
             Line("Light for every one of you.", C.say, ROLEPLAY),
             Line("blesses a whole company with light.", C.emote, ROLEPLAY),
             Line("Healers, they are ready for you.", C.say, ROLEPLAY),
-        }),
+        })),
         ClassicOnly(Trigger(25899, "Greater Blessing of Sanctuary", OFTEN, 300, {
             Line("Sanctuary for all of you.", C.say, ROLEPLAY),
             Line("blesses a whole company with sanctuary.", C.emote, ROLEPLAY),
@@ -403,11 +404,6 @@ BC.classDefaults.PALADIN = {
             Line("Fury of the Light, fill my blade.", C.say, ROLEPLAY),
             Line("seals {their} weapon with righteous fury.", C.emote, ROLEPLAY),
             Line("Shield up, blade bright.", C.say, ROLEPLAY, For(PROTECTION)),
-        })),
-        ForeverOnly(Trigger(1325499, "Revoke", SOMETIMES, SOMETIMES_CD, {
-            Line("Salvation's off, {target}. Time to hold some attention.", C.say, ROLEPLAY, OTHER),
-            Line("lifts the calm from {target}.", C.emote, ROLEPLAY, OTHER),
-            Line("Back in the fight, {target}.", C.say, ROLEPLAY, OTHER),
         })),
         ForeverOnly(Trigger(1310994, "Swift Judgement", SOMETIMES, SOMETIMES_CD, {
             Line("Judged twice, {target}.", C.say, ROLEPLAY),

@@ -82,7 +82,7 @@ end
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 ---@field locale string? the client's language (GetLocale), enUS by default
 ---@field race string? the player's race file (Dwarf, Scourge, NightElf...), Human by default
----@field client "forever"|"classic"|"sod"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents), plain or in the Season of Discovery
+---@field client "forever"|"classic"|"sod"|"tbc"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents), plain or in the Season of Discovery, or Burning Crusade Classic
 
 -- The spells the simulated WoW: Forever client knows: id -> name. Two IDs with one name are two
 -- ranks. CLASSIC_SPELLS below makes Classic Era's from it.
@@ -110,7 +110,6 @@ local FOREVER_SPELLS = {
     [19505] = "Devour Magic",
     -- WoW: Forever's own class spells.
     [1311649] = "Seal of Fury",
-    [1325499] = "Revoke",
     [1310994] = "Swift Judgement",
     [1310222] = "Spearing Strike",
     [402927] = "Victory Rush",
@@ -183,7 +182,6 @@ local FOREVER_SPELLS = {
     [19740] = "Blessing of Might",
     [19742] = "Blessing of Wisdom",
     [20217] = "Blessing of Kings",
-    [1038] = "Salvation",
     [20911] = "Blessing of Sanctuary",
     [1022] = "Blessing of Protection",
     [1044] = "Blessing of Freedom",
@@ -207,7 +205,6 @@ local FOREVER_SPELLS = {
     [19888] = "Frost Resistance Aura",
     [19891] = "Fire Resistance Aura",
     [20166] = "Seal of Wisdom",
-    [19977] = "Blessing of Light",
     [13819] = "Summon Warhorse",
     [23214] = "Summon Charger",
     [4987] = "Cleanse",
@@ -217,8 +214,6 @@ local FOREVER_SPELLS = {
     [25782] = "Greater Blessing of Might",
     [25894] = "Greater Blessing of Wisdom",
     [25898] = "Greater Blessing of Kings",
-    [25895] = "Mass Salvation",
-    [25890] = "Greater Blessing of Light",
     [25899] = "Greater Blessing of Sanctuary",
     -- The hunter's.
     [1130] = "Hunter's Mark",
@@ -625,7 +620,6 @@ local CLASSIC_DIFFERENCES = {
     [1311649] = false,
     [1317257] = false,
     [1322605] = false,
-    [1325499] = false,
     [1326053] = false,
     [1326079] = false,
     [36936] = false,
@@ -639,7 +633,8 @@ local CLASSIC_DIFFERENCES = {
     [603] = "Curse of Doom",
     [1038] = "Blessing of Salvation",
     [25895] = "Greater Blessing of Salvation",
-    [1098] = "Enslave Demon",
+    [19977] = "Blessing of Light",
+    [25890] = "Greater Blessing of Light",
     [132] = "Detect Lesser Invisibility",
     [16979] = "Feral Charge",
     [24423] = "Screech",
@@ -766,7 +761,9 @@ end
 function NewClient(opts)
     opts = opts or {}
     -- Classic Era, plain or in the Season of Discovery: one client, one spell data.
-    local onClassic = opts.client == "classic" or opts.client == "sod"
+    -- tbc (Burning Crusade Classic) shares them too here: its own names are only checked against the
+    -- game's spell data (tests\spelldata_spec.lua).
+    local onClassic = opts.client == "classic" or opts.client == "sod" or opts.client == "tbc"
     local SPELLS = onClassic and CLASSIC_SPELLS or FOREVER_SPELLS
     local function noop() end
     local client = {
@@ -1380,7 +1377,10 @@ function NewClient(opts)
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
     ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
     WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC, WOW_PROJECT_CAMELOT = 1, 2, 18
-    WOW_PROJECT_ID = onClassic and WOW_PROJECT_CLASSIC or WOW_PROJECT_CAMELOT
+    WOW_PROJECT_BURNING_CRUSADE_CLASSIC = 5
+    WOW_PROJECT_ID = opts.client == "tbc" and WOW_PROJECT_BURNING_CRUSADE_CLASSIC
+        or onClassic and WOW_PROJECT_CLASSIC
+        or WOW_PROJECT_CAMELOT
 
     -- The settings window. client.categories: every page added, by ID; client.pageNames: their
     -- names in the order they were added, as the window lists them; client.opened: the IDs

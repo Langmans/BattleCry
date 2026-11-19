@@ -184,7 +184,7 @@ BC.classDefaults.WARLOCK = {
             Line("Time out, {target}.", C.say, ROLEPLAY),
             Line("Banished {target}", C.smart, CALLOUT),
         }),
-        Trigger(1098, ByClient("Subjugate Demon", "Enslave Demon"), SELDOM, SELDOM_CD, {
+        Trigger(1098, "Subjugate Demon", SELDOM, SELDOM_CD, {
             Line("/threaten", C.game, ROLEPLAY),
             Line("You serve me now, {target}.", C.say, ROLEPLAY),
             Line("binds {target} with a fel chain.", C.emote, ROLEPLAY),
@@ -386,11 +386,17 @@ BC.classDefaults.WARLOCK = {
             Line("gives {target} lungs like a fish.", C.emote, ROLEPLAY, OTHER),
             Line("Who needs air?", C.say, ROLEPLAY),
         }),
-        Trigger(132, ByClient("Detect Invisibility", "Detect Lesser Invisibility"), SOMETIMES, SOMETIMES_CD, {
-            Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
-            Line("narrows {their} eyes and sees the unseen.", C.emote, ROLEPLAY),
-            Line("I see you.", C.say, ROLEPLAY),
-        }),
+        Trigger(
+            132,
+            ByClient("Detect Invisibility", "Detect Lesser Invisibility", "Detect Invisibility"),
+            SOMETIMES,
+            SOMETIMES_CD,
+            {
+                Line("Nothing hides from me, {target}.", C.say, ROLEPLAY),
+                Line("narrows {their} eyes and sees the unseen.", C.emote, ROLEPLAY),
+                Line("I see you.", C.say, ROLEPLAY),
+            }
+        ),
         Trigger(126, "Eye of Kilrogg", SOMETIMES, SOMETIMES_CD, {
             Line("sends a floating eye ahead.", C.emote, ROLEPLAY),
             Line("Let's have a look.", C.say, ROLEPLAY),

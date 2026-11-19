@@ -238,7 +238,25 @@ describe("the sayings", function()
             assert.is_nil(forever["Curse of Agony"] or forever["Curse of Shadow"])
             assert.is_true(classic["Curse of Agony"] and classic["Curse of Doom"] and classic["Curse of Shadow"])
             assert.is_nil(classic["Bane of Agony"] or classic.Incinerate or classic["Shatter Curse"])
-            assert.is_true(classic["Enslave Demon"] and classic["Blood Fury"], "Classic's names, both clients' racial")
+            assert.is_true(
+                classic["Detect Lesser Invisibility"] and classic["Blood Fury"],
+                "Classic's names, both clients' racial"
+            )
+        end)
+
+        it("on Burning Crusade Classic, takes Classic's spells, under its own IDs where they moved", function()
+            local client = NewClient({ class = "MAGE", race = "Gnome", client = "tbc" }):login()
+            assert.are.equal("tbc", client.addon.client)
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            ---@type table<string, number>
+            local spells = {}
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                spells[t.name] = t.spell
+            end
+            assert.are.equal(45438, spells["Ice Block"], "TBC's 11958 is Cold Snap")
+            assert.are.equal(11958, spells["Cold Snap"])
+            assert.is_number(spells["Detect Magic"], "a Classic spell TBC keeps")
+            assert.is_nil(spells["Ice Lance"] or spells["Arcane Blast"], "not yet: TBC's own spells come later")
         end)
 
         it("in the Season of Discovery, takes Classic's spells and the runes Forever shares", function()
