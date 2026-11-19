@@ -261,6 +261,24 @@ describe("the sayings", function()
             assert.is_nil(spells["Living Bomb"] or spells["Frostfire Bolt"], "SoD runes TBC does not have")
         end)
 
+        it("on Wrath Classic, takes TBC's spells, under Wrath's names and IDs, and drops what it dropped", function()
+            local client = NewClient({ class = "PALADIN", race = "Human", client = "wrath" }):login()
+            assert.are.equal("wrath", client.addon.client)
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            ---@type table<string, number>
+            local spells = {}
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                spells[t.name] = t.spell
+            end
+            assert.are.equal(1044, spells["Hand of Freedom"], "Blessing of Freedom's new name")
+            assert.is_nil(spells["Blessing of Freedom"] or spells["Seal of the Crusader"], "renamed or gone")
+            assert.are.equal(31884, spells["Avenging Wrath"], "a TBC spell Wrath keeps")
+            assert.are.equal(35395, spells["Crusader Strike"], "under TBC's ID")
+            local elf = namesOn({ class = "PRIEST", race = "NightElf", client = "wrath" })
+            assert.is_nil(elf["Elune's Grace"] or elf.Starshards, "Wrath dropped the priest racials")
+            assert.is_true(elf["Desperate Prayer"] and elf.Shadowmeld, "every priest's now; the racial moved")
+        end)
+
         it("gives Burning Crusade Classic's races their racials, and its priests TBC's racial spells", function()
             local draenei = namesOn({ class = "PRIEST", race = "Draenei", client = "tbc" })
             assert.is_true(draenei["Gift of the Naaru"] and draenei["Symbol of Hope"] and draenei.Chastise)

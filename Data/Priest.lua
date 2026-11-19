@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -78,7 +78,7 @@ BC.classDefaults.PRIEST = {
                 Line("drops to one knee and prays hard.", C.emote, ROLEPLAY),
                 Line("Not like this.", C.say, ROLEPLAY),
             }),
-            unpack(ByClient({ R.Dwarf }, { R.Human, R.Dwarf }))
+            unpack(ByClient({ R.Dwarf }, { R.Human, R.Dwarf }, nil, {}))
         ),
         Trigger(724, "Lightwell", SELDOM, SELDOM_CD, {
             Line("calls a well of light up out of the ground.", C.emote, ROLEPLAY),
@@ -468,7 +468,7 @@ BC.classDefaults.PRIEST = {
         })),
 
         -- Burning Crusade Classic's own, its racial priest spells too.
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(44041, "Chastise", SOMETIMES, SOMETIMES_CD, {
                 Line("Stay right there, {target}.", C.say, ROLEPLAY),
                 Line("chastises {target} with holy fire.", C.emote, ROLEPLAY),
@@ -477,7 +477,7 @@ BC.classDefaults.PRIEST = {
             R.Dwarf,
             R.Draenei
         )),
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(32548, "Symbol of Hope", SELDOM, SELDOM_CD, {
                 Line("Take heart, all of you. Hope is not lost.", C.say, ROLEPLAY),
                 Line("raises a shining symbol of hope over the group.", C.emote, ROLEPLAY),
@@ -485,7 +485,7 @@ BC.classDefaults.PRIEST = {
             }),
             R.Draenei
         )),
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(32676, "Consume Magic", SOMETIMES, SOMETIMES_CD, {
                 Line("Waste not.", C.say, ROLEPLAY),
                 Line("drinks the magic off {their} own shoulders.", C.emote, ROLEPLAY),
@@ -493,7 +493,7 @@ BC.classDefaults.PRIEST = {
             }),
             R.BloodElf
         )),
-        TbcOnly(Trigger(32375, "Mass Dispel", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(32375, "Mass Dispel", SELDOM, SELDOM_CD, {
             Line("All of it. Gone.", C.say, ROLEPLAY),
             Line("sweeps every spell in the area away in a flash of light.", C.emote, ROLEPLAY),
             Line("Let the Light wipe the slate clean.", C.say, ROLEPLAY),
@@ -515,6 +515,20 @@ D.AlsoTbc(BC.classDefaults.PRIEST, {
     ["Vampiric Touch"] = 34914,
     ["Shadow Word: Death"] = 32379,
     Shadowfiend = 34433,
+})
+
+-- Wrath dropped the racial priest spells; Desperate Prayer became every priest's talent.
+D.OnWrath(BC.classDefaults.PRIEST, {
+    ["Desperate Prayer"] = { spell = 19236 },
+    ["Elune's Grace"] = false,
+    Feedback = false,
+    ["Hex of Weakness"] = false,
+    Shadowguard = false,
+    Starshards = false,
+    ["Touch of Weakness"] = false,
+    Chastise = false,
+    ["Consume Magic"] = false,
+    ["Symbol of Hope"] = false,
 })
 
 BC.classTrees.PRIEST = { discipline = DISCIPLINE, holy = HOLY, shadow = SHADOW }

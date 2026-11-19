@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -311,22 +311,22 @@ BC.classDefaults.SHAMAN = {
         })),
 
         -- Burning Crusade Classic's own. Bloodlust is the Horde's, Heroism the Alliance's.
-        TbcOnly(Trigger(2825, "Bloodlust", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(2825, "Bloodlust", SELDOM, SELDOM_CD, {
             Line("Blood and thunder!", C.yell, SOLO),
             Line("lets out a war cry, and everyone fights faster.", C.emote, ROLEPLAY),
             Line("Now! Everything you've got!", C.say, ROLEPLAY),
             Line("Bloodlust up", C.smart, CALLOUT),
         })),
-        TbcOnly(Trigger(32182, "Heroism", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(32182, "Heroism", SELDOM, SELDOM_CD, {
             Line("For glory!", C.yell, SOLO),
             Line("raises a heroic cry, and everyone fights faster.", C.emote, ROLEPLAY),
             Line("Now! Everything you've got!", C.say, ROLEPLAY),
             Line("Heroism up", C.smart, CALLOUT),
         })),
-        TbcOnly(Totem(2062, "Earth Elemental Totem", "earth", "The mountain walks with us.")),
-        TbcOnly(Totem(2894, "Fire Elemental Totem", "fire", "Burn, great one. Burn it all.")),
-        TbcOnly(Totem(3738, "Wrath of Air Totem", "air", "Let the storm speed your spells.")),
-        TbcOnly(Totem(30706, "Totem of Wrath", "fire", "The spirits' wrath is with us.")),
+        FromTbc(Totem(2062, "Earth Elemental Totem", "earth", "The mountain walks with us.")),
+        FromTbc(Totem(2894, "Fire Elemental Totem", "fire", "Burn, great one. Burn it all.")),
+        FromTbc(Totem(3738, "Wrath of Air Totem", "air", "Let the storm speed your spells.")),
+        FromTbc(Totem(30706, "Totem of Wrath", "fire", "The spirits' wrath is with us.")),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to rest the totems.", C.say, ROLEPLAY),
@@ -340,6 +340,17 @@ D.AlsoTbc(BC.classDefaults.SHAMAN, {
     ["Water Shield"] = 24398,
     ["Earth Shield"] = 974,
     ["Shamanistic Rage"] = 30823,
+})
+
+D.OnWrath(BC.classDefaults.SHAMAN, {
+    ["Cure Poison"] = { name = "Cure Toxins" },
+    ["Disease Cleansing Totem"] = { name = "Cleansing Totem" },
+    ["Cure Disease"] = false,
+    ["Fire Nova Totem"] = false,
+    ["Grace of Air Totem"] = false,
+    ["Poison Cleansing Totem"] = false,
+    ["Tranquil Air Totem"] = false,
+    ["Windwall Totem"] = false,
 })
 
 BC.classTrees.SHAMAN = { elemental = ELEMENTAL, enhancement = ENHANCEMENT, restoration = RESTORATION }

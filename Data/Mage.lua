@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -408,39 +408,39 @@ BC.classDefaults.MAGE = {
         })),
 
         -- Burning Crusade Classic's own.
-        TbcOnly(Trigger(30449, "Spellsteal", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(30449, "Spellsteal", SOMETIMES, SOMETIMES_CD, {
             Line("I'll be taking that, {target}.", C.say, ROLEPLAY),
             Line("plucks the magic right off {target}.", C.emote, ROLEPLAY),
             Line("Finders keepers, {target}.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(66, "Invisibility", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(66, "Invisibility", SELDOM, SELDOM_CD, {
             Line("fades slowly out of sight.", C.emote, ROLEPLAY),
             Line("Now you see me...", C.say, ROLEPLAY),
             Line("Nobody saw that. Nobody saw me.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(31687, "Summon Water Elemental", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(31687, "Summon Water Elemental", SOMETIMES, SOMETIMES_CD, {
             Line("Rise from the deep, old friend.", C.say, ROLEPLAY),
             Line("calls a water elemental up out of thin air.", C.emote, ROLEPLAY),
             Line("Freeze them, will you?", C.say, ROLEPLAY, For(FROST)),
         })),
-        TbcOnly(Trigger(31661, "Dragon's Breath", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(31661, "Dragon's Breath", SOMETIMES, SOMETIMES_CD, {
             Line("Breathe fire? Of course I can.", C.say, ROLEPLAY),
             Line("breathes a cone of dragonfire.", C.emote, ROLEPLAY),
             Line("Mind your eyebrows!", C.yell, SOLO),
         })),
-        TbcOnly(Trigger(31589, "Slow", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(31589, "Slow", SOMETIMES, SOMETIMES_CD, {
             Line("Slow... down... {target}.", C.say, ROLEPLAY),
             Line("drags time itself around {target}.", C.emote, ROLEPLAY),
             Line("What's the hurry, {target}?", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(43987, "Ritual of Refreshment", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(43987, "Ritual of Refreshment", SELDOM, SELDOM_CD, {
             Line("Dinner is served. Help yourselves.", C.say, ROLEPLAY),
             Line("conjures a table heavy with food and water.", C.emote, ROLEPLAY),
             Line("Two clicks, I need two helpers.", C.say, ROLEPLAY),
             Line("Refreshment table up: two clicks please", C.smart, CALLOUT),
         })),
-        TbcOnly(Teleport(33690, "Shattrath")),
-        TbcOnly(Portal(33691, "Shattrath")),
+        FromTbc(Teleport(33690, "Shattrath")),
+        FromTbc(Portal(33691, "Shattrath")),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("A hearthstone? How quaint.", C.say, ROLEPLAY),
@@ -455,6 +455,13 @@ D.AlsoTbc(BC.classDefaults.MAGE, {
     ["Ice Lance"] = 30455,
     ["Molten Armor"] = 30482,
     ["Icy Veins"] = 12472,
+})
+
+-- Wrath has one Conjure Mana Gem for every rank of the old gems.
+D.OnWrath(BC.classDefaults.MAGE, {
+    ["Conjure Mana Agate"] = { name = "Conjure Mana Gem" },
+    ["Conjure Mana Jade"] = false,
+    ["Remove Lesser Curse"] = { name = "Remove Curse" },
 })
 
 BC.classTrees.MAGE = { arcane = ARCANE, fire = FIRE, frost = FROST }

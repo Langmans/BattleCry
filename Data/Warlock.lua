@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 local ByClient = D.ByClient
 local P = BC.petFamilies
 
@@ -478,27 +478,27 @@ BC.classDefaults.WARLOCK = {
         })),
 
         -- Burning Crusade Classic's own.
-        TbcOnly(Trigger(30283, "Shadowfury", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(30283, "Shadowfury", SOMETIMES, SOMETIMES_CD, {
             Line("Down, all of you!", C.yell, SOLO),
             Line("slams a wave of shadowflame into the ground.", C.emote, ROLEPLAY),
             Line("Stay put.", C.say, ROLEPLAY, For(DESTRUCTION)),
         })),
-        TbcOnly(Trigger(27243, "Seed of Corruption", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(27243, "Seed of Corruption", SOMETIMES, SOMETIMES_CD, {
             Line("Grow, little seed.", C.say, ROLEPLAY),
             Line("plants a seed of corruption deep in {target}.", C.emote, ROLEPLAY),
             Line("When you burst, {target}, take your friends with you.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(28176, "Fel Armor", OFTEN, OFTEN_CD, {
+        FromTbc(Trigger(28176, "Fel Armor", OFTEN, OFTEN_CD, {
             Line("Fel fire, guard me.", C.say, ROLEPLAY),
             Line("wraps {themself} in green, crackling fel armor.", C.emote, ROLEPLAY),
             Line("Power has a price. I'm paying it.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(29858, "Soulshatter", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(29858, "Soulshatter", SELDOM, SELDOM_CD, {
             Line("You didn't see anything.", C.say, ROLEPLAY),
             Line("crushes a soul shard, and every eye turns away.", C.emote, ROLEPLAY),
             Line("Look elsewhere. Please.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(29893, "Ritual of Souls", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(29893, "Ritual of Souls", SELDOM, SELDOM_CD, {
             Line("Cookies, anyone? A whole well of them.", C.say, ROLEPLAY),
             Line("raises a soulwell with grim ceremony.", C.emote, ROLEPLAY),
             Line("Two clicks, I need two helpers.", C.say, ROLEPLAY),
@@ -517,6 +517,14 @@ D.AlsoTbc(BC.classDefaults.WARLOCK, {
     Incinerate = 29722,
     ["Unstable Affliction"] = 30108,
     ["Summon Felguard"] = 30146,
+})
+
+D.OnWrath(BC.classDefaults.WARLOCK, {
+    ["Summon Felsteed"] = { name = "Felsteed" },
+    ["Summon Dreadsteed"] = { name = "Dreadsteed" },
+    ["Curse of Recklessness"] = false,
+    ["Curse of Shadow"] = false,
+    ["Siphon Life"] = false,
 })
 
 BC.classTrees.WARLOCK = { affliction = AFFLICTION, demonology = DEMONOLOGY, destruction = DESTRUCTION }

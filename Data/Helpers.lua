@@ -81,12 +81,46 @@ function data.ForeverOnly(trigger)
     return trigger
 end
 
----A trigger the Classic clients have (Classic Era, the Season of Discovery, Burning Crusade Classic)
----and WoW: Forever does not.
+-- The Classic clients after each one, in the order of their expansions (the Season of Discovery
+-- is Classic Era's): a spell a client has, the later ones have too, unless Until says otherwise.
+local LATER = {
+    [BC.clients.classic] = { BC.clients.tbc, BC.clients.wrath },
+    [BC.clients.sod] = { BC.clients.tbc, BC.clients.wrath },
+    [BC.clients.tbc] = { BC.clients.wrath },
+    [BC.clients.wrath] = {},
+}
+
+---A trigger the Classic clients have (Classic Era, the Season of Discovery, Burning Crusade and
+---Wrath Classic) and WoW: Forever does not.
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
 function data.ClassicOnly(trigger)
-    trigger.clients = { [BC.clients.classic] = true, [BC.clients.sod] = true, [BC.clients.tbc] = true }
+    trigger.clients = {
+        [BC.clients.classic] = true,
+        [BC.clients.sod] = true,
+        [BC.clients.tbc] = true,
+        [BC.clients.wrath] = true,
+    }
+    return trigger
+end
+
+---A trigger gone from the Classic clients after this one: Wrath dropped the priest racials and
+---Seal of the Crusader. A trigger without a client mark keeps every other client.
+---@param trigger BattleCryTrigger
+---@param client string the last BC.clients value that has it
+---@return BattleCryTrigger
+function data.Until(trigger, client)
+    local clients = trigger.clients
+    if not clients then
+        clients = {}
+        for _, each in pairs(BC.clients) do
+            clients[each] = true
+        end
+        trigger.clients = clients
+    end
+    for _, later in ipairs(LATER[client]) do
+        clients[later] = nil
+    end
     return trigger
 end
 
@@ -108,17 +142,18 @@ function data.SoDOnly(trigger)
     return trigger
 end
 
----A trigger only Burning Crusade Classic has (Shadowfury, Cyclone): left out of the set everywhere
----else.
+---A trigger Burning Crusade Classic brought (Shadowfury, Cyclone): TBC's and the later Classic
+---clients', left out everywhere else.
 ---@param trigger BattleCryTrigger
 ---@return BattleCryTrigger
-function data.TbcOnly(trigger)
-    trigger.clients = { [BC.clients.tbc] = true }
+function data.FromTbc(trigger)
+    trigger.clients = { [BC.clients.tbc] = true, [BC.clients.wrath] = true }
     return trigger
 end
 
----Marks the set's triggers of these names as Burning Crusade Classic's too: SoD runes' and WoW:
----Forever's spells (Prayer of Mending, Ice Lance) that TBC teaches as well, under TBC's own spell ID.
+---Marks the set's triggers of these names as Burning Crusade Classic's and the later Classic
+---clients' too: SoD runes' and WoW: Forever's spells (Prayer of Mending, Ice Lance) that TBC teaches
+---as well, under TBC's own spell ID (the later clients keep it).
 ---@param set BattleCryClassSet
 ---@param ids table<string, number> TBC's spell ID by trigger name
 function data.AlsoTbc(set, ids)
@@ -126,22 +161,43 @@ function data.AlsoTbc(set, ids)
         local id, clients = ids[trigger.name], trigger.clients
         -- A trigger without clients is on every client already.
         if id and clients then
-            clients[BC.clients.tbc] = true
-            if BC.client == BC.clients.tbc then trigger.spell = id end
+            clients[BC.clients.tbc], clients[BC.clients.wrath] = true, true
+            if BC.client == BC.clients.tbc or BC.client == BC.clients.wrath then trigger.spell = id end
+        end
+    end
+end
+
+---What Wrath of the Lich King Classic changed in a set, by trigger name: false for a spell it no
+---longer has (the priest racials, Seal of the Crusader), else the spell's name or ID there
+---(Blessing of Freedom became Hand of Freedom; Shadowmeld moved to 58984).
+---@param set BattleCryClassSet
+---@param changes table<string, false|{ name: string?, spell: number? }>
+function data.OnWrath(set, changes)
+    for _, trigger in ipairs(set.triggers) do
+        local change = changes[trigger.name]
+        if change == false then
+            data.Until(trigger, BC.clients.tbc)
+        elseif change and BC.client == BC.clients.wrath then
+            trigger.name = change.name or trigger.name
+            trigger.spell = change.spell or trigger.spell
         end
     end
 end
 
 ---The value for the client the addon runs on: a spell ID or name that differs between them. The
----Season of Discovery is Classic Era here; Burning Crusade Classic too, unless `tbc` is given.
+---Season of Discovery is Classic Era here; a later Classic client takes the value before it unless
+---its own is given (Wrath: `wrath`, else `tbc`, else `classic`).
 ---@generic T
 ---@param forever T
 ---@param classic T
 ---@param tbc T?
+---@param wrath T?
 ---@return T
-function data.ByClient(forever, classic, tbc)
-    if BC.client == BC.clients.forever then return forever end
-    if BC.client == BC.clients.tbc and tbc ~= nil then return tbc end
+function data.ByClient(forever, classic, tbc, wrath)
+    local client = BC.client
+    if client == BC.clients.forever then return forever end
+    if client == BC.clients.wrath and wrath ~= nil then return wrath end
+    if (client == BC.clients.tbc or client == BC.clients.wrath) and tbc ~= nil then return tbc end
     return classic
 end
 

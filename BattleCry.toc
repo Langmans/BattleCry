@@ -1,4 +1,4 @@
-## Interface: 11509, 16001, 20506
+## Interface: 11509, 16001, 20506, 38002
 ## Title: BattleCry
 ## Category: Roleplay
 ## Notes: Says a line in chat when you cast a spell, per class, with chances and cooldowns.

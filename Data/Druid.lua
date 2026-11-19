@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -411,38 +411,38 @@ BC.classDefaults.DRUID = {
         })),
 
         -- Burning Crusade Classic's own.
-        TbcOnly(Trigger(33786, "Cyclone", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(33786, "Cyclone", SELDOM, SELDOM_CD, {
             Line("Go for a spin, {target}.", C.say, ROLEPLAY),
             Line("lifts {target} into a howling cyclone.", C.emote, ROLEPLAY),
             Line("The wind has you now, {target}.", C.say, ROLEPLAY),
             Line("Cyclone on {target}", C.smart, CALLOUT),
         })),
-        TbcOnly(Trigger(22570, "Maim", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(22570, "Maim", SOMETIMES, SOMETIMES_CD, {
             Line("Stay down, {target}.", C.say, ROLEPLAY),
             Line("mauls {target} until {targetthey} can't stand.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
         })),
-        TbcOnly(Trigger(33876, "Mangle (Cat)", OFTEN, OFTEN_CD, {
+        FromTbc(Trigger(33876, "Mangle (Cat)", OFTEN, OFTEN_CD, {
             Line("tears into {target} with claws and teeth.", C.emote, ROLEPLAY),
             Line("Fresh meat, {target}.", C.say, ROLEPLAY),
             Line("Bleed for the pride.", C.say, ROLEPLAY, For(FERAL)),
         })),
-        TbcOnly(Trigger(33878, "Mangle (Bear)", OFTEN, OFTEN_CD, {
+        FromTbc(Trigger(33878, "Mangle (Bear)", OFTEN, OFTEN_CD, {
             Line("/roar", C.game, ROLEPLAY),
             Line("savages {target} with a crushing bite.", C.emote, ROLEPLAY),
             Line("Look at me, {target}. Only me.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(33943, "Flight Form", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(33943, "Flight Form", SOMETIMES, SOMETIMES_CD, {
             Line("Who needs a gryphon?", C.say, ROLEPLAY),
             Line("spreads {their} wings and takes to the sky.", C.emote, ROLEPLAY),
             Line("See you at the top.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(40120, "Swift Flight Form", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(40120, "Swift Flight Form", SOMETIMES, SOMETIMES_CD, {
             Line("Faster than any flight master.", C.say, ROLEPLAY),
             Line("streaks into the sky on swift wings.", C.emote, ROLEPLAY),
             Line("Try to keep up!", C.yell, SOLO),
         })),
-        TbcOnly(Trigger(33831, "Force of Nature", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(33831, "Force of Nature", SELDOM, SELDOM_CD, {
             Line("Rise, little ones. Fight for the forest.", C.say, ROLEPLAY),
             Line("calls three treants up out of the earth.", C.emote, ROLEPLAY),
             Line("The trees have had enough.", C.say, ROLEPLAY, For(BALANCE)),
@@ -459,6 +459,10 @@ BC.classDefaults.DRUID = {
 D.MarkHiding(BC.classDefaults.DRUID, "Prowl")
 
 D.AlsoTbc(BC.classDefaults.DRUID, { Lifebloom = 33763, ["Tree of Life"] = 33891, Lacerate = 33745 })
+D.OnWrath(BC.classDefaults.DRUID, {
+    ["Feral Charge"] = { name = "Feral Charge - Bear" },
+    Swipe = { name = "Swipe (Bear)" },
+})
 
 BC.classTrees.DRUID = { balance = BALANCE, ["feral combat"] = FERAL, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.

@@ -20,7 +20,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
-local TbcOnly, OTHER = D.TbcOnly, D.OTHER
+local FromTbc, OTHER = D.FromTbc, D.OTHER
 -- Too long for one line of the set below.
 local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
@@ -435,23 +435,23 @@ BC.classDefaults.HUNTER = {
         })),
 
         -- Burning Crusade Classic's own.
-        TbcOnly(Trigger(34477, "Misdirection", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(34477, "Misdirection", SOMETIMES, SOMETIMES_CD, {
             Line("Over there, everyone. Look at {target}.", C.say, ROLEPLAY, OTHER),
             Line("points every eye in the fight at {target}.", C.emote, ROLEPLAY, OTHER),
             Line("Here comes trouble, {target}. All of it.", C.say, ROLEPLAY, OTHER),
             Line("Misdirection on {target}", C.smart, CALLOUT, OTHER),
         })),
-        TbcOnly(Trigger(34600, "Snake Trap", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(34600, "Snake Trap", SOMETIMES, SOMETIMES_CD, {
             DadJoke(Line("Why does it have to be snakes? Because it's my trap.", C.say, ROLEPLAY)),
             Line("drops a basket that is very much full of snakes.", C.emote, ROLEPLAY),
             Line("Don't step there.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(34490, "Silencing Shot", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(34490, "Silencing Shot", SOMETIMES, SOMETIMES_CD, {
             Line("Shh, {target}.", C.say, ROLEPLAY),
             Line("cuts {target} off mid-spell with an arrow.", C.emote, ROLEPLAY),
             Line("Not another word, {target}.", C.say, ROLEPLAY, For(MARKSMANSHIP)),
         })),
-        TbcOnly(Trigger(23989, "Readiness", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(23989, "Readiness", SELDOM, SELDOM_CD, {
             Line("Again!", C.yell, SOLO),
             Line("shakes off the fatigue and draws again.", C.emote, ROLEPLAY),
             Line("Reloaded. Everything.", C.say, ROLEPLAY),
@@ -471,6 +471,14 @@ D.AlsoTbc(BC.classDefaults.HUNTER, {
     ["Steady Shot"] = 34120,
     ["Kill Command"] = 34026,
     ["Aspect of the Viper"] = 34074,
+})
+
+-- Wrath gave the pets' spells new IDs.
+D.OnWrath(BC.classDefaults.HUNTER, {
+    Charge = { spell = 61685 },
+    Dash = { spell = 61684 },
+    Screech = { name = "Demoralizing Screech" },
+    Thunderstomp = { spell = 63900 },
 })
 
 BC.classTrees.HUNTER = { ["beast mastery"] = BEAST_MASTERY, marksmanship = MARKSMANSHIP, survival = SURVIVAL }

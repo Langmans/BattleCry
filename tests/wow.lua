@@ -82,7 +82,7 @@ end
 ---@field loaded string[]? other addons loaded beside BattleCry, by folder name
 ---@field locale string? the client's language (GetLocale), enUS by default
 ---@field race string? the player's race file (Dwarf, Scourge, NightElf...), Human by default
----@field client "forever"|"classic"|"sod"|"tbc"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents), plain or in the Season of Discovery, or Burning Crusade Classic
+---@field client "forever"|"classic"|"sod"|"tbc"|"wrath"? the client: WoW: Forever by default, or Classic Era (its spells, no trait talents), plain or in the Season of Discovery, Burning Crusade Classic, or Wrath Classic
 
 -- The spells the simulated WoW: Forever client knows: id -> name. Two IDs with one name are two
 -- ranks. CLASSIC_SPELLS below makes Classic Era's from it.
@@ -763,7 +763,7 @@ function NewClient(opts)
     -- Classic Era, plain or in the Season of Discovery: one client, one spell data.
     -- tbc (Burning Crusade Classic) shares them too here: its own names are only checked against the
     -- game's spell data (tests\spelldata_spec.lua).
-    local onClassic = opts.client == "classic" or opts.client == "sod" or opts.client == "tbc"
+    local onClassic = opts.client == "classic" or opts.client == "sod" or opts.client == "tbc" or opts.client == "wrath"
     local SPELLS = onClassic and CLASSIC_SPELLS or FOREVER_SPELLS
     local function noop() end
     local client = {
@@ -1377,8 +1377,9 @@ function NewClient(opts)
     NORMAL_FONT_COLOR = { r = 1, g = 0.82, b = 0 }
     ACCEPT, CANCEL, CLOSE, OKAY, NOT_BOUND = "Accept", "Cancel", "Close", "Okay", "Not Bound"
     WOW_PROJECT_MAINLINE, WOW_PROJECT_CLASSIC, WOW_PROJECT_CAMELOT = 1, 2, 18
-    WOW_PROJECT_BURNING_CRUSADE_CLASSIC = 5
+    WOW_PROJECT_BURNING_CRUSADE_CLASSIC, WOW_PROJECT_WRATH_CLASSIC = 5, 11
     WOW_PROJECT_ID = opts.client == "tbc" and WOW_PROJECT_BURNING_CRUSADE_CLASSIC
+        or opts.client == "wrath" and WOW_PROJECT_WRATH_CLASSIC
         or onClassic and WOW_PROJECT_CLASSIC
         or WOW_PROJECT_CAMELOT
 

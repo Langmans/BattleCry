@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, OTHER = D.For, D.OTHER
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local TbcOnly = D.TbcOnly
+local FromTbc = D.FromTbc
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -338,7 +338,7 @@ BC.classDefaults.WARRIOR = {
         })),
 
         -- Burning Crusade Classic's own.
-        TbcOnly(Trigger(23920, "Spell Reflection", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(23920, "Spell Reflection", SOMETIMES, SOMETIMES_CD, {
             Line("Right back at you.", C.say, ROLEPLAY),
             Line("raises {their} shield, and the spell comes back.", C.emote, ROLEPLAY),
             Line("Return to sender!", C.yell, SOLO),

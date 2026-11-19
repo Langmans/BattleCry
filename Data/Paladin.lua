@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
-local ForeverOnly, ClassicOnly, SoDOnly, TbcOnly = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.TbcOnly
+local ForeverOnly, ClassicOnly, SoDOnly, FromTbc = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.FromTbc
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -475,37 +475,37 @@ BC.classDefaults.PALADIN = {
         })),
 
         -- Burning Crusade Classic's own. Seal of Vengeance is the Alliance's, Seal of Blood the Horde's.
-        TbcOnly(Trigger(31884, "Avenging Wrath", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(31884, "Avenging Wrath", SELDOM, SELDOM_CD, {
             Line("By the Light, I will have vengeance!", C.yell, SOLO),
             Line("unfurls wings of blazing light.", C.emote, ROLEPLAY),
             Line("The Light's wrath walks with me.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(31789, "Righteous Defense", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(31789, "Righteous Defense", SOMETIMES, SOMETIMES_CD, {
             Line("Leave {target} be. Face me.", C.say, ROLEPLAY, OTHER),
             Line("steps up to shield {target} and pulls every eye.", C.emote, ROLEPLAY, OTHER),
             Line("You'll have to go through me.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(31801, "Seal of Vengeance", OFTEN, OFTEN_CD, {
+        FromTbc(Trigger(31801, "Seal of Vengeance", OFTEN, OFTEN_CD, {
             Line("Vengeance, fill my blade.", C.say, ROLEPLAY),
             Line("seals {their} weapon with holy vengeance.", C.emote, ROLEPLAY),
             Line("Every blow will be remembered.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(31892, "Seal of Blood", OFTEN, OFTEN_CD, {
+        FromTbc(Trigger(31892, "Seal of Blood", OFTEN, OFTEN_CD, {
             Line("Blood for the Light.", C.say, ROLEPLAY),
             Line("seals {their} weapon in crimson light.", C.emote, ROLEPLAY),
             Line("It costs me too. Worth it.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(32223, "Crusader Aura", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(32223, "Crusader Aura", SOMETIMES, SOMETIMES_CD, {
             Line("Ride on, all of you.", C.say, ROLEPLAY),
             Line("radiates a light that quickens every step.", C.emote, ROLEPLAY),
             Line("The road is faster in the Light.", C.say, ROLEPLAY),
         })),
-        TbcOnly(Trigger(31842, "Divine Illumination", SELDOM, SELDOM_CD, {
+        FromTbc(Trigger(31842, "Divine Illumination", SELDOM, SELDOM_CD, {
             Line("The Light pours through me.", C.say, ROLEPLAY),
             Line("glows with an inner light that costs nothing.", C.emote, ROLEPLAY),
             Line("Heals for everyone. On the house.", C.say, ROLEPLAY, For(HOLY)),
         })),
-        TbcOnly(Trigger(10326, "Turn Evil", SOMETIMES, SOMETIMES_CD, {
+        FromTbc(Trigger(10326, "Turn Evil", SOMETIMES, SOMETIMES_CD, {
             Line("Begone, foul thing!", C.yell, SOLO),
             Line("turns the Light on {target} until it flees.", C.emote, ROLEPLAY),
             Line("Back to the dark, {target}.", C.say, ROLEPLAY),
@@ -526,6 +526,24 @@ BC.classDefaults.PALADIN = {
 }
 
 D.AlsoTbc(BC.classDefaults.PALADIN, { ["Crusader Strike"] = 35395, ["Avenger's Shield"] = 31935 })
+
+-- Wrath turned the single blessings into Hands, split Judgement in three (Light keeps its ID) and
+-- dropped the rest.
+D.OnWrath(BC.classDefaults.PALADIN, {
+    ["Blessing of Freedom"] = { name = "Hand of Freedom" },
+    ["Blessing of Protection"] = { name = "Hand of Protection" },
+    ["Blessing of Sacrifice"] = { name = "Hand of Sacrifice" },
+    ["Blessing of Salvation"] = { name = "Hand of Salvation" },
+    Judgement = { name = "Judgement of Light" },
+    ["Summon Warhorse"] = { name = "Warhorse" },
+    ["Summon Charger"] = { name = "Charger" },
+    ["Blessing of Light"] = false,
+    ["Greater Blessing of Light"] = false,
+    ["Greater Blessing of Salvation"] = false,
+    ["Sanctity Aura"] = false,
+    ["Seal of the Crusader"] = false,
+    ["Turn Undead"] = false,
+})
 
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.

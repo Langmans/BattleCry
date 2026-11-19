@@ -9,14 +9,16 @@ local SelfKeyedEnum = ns.SelfKeyedEnum
 
 -- The clients the data knows: WoW: Forever, Classic Era (WOW_PROJECT_CLASSIC), Classic Era in the
 -- Season of Discovery, whose runes teach some of the spells Forever has under the same IDs, and
--- Burning Crusade Classic (Anniversary). A spell or racial not every one of them has is marked so
--- in the data (Data\Helpers.lua), and left out on the others.
-BC.clients = SelfKeyedEnum({ "forever", "classic", "sod", "tbc" }) --[[@as BattleCryClients]]
+-- Burning Crusade Classic (Anniversary) and Wrath of the Lich King Classic (Titan Reforged). A spell
+-- or racial not every one of them has is marked so in the data (Data\Helpers.lua), and left out on
+-- the others.
+BC.clients = SelfKeyedEnum({ "forever", "classic", "sod", "tbc", "wrath" }) --[[@as BattleCryClients]]
 
 ---The client the addon runs on.
 ---@return string
 local function RunningClient()
     if WOW_PROJECT_ID == WOW_PROJECT_BURNING_CRUSADE_CLASSIC then return BC.clients.tbc end
+    if WOW_PROJECT_ID == WOW_PROJECT_WRATH_CLASSIC then return BC.clients.wrath end
     if WOW_PROJECT_ID ~= WOW_PROJECT_CLASSIC then return BC.clients.forever end
     local seasons = rawget(_G, "C_Seasons") --[[@as { GetActiveSeason: fun(): number? }?]]
     if seasons and seasons.GetActiveSeason() == Enum.SeasonID.SeasonOfDiscovery then return BC.clients.sod end

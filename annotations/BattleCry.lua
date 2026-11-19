@@ -97,6 +97,7 @@
 ---@field classic string
 ---@field sod string Classic Era in the Season of Discovery
 ---@field tbc string Burning Crusade Classic (Anniversary)
+---@field wrath string Wrath of the Lich King Classic (Titan Reforged)
 
 ---@class BattleCryCastOnValues
 ---@field self BattleCryCastOn
@@ -132,11 +133,13 @@
 ---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only (the Season of Discovery too)
 ---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
----@field TbcOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Burning Crusade Classic's only
----@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's too, under TBC's IDs
+---@field FromTbc fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Burning Crusade Classic's and the later Classic clients'
+---@field OnWrath fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Wrath Classic changed, by trigger name
+---@field Until fun(trigger: BattleCryTrigger, client: string): BattleCryTrigger drops a trigger from the Classic clients after this one
+---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's and later too, under TBC's IDs
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
----@field ByClient fun(forever: any, classic: any, tbc: any?): any the value for the client the addon runs on
+---@field ByClient fun(forever: any, classic: any, tbc: any?, wrath: any?): any the value for the client the addon runs on
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line

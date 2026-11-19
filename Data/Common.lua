@@ -13,7 +13,7 @@ local D = ns.data
 local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
-local ForeverOnly, ClassicOnly, TbcOnly, OTHER = D.ForeverOnly, D.ClassicOnly, D.TbcOnly, D.OTHER
+local ForeverOnly, ClassicOnly, FromTbc, OTHER = D.ForeverOnly, D.ClassicOnly, D.FromTbc, D.OTHER
 local Dialects = D.Dialects
 local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
@@ -271,7 +271,7 @@ BC.commonDefaults = {
         ),
 
         -- Burning Crusade Classic's Draenei and Blood Elves.
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(28880, "Gift of the Naaru", SOMETIMES, SOMETIMES_CD, {
                 Line("The Naaru's gift to you, {target}.", C.say, ROLEPLAY, OTHER),
                 Line("bathes {target} in the soft light of the Naaru.", C.emote, ROLEPLAY, OTHER),
@@ -279,7 +279,7 @@ BC.commonDefaults = {
             }),
             R.Draenei
         )),
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(25046, "Arcane Torrent", SOMETIMES, SOMETIMES_CD, {
                 Line("Silence. All of you.", C.say, ROLEPLAY),
                 Line("releases a burst of stolen arcane power.", C.emote, ROLEPLAY),
@@ -287,7 +287,7 @@ BC.commonDefaults = {
             }),
             R.BloodElf
         )),
-        TbcOnly(Racial(
+        FromTbc(Racial(
             Trigger(28734, "Mana Tap", SOMETIMES, SOMETIMES_CD, {
                 Line("Your mana, {target}. Mine now.", C.say, ROLEPLAY),
                 Line("draws a thread of mana out of {target}.", C.emote, ROLEPLAY),
@@ -326,3 +326,4 @@ BC.commonDefaults = {
     },
 }
 D.MarkHiding(BC.commonDefaults, "Shadowmeld")
+D.OnWrath(BC.commonDefaults, { Berserking = { spell = 26297 }, Shadowmeld = { spell = 58984 } })
