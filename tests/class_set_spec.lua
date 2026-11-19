@@ -161,7 +161,7 @@ describe("the sayings", function()
         end)
 
         it("holds only the common triggers for a class without defaults", function()
-            local client = NewClient({ class = "DEATHKNIGHT" }):login()
+            local client = NewClient({ class = "EVOKER" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             local names = {}
             for i, t in ipairs(sayings:ClassSet().triggers) do
@@ -354,6 +354,37 @@ describe("the sayings", function()
             assert.is_nil(namesOn({ class = "WARLOCK", client = "classic" })["Portal of Summoning"])
             assert.is_nil(namesOn({ class = "MAGE", client = "tbc" })["Polymorph: Cow"], "TBC has no Cow")
             assert.is_nil(namesOn({ class = "MAGE", client = "wrath" })["Conjure Mana Ruby"], "one Mana Gem")
+        end)
+
+        it("gives Wrath's Death Knight a set of every tree, Titan Reforged's own spell too", function()
+            local wrath = namesOn({ class = "DEATHKNIGHT", client = "wrath" })
+            for _, spell in ipairs({
+                "Death Grip",
+                "Heart Strike",
+                "Obliterate",
+                "Scourge Strike",
+                "Army of the Dead",
+                "Death From Above",
+                "Hearthstone",
+            }) do
+                assert.is_true(wrath[spell], spell)
+            end
+            local client = NewClient({ class = "DEATHKNIGHT", client = "wrath" }):login()
+            assert.are.same({ blood = 1, frost = 2, unholy = 3 }, client.addon.classTrees.DEATHKNIGHT)
+            assert.are.same({ [250] = 1, [251] = 2, [252] = 3 }, client.addon.classSpecTrees.DEATHKNIGHT)
+        end)
+
+        it("gives Mists Classic's Death Knight its names, its IDs and its own spells", function()
+            local mists = namesOn({ class = "DEATHKNIGHT", client = "mists" })
+            assert.is_true(mists["Pillar of Frost"] and mists["Dark Transformation"] and mists["Soul Reaper"])
+            assert.is_nil(mists["Unbreakable Armor"] or mists["Mark of Blood"] or mists["Death From Above"])
+            local client = NewClient({ class = "DEATHKNIGHT", client = "mists" }):login()
+            local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
+            for _, t in ipairs(sayings:ClassSet().triggers) do
+                if t.name == "Blood Presence" then
+                    assert.are.equal(48263, t.spell, "Mists swapped the presences' IDs")
+                end
+            end
         end)
 
         it("gives Mists Classic's Pandaren their racial", function()

@@ -203,7 +203,7 @@ describe("the sayings", function()
             local client = with({})
             client:slash("tree shadow")
             assert.is_true(client:printedContains("/battlecry tree auto | points | holy | protection | retribution"))
-            client = NewClient({ class = "DEATHKNIGHT" }):login() -- a class BattleCry has no data for
+            client = NewClient({ class = "EVOKER" }):login() -- a class BattleCry has no data for
             client:slash("tree blood")
             assert.is_true(client:printedContains("No talent trees known for your class."))
         end)
