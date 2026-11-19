@@ -331,6 +331,31 @@ describe("the sayings", function()
             assert.is_nil(namesOn({ class = "PRIEST", client = "classic" })["Prayer of Mending"])
         end)
 
+        it("gives WoW: Forever's spells above level 30, each where its client has it", function()
+            assert.is_true(namesOn({ class = "PALADIN" })["Hammer of the Righteous"])
+            assert.is_true(namesOn({ class = "DRUID", race = "NightElf" }).Lacerate)
+            local mage = namesOn({ class = "MAGE" })
+            for _, spell in ipairs({
+                "Frostfire Bolt",
+                "Teleport: Dalaran",
+                "Polymorph: Cow",
+                "Conjure Mana Citrine",
+                "Conjure Mana Ruby",
+            }) do
+                assert.is_true(mage[spell], spell)
+            end
+            local warlock = namesOn({ class = "WARLOCK" })
+            assert.is_true(warlock.Wrack and warlock["Portal of Summoning"])
+
+            local era = namesOn({ class = "MAGE", client = "classic" })
+            assert.is_true(era["Polymorph: Cow"] and era["Conjure Mana Ruby"])
+            assert.is_nil(era["Teleport: Dalaran"] or era["Frostfire Bolt"])
+            assert.is_true(namesOn({ class = "WARLOCK", client = "sod" })["Portal of Summoning"])
+            assert.is_nil(namesOn({ class = "WARLOCK", client = "classic" })["Portal of Summoning"])
+            assert.is_nil(namesOn({ class = "MAGE", client = "tbc" })["Polymorph: Cow"], "TBC has no Cow")
+            assert.is_nil(namesOn({ class = "MAGE", client = "wrath" })["Conjure Mana Ruby"], "one Mana Gem")
+        end)
+
         it("gives Mists Classic's Pandaren their racial", function()
             assert.is_true(namesOn({ class = "MONK", race = "Pandaren", client = "mists" })["Quaking Palm"])
             assert.is_nil(namesOn({ class = "MONK", race = "Pandaren", client = "wrath" })["Quaking Palm"])

@@ -421,6 +421,18 @@ BC.classDefaults.WARLOCK = {
             Line("incinerates {target} in fel flame.", C.emote, ROLEPLAY),
             Line("Ashes to ashes.", C.say, ROLEPLAY, For(DESTRUCTION)),
         })),
+        ForeverOnly(Trigger(1316697, "Wrack", OFTEN, OFTEN_CD, {
+            Line("Come apart, {target}. Slowly.", C.say, ROLEPLAY),
+            Line("tears at {target} from within with a twist of shadow.", C.emote, ROLEPLAY),
+            Line("Every curse hurts more now, {target}.", C.say, ROLEPLAY, For(AFFLICTION)),
+        })),
+        -- WoW: Forever teaches the rune's spell, the same ID.
+        ForeverAndSoD(Trigger(437169, "Portal of Summoning", SELDOM, SELDOM_CD, {
+            Line("Two of you, click the portal. Someone's coming.", C.say, ROLEPLAY),
+            Line("opens a ritual portal for summoning.", C.emote, ROLEPLAY),
+            Line("Who's late this time?", C.say, ROLEPLAY),
+            Line("Summoning portal up, two clickers needed", C.smart, CALLOUT),
+        })),
 
         -- The Season of Discovery's own runes, those cast by hand.
         SoDOnly(Trigger(403629, "Chaos Bolt", SOMETIMES, SOMETIMES_CD, {

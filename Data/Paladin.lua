@@ -19,6 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
 local ForeverOnly, ClassicOnly, SoDOnly, FromTbc = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.FromTbc
+local ForeverAndSoD = D.ForeverAndSoD
 local FromWrath, FromMists = D.FromWrath, D.FromMists
 
 -- Talent trees in the client's order.
@@ -440,7 +441,8 @@ BC.classDefaults.PALADIN = {
             Line("spins with a blade wreathed in holy light.", C.emote, ROLEPLAY),
             Line("The storm heals my friends and judges my foes.", C.say, ROLEPLAY),
         })),
-        SoDOnly(Trigger(407632, "Hammer of the Righteous", OFTEN, OFTEN_CD, {
+        -- WoW: Forever teaches the rune's spell, the same ID.
+        ForeverAndSoD(Trigger(407632, "Hammer of the Righteous", OFTEN, OFTEN_CD, {
             DadJoke(Line("Hammer time, {target}.", C.say, ROLEPLAY)),
             Line("brings the hammer down on {target} and everyone near.", C.emote, ROLEPLAY),
             Line("Stand together, fall together.", C.say, ROLEPLAY),

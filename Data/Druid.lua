@@ -394,7 +394,8 @@ BC.classDefaults.DRUID = {
             Line("goes wild, all claws and teeth.", C.emote, ROLEPLAY),
             Line("The beast is loose.", C.say, ROLEPLAY),
         })),
-        SoDOnly(Trigger(414644, "Lacerate", OFTEN, OFTEN_CD, {
+        -- WoW: Forever teaches the rune's spell, the same ID.
+        ForeverAndSoD(Trigger(414644, "Lacerate", OFTEN, OFTEN_CD, {
             Line("rakes {target} with claws that leave deep cuts.", C.emote, ROLEPLAY),
             Line("You'll be feeling that one, {target}.", C.say, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),

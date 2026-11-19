@@ -20,6 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local Until = D.Until
 local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 local ByClient = D.ByClient
 
@@ -320,6 +321,28 @@ BC.classDefaults.MAGE = {
             Line("A gem for a rainy day.", C.say, ROLEPLAY),
             Line("Mana in a stone. Green, this time.", C.say, ROLEPLAY),
         }),
+        Trigger(10053, "Conjure Mana Citrine", SOMETIMES, SOMETIMES_CD, {
+            Line("crystallizes a bright yellow gem of mana.", C.emote, ROLEPLAY),
+            Line("Citrine. For the long fights.", C.say, ROLEPLAY),
+            Line("Mana in a stone. Yellow, now.", C.say, ROLEPLAY),
+        }),
+        Trigger(10054, "Conjure Mana Ruby", SOMETIMES, SOMETIMES_CD, {
+            Line("crystallizes a deep red gem of mana.", C.emote, ROLEPLAY),
+            Line("The ruby. Saved for when it counts.", C.say, ROLEPLAY),
+            Line("Mana in a stone. The good stuff.", C.say, ROLEPLAY),
+        }),
+        -- A book on Classic Era and WoW: Forever; TBC Classic has no Cow.
+        Until(
+            Trigger(28270, "Polymorph: Cow", SELDOM, SELDOM_CD, {
+                Line("/moo", C.game, ROLEPLAY),
+                Line("Moo, {target}.", C.say, ROLEPLAY),
+                Line("turns {target} into a very confused cow.", C.emote, ROLEPLAY),
+                DadJoke(Line("Don't have a cow, {target}. Oh, too late.", C.say, ROLEPLAY)),
+                Line("Cow on {target}", C.smart, CALLOUT),
+            }),
+            BC.clients.classic
+        ),
+        ForeverOnly(Teleport(1297659, "Dalaran")),
 
         -- The Season of Discovery's runes, those cast by hand.
         -- Arcane.
@@ -375,7 +398,8 @@ BC.classDefaults.MAGE = {
             Line("wraps {themself} in a shell of molten fire.", C.emote, ROLEPLAY),
             Line("Warm, isn't it?", C.say, ROLEPLAY),
         })),
-        SoDOnly(Trigger(401502, "Frostfire Bolt", OFTEN, OFTEN_CD, {
+        -- WoW: Forever teaches the rune's spell, the same ID.
+        ForeverAndSoD(Trigger(401502, "Frostfire Bolt", OFTEN, OFTEN_CD, {
             Line("Fire and ice, {target}. Pick one. Too late.", C.say, ROLEPLAY),
             Line("hurls a bolt that burns and freezes at once at {target}.", C.emote, ROLEPLAY),
             Line("Hot and cold.", C.say, ROLEPLAY),
@@ -486,6 +510,8 @@ D.AlsoWrath(BC.classDefaults.MAGE, {
 D.OnWrath(BC.classDefaults.MAGE, {
     ["Conjure Mana Agate"] = { name = "Conjure Mana Gem" },
     ["Conjure Mana Jade"] = false,
+    ["Conjure Mana Citrine"] = false,
+    ["Conjure Mana Ruby"] = false,
     ["Remove Lesser Curse"] = { name = "Remove Curse" },
 })
 
