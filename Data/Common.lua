@@ -14,6 +14,7 @@ local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
 local ForeverOnly, ClassicOnly, FromTbc, OTHER = D.ForeverOnly, D.ClassicOnly, D.FromTbc, D.OTHER
+local FromMists = D.FromMists
 local Dialects = D.Dialects
 local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
@@ -44,6 +45,7 @@ BC.commonDefaults = {
             Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), R.Scourge),
             Races(Line("Back to the Exodar. The Naaru will be glad.", C.say, ROLEPLAY), R.Draenei),
             Races(Line("Silvermoon awaits. Somewhere civilised, at last.", C.say, ROLEPLAY), R.BloodElf),
+            Races(Line("Home to the Wandering Isle. The brew should be ready.", C.say, ROLEPLAY), R.Pandaren),
         }),
 
         -- Events instead of casts.
@@ -294,6 +296,16 @@ BC.commonDefaults = {
                 Line("Just a little sip.", C.say, ROLEPLAY),
             }),
             R.BloodElf
+        )),
+
+        -- Mists of Pandaria Classic's pandaren.
+        FromMists(Racial(
+            Trigger(107079, "Quaking Palm", SOMETIMES, SOMETIMES_CD, {
+                Line("Sleep now, {target}.", C.say, ROLEPLAY),
+                Line("taps {target} on a pressure point, and {targetthey} drops.", C.emote, ROLEPLAY),
+                Line("An old monk's trick.", C.say, ROLEPLAY),
+            }),
+            R.Pandaren
         )),
 
         -- Skyborne, both factions. Its race file is a guess until seen in the game (Core\Enums.lua).

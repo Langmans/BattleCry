@@ -126,7 +126,7 @@ describe("a race's accent", function()
 
     it("gives Burning Crusade Classic's races an accent of their own", function()
         local client = with("Draenei", {})
-        for _, race in ipairs({ "Draenei", "BloodElf" }) do
+        for _, race in ipairs({ "Draenei", "BloodElf", "Pandaren" }) do
             local accent = client.addon.accents[race]
             assert.is_table(accent, race)
             assert.is_true(#accent.extras >= 3, race)

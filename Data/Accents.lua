@@ -133,4 +133,10 @@ BC.accents = {
             Before(L.ACCENT_BLOODELF_4),
         },
     },
+    -- Mists Classic's pandaren: calm, fond of proverbs and brew.
+    [R.Pandaren] = {
+        chance = 30,
+        words = {},
+        extras = { After(L.ACCENT_PANDAREN_1), After(L.ACCENT_PANDAREN_2), After(L.ACCENT_PANDAREN_3) },
+    },
 }

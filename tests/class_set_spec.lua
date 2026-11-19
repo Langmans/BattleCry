@@ -311,6 +311,11 @@ describe("the sayings", function()
             assert.are.equal(31821, spells["Devotion Aura"], "Aura Mastery's ID, once")
         end)
 
+        it("gives Mists Classic's Pandaren their racial", function()
+            assert.is_true(namesOn({ class = "MONK", race = "Pandaren", client = "mists" })["Quaking Palm"])
+            assert.is_nil(namesOn({ class = "MONK", race = "Pandaren", client = "wrath" })["Quaking Palm"])
+        end)
+
         it("gives Mists Classic's own spells only there, to every class", function()
             for class, spell in pairs({
                 DRUID = "Solar Beam",

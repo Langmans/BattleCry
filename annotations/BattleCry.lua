@@ -90,6 +90,7 @@
 ---@field Skyborne string
 ---@field Draenei string Burning Crusade Classic's
 ---@field BloodElf string Burning Crusade Classic's
+---@field Pandaren string Mists Classic's
 
 ---BC.clients, a SelfKeyedEnum (Core\Enums.lua).
 ---@class BattleCryClients
