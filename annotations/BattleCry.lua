@@ -88,6 +88,8 @@
 ---@field Tauren string
 ---@field Troll string
 ---@field Skyborne string
+---@field Draenei string Burning Crusade Classic's
+---@field BloodElf string Burning Crusade Classic's
 
 ---BC.clients, a SelfKeyedEnum (Core\Enums.lua).
 ---@class BattleCryClients

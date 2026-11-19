@@ -117,4 +117,20 @@ BC.accents = {
         -- Ishnu-alah: good fortune to you. Elune-adore: Elune be with you.
         extras = { Before(L.ACCENT_NIGHTELF_1), Before(L.ACCENT_NIGHTELF_2), After(L.ACCENT_NIGHTELF_3) },
     },
+    -- Burning Crusade Classic's: the draenei formal and devout, the blood elves proud and polished.
+    [R.Draenei] = {
+        chance = 30,
+        words = {},
+        extras = { After(L.ACCENT_DRAENEI_1), Before(L.ACCENT_DRAENEI_2), After(L.ACCENT_DRAENEI_3) },
+    },
+    [R.BloodElf] = {
+        chance = 30,
+        words = {},
+        extras = {
+            Before(L.ACCENT_BLOODELF_1),
+            After(L.ACCENT_BLOODELF_2),
+            After(L.ACCENT_BLOODELF_3),
+            Before(L.ACCENT_BLOODELF_4),
+        },
+    },
 }

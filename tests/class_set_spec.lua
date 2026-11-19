@@ -261,6 +261,19 @@ describe("the sayings", function()
             assert.is_nil(spells["Living Bomb"] or spells["Frostfire Bolt"], "SoD runes TBC does not have")
         end)
 
+        it("gives Burning Crusade Classic's races their racials, and its priests TBC's racial spells", function()
+            local draenei = namesOn({ class = "PRIEST", race = "Draenei", client = "tbc" })
+            assert.is_true(draenei["Gift of the Naaru"] and draenei["Symbol of Hope"] and draenei.Chastise)
+            assert.is_true(draenei["Fear Ward"], "every priest's in TBC")
+            local bloodElf = namesOn({ class = "PRIEST", race = "BloodElf", client = "tbc" })
+            assert.is_true(bloodElf["Arcane Torrent"] and bloodElf["Mana Tap"] and bloodElf["Consume Magic"])
+            assert.is_true(bloodElf["Touch of Weakness"], "a Blood Elf's too in TBC")
+            local human = namesOn({ class = "PRIEST", race = "Human", client = "tbc" })
+            assert.is_true(human["Fear Ward"] and human.Feedback)
+            assert.is_nil(human.Chastise or human["Gift of the Naaru"] or human["Arcane Torrent"])
+            assert.is_nil(namesOn({ class = "PRIEST", race = "Dwarf", client = "classic" }).Chastise, "not on Era")
+        end)
+
         it("gives Burning Crusade Classic's own spells only there, to every class", function()
             for class, spell in pairs({
                 DRUID = "Cyclone",

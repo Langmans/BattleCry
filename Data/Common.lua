@@ -13,7 +13,7 @@ local D = ns.data
 local C, R = BC.channels, BC.races
 local Trigger, Line, Races, Racial, EvenInStealth = D.Trigger, D.Line, D.Races, D.Racial, D.EvenInStealth
 local OnStacks, OnEvent = D.OnStacks, D.OnEvent
-local ForeverOnly, ClassicOnly = D.ForeverOnly, D.ClassicOnly
+local ForeverOnly, ClassicOnly, TbcOnly, OTHER = D.ForeverOnly, D.ClassicOnly, D.TbcOnly, D.OTHER
 local Dialects = D.Dialects
 local Comics, Lotr, Meme = D.Comics, D.Lotr, D.Meme
 local E = BC.events
@@ -42,6 +42,8 @@ BC.commonDefaults = {
             Races(Line("Back to Thunder Bluff. The Earth Mother waits.", C.say, ROLEPLAY), R.Tauren),
             Races(Line("Time to go home, mon. Stay away from da voodoo.", C.say, ROLEPLAY), R.Troll),
             Races(Line("The Undercity. Somewhere nice and dark.", C.say, ROLEPLAY), R.Scourge),
+            Races(Line("Back to the Exodar. The Naaru will be glad.", C.say, ROLEPLAY), R.Draenei),
+            Races(Line("Silvermoon awaits. Somewhere civilised, at last.", C.say, ROLEPLAY), R.BloodElf),
         }),
 
         -- Events instead of casts.
@@ -267,6 +269,32 @@ BC.commonDefaults = {
             }),
             R.Scourge
         ),
+
+        -- Burning Crusade Classic's Draenei and Blood Elves.
+        TbcOnly(Racial(
+            Trigger(28880, "Gift of the Naaru", SOMETIMES, SOMETIMES_CD, {
+                Line("The Naaru's gift to you, {target}.", C.say, ROLEPLAY, OTHER),
+                Line("bathes {target} in the soft light of the Naaru.", C.emote, ROLEPLAY, OTHER),
+                Line("The Light mends.", C.say, ROLEPLAY),
+            }),
+            R.Draenei
+        )),
+        TbcOnly(Racial(
+            Trigger(25046, "Arcane Torrent", SOMETIMES, SOMETIMES_CD, {
+                Line("Silence. All of you.", C.say, ROLEPLAY),
+                Line("releases a burst of stolen arcane power.", C.emote, ROLEPLAY),
+                Line("Magic is our birthright.", C.say, ROLEPLAY),
+            }),
+            R.BloodElf
+        )),
+        TbcOnly(Racial(
+            Trigger(28734, "Mana Tap", SOMETIMES, SOMETIMES_CD, {
+                Line("Your mana, {target}. Mine now.", C.say, ROLEPLAY),
+                Line("draws a thread of mana out of {target}.", C.emote, ROLEPLAY),
+                Line("Just a little sip.", C.say, ROLEPLAY),
+            }),
+            R.BloodElf
+        )),
 
         -- Skyborne, both factions. Its race file is a guess until seen in the game (Core\Enums.lua).
         ForeverOnly(Racial(

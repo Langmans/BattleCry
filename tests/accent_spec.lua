@@ -124,6 +124,15 @@ describe("a race's accent", function()
         assert.are.equal(", mon", L.ACCENT_TROLL_TAG)
     end)
 
+    it("gives Burning Crusade Classic's races an accent of their own", function()
+        local client = with("Draenei", {})
+        for _, race in ipairs({ "Draenei", "BloodElf" }) do
+            local accent = client.addon.accents[race]
+            assert.is_table(accent, race)
+            assert.is_true(#accent.extras >= 3, race)
+        end
+    end)
+
     it("shows the accent in a test line", function()
         local client = with("Troll", { { text = "This is the end.", channel = "say", where = ALL } })
         client:slash("test judgement")

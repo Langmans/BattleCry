@@ -69,7 +69,8 @@ BC.classDefaults.PRIEST = {
             Line("Everyone gets some.", C.say, ROLEPLAY),
         }),
         -- The priest racials: WoW: Forever gives some to other races than Classic does, and makes
-        -- Fear Ward and Devouring Plague every priest's.
+        -- Fear Ward and Devouring Plague every priest's; Burning Crusade Classic makes Fear Ward every
+        -- priest's and gives Touch of Weakness to Blood Elves too.
         Racial(
             Trigger(13908, "Desperate Prayer", SELDOM, SELDOM_CD, {
                 Line("/plead", C.game, ROLEPLAY),
@@ -145,7 +146,7 @@ BC.classDefaults.PRIEST = {
                 Line("Be brave. The Light is with you.", C.say, ROLEPLAY),
                 Line("Fear Ward on {target}", C.smart, CALLOUT),
             }),
-            unpack(ByClient({}, { R.Dwarf }))
+            unpack(ByClient({}, { R.Dwarf }, {}))
         ),
         Trigger(10060, "Power Infusion", SELDOM, SELDOM_CD, {
             Comics(Line("With great power comes great responsibility, {target}.", C.say, ROLEPLAY, OTHER)),
@@ -196,7 +197,7 @@ BC.classDefaults.PRIEST = {
                 Line("trails a cold, sapping darkness.", C.emote, ROLEPLAY),
                 Line("Go on. Hit me.", C.say, ROLEPLAY),
             }),
-            R.Scourge
+            unpack(ByClient({ R.Scourge }, { R.Scourge }, { R.Scourge, R.BloodElf }))
         ),
 
         -- Dispels.
@@ -466,7 +467,32 @@ BC.classDefaults.PRIEST = {
             Line("It never blinks.", C.say, ROLEPLAY),
         })),
 
-        -- Burning Crusade Classic's own.
+        -- Burning Crusade Classic's own, its racial priest spells too.
+        TbcOnly(Racial(
+            Trigger(44041, "Chastise", SOMETIMES, SOMETIMES_CD, {
+                Line("Stay right there, {target}.", C.say, ROLEPLAY),
+                Line("chastises {target} with holy fire.", C.emote, ROLEPLAY),
+                Line("You've been very bad, {target}.", C.say, ROLEPLAY),
+            }),
+            R.Dwarf,
+            R.Draenei
+        )),
+        TbcOnly(Racial(
+            Trigger(32548, "Symbol of Hope", SELDOM, SELDOM_CD, {
+                Line("Take heart, all of you. Hope is not lost.", C.say, ROLEPLAY),
+                Line("raises a shining symbol of hope over the group.", C.emote, ROLEPLAY),
+                Line("The Naaru remind us: there is always hope.", C.say, ROLEPLAY),
+            }),
+            R.Draenei
+        )),
+        TbcOnly(Racial(
+            Trigger(32676, "Consume Magic", SOMETIMES, SOMETIMES_CD, {
+                Line("Waste not.", C.say, ROLEPLAY),
+                Line("drinks the magic off {their} own shoulders.", C.emote, ROLEPLAY),
+                Line("A little extra mana never hurt anyone.", C.say, ROLEPLAY),
+            }),
+            R.BloodElf
+        )),
         TbcOnly(Trigger(32375, "Mass Dispel", SELDOM, SELDOM_CD, {
             Line("All of it. Gone.", C.say, ROLEPLAY),
             Line("sweeps every spell in the area away in a flash of light.", C.emote, ROLEPLAY),
