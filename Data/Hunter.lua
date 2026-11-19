@@ -443,6 +443,12 @@ BC.classDefaults.HUNTER = {
 
 D.MarkHiding(BC.classDefaults.HUNTER, "Feign Death", "Prowl")
 
+D.AlsoTbc(BC.classDefaults.HUNTER, {
+    ["Steady Shot"] = 34120,
+    ["Kill Command"] = 34026,
+    ["Aspect of the Viper"] = 34074,
+})
+
 BC.classTrees.HUNTER = { ["beast mastery"] = BEAST_MASTERY, marksmanship = MARKSMANSHIP, survival = SURVIVAL }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.HUNTER = {

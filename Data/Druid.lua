@@ -419,6 +419,8 @@ BC.classDefaults.DRUID = {
 
 D.MarkHiding(BC.classDefaults.DRUID, "Prowl")
 
+D.AlsoTbc(BC.classDefaults.DRUID, { Lifebloom = 33763, ["Tree of Life"] = 33891, Lacerate = 33745 })
+
 BC.classTrees.DRUID = { balance = BALANCE, ["feral combat"] = FERAL, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.DRUID = {

@@ -317,6 +317,12 @@ BC.classDefaults.SHAMAN = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.SHAMAN, {
+    ["Water Shield"] = 24398,
+    ["Earth Shield"] = 974,
+    ["Shamanistic Rage"] = 30823,
+})
+
 BC.classTrees.SHAMAN = { elemental = ELEMENTAL, enhancement = ENHANCEMENT, restoration = RESTORATION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.SHAMAN = {

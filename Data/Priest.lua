@@ -473,6 +473,16 @@ BC.classDefaults.PRIEST = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.PRIEST, {
+    ["Binding Heal"] = 32546,
+    ["Circle of Healing"] = 34861,
+    ["Prayer of Mending"] = 33076,
+    ["Pain Suppression"] = 33206,
+    ["Vampiric Touch"] = 34914,
+    ["Shadow Word: Death"] = 32379,
+    Shadowfiend = 34433,
+})
+
 BC.classTrees.PRIEST = { discipline = DISCIPLINE, holy = HOLY, shadow = SHADOW }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.PRIEST = {

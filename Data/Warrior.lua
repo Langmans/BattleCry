@@ -344,6 +344,14 @@ BC.classDefaults.WARRIOR = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.WARRIOR, {
+    ["Victory Rush"] = 34428,
+    Rampage = 29801,
+    Devastate = 20243,
+    Intervene = 3411,
+    ["Commanding Shout"] = 469,
+})
+
 BC.classTrees.WARRIOR = { arms = ARMS, fury = FURY, protection = PROTECTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.WARRIOR = {

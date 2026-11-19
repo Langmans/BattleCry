@@ -108,6 +108,21 @@ function data.SoDOnly(trigger)
     return trigger
 end
 
+---Marks the set's triggers of these names as Burning Crusade Classic's too: SoD runes' and WoW:
+---Forever's spells (Prayer of Mending, Ice Lance) that TBC teaches as well, under TBC's own spell ID.
+---@param set BattleCryClassSet
+---@param ids table<string, number> TBC's spell ID by trigger name
+function data.AlsoTbc(set, ids)
+    for _, trigger in ipairs(set.triggers) do
+        local id, clients = ids[trigger.name], trigger.clients
+        -- A trigger without clients is on every client already.
+        if id and clients then
+            clients[BC.clients.tbc] = true
+            if BC.client == BC.clients.tbc then trigger.spell = id end
+        end
+    end
+end
+
 ---The value for the client the addon runs on: a spell ID or name that differs between them. The
 ---Season of Discovery is Classic Era here; Burning Crusade Classic too, unless `tbc` is given.
 ---@generic T

@@ -484,6 +484,12 @@ BC.classDefaults.WARLOCK = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.WARLOCK, {
+    Incinerate = 29722,
+    ["Unstable Affliction"] = 30108,
+    ["Summon Felguard"] = 30146,
+})
+
 BC.classTrees.WARLOCK = { affliction = AFFLICTION, demonology = DEMONOLOGY, destruction = DESTRUCTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.WARLOCK = {

@@ -414,6 +414,13 @@ BC.classDefaults.MAGE = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.MAGE, {
+    ["Arcane Blast"] = 30451,
+    ["Ice Lance"] = 30455,
+    ["Molten Armor"] = 30482,
+    ["Icy Veins"] = 12472,
+})
+
 BC.classTrees.MAGE = { arcane = ARCANE, fire = FIRE, frost = FROST }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.MAGE = {

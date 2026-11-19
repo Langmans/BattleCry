@@ -487,6 +487,8 @@ BC.classDefaults.PALADIN = {
     },
 }
 
+D.AlsoTbc(BC.classDefaults.PALADIN, { ["Crusader Strike"] = 35395, ["Avenger's Shield"] = 31935 })
+
 BC.classTrees.PALADIN = { holy = HOLY, protection = PROTECTION, retribution = RETRIBUTION }
 -- The talent tabs' icons, as Classic's talent frame shows them; the options mark a line with them.
 BC.classTreeIcons.PALADIN = {
