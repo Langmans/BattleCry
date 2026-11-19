@@ -168,6 +168,14 @@ function data.FromWrath(trigger)
     return trigger
 end
 
+---A trigger Mists of Pandaria Classic brought (Templar's Verdict, Hand of Gul'dan): Mists' only.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.FromMists(trigger)
+    trigger.clients = From(BC.clients.mists)
+    return trigger
+end
+
 ---Marks the set's triggers of these names as this Classic client's and the later ones' too, under
 ---the client's own spell ID.
 ---@param set BattleCryClassSet

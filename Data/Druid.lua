@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, EvenInStealth = D.For, D.EvenInStealth
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc, FromWrath = D.FromTbc, D.FromWrath
+local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -453,6 +453,34 @@ BC.classDefaults.DRUID = {
             Line("Away with you!", C.yell, SOLO),
             Line("summons a roaring typhoon that throws everything back.", C.emote, ROLEPLAY),
             Line("The storm answers.", C.say, ROLEPLAY, For(BALANCE)),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(78675, "Solar Beam", SOMETIMES, SOMETIMES_CD, {
+            Line("Quiet in the sunlight, {target}.", C.say, ROLEPLAY),
+            Line("calls down a beam of sunlight that silences {target}.", C.emote, ROLEPLAY),
+            Line("The sun hushes you.", C.say, ROLEPLAY, For(BALANCE)),
+        })),
+        FromMists(Trigger(106832, "Thrash", OFTEN, OFTEN_CD, {
+            Line("thrashes at everything in reach.", C.emote, ROLEPLAY),
+            Line("/roar", C.game, ROLEPLAY),
+            Line("Bleed, all of you.", C.say, ROLEPLAY, For(FERAL)),
+        })),
+        FromMists(Trigger(102342, "Ironbark", SELDOM, SELDOM_CD, {
+            Line("Bark as hard as iron, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("covers {target}'s skin in tough, living bark.", C.emote, ROLEPLAY, OTHER),
+            Line("Stand like an oak, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Ironbark on {target}", C.smart, CALLOUT, OTHER),
+        })),
+        FromMists(Trigger(112071, "Celestial Alignment", SELDOM, SELDOM_CD, {
+            Line("Sun and moon, as one!", C.yell, SOLO),
+            Line("glows with the light of sun and moon at once.", C.emote, ROLEPLAY),
+            Line("The heavens line up for me.", C.say, ROLEPLAY),
+        })),
+        FromMists(Trigger(88747, "Wild Mushroom", SOMETIMES, SOMETIMES_CD, {
+            Line("Grow, little mushroom.", C.say, ROLEPLAY),
+            Line("plants a glowing mushroom in the ground.", C.emote, ROLEPLAY),
+            Line("Don't step on that.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

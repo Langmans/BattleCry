@@ -311,6 +311,26 @@ describe("the sayings", function()
             assert.are.equal(31821, spells["Devotion Aura"], "Aura Mastery's ID, once")
         end)
 
+        it("gives Mists Classic's own spells only there, to every class", function()
+            for class, spell in pairs({
+                DRUID = "Solar Beam",
+                HUNTER = "Cobra Shot",
+                MAGE = "Inferno Blast",
+                PALADIN = "Templar's Verdict",
+                PRIEST = "Void Shift",
+                ROGUE = "Dispatch",
+                SHAMAN = "Spirit Link Totem",
+                WARLOCK = "Hand of Gul'dan",
+                WARRIOR = "Colossus Smash",
+            }) do
+                local race = (class == "SHAMAN" or class == "WARLOCK") and "Orc" or "Human"
+                if class == "DRUID" then race = "NightElf" end
+                assert.is_true(namesOn({ class = class, race = race, client = "mists" })[spell], class .. ": " .. spell)
+                assert.is_nil(namesOn({ class = class, race = race, client = "wrath" })[spell], class .. ": " .. spell)
+                assert.is_nil(namesOn({ class = class, race = race })[spell], class .. ": " .. spell)
+            end
+        end)
+
         it("gives Wrath Classic's own spells only there, to every class", function()
             for class, spell in pairs({
                 DRUID = "Typhoon",

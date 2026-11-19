@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc, FromWrath = D.FromTbc, D.FromWrath
+local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 local ByClient = D.ByClient
 local P = BC.petFamilies
 
@@ -515,6 +515,28 @@ BC.classDefaults.WARLOCK = {
             Line("Not here anymore.", C.say, ROLEPLAY),
             Line("vanishes and reappears in {their} circle.", C.emote, ROLEPLAY),
             Line("Told you. Always a way out.", C.say, ROLEPLAY),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(105174, "Hand of Gul'dan", SOMETIMES, SOMETIMES_CD, {
+            Line("Gul'dan's hand, crush {target}!", C.yell, SOLO),
+            Line("drops a burning fist of shadow onto {target}.", C.emote, ROLEPLAY),
+            Line("A gift from an old master.", C.say, ROLEPLAY, For(DEMONOLOGY)),
+        })),
+        FromMists(Trigger(80240, "Havoc", SOMETIMES, SOMETIMES_CD, {
+            Line("Twice the fire, {target}.", C.say, ROLEPLAY),
+            Line("marks {target} to share every spell that follows.", C.emote, ROLEPLAY),
+            Line("Let chaos spread.", C.say, ROLEPLAY, For(DESTRUCTION)),
+        })),
+        FromMists(Trigger(86121, "Soul Swap", SOMETIMES, SOMETIMES_CD, {
+            Line("Your curses, {target}. I'll move them.", C.say, ROLEPLAY),
+            Line("pulls the afflictions out of {target} with one hand.", C.emote, ROLEPLAY),
+            Line("Nothing goes to waste.", C.say, ROLEPLAY, For(AFFLICTION)),
+        })),
+        FromMists(Trigger(109151, "Demonic Leap", SOMETIMES, SOMETIMES_CD, {
+            Line("Out of my way!", C.yell, SOLO),
+            Line("leaps across the field on demon legs.", C.emote, ROLEPLAY),
+            Line("Hooves are faster.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

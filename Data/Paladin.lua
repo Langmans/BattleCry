@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF, FRIEND, ENEMY = D.OTHER, D.SELF, D.FRIEND, D.ENEMY
 local ForeverOnly, ClassicOnly, SoDOnly, FromTbc = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.FromTbc
-local FromWrath = D.FromWrath
+local FromWrath, FromMists = D.FromWrath, D.FromMists
 
 -- Talent trees in the client's order.
 local HOLY, PROTECTION, RETRIBUTION = 1, 2, 3
@@ -524,6 +524,33 @@ BC.classDefaults.PALADIN = {
             Line("takes the group's wounds on {their} own shoulders.", C.emote, ROLEPLAY),
             Line("Hold on. I've got this.", C.say, ROLEPLAY),
             Line("Divine Sacrifice up", C.smart, CALLOUT),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(85256, "Templar's Verdict", OFTEN, OFTEN_CD, {
+            Line("The verdict is in, {target}.", C.say, ROLEPLAY),
+            Line("brings a judging blow down on {target}.", C.emote, ROLEPLAY),
+            Line("Guilty, {target}.", C.say, ROLEPLAY, For(RETRIBUTION)),
+        })),
+        FromMists(Trigger(85222, "Light of Dawn", SOMETIMES, SOMETIMES_CD, {
+            Line("Dawn breaks for all of you.", C.say, ROLEPLAY),
+            Line("sends a wave of morning light over the group.", C.emote, ROLEPLAY),
+            Line("Rise with the sun.", C.say, ROLEPLAY, For(HOLY)),
+        })),
+        FromMists(Trigger(82327, "Holy Radiance", OFTEN, OFTEN_CD, {
+            Line("Shine, {target}. Shine on all of us.", C.say, ROLEPLAY, OTHER),
+            Line("bathes {target} and everyone near in radiant light.", C.emote, ROLEPLAY),
+            Line("The Light spills over.", C.say, ROLEPLAY),
+        })),
+        FromMists(Trigger(86669, "Guardian of Ancient Kings", SELDOM, SELDOM_CD, {
+            Line("Kings of old, stand with me!", C.yell, SOLO),
+            Line("calls a guardian of the ancient kings to {their} side.", C.emote, ROLEPLAY),
+            Line("The old kings have not forgotten us.", C.say, ROLEPLAY),
+        })),
+        FromMists(Trigger(31850, "Ardent Defender", SELDOM, SELDOM_CD, {
+            Line("I will not fall.", C.say, ROLEPLAY),
+            Line("braces behind {their} shield as the Light holds {them} up.", C.emote, ROLEPLAY),
+            Line("Not today.", C.say, ROLEPLAY, For(PROTECTION)),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -20,7 +20,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, ByPet = D.For, D.ByPet
 local ForeverOnly, ClassicOnly, SoDOnly, ByClient = D.ForeverOnly, D.ClassicOnly, D.SoDOnly, D.ByClient
-local FromTbc, FromWrath, OTHER = D.FromTbc, D.FromWrath, D.OTHER
+local FromTbc, FromWrath, FromMists, OTHER = D.FromTbc, D.FromWrath, D.FromMists, D.OTHER
 -- Too long for one line of the set below.
 local ARROW_TO_THE_KNEE = "You used to be an adventurer, {target}? Then you took an arrow to the knee."
 
@@ -467,6 +467,18 @@ BC.classDefaults.HUNTER = {
             Line("Chill out, {target}.", C.say, ROLEPLAY),
             Line("fires a trap from the bow, and the ice blooms.", C.emote, ROLEPLAY),
             Line("Trap from range. Easy.", C.say, ROLEPLAY),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(77767, "Cobra Shot", OFTEN, OFTEN_CD, {
+            Line("Strike like the cobra, {target}.", C.say, ROLEPLAY),
+            Line("looses a quick, venomous shot at {target}.", C.emote, ROLEPLAY),
+            Line("Keep the venom flowing.", C.say, ROLEPLAY, For(BEAST_MASTERY)),
+        })),
+        FromMists(Trigger(3674, "Black Arrow", SOMETIMES, SOMETIMES_CD, {
+            Line("This one's cursed, {target}.", C.say, ROLEPLAY),
+            Line("fires a black, smoking arrow into {target}.", C.emote, ROLEPLAY),
+            Line("Darkness in the shaft.", C.say, ROLEPLAY, For(SURVIVAL)),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

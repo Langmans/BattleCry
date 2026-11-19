@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
 local ForeverOnly, ForeverAndSoD, SoDOnly, FromTbc = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.FromTbc
-local FromWrath, OTHER = D.FromWrath, D.OTHER
+local FromWrath, FromMists, OTHER = D.FromWrath, D.FromMists, D.OTHER
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -350,6 +350,23 @@ BC.classDefaults.ROGUE = {
             Line("Lose something, {target}?", C.say, ROLEPLAY),
             Line("twists the weapon right out of {target}'s hands.", C.emote, ROLEPLAY),
             Line("Finders keepers.", C.say, ROLEPLAY),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(84617, "Revealing Strike", OFTEN, OFTEN_CD, {
+            Line("Found your weak spot, {target}.", C.say, ROLEPLAY),
+            Line("cuts {target} where the armour gaps.", C.emote, ROLEPLAY),
+            Line("Now I see it.", C.say, ROLEPLAY, For(COMBAT)),
+        })),
+        FromMists(Trigger(111240, "Dispatch", SOMETIMES, SOMETIMES_CD, {
+            Line("Time to go, {target}.", C.say, ROLEPLAY),
+            Line("finishes {target} with a quick, quiet stab.", C.emote, ROLEPLAY),
+            Line("Dispatched.", C.say, ROLEPLAY, For(ASSASSINATION)),
+        })),
+        FromMists(Trigger(79140, "Vendetta", SELDOM, SELDOM_CD, {
+            Line("This is personal, {target}.", C.say, ROLEPLAY),
+            Line("marks {target} for a very personal vendetta.", C.emote, ROLEPLAY),
+            Line("You won't get away, {target}.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

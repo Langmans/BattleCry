@@ -19,7 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
-local FromTbc, FromWrath = D.FromTbc, D.FromWrath
+local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -339,6 +339,19 @@ BC.classDefaults.SHAMAN = {
             Line("Thunder, clear the way!", C.yell, SOLO),
             Line("calls down a crack of thunder that hurls everything back.", C.emote, ROLEPLAY),
             Line("The sky has a temper.", C.say, ROLEPLAY, For(ELEMENTAL)),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(61882, "Earthquake", SOMETIMES, SOMETIMES_CD, {
+            Line("Feel the earth shake!", C.yell, SOLO),
+            Line("makes the ground heave and crack.", C.emote, ROLEPLAY),
+            Line("Mind your footing.", C.say, ROLEPLAY, For(ELEMENTAL)),
+        })),
+        FromMists(Totem(98008, "Spirit Link Totem", "air", "Our spirits share the pain.")),
+        FromMists(Trigger(58875, "Spirit Walk", SOMETIMES, SOMETIMES_CD, {
+            Line("Nothing holds a spirit.", C.say, ROLEPLAY),
+            Line("steps half into the spirit world.", C.emote, ROLEPLAY),
+            Line("Walk with the spirits.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

@@ -138,6 +138,7 @@
 ---@field AlsoWrath fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Wrath Classic's too, under Wrath's IDs
 ---@field OnWrath fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Wrath Classic changed, by trigger name
 ---@field FromWrath fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Wrath Classic's and the later Classic clients'
+---@field FromMists fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Mists Classic's
 ---@field Until fun(trigger: BattleCryTrigger, client: string): BattleCryTrigger drops a trigger from the Classic clients after this one
 ---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's and later too, under TBC's IDs
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race

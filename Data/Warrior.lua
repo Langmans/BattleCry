@@ -19,7 +19,7 @@ local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For, OTHER = D.For, D.OTHER
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local FromTbc, FromWrath = D.FromTbc, D.FromWrath
+local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 
 -- Talent trees in the client's order.
 local ARMS, FURY, PROTECTION = 1, 2, 3
@@ -359,6 +359,28 @@ BC.classDefaults.WARRIOR = {
             Line("Catch, {target}!", C.say, ROLEPLAY),
             Line("hurls {their} weapon at {target}.", C.emote, ROLEPLAY),
             Line("Get over here, {target}.", C.say, ROLEPLAY),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(86346, "Colossus Smash", OFTEN, OFTEN_CD, {
+            Line("Armour won't save you, {target}.", C.say, ROLEPLAY),
+            Line("smashes straight through {target}'s armour.", C.emote, ROLEPLAY),
+            Line("Crack them open!", C.yell, SOLO),
+        })),
+        FromMists(Trigger(112048, "Shield Barrier", SOMETIMES, SOMETIMES_CD, {
+            Line("Come on, then.", C.say, ROLEPLAY),
+            Line("turns {their} rage into a wall of force.", C.emote, ROLEPLAY),
+            Line("Hit me. I dare you.", C.say, ROLEPLAY, For(PROTECTION)),
+        })),
+        FromMists(Trigger(118038, "Die by the Sword", SELDOM, SELDOM_CD, {
+            Line("Live by the sword...", C.say, ROLEPLAY),
+            Line("parries everything with a blur of steel.", C.emote, ROLEPLAY),
+            Line("Not one blow gets through.", C.say, ROLEPLAY),
+        })),
+        FromMists(Trigger(100130, "Wild Strike", OFTEN, OFTEN_CD, {
+            Line("Wild and free!", C.yell, SOLO),
+            Line("lashes out at {target} with the off-hand weapon.", C.emote, ROLEPLAY),
+            Line("Take that, {target}.", C.say, ROLEPLAY, For(FURY)),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

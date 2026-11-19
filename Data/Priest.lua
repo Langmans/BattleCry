@@ -20,7 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
-local FromTbc, FromWrath = D.FromTbc, D.FromWrath
+local FromTbc, FromWrath, FromMists = D.FromTbc, D.FromWrath, D.FromMists
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -521,6 +521,29 @@ BC.classDefaults.PRIEST = {
             Line("Look into the void, {target}.", C.say, ROLEPLAY),
             Line("fills {target}'s mind with nightmares.", C.emote, ROLEPLAY),
             Line("Terrified yet, {target}?", C.say, ROLEPLAY, For(SHADOW)),
+        })),
+
+        -- Mists of Pandaria Classic's own.
+        FromMists(Trigger(88625, "Holy Word: Chastise", SOMETIMES, SOMETIMES_CD, {
+            Line("Stop right there, {target}.", C.say, ROLEPLAY),
+            Line("speaks a holy word that stuns {target}.", C.emote, ROLEPLAY),
+            Line("One word is enough.", C.say, ROLEPLAY, For(HOLY)),
+        })),
+        FromMists(Trigger(109964, "Spirit Shell", SELDOM, SELDOM_CD, {
+            Line("Every heal a shield, for a while.", C.say, ROLEPLAY),
+            Line("wraps {their} prayers in a shell of spirit.", C.emote, ROLEPLAY),
+            Line("Get ready. Shields incoming.", C.say, ROLEPLAY, For(DISCIPLINE)),
+        })),
+        FromMists(Trigger(81700, "Archangel", SELDOM, SELDOM_CD, {
+            Line("Wings of light!", C.yell, SOLO),
+            Line("spreads shining wings for a moment.", C.emote, ROLEPLAY),
+            Line("The Light is pleased.", C.say, ROLEPLAY),
+        })),
+        FromMists(Trigger(108968, "Void Shift", SELDOM, SELDOM_CD, {
+            Line("Trade places, {target}. Life for life.", C.say, ROLEPLAY, OTHER),
+            Line("swaps {their} life with {target}'s through the void.", C.emote, ROLEPLAY, OTHER),
+            Line("Your wounds are mine now, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("Void Shift on {target}", C.smart, CALLOUT, OTHER),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
