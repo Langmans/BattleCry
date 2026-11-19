@@ -326,6 +326,11 @@ describe("the sayings", function()
             )
         end)
 
+        it("gives WoW: Forever's priests Prayer of Mending, the same talent ID as SoD's rune", function()
+            assert.is_true(namesOn({ class = "PRIEST" })["Prayer of Mending"])
+            assert.is_nil(namesOn({ class = "PRIEST", client = "classic" })["Prayer of Mending"])
+        end)
+
         it("gives Mists Classic's Pandaren their racial", function()
             assert.is_true(namesOn({ class = "MONK", race = "Pandaren", client = "mists" })["Quaking Palm"])
             assert.is_nil(namesOn({ class = "MONK", race = "Pandaren", client = "wrath" })["Quaking Palm"])

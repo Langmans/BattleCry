@@ -397,7 +397,8 @@ BC.classDefaults.PRIEST = {
             Line("lets a ring of healing light spread through the group.", C.emote, ROLEPLAY),
             Line("Round and round it goes.", C.say, ROLEPLAY, For(HOLY)),
         })),
-        SoDOnly(Trigger(401859, "Prayer of Mending", OFTEN, OFTEN_CD, {
+        -- WoW: Forever's talent has the rune's ID.
+        ForeverAndSoD(Trigger(401859, "Prayer of Mending", OFTEN, OFTEN_CD, {
             Line("When the blow lands, the Light answers, {target}.", C.say, ROLEPLAY, OTHER),
             Line("lays a prayer on {target} that will jump to whoever needs it.", C.emote, ROLEPLAY, OTHER),
             Line("Pass it on.", C.say, ROLEPLAY),

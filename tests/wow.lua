@@ -123,6 +123,7 @@ local FOREVER_SPELLS = {
     [1310703] = "Venom",
     [399956] = "Mutilate",
     [402174] = "Penance",
+    [401859] = "Prayer of Mending",
     [401937] = "Binding Heal",
     [1277370] = "Divine Grace",
     [1277331] = "Chastise",
