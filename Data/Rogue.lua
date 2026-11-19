@@ -18,7 +18,7 @@ local OFTEN, OFTEN_CD = D.OFTEN, D.OFTEN_CD
 local SOMETIMES, SOMETIMES_CD = D.SOMETIMES, D.SOMETIMES_CD
 local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local For = D.For
-local ForeverOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly
+local ForeverOnly, ForeverAndSoD, SoDOnly, TbcOnly = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.TbcOnly
 local DUEL, EvenInStealth = D.DUEL, D.EvenInStealth
 
 -- Talent trees in the client's order.
@@ -309,6 +309,23 @@ BC.classDefaults.ROGUE = {
             Line("Bleed, all of you.", C.say, ROLEPLAY),
             Line("lets a crimson storm of blades loose around {themself}.", C.emote, ROLEPLAY),
             Line("A red storm is coming.", C.say, ROLEPLAY),
+        })),
+
+        -- Burning Crusade Classic's own.
+        TbcOnly(Trigger(31224, "Cloak of Shadows", SELDOM, SELDOM_CD, {
+            Line("Magic? Not on me.", C.say, ROLEPLAY),
+            Line("wraps {themself} in a cloak of living shadow.", C.emote, ROLEPLAY),
+            Line("Your spells slide right off.", C.say, ROLEPLAY),
+        })),
+        TbcOnly(Trigger(5938, "Shiv", OFTEN, OFTEN_CD, {
+            Line("Just a little poke, {target}.", C.say, ROLEPLAY),
+            Line("flicks a poisoned off-hand blade into {target}.", C.emote, ROLEPLAY),
+            Line("A taste of the good stuff.", C.say, ROLEPLAY),
+        })),
+        TbcOnly(Trigger(26679, "Deadly Throw", SOMETIMES, SOMETIMES_CD, {
+            Line("Catch, {target}.", C.say, ROLEPLAY),
+            Line("hurls a blade that drags {target} to a crawl.", C.emote, ROLEPLAY),
+            Line("You're not going anywhere, {target}.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

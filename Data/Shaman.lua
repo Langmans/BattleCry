@@ -19,6 +19,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For = D.For
 local ForeverOnly, ClassicOnly, ForeverAndSoD, SoDOnly = D.ForeverOnly, D.ClassicOnly, D.ForeverAndSoD, D.SoDOnly
+local TbcOnly = D.TbcOnly
 local ByClient = D.ByClient
 
 -- Talent trees in the client's order.
@@ -308,6 +309,24 @@ BC.classDefaults.SHAMAN = {
             Line("plants a totem that draws every eye.", C.emote, ROLEPLAY),
             Line("Hit the totem, not me.", C.say, ROLEPLAY),
         })),
+
+        -- Burning Crusade Classic's own. Bloodlust is the Horde's, Heroism the Alliance's.
+        TbcOnly(Trigger(2825, "Bloodlust", SELDOM, SELDOM_CD, {
+            Line("Blood and thunder!", C.yell, SOLO),
+            Line("lets out a war cry, and everyone fights faster.", C.emote, ROLEPLAY),
+            Line("Now! Everything you've got!", C.say, ROLEPLAY),
+            Line("Bloodlust up", C.smart, CALLOUT),
+        })),
+        TbcOnly(Trigger(32182, "Heroism", SELDOM, SELDOM_CD, {
+            Line("For glory!", C.yell, SOLO),
+            Line("raises a heroic cry, and everyone fights faster.", C.emote, ROLEPLAY),
+            Line("Now! Everything you've got!", C.say, ROLEPLAY),
+            Line("Heroism up", C.smart, CALLOUT),
+        })),
+        TbcOnly(Totem(2062, "Earth Elemental Totem", "earth", "The mountain walks with us.")),
+        TbcOnly(Totem(2894, "Fire Elemental Totem", "fire", "Burn, great one. Burn it all.")),
+        TbcOnly(Totem(3738, "Wrath of Air Totem", "air", "Let the storm speed your spells.")),
+        TbcOnly(Totem(30706, "Totem of Wrath", "fire", "The spirits' wrath is with us.")),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {
             Line("Time to rest the totems.", C.say, ROLEPLAY),

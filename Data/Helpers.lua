@@ -108,6 +108,15 @@ function data.SoDOnly(trigger)
     return trigger
 end
 
+---A trigger only Burning Crusade Classic has (Shadowfury, Cyclone): left out of the set everywhere
+---else.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.TbcOnly(trigger)
+    trigger.clients = { [BC.clients.tbc] = true }
+    return trigger
+end
+
 ---Marks the set's triggers of these names as Burning Crusade Classic's too: SoD runes' and WoW:
 ---Forever's spells (Prayer of Mending, Ice Lance) that TBC teaches as well, under TBC's own spell ID.
 ---@param set BattleCryClassSet

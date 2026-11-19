@@ -20,6 +20,7 @@ local SELDOM, SELDOM_CD = D.SELDOM, D.SELDOM_CD
 local OTHER, SELF = D.OTHER, D.SELF
 local For, Racial = D.For, D.Racial
 local ForeverOnly, ForeverAndSoD, SoDOnly, ByClient = D.ForeverOnly, D.ForeverAndSoD, D.SoDOnly, D.ByClient
+local TbcOnly = D.TbcOnly
 local ON = BC.castOn
 
 -- Talent trees in the client's order.
@@ -463,6 +464,13 @@ BC.classDefaults.PRIEST = {
             Line("The void is watching you, {target}.", C.say, ROLEPLAY),
             Line("opens an eye of the void above {target}.", C.emote, ROLEPLAY),
             Line("It never blinks.", C.say, ROLEPLAY),
+        })),
+
+        -- Burning Crusade Classic's own.
+        TbcOnly(Trigger(32375, "Mass Dispel", SELDOM, SELDOM_CD, {
+            Line("All of it. Gone.", C.say, ROLEPLAY),
+            Line("sweeps every spell in the area away in a flash of light.", C.emote, ROLEPLAY),
+            Line("Let the Light wipe the slate clean.", C.say, ROLEPLAY),
         })),
 
         Trigger(8690, "Hearthstone", SELDOM, SELDOM_CD, {

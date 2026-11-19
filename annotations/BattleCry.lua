@@ -130,6 +130,7 @@
 ---@field ClassicOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Classic Era's only (the Season of Discovery too)
 ---@field ForeverAndSoD fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as WoW: Forever's and a Season of Discovery rune's
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
+---@field TbcOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Burning Crusade Classic's only
 ---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's too, under TBC's IDs
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes

@@ -261,6 +261,29 @@ describe("the sayings", function()
             assert.is_nil(spells["Living Bomb"] or spells["Frostfire Bolt"], "SoD runes TBC does not have")
         end)
 
+        it("gives Burning Crusade Classic's own spells only there, to every class", function()
+            for class, spell in pairs({
+                DRUID = "Cyclone",
+                HUNTER = "Misdirection",
+                MAGE = "Spellsteal",
+                PALADIN = "Avenging Wrath",
+                PRIEST = "Mass Dispel",
+                ROGUE = "Cloak of Shadows",
+                SHAMAN = "Earth Elemental Totem",
+                WARLOCK = "Shadowfury",
+                WARRIOR = "Spell Reflection",
+            }) do
+                local race = (class == "SHAMAN" or class == "WARLOCK") and "Orc" or "Human"
+                if class == "DRUID" then race = "NightElf" end
+                assert.is_true(namesOn({ class = class, race = race, client = "tbc" })[spell], class .. ": " .. spell)
+                assert.is_nil(
+                    namesOn({ class = class, race = race, client = "classic" })[spell],
+                    class .. ": " .. spell
+                )
+                assert.is_nil(namesOn({ class = class, race = race })[spell], class .. ": " .. spell)
+            end
+        end)
+
         it("in the Season of Discovery, takes Classic's spells and the runes Forever shares", function()
             local sod = namesOn({ class = "WARLOCK", race = "Orc", client = "sod" })
             assert.is_true(sod["Curse of Agony"] and sod["Curse of Shadow"], "Classic's")
