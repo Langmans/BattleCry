@@ -388,7 +388,8 @@ BC.classDefaults.DRUID = {
             Line("lets out a savage roar and bares {their} fangs.", C.emote, ROLEPLAY),
             Line("Hear me, prey!", C.yell, SOLO),
         })),
-        SoDOnly(Trigger(417141, "Berserk", SELDOM, SELDOM_CD, {
+        -- WoW: Forever's talent too, under the same ID.
+        ForeverAndSoD(Trigger(417141, "Berserk", SELDOM, SELDOM_CD, {
             Line("No more holding back!", C.yell, SOLO),
             Line("goes wild, all claws and teeth.", C.emote, ROLEPLAY),
             Line("The beast is loose.", C.say, ROLEPLAY),

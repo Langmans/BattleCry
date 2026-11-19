@@ -411,6 +411,21 @@ BC.classDefaults.PALADIN = {
             Line("judges again before the first verdict has cooled.", C.emote, ROLEPLAY),
             Line("The Light does not wait.", C.say, ROLEPLAY),
         })),
+        ForeverOnly(Trigger(1310911, "Light's Vigil", SOMETIMES, SOMETIMES_CD, {
+            Line("I'll keep watch over you, {target}.", C.say, ROLEPLAY, OTHER),
+            Line("sets a vigil of light over {target} and {targettheir} friends.", C.emote, ROLEPLAY, OTHER),
+            Line("The Light keeps vigil.", C.say, ROLEPLAY, For(HOLY)),
+        })),
+        ForeverOnly(Trigger(1311015, "Templar's Bulwark", SELDOM, SELDOM_CD, {
+            Line("A templar does not break.", C.say, ROLEPLAY),
+            Line("raises a bulwark of holy light around {themself}.", C.emote, ROLEPLAY),
+            Line("Hit me all you like.", C.say, ROLEPLAY, For(PROTECTION)),
+        })),
+        ForeverOnly(Trigger(1310897, "Voice of Truth", SELDOM, SELDOM_CD, {
+            Line("You cannot silence the truth.", C.say, ROLEPLAY),
+            Line("speaks with a voice no spell can stop.", C.emote, ROLEPLAY),
+            Line("I will be heard.", C.yell, SOLO),
+        })),
 
         -- The Season of Discovery's runes, those cast by hand. Callouts where the group needs to
         -- know: Beacon of Light, Hand of Sacrifice and Aura Mastery.
@@ -644,12 +659,11 @@ BC.classTreeIcons.PALADIN = {
 
 -- The automatic tree: the game's chosen specialization (its ID as retail and LibSpecialization
 -- number it; a starter spec is not here), else a spell only that tree's talents give, else the
--- group role. Light's Vigil
--- (Holy) and Templar's Bulwark (Protection) join once their spell IDs on Forever are known.
+-- group role.
 BC.classSpecTrees.PALADIN = { [65] = HOLY, [66] = PROTECTION, [70] = RETRIBUTION }
 BC.classTreeSpells.PALADIN = {
-    [HOLY] = { 20473 }, -- Holy Shock
-    [PROTECTION] = { 20925 }, -- Holy Shield
+    [HOLY] = { 20473, 1310911 }, -- Holy Shock; WoW: Forever's Light's Vigil
+    [PROTECTION] = { 20925, 1311015 }, -- Holy Shield; WoW: Forever's Templar's Bulwark
     [RETRIBUTION] = { 20375 }, -- Seal of Command
 }
 BC.classTreeRoles.PALADIN = {

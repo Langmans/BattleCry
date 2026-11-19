@@ -366,6 +366,11 @@ BC.classDefaults.HUNTER = {
             Line("kicks {target} away and sprints off.", C.emote, ROLEPLAY),
             Line("Keep up if you can, {target}.", C.say, ROLEPLAY),
         })),
+        ForeverOnly(Trigger(1310687, "Sniper Shot", SOMETIMES, SOMETIMES_CD, {
+            Line("From way back here, {target}.", C.say, ROLEPLAY),
+            Line("takes careful aim from far, far away at {target}.", C.emote, ROLEPLAY),
+            Line("One shot. Make it count.", C.say, ROLEPLAY, For(MARKSMANSHIP)),
+        })),
 
         -- The Season of Discovery's runes, those cast by hand; the passive ones say nothing. Heart
         -- of the Lion is no rune any more, but the client still has the spell.

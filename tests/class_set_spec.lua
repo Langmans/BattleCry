@@ -311,6 +311,21 @@ describe("the sayings", function()
             assert.are.equal(31821, spells["Devotion Aura"], "Aura Mastery's ID, once")
         end)
 
+        it("gives WoW: Forever's talent spells whose IDs are known now, and uses them for the tree", function()
+            local paladin = namesOn({ class = "PALADIN" })
+            assert.is_true(paladin["Voice of Truth"] and paladin["Templar's Bulwark"] and paladin["Light's Vigil"])
+            assert.is_true(namesOn({ class = "HUNTER" })["Sniper Shot"])
+            assert.is_true(namesOn({ class = "DRUID", race = "NightElf" }).Berserk, "Forever's too, not just SoD's")
+            assert.is_nil(namesOn({ class = "PALADIN", client = "classic" })["Voice of Truth"])
+            local client = NewClient():login()
+            assert.are.same({ 20473, 1310911 }, client.addon.classTreeSpells.PALADIN[1], "Holy Shock, Light's Vigil")
+            assert.are.same(
+                { 20925, 1311015 },
+                client.addon.classTreeSpells.PALADIN[2],
+                "Holy Shield, Templar's Bulwark"
+            )
+        end)
+
         it("gives Mists Classic's Pandaren their racial", function()
             assert.is_true(namesOn({ class = "MONK", race = "Pandaren", client = "mists" })["Quaking Palm"])
             assert.is_nil(namesOn({ class = "MONK", race = "Pandaren", client = "wrath" })["Quaking Palm"])
