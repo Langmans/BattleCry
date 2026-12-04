@@ -64,7 +64,7 @@ describe("kinds of line", function()
         assert.are.same({ { "Fus.", "SAY" } }, said(client), "Skyrim on again")
     end)
 
-    it("laugh at a dad joke with the game's own /lol, on the same key press", function()
+    it("laugh at a dad joke with the game's own /lol, once the joke has been read", function()
         local client = withoutGlobal({
             trigger(JUDGEMENT, "Judgement", {
                 { text = "Joke.", channel = "say", where = ALL, tag = "dadJoke" },
@@ -72,7 +72,48 @@ describe("kinds of line", function()
         })
         client:castAt(JUDGEMENT, "Bob")
         assert.are.same({ { "Joke.", "SAY" } }, said(client))
-        assert.are.same({ "LAUGH" }, client.emotesDone)
+        assert.are.same({}, client.emotesDone, "not on the same key press")
+        client:advance(0.9)
+        assert.are.same({}, client.emotesDone)
+        client:advance(0.2)
+        assert.are.same({ "LAUGH" }, client.emotesDone, "one word: a second")
+    end)
+
+    it("wait longer before laughing at a dad joke of more words, four seconds at most", function()
+        local function laughAfter(text)
+            local client = withoutGlobal({
+                trigger(JUDGEMENT, "Judgement", { { text = text, channel = "say", where = ALL, tag = "dadJoke" } }),
+            })
+            client:castAt(JUDGEMENT, "Bob"):pressKey()
+            local waited = 0
+            while #client.emotesDone == 0 and waited < 10 do
+                client:advance(0.05)
+                waited = waited + 0.05
+            end
+            return waited
+        end
+        assert.is_near(2.25, laughAfter("Hammer time, everyone. Stand back, please."), 0.06, "six words")
+        assert.is_near(
+            4,
+            laughAfter(
+                "Why did the scarecrow win an award? Because he was outstanding in his field, of course, friend."
+            ),
+            0.06,
+            "seventeen words, capped"
+        )
+    end)
+
+    it("not laugh at a dad joke after going into stealth meanwhile", function()
+        local client = withoutGlobal({
+            trigger(JUDGEMENT, "Judgement", {
+                { text = "Joke.", channel = "say", where = ALL, tag = "dadJoke" },
+            }),
+        })
+        client:castAt(JUDGEMENT, "Bob")
+        assert.are.same({ { "Joke.", "SAY" } }, said(client))
+        client.stealthed = true
+        client:advance(5)
+        assert.are.same({}, client.emotesDone)
     end)
 
     it("set a line's kind on its box", function()

@@ -25,8 +25,6 @@ local LABELS = {
     [C.raid] = L.CHANNEL_RAID,
     [C.instance] = L.CHANNEL_INSTANCE,
 }
--- The game emote after a dad joke: /lol, whose token is LAUGH.
-local DAD_LAUGH = "LAUGH"
 -- The {target} a test fills in.
 local TEST_TARGET = L.TEST_TARGET
 
@@ -402,9 +400,9 @@ function M:Say(trigger, target, reaction, opponent)
         -- At the cast's target: "You point at Defias Pillager."
         BC:SendOnInput(EmoteToken(line.text), BC.GAME_EMOTE, target, StealthToo(line))
     else
-        BC:SendOnInput(Fill(Spoken(line), target), CHAT_TYPES[line.channel], nil, StealthToo(line))
-        -- A dad joke laughs at itself, on the same key press.
-        if line.tag == BC.lineTags.dadJoke then BC:SendOnInput(DAD_LAUGH, BC.GAME_EMOTE, nil, StealthToo(line)) end
+        -- A dad joke laughs at itself, once others have read it.
+        local laugh = line.tag == BC.lineTags.dadJoke
+        BC:SendOnInput(Fill(Spoken(line), target), CHAT_TYPES[line.channel], nil, StealthToo(line), laugh)
     end
     BC:Count("roleplay")
     lastSaid[trigger], globalAt = now, now
