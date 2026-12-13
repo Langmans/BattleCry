@@ -96,9 +96,50 @@ describe("OAP Debug", function()
 
     it("sends nothing without OAP Debug, and says it is missing", function()
         local client = NewClient():login()
-        assert.is_false(client.addon.HasOAPDebug())
+        assert.is_false(client.addon.HasDebugAddon())
         client.addon:Log("error", "nobody listens")
         client.addon:Count("said")
         assert.are.same({}, client.errors)
+    end)
+end)
+
+describe("_DebugLog", function()
+    local lines
+    before_each(function()
+        lines = {}
+        _G.DLAPI = {
+            DebugLog = function(tab, format, ...)
+                lines[#lines + 1] = tab .. ": " .. format:format(...)
+            end,
+        }
+    end)
+    after_each(function()
+        _G.DLAPI = nil
+    end)
+
+    it("gets the log lines as text, without OAP Debug too", function()
+        local client = NewClient():login()
+        lines = {}
+        client.addon:Log("warn", "guild: {1} dropped 100% of a | b ~8", "Bo")
+        client.addon:Log("info", "{1} of {2}", 3, { b = 2, a = 1 })
+        client.addon:Count("said")
+        assert.are.same({
+            "BattleCry: WARN~guild~Bo dropped 100% of a || b ≈8",
+            "BattleCry: 3 of {a=1, b=2}",
+        }, lines)
+        assert.is_true(client.addon.HasDebugAddon())
+    end)
+
+    it("gets only what the level asks for", function()
+        local client = NewClient():login()
+        client.addon:SetDebugLevel("errors")
+        lines = {}
+        client.addon:Log("info", "quiet")
+        client.addon:Log("error", "loud")
+        assert.are.same({ "BattleCry: ERR~loud" }, lines)
+        client.addon:SetDebugLevel("detailed")
+        lines = {}
+        client.addon:Log("debug", "detail")
+        assert.are.same({ "BattleCry: 2~detail" }, lines)
     end)
 end)

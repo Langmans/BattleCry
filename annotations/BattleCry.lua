@@ -47,7 +47,7 @@
 ---@field TreePoints fun(index: number): number Core\Talents.lua: points spent in a talent tree
 ---@field L table<string, string> the client language's strings (Locales\)
 ---@field Version string? the .toc's version, set for VersionCheck-1.0 when it is installed
----@field HasOAPDebug fun(): boolean
+---@field HasDebugAddon fun(): boolean
 ---@field SetDebugLevel fun(self: BattleCry, value: string)
 ---@field GetOptionsTable fun(self: BattleCry): AceConfig.OptionsTable Core\Options.lua
 ---@field SetupOptions fun(self: BattleCry)

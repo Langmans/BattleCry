@@ -85,13 +85,13 @@ describe("the options", function()
             assert.is_true(optionsOf(client).args.general.args.trees.hidden())
         end)
 
-        it("sets how much goes to OAP Debug", function()
+        it("sets how much goes to the debug addons", function()
             local level = general().debug.args.level
             assert.are.same({ "detailed", "errors", "metrics", "normal" }, keys(level.values))
             assert.are.equal("metrics", level.get())
             level.set({}, "errors")
             assert.are.equal("errors", client.addon.db.profile.oapDebug)
-            assert.is_truthy(level.desc():find("Not installed"), "says when OAP Debug is missing")
+            assert.is_truthy(level.desc():find("Neither is installed"), "says when both are missing")
         end)
     end)
 

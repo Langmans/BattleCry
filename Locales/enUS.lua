@@ -97,10 +97,10 @@ L.TREE_POINTS = "Most points"
 
 -- Settings window, BattleCry's page: the box for OAP Debug (an addon's name, a debug window), the
 -- standard setting every OAP addon has: how much BattleCry sends to it.
-L.DEBUG = "OAP Debug"
-L.DEBUG_LEVEL = "Send to OAP Debug"
-L.DEBUG_DESC = "How much goes to OAP Debug's window (metrics: timings and counts)."
-L.DEBUG_MISSING = "Not installed: nothing is sent."
+L.DEBUG = "OAP Debug and _DebugLog"
+L.DEBUG_LEVEL = "Send to the debug addons"
+L.DEBUG_DESC = "How much goes to the windows of OAP Debug and _DebugLog (metrics: timings and counts, OAP Debug only)."
+L.DEBUG_MISSING = "Neither is installed: nothing is sent."
 L.DEBUG_ERRORS = "Errors only"
 L.DEBUG_NORMAL = "Normal"
 L.DEBUG_METRICS = "Normal and metrics"

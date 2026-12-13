@@ -362,12 +362,13 @@ CurseForge fills it in from BattleCry's localization page there. A string
 nobody has translated yet stays English. The class's roleplay lines are not
 translated: players change them, or import someone else's.
 
-### OAP Debug
+### OAP Debug and _DebugLog
 
 With [OAP Debug](https://www.curseforge.com/wow/addons/oap-debug) installed
 (`/oapd`), BattleCry registers with it: its log lines go to the log tab,
 its counts to the metrics tab, its Lua errors under its own name.
-`Core\Debug.lua` is the only file that talks to it. How much is sent is
+With _DebugLog (`/dl`) the same log lines go to a BattleCry tab there, as
+text. `Core\Debug.lua` is the only file that talks to them. How much is sent is
 `profile.oapDebug`: `errors`, `normal`, `metrics` (the default) or
 `detailed`.
 

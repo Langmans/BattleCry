@@ -135,6 +135,7 @@
 - A minimap button and a data broker launcher: click for the options,
   right-click to switch the roleplay lines.
 - OAP Debug: log lines, counts and Lua errors under BattleCry's own name.
+- _DebugLog: the same log lines in a tab under `/dl`.
 - VersionCheck-1.0, when installed: you hear once when a guildmate runs a
   newer BattleCry.
 - MessageQueue, when installed, does the waiting for the next key press.

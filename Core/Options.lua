@@ -64,7 +64,7 @@ local function DebugOptions()
                 type = "select",
                 name = L.DEBUG_LEVEL,
                 desc = function()
-                    return BC.HasOAPDebug() and L.DEBUG_DESC or L.DEBUG_DESC .. " " .. L.DEBUG_MISSING
+                    return BC.HasDebugAddon() and L.DEBUG_DESC or L.DEBUG_DESC .. " " .. L.DEBUG_MISSING
                 end,
                 order = 1,
                 values = {
