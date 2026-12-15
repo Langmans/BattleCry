@@ -10,6 +10,10 @@ racials (Classic's Curse of Agony where Forever has Bane of Agony;
 Penance on Forever and as a Season of Discovery rune; TBC's Shadowfury,
 Draenei and Blood Elves; Wrath's Hands and Bladestorm).
 
+> [!NOTE]
+> **Inspiration:** the feeding emotes in my hunter addon Huntsworn. I wanted the same for my
+> paladin: a line in chat now and then, with chances and cooldowns so it never turns into spam.
+
 Early days: every class has its set, the options page changes every spell
 and line, and a string shares them with other players.
 
