@@ -16,6 +16,11 @@ local PRODUCTS = {
     mists = "wow_classic",
 }
 
+-- Spells a client renamed later. The data keeps the old name, by which a saved set knows its triggers; in the
+-- game the name comes from the client, by the spell's ID.
+---@type table<string, table<number, string>>
+local RENAMED = { forever = { [16166] = "Lightning Mastery", [437009] = "Totemic Call" } }
+
 ---The spell names of a product's newest build, by spell ID; nil without the spell data.
 ---@param product string
 ---@return table<number, string>?
@@ -41,7 +46,7 @@ end
 
 describe("every trigger on a client", function()
     for kind, product in pairs(PRODUCTS) do
-        local names = SpellNames(product)
+        local names, renamed = SpellNames(product), RENAMED[kind] or {}
         local title = kind .. ": names its spell as " .. product .. "'s spell data does"
         if not names then
             -- tests\output.lua cannot show busted's pending, so an empty test says it skipped.
@@ -53,7 +58,11 @@ describe("every trigger on a client", function()
                 local wrong = {}
                 for class, set in pairs(H.allSets(client)) do
                     for _, t in ipairs(set.triggers) do
-                        if not t.event and (not t.clients or t.clients[kind]) and names[t.spell] ~= t.name then
+                        if
+                            not t.event
+                            and (not t.clients or t.clients[kind])
+                            and names[t.spell] ~= (renamed[t.spell] or t.name)
+                        then
                             wrong[#wrong + 1] = ("%s: %s (%d) is %s"):format(
                                 class,
                                 t.name,
