@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="Arial, Helvetica, sans-serif">
   <title>BattleCry in the chat, and its minimap button's tooltip (simulated)</title>
+<defs><symbol id="wow-spell-holy-righteousfury" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRlIEAABXRUJQVlA4IEYEAACQEwCdASooACgAPlEii0QjoiEXHf2YOAUEtgBOmV6+VkRUj+bYq3z0zkNtF+xnqA6Bv+Z3y30APLi9jj9267h4O+Gvxp7O5Rr8Pw1+nbyZ/4DfFuS/tVxo6VmZb9IHtx+mvYE/VnrQlg01vt4wWfNEA6g7+vCc2iyz+bR4lGMZ3ih/qxFWyrv/V6W7yMAzGMx7Lg+zZP99mSP/AexewrccUBGTDgAA/v53YLimbm69xf4zDpbgpQUyFygD+Bee5vx2yYDwfBunD5ilz80TpDseEykMZ1X53dMzCHyPrbVE6c13NsOMFrJBqwnuGX3sPYpFtH//j8dZrf4c2wA22p//c02RX/Gn4nC0MJ5k8PTixfeeKbv/jANsGKa5T0xajGnqBCjtNlhx5gWMlZ663Cxfvo5OCP4bCNx0u6u7frlkX2vn+SeCP+OODkOMhTfyZ6Mlmn3aduEa+FvEbtSlYi9eLfgrVOclXir6WYF08WULlcAQlrvUxqOtcd5kJTKaRB66ZSSiD+JsgOg0GZTu+Z6VQzTG114tQFdjJ4h3pPEu+czjJW71H+kr+qz43kUG/nMds3NVYaP9ecjwU+ni7yW0l7KGDtN5Fx7ld/kac0x5366nsYSxv/Df/S4CzMH3S9e4hT4wAyJvNM9AfoHjqOng7/kpe9Zue0rn77fZOPypDTN/bHpxC+PxY0iWPtbjg1uGhk/O+hZ5lr64oFRUncPLeVenkz7+LnBH688LOSUn1/nbgl/MuUBwp1Ulo5+5Lm8MZT0JwBf/FYXmRfSh3OxD6ua3puSzGnsw3fcHIToTjEhh6jZfkv2YEPO8NJskj4uo3Y9lGNo/y9WGdaPmgu41reuY7Fa6CdyEc2t9andQqTq0mmJgfV6Sg2GeE6DDIQ28180Svyp0aRI1QPEEYau7Rb4cObKvNyPsJ85e0j1r/kDC3CnHJQcfNV3d+26b14Z8M5Ti6o/y9wCxkWN5tD2Su+Kk6/InyIjOfhEA8X67khoPlBmvud4cgBPsv5seHNuDU2cGLRTH2dTzt6aX0H31gy9YJmlY6mHFjnBtUrRepBb7jCxYajjjgQhHPs1jatkqvTkkjxkn1jXC4KpNF5UYSdP/HhkISXzKBaMrcAke9/VuA9cgYEQf6kf+CLvp5/VDUQDUpTR6D2iOx10dHpkdJNwUy7Db0kNP97usTSQWZ/Q045X2QNzW4JZkdiwKwI1pTf9/n/x/z/t0bVxa3Aao6OB9f9TT5ajo/7f82v9HMtd6Jkhf78H+gsvVc+pMxLjMhACl6mDwBqOV131H57y+u8Q+oDrm8l6dBM5gDzUzFvhX1WNSOFJDY1h+8N5WxwXyi17KnskG42L/6VnOqgGuPAPLekt4jI2uje0Ls0U+1BIC12vE8FUFXPI25txSgK1VZvzcENjzNnkffUJ6aFFyazGMUCx/jlf8q66j7GokGr7kpT2AAA=="/></symbol></defs>
   <rect x="0" y="0" width="900" height="250" fill="#2b3a2a"/>
   <rect x="0" y="170" width="900" height="80" fill="#3b4a2e"/>
 
@@ -20,7 +21,7 @@
   <!-- Minimap and tooltip -->
   <circle cx="800" cy="96" r="70" fill="#4a5a3a" stroke="#8a7440" stroke-width="6"/>
   <circle cx="742" cy="140" r="15" fill="#222" stroke="#c0a060" stroke-width="2"/>
-  <circle cx="742" cy="140" r="10" fill="#f0c040"/>
+  <clipPath id="round"><circle cx="742" cy="140" r="12"/></clipPath><g clip-path="url(#round)"><use href="#wow-spell-holy-righteousfury" x="730" y="128" width="24" height="24"/></g>
   <path d="M742 132 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" fill="#ffffff" fill-opacity="0.8"/>
   <rect x="582" y="150" width="310" height="90" rx="4" fill="#080818" fill-opacity="0.92" stroke="#7a7a8a"/>
   <g font-size="12">

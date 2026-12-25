@@ -15,7 +15,7 @@ local M = BC:NewModule("Broker")
 M.defaults = { profile = { minimap = { hide = false } } }
 
 local NAME = "BattleCry"
-local ICON = "Interface\\Icons\\Spell_Holy_RighteousFury"
+local ICON = C_AddOns.GetAddOnMetadata(NAME, "IconTexture") --[[@as string]]
 local GREY, FULL = 0.5, 1
 local HINT_COLOR = { 0.5, 0.5, 0.5 }
 

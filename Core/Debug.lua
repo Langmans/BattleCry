@@ -11,7 +11,7 @@ local addonName, ns = ...
 local BC = ns.BC
 
 local SOURCE = "BattleCry"
-local ICON = "Interface\\Icons\\Spell_Holy_RighteousFury"
+local ICON = C_AddOns.GetAddOnMetadata(SOURCE, "IconTexture") --[[@as string]]
 local ERRORS, NORMAL, METRIBC, DETAILED = 1, 2, 3, 4
 local LEVELS = { errors = ERRORS, normal = NORMAL, metrics = METRIBC, detailed = DETAILED }
 -- What a log line of each kind needs.
