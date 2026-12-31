@@ -305,7 +305,8 @@ local TriggerName = M.TriggerName
 
 ---Whether one entry of unlessLoaded speaks now: an addon ("FeedPetEmotes") while it is loaded, an
 ---Ace3 addon's module ("Huntsworn:FeedEmotes") while that module is on, and with a third part
----("SmartRes2:Chat:singleResOutput") only while that setting of the module's profile is not "NONE".
+---("SmartRes2:Chat:singleResOutput") only while that setting of the module's profile is set and not
+---"NONE": a boolean option counts while true, a missing one (an older version) as quiet.
 ---@param entry string
 ---@return boolean
 local function Speaks(entry)
@@ -318,7 +319,9 @@ local function Speaks(entry)
     if found == nil or found:IsEnabled() ~= true then return false end
     if not setting then return true end
     local db = rawget(found --[[@as table]], "db") --[[@as { profile: table<string, any> }?]]
-    return db ~= nil and db.profile[setting] ~= "NONE"
+    ---@type string|boolean|nil
+    local value = db and db.profile[setting]
+    return value ~= nil and value ~= false and value ~= "NONE"
 end
 
 ---Whether another addon already speaks for this trigger's spell (its unlessLoaded), so it stays

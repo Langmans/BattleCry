@@ -191,7 +191,39 @@ describe("a rez", function()
         assert.are.equal(1, rez(), "SmartRes2's chat switched off")
         for class, name in pairs({ PALADIN = "Redemption", SHAMAN = "Ancestral Spirit", DRUID = "Rebirth" }) do
             for _, t in ipairs(client.addon.classDefaults[class].triggers) do
-                if t.name == name then assert.are.same({ "SmartRes2:Chat:singleResOutput" }, t.unlessLoaded, name) end
+                if t.name == name then assert.is_true(t.unlessLoaded[1] == "SmartRes2:Chat:singleResOutput", name) end
+            end
+        end
+    end)
+
+    it("speaks only while Lightwork does not tell the group whom it resurrects", function()
+        local RESURRECTION = 2006
+        local client = NewClient({ class = "PRIEST", loaded = { "Lightwork" } })
+        local rescues = LibStub("AceAddon-3.0"):NewAddon("Lightwork"):NewModule("Rescues")
+        rescues.db = { profile = { announce = true } }
+        client:login()
+        client.addon:GetModule("Sayings").db.profile.globalCooldown = 0
+        local function rez()
+            local before = #client.chatSent + #client.emotesDone
+            client:advance(60):castAt(RESURRECTION, "Bob"):pressKey()
+            return #client.chatSent + #client.emotesDone - before
+        end
+        assert.are.equal(0, rez(), "Lightwork announces the rez")
+        rescues.db.profile.announce = false
+        assert.are.equal(1, rez(), "announce switched off: BattleCry speaks")
+        rescues.db.profile.announce = nil
+        assert.are.equal(1, rez(), "an older Lightwork without the setting")
+        rescues.db.profile.announce = true
+        rescues:SetEnabledState(false)
+        assert.are.equal(1, rez(), "the Rescues module switched off")
+        local announced = { Resurrection = true, Redemption = true, ["Ancestral Spirit"] = true, Revive = true }
+        for class, set in pairs(client.addon.classDefaults) do
+            for _, t in ipairs(set.triggers) do
+                local lightwork = false
+                for _, entry in ipairs(t.unlessLoaded or {}) do
+                    lightwork = lightwork or entry == "Lightwork:Rescues:announce"
+                end
+                assert.are.equal(announced[t.name] == true, lightwork, class .. ": " .. t.name)
             end
         end
     end)

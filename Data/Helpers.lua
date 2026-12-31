@@ -373,6 +373,16 @@ function data.SmartResRez(trigger)
     return trigger
 end
 
+---A rez out of a fight that Lightwork announces itself ("Resurrecting Bob."): quiet while the
+---announce option of its Rescues module is on. Lightwork says nothing on a rez in a fight.
+---@param trigger BattleCryTrigger
+---@return BattleCryTrigger
+function data.LightworkRez(trigger)
+    trigger.unlessLoaded = trigger.unlessLoaded or {}
+    table.insert(trigger.unlessLoaded, "Lightwork:Rescues:announce")
+    return trigger
+end
+
 ---A trigger of a spell the pet casts (a succubus's Seduction), not the player: it speaks as the pet's
 ---cast goes through, at the pet's target.
 ---@param trigger BattleCryTrigger

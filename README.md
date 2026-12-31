@@ -35,7 +35,9 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
   Pet speaks only while neither Huntsworn nor FeedPetEmotes, which have feed
   emotes of their own, is loaded. A rez (Resurrection, Redemption, Ancestral
   Spirit, Rebirth) stays quiet while SmartRes2 announces rezzes itself, and
-  speaks when SmartRes2's rez message is set to None. The line
+  speaks when SmartRes2's rez message is set to None. Resurrection,
+  Redemption, Ancestral Spirit and Revive also stay quiet while Lightwork's
+  "Say in the group's chat whom you resurrect" is on. The line
   goes out on your next key press or click: both clients only let an addon
   chat then. An instant spell speaks as it goes through; a spell with a cast
   time two seconds before its end, so a key press while you still cast sends

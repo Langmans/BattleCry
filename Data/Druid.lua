@@ -327,12 +327,12 @@ BC.classDefaults.DRUID = {
         }),
 
         -- WoW: Forever's own; some a Season of Discovery rune teaches too.
-        ForeverAndSoD(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
+        D.LightworkRez(ForeverAndSoD(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
             Line("Wake up, {target}. The forest isn't done with you.", C.say, ROLEPLAY),
             Line("calls {target} back with the green of spring.", C.emote, ROLEPLAY),
             Line("Up you get, {target}.", C.say, ROLEPLAY),
             Line("Reviving {target}", C.smart, CALLOUT),
-        })),
+        }))),
         ForeverAndSoD(Trigger(407995, ByClient("Primal Bite", "Mangle"), OFTEN, OFTEN_CD, {
             Line("growls and sinks {their} teeth into {target}.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),

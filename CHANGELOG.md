@@ -139,3 +139,7 @@
 - VersionCheck-1.0, when installed: you hear once when a guildmate runs a
   newer BattleCry.
 - MessageQueue, when installed, does the waiting for the next key press.
+- SmartRes2 and Lightwork: a rez stays quiet while one of them announces
+  it. Lightwork counts while its "Say in the group's chat whom you
+  resurrect" is on, for Resurrection, Redemption, Ancestral Spirit and
+  Revive; not for a rez in a fight, which Lightwork does not announce.

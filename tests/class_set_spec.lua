@@ -111,7 +111,7 @@ describe("the sayings", function()
             sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             set = sayings:ClassSet()
             assert.are.same(
-                { "SmartRes2:Chat:singleResOutput" },
+                { "SmartRes2:Chat:singleResOutput", "Lightwork:Rescues:announce" },
                 set.triggers[indexOf(set, "Resurrection")].unlessLoaded
             )
         end)
