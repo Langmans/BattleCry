@@ -56,6 +56,11 @@ externals:
     tag: v12.1.1
     type: svn
 
+# CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
+# does not say which CurseForge project it is.
+embedded-libraries:
+  - ace3
+
 # Release notes come from this file instead of the commit log.
 manual-changelog:
   filename: CHANGELOG.md
