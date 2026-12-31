@@ -93,3 +93,7 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 - [How a line is chosen](docs/01-how-a-line-is-chosen.md): triggers and stacks, callouts and roleplay lines, staying
   hidden, events, pets, the other kinds, accents.
 - [Development](docs/02-development.md): adding a class, translations, tests.
+
+## License
+
+MIT. The libraries it brings keep [their own](https://github.com/Langmans/BattleCry/blob/main/Licenses/README.md).
