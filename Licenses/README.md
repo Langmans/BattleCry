@@ -6,6 +6,6 @@ This addon is under the [MIT license](../LICENSE). It brings these libraries, un
 |---|---|---|
 | AceAddon-3.0, AceConfig-3.0, AceConsole-3.0, AceDB-3.0, AceDBOptions-3.0, AceEvent-3.0, AceGUI-3.0, AceLocale-3.0, CallbackHandler-1.0 | the Ace3 Development Team | [Ace3's own, a BSD license](Ace3.txt) |
 | [LibDBIcon-1.0](https://www.curseforge.com/wow/addons/libdbicon-1-0) | Funkeh | [the same as Ace3](Ace3.txt) |
-| [LibAskAround-1.0](https://github.com/Langmans/LibAskAround-1.0) | Langmans | MIT, as this addon |
+| [LibAskAround-1.0](https://github.com/Langmans/LibAskAround-1.0), [LibDataGrid-1.0](https://github.com/Langmans/LibDataGrid-1.0) | Langmans | MIT, as this addon |
 | [LibStub](https://www.curseforge.com/wow/addons/libstub) | Kaelten, Cladhaire, ckknight, Mikk, Ammo, Nevcairiel, joshborke | public domain |
 | [LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1) | Tekkub | names none; its page on CurseForge says All Rights Reserved. Many addons bring it along |

@@ -1200,6 +1200,18 @@ function NewClient(opts)
         return tbl
     end
     table.wipe = wipe
+    -- Blizzard_SharedXMLBase/Mixin.lua, as LibDataGrid uses it.
+    function Mixin(object, ...)
+        for _, mixin in ipairs({ ... }) do
+            for key, value in pairs(mixin) do
+                object[key] = value
+            end
+        end
+        return object
+    end
+    function CreateFromMixins(...)
+        return Mixin({}, ...)
+    end
     function tostringall(...)
         local out = pack(...)
         for i = 1, out.n do
@@ -1232,6 +1244,13 @@ function NewClient(opts)
     end
     function Region:IsShown()
         return self.shown
+    end
+    function Region:SetShown(shown)
+        if shown then
+            self:Show()
+        else
+            self:Hide()
+        end
     end
     function Region:RegisterEvent(event)
         self.events[event] = true

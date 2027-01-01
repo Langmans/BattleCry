@@ -12,4 +12,5 @@
     <Script file="Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua"/>
     <Include file="Libs\LibDBIcon-1.0\lib.xml"/>
     <Include file="Libs\LibAskAround-1.0\lib.xml"/>
+    <Include file="Libs\LibDataGrid-1.0\lib.xml"/>
 </Ui>

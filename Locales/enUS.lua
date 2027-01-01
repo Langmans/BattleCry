@@ -129,8 +129,24 @@ L.EXPORT_ALL_DESC = "Opens Export / Import with every spell of your class, as a 
 -- Settings window, a trigger's page: the button that opens the Export / Import tab with this spell.
 L.EXPORT_DESC = "Opens Export / Import with this spell and its lines, as a string to copy."
 
+-- Settings window, the Quiet spells tab: its title, the text at the top, and what it says when its table is empty.
+L.QUIET = "Quiet spells"
+L.QUIET_DESC = "The spells of your set that say nothing now, and why. What another addon says is up to its own settings. Any other callout needs a group, and the place you are in ticked for its line."
+L.QUIET_NONE = "None: every spell of your set can speak."
+-- Settings window, the Quiet spells tab: the columns of its table.
+L.QUIET_SPELL = "Spell"
+L.QUIET_CALLOUT = "Callout"
+L.QUIET_WHY = "Why it stays quiet"
+-- Settings window, the Quiet spells tab: why a spell stays quiet. In brackets the setting of that addon, by the name it has there.
+L.QUIET_OFF = "Switched off on its page"
+L.QUIET_SMARTRES2 = "SmartRes2 announces it (its rez message is not None)"
+L.QUIET_LIGHTWORK = "Lightwork announces it (Say in the group's chat whom you resurrect)"
+L.QUIET_HUNTSWORN = "Huntsworn speaks for it (Feed Emotes)"
+L.QUIET_FEEDPETEMOTES = "FeedPetEmotes speaks for it"
+L.QUIET_WINDTOOLS = "WindTools announces it (Announcement, Utility)"
+
 -- Settings window, the Export / Import tab.
-L.SHARE = "Export / Import"
+L.SHARE ="Export / Import"
 L.SHARE_DESC = "Share spells and their lines with other players, or between your own characters of the same class: copy a string here, paste it there."
 L.EXPORT = "Export"
 L.EXPORT_WHICH = "Spells"

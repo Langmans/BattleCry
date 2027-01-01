@@ -106,7 +106,10 @@ describe("the options", function()
 
     describe("in the settings window", function()
         it("has BattleCry's page with its pages under it", function()
-            assert.are.same({ "BattleCry", "Triggers", "Export / Import", "Profiles" }, client.pageNames)
+            assert.are.same(
+                { "BattleCry", "Triggers", "Quiet spells", "Export / Import", "Profiles" },
+                client.pageNames
+            )
         end)
 
         it("puts a module's own pages under it in their order", function()
@@ -120,7 +123,7 @@ describe("the options", function()
                 end,
             }):login()
             assert.are.same(
-                { "BattleCry", "Triggers", "Export / Import", "First", "Second", "Profiles" },
+                { "BattleCry", "Triggers", "Quiet spells", "Export / Import", "First", "Second", "Profiles" },
                 client.pageNames
             )
         end)

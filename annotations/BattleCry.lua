@@ -237,6 +237,12 @@
 ---@field petFamily? number the pet's creature family ID; nil without a pet or when hidden
 ---@field flagged boolean? the player is flagged for PvP
 
+---A row of the Quiet spells tab.
+---@class BattleCryQuietSpell
+---@field spell string its name
+---@field callout string the text of its first callout, "" without one
+---@field why string
+
 ---The part of WindTools' Announcement module that Speakers.lua reads.
 ---@class BattleCryWindToolsAnnouncement
 ---@field initialized boolean? its announcements are on
@@ -254,7 +260,9 @@
 ---@field SetClassSet fun(self: BattleCrySayings, set: BattleCryClassSet)
 ---@field Rebuild fun(self: BattleCrySayings)
 ---@field TriggerName fun(trigger: BattleCryTrigger): string
----@field SpokenForElsewhere fun(trigger: BattleCryTrigger): boolean another addon speaks for its spell now
+---@field SpokenForElsewhere fun(trigger: BattleCryTrigger): string? which other addon speaks for its spell now, in words for the player (Speakers.lua)
+---@field QuietSpells fun(): BattleCryQuietSpell[] the spells of the set that say nothing now (Quiet.lua)
+---@field QuietOptions fun(): AceConfig.OptionsTable the Quiet spells tab (Quiet.lua)
 ---@field SpecGroup fun(): number the active spec of a dual spec
 ---@field PlayerClass fun(): string the player's class file
 ---@field PlayerRace fun(): string the player's race file

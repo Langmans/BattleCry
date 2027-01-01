@@ -12,8 +12,12 @@
     <text x="53" y="49" fill="#ffd200" text-anchor="middle">General</text>
     <rect x="96" y="30" width="82" height="26" rx="3" fill="#2c2c2c" stroke="#777"/>
     <text x="137" y="48" fill="#ffffff" text-anchor="middle">Triggers</text>
-    <rect x="182" y="34" width="78" height="22" rx="3" fill="#202020" stroke="#444"/>
-    <text x="221" y="49" fill="#ffd200" text-anchor="middle">Profiles</text>
+    <rect x="182" y="34" width="102" height="22" rx="3" fill="#202020" stroke="#444"/>
+    <text x="233" y="49" fill="#ffd200" text-anchor="middle">Quiet spells</text>
+    <rect x="288" y="34" width="116" height="22" rx="3" fill="#202020" stroke="#444"/>
+    <text x="346" y="49" fill="#ffd200" text-anchor="middle">Export / Import</text>
+    <rect x="408" y="34" width="78" height="22" rx="3" fill="#202020" stroke="#444"/>
+    <text x="447" y="49" fill="#ffd200" text-anchor="middle">Profiles</text>
   </g>
   <rect x="14" y="56" width="872" height="532" fill="#1b1b1b" stroke="#444"/>
 

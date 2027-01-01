@@ -115,6 +115,9 @@
   link. Per spell its switch, chance, cooldown and lines; each line folds to
   a summary in its chat's colour with icons for its conditions, and its
   tooltip lists its settings.
+- Quiet spells: a table of the spells that say nothing now, each with its
+  callout and why: switched off, or another addon speaks for it, with the
+  setting of that addon that decides it.
 - Export / Import: one spell or every spell of your class as a string to
   share; an import adds new spells, and gives a spell you have its new
   lines or replaces it, as you choose. A string for another class is

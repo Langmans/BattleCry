@@ -25,6 +25,10 @@ tooltip](docs/images/in-game.svg)
 per spell its switch, chance and cooldown, and its lines folded to coloured
 summaries, one open with its settings](docs/images/options-triggers.svg)
 
+![The options, Quiet spells tab: a warlock's table with a spell that is
+switched off, a summoning ritual that WindTools announces and a soulstone
+that SmartRes2 announces](docs/images/options-quiet.svg)
+
 *Simulated screenshots, drawn after the real ones.*
 
 ## Use
@@ -59,6 +63,9 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
     drag a spell or item onto the box (an item counts as the spell it
     casts, as the Hearthstone), or shift-click a spell. Or put your class's
     defaults back;
+  - **Quiet spells**: a table of the spells of your set that say nothing
+    now, each with its callout and why: you switched it off, or another
+    addon speaks for it. Click a header to sort;
   - **Export / Import**: one spell or all of them as a string to copy
     (each spell's page has an Export button, the Triggers page Export
     all), and a box to paste one into. A spell you have already gets the

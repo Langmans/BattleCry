@@ -104,7 +104,9 @@ The data says nothing of other addons. Which of them already speaks for a
 spell is known in `Modules\Sayings\Speakers.lua`, one adapter of
 [LibAskAround-1.0](https://github.com/Langmans/LibAskAround-1.0) per addon.
 At every cast each is asked `SpeaksFor(source, spellID)`, where `source` is
-what its `Get` gave; `true` keeps BattleCry quiet, `nil` is no answer.
+what its `Get` gave. Its answer is why BattleCry stays quiet, a sentence
+from `Locales\enUS.lua` that the options' Quiet spells tab shows
+(`Quiet.lua`); `nil` is no answer.
 
 | Adapter | Speaks for | While |
 |---|---|---|

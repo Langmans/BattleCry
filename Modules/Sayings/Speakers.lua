@@ -2,11 +2,13 @@ local _, ns = ...
 
 -- The other addons that say something on a spell themselves, each behind an adapter of
 -- LibAskAround-1.0. Before a line goes out they are asked one question, SpeaksFor(spell ID): one that
--- answers true keeps BattleCry quiet, nil leaves it to the next. Each reads its addon's settings at
--- that moment, so a change there counts at once. One that breaks costs only its own answer.
+-- answers why, in words for the player, keeps BattleCry quiet; nil leaves it to the next. Each reads
+-- its addon's settings at that moment, so a change there counts at once. One that breaks costs only
+-- its own answer.
 
 ---@type BattleCry
 local BC = ns.BC
+local L = BC.L
 
 ---@type BattleCrySayings
 local M = BC:GetModule("Sayings")
@@ -69,9 +71,9 @@ speakers:Add({
     Get = ModuleOf("SmartRes2", "Chat"),
     ---@param chat { db: { profile: { singleResOutput: string } } }
     ---@param spell number
-    ---@return true?
+    ---@return string?
     SpeaksFor = function(chat, spell)
-        return SMARTRES2_SPELLS[spell] and chat.db.profile.singleResOutput ~= "NONE" or nil
+        return SMARTRES2_SPELLS[spell] and chat.db.profile.singleResOutput ~= "NONE" and L.QUIET_SMARTRES2 or nil
     end,
 })
 
@@ -85,9 +87,9 @@ speakers:Add({
     Get = ModuleOf("Lightwork", "Rescues"),
     ---@param rescues { db: { profile: { announce: boolean? } } } nil in a version without the setting
     ---@param spell number
-    ---@return true?
+    ---@return string?
     SpeaksFor = function(rescues, spell)
-        return LIGHTWORK_SPELLS[spell] and rescues.db.profile.announce or nil
+        return LIGHTWORK_SPELLS[spell] and rescues.db.profile.announce and L.QUIET_LIGHTWORK or nil
     end,
 })
 
@@ -97,9 +99,9 @@ speakers:Add({
     Get = ModuleOf("Huntsworn", "FeedEmotes"),
     ---@param _ table the module: on is enough
     ---@param spell number
-    ---@return true?
+    ---@return string?
     SpeaksFor = function(_, spell)
-        return spell == FEED_PET or nil
+        return spell == FEED_PET and L.QUIET_HUNTSWORN or nil
     end,
 })
 
@@ -111,9 +113,9 @@ speakers:Add({
         return C_AddOns.IsAddOnLoaded("FeedPetEmotes")
     end,
     ---@param spell number
-    ---@return true?
+    ---@return string?
     SpeaksFor = function(spell)
-        return spell == FEED_PET or nil
+        return spell == FEED_PET and L.QUIET_FEEDPETEMOTES or nil
     end,
 })
 
@@ -136,19 +138,20 @@ speakers:Add({
     Get = ModuleOf("ElvUI_WindTools", "Announcement"),
     ---@param announcement BattleCryWindToolsAnnouncement
     ---@param spell number
-    ---@return true?
+    ---@return string?
     SpeaksFor = function(announcement, spell)
         local kind = WINDTOOLS_KINDS[spell]
         if not kind or not announcement.initialized then return nil end
         local utility = announcement.db.utility
         local setting = utility.custom[tostring(spell)] or utility.general[kind]
-        return setting.enable and announcement:GetChannel(utility.channel) ~= "NONE" or nil
+        return setting.enable and announcement:GetChannel(utility.channel) ~= "NONE" and L.QUIET_WINDTOOLS or nil
     end,
 })
 
----Whether another addon already speaks for this trigger's spell, so it stays quiet.
+---Which other addon already speaks for this trigger's spell, so it stays quiet: a sentence for the
+---player, nil for none.
 ---@param trigger BattleCryTrigger
----@return boolean
+---@return string?
 function M.SpokenForElsewhere(trigger)
-    return speakers:First("SpeaksFor", trigger.spell) == true
+    return (speakers:First("SpeaksFor", trigger.spell)) --[[@as string?]]
 end

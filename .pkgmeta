@@ -59,6 +59,10 @@ externals:
   Libs/LibAskAround-1.0:
     url: https://github.com/Langmans/LibAskAround-1.0.git
     tag: 3
+  # The table of the Quiet spells tab; our own library, the tag is its MINOR.
+  Libs/LibDataGrid-1.0:
+    url: https://github.com/Langmans/LibDataGrid-1.0.git
+    tag: 3
 
 # CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
 # does not say which CurseForge project it is.
