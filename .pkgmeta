@@ -55,6 +55,10 @@ externals:
     url: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
     tag: v12.1.2
     type: svn
+  # Asks the other addons whether they speak for a spell; our own library, the tag is its MINOR.
+  Libs/LibAskAround-1.0:
+    url: https://github.com/Langmans/LibAskAround-1.0.git
+    tag: 3
 
 # CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
 # does not say which CurseForge project it is.

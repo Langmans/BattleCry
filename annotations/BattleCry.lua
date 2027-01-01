@@ -109,7 +109,7 @@
 ---@field duel BattleCryCastOn
 
 ---What a Classic client changed in a trigger: false for a spell it no longer has.
----@alias BattleCryClientChange false|{ name: string?, spell: number?, unlessLoaded: string[]? }
+---@alias BattleCryClientChange false|{ name: string?, spell: number? }
 
 ---What class data files build their sets with (Data\Helpers.lua).
 ---@class BattleCryDataHelpers
@@ -146,8 +146,6 @@
 ---@field Until fun(trigger: BattleCryTrigger, client: string): BattleCryTrigger drops a trigger from the Classic clients after this one
 ---@field AlsoTbc fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Burning Crusade Classic's and later too, under TBC's IDs
 ---@field Dialects fun(line: BattleCryLine, versions: table<string, string>): BattleCryLine a line's own version per race
----@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
----@field LightworkRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez out of a fight that stays quiet while Lightwork announces it
 ---@field ByClient fun(forever: any, classic: any, tbc: any?, wrath: any?, mists: any?): any the value for the client the addon runs on
 ---@field OnMists fun(set: BattleCryClassSet, changes: table<string, BattleCryClientChange>) what Mists Classic changed, by trigger name
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
@@ -201,7 +199,6 @@
 ---@field chance number percent, for roleplay lines
 ---@field cooldown number seconds between this trigger's roleplay lines
 ---@field off boolean? switched off: it says nothing
----@field unlessLoaded string[]? addons (folder names) that speak for this spell themselves: while one is loaded it says nothing; "Addon:Module" counts while that Ace3 module is on
 ---@field races string[]? data only: for these race files (UnitRace), left out of the set for any other
 ---@field clients table<string, true>? data only: the BC.clients it is for; left out of the set on any other
 ---@field stacks number? speaks when the player's buff of its spell's name reaches this many stacks, not on a cast
@@ -239,6 +236,17 @@
 ---@field specID? number the ID of the specialization the game says the player has; nil for none
 ---@field petFamily? number the pet's creature family ID; nil without a pet or when hidden
 ---@field flagged boolean? the player is flagged for PvP
+
+---The part of WindTools' Announcement module that Speakers.lua reads.
+---@class BattleCryWindToolsAnnouncement
+---@field initialized boolean? its announcements are on
+---@field db { utility: BattleCryWindToolsUtility }
+---@field GetChannel fun(self: BattleCryWindToolsAnnouncement, channels: table<string, string>): string the chat type for where the player is, "NONE" for none
+
+---@class BattleCryWindToolsUtility
+---@field channel table<string, string> by place: solo, party, raid, instance
+---@field general table<string, { enable: boolean }> by kind of spell
+---@field custom table<string, { enable: boolean }> by spell ID as text; goes before the kind's
 
 ---The sayings engine (Modules\Sayings).
 ---@class BattleCrySayings: BattleCryModule

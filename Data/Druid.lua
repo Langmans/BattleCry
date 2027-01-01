@@ -62,13 +62,13 @@ BC.classDefaults.DRUID = {
             Line("Stay close to me.", C.say, ROLEPLAY),
             Line("Tranquility, stay close", C.smart, CALLOUT),
         }),
-        D.SmartResRez(Trigger(20484, "Rebirth", SELDOM, SELDOM_CD, {
+        Trigger(20484, "Rebirth", SELDOM, SELDOM_CD, {
             Line("/pray", C.game, ROLEPLAY),
             Line("Rise, {target}. The fight is not over.", C.say, ROLEPLAY),
             Line("calls {target} back from the dream.", C.emote, ROLEPLAY),
             Line("Not yet, {target}.", C.say, ROLEPLAY),
             Line("Battle rez on {target}", C.smart, CALLOUT),
-        })),
+        }),
         Trigger(29166, "Innervate", SELDOM, SELDOM_CD, {
             DadJoke(Line("Don't get innervous, {target}. It's just mana.", C.say, ROLEPLAY)),
             Line("/bow", C.game, ROLEPLAY),
@@ -327,12 +327,12 @@ BC.classDefaults.DRUID = {
         }),
 
         -- WoW: Forever's own; some a Season of Discovery rune teaches too.
-        D.LightworkRez(ForeverAndSoD(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
+        ForeverAndSoD(Trigger(437138, "Revive", SELDOM, SELDOM_CD, {
             Line("Wake up, {target}. The forest isn't done with you.", C.say, ROLEPLAY),
             Line("calls {target} back with the green of spring.", C.emote, ROLEPLAY),
             Line("Up you get, {target}.", C.say, ROLEPLAY),
             Line("Reviving {target}", C.smart, CALLOUT),
-        }))),
+        })),
         ForeverAndSoD(Trigger(407995, ByClient("Primal Bite", "Mangle"), OFTEN, OFTEN_CD, {
             Line("growls and sinks {their} teeth into {target}.", C.emote, ROLEPLAY),
             Line("/growl", C.game, ROLEPLAY),
@@ -528,8 +528,7 @@ D.OnMists(BC.classDefaults.DRUID, {
     ["Mangle (Cat)"] = false,
     ["Nature's Swiftness"] = false,
     ["Remove Curse"] = { name = "Remove Corruption", spell = 2782 },
-    -- The one Revive that SmartRes2 announces: its library does not know the other clients' IDs.
-    Revive = { spell = 50769, unlessLoaded = { "SmartRes2:Chat:singleResOutput" } },
+    Revive = { spell = 50769 },
     ["Soothe Animal"] = { name = "Soothe", spell = 2908 },
     ["Swipe (Bear)"] = { name = "Swipe", spell = 779 },
     Thorns = false,

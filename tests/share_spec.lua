@@ -210,7 +210,6 @@ describe("export and import", function()
             chance = 100,
             cooldown = 0,
             stacks = 30,
-            unlessLoaded = { "Kennel" },
             lines = {
                 {
                     text = "Stop.",

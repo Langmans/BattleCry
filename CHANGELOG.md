@@ -143,3 +143,5 @@
   it, next to SmartRes2 a soulstone too. Lightwork counts while its "Say in the group's chat whom you
   resurrect" is on, for Resurrection, Redemption, Ancestral Spirit and
   Revive; not for a rez in a fight, which Lightwork does not announce.
+- ElvUI WindTools: Ritual of Summoning, Ritual of Souls and a mage's
+  portals stay quiet while WindTools announces them to your group.

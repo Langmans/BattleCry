@@ -100,17 +100,23 @@ no trigger of its full name matches the name without the brackets.
 - `Dialects(line, { [R.Troll] = "...", [R.Dwarf] = "..." })`: a said or
   yelled line's own version per race, instead of the accent's word swaps.
 
-A trigger may name addons that speak for its spell themselves
-(`trigger.unlessLoaded = { "Huntsworn:FeedEmotes", "FeedPetEmotes" }` on
-the hunter's Feed Pet): while one is loaded, it says nothing. "Addon:Module"
-names an Ace3 addon's module, which counts only while it is on;
-"Addon:Module:setting" only while that setting of the module's profile is
-set and not "NONE": `false` or a missing setting counts as quiet
-(`D.SmartResRez(trigger)` sets `SmartRes2:Chat:singleResOutput`;
-only on a spell ID its LibResInfo knows, so not on Forever's Revive;
-`D.LightworkRez(trigger)` adds `Lightwork:Rescues:announce`, on the rezzes
-out of a fight only).
-The data owns this list: a saved set takes it again on every login.
+The data says nothing of other addons. Which of them already speaks for a
+spell is known in `Modules\Sayings\Speakers.lua`, one adapter of
+[LibAskAround-1.0](https://github.com/Langmans/LibAskAround-1.0) per addon.
+At every cast each is asked `SpeaksFor(source, spellID)`, where `source` is
+what its `Get` gave; `true` keeps BattleCry quiet, `nil` is no answer.
+
+| Adapter | Speaks for | While |
+|---|---|---|
+| SmartRes2 | the rezzes and soulstones its LibResInfo-2.0 knows, so not Forever's Revive | its Chat module is on and `singleResOutput` is not `NONE` |
+| Lightwork | the rezzes out of a fight | its Rescues module is on with `announce` |
+| Huntsworn | Feed Pet | its FeedEmotes module is on |
+| FeedPetEmotes | Feed Pet | it is loaded |
+| WindTools | Ritual of Summoning, Ritual of Souls, the mage's portals | its utility announcement for the spell is on and has a channel where you are |
+
+For another addon, add an adapter there and a case to
+`tests/speakers_spec.lua`. An adapter for an Ace3 addon's module takes its
+`Get` from `ModuleOf(addon, module)`.
 
 Every trigger needs at least three roleplay lines, a spell's name must be
 the client's, and a game emote's token must be one the client has (specs

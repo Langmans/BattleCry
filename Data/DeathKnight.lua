@@ -266,12 +266,12 @@ BC.classDefaults.DEATHKNIGHT = {
             Line("is wreathed in an unholy presence.", C.emote, ROLEPLAY),
             Line("Keep up.", C.say, ROLEPLAY),
         }),
-        D.SmartResRez(Trigger(61999, "Raise Ally", SELDOM, SELDOM_CD, {
+        Trigger(61999, "Raise Ally", SELDOM, SELDOM_CD, {
             Line("Rise, {target}. You still serve.", C.say, ROLEPLAY),
             Line("drags {target} back from death as a ghoul.", C.emote, ROLEPLAY),
             Line("Death doesn't get you yet, {target}.", C.say, ROLEPLAY),
             Line("Battle rez on {target}", C.smart, CALLOUT),
-        })),
+        }),
 
         -- Travel and the forge.
         Trigger(50977, "Death Gate", SELDOM, SELDOM_CD, {

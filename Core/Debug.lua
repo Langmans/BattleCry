@@ -12,14 +12,14 @@ local BC = ns.BC
 
 local SOURCE = "BattleCry"
 local ICON = C_AddOns.GetAddOnMetadata(SOURCE, "IconTexture") --[[@as string]]
-local ERRORS, NORMAL, METRIBC, DETAILED = 1, 2, 3, 4
-local LEVELS = { errors = ERRORS, normal = NORMAL, metrics = METRIBC, detailed = DETAILED }
+local ERRORS, NORMAL, METRICS, DETAILED = 1, 2, 3, 4
+local LEVELS = { errors = ERRORS, normal = NORMAL, metrics = METRICS, detailed = DETAILED }
 -- What a log line of each kind needs.
 local NEEDS = { error = ERRORS, warn = NORMAL, info = NORMAL, debug = DETAILED }
 -- _DebugLog's flags for a line of each kind: a colour, or 2~ for detail.
 local FLAGS = { error = "ERR~", warn = "WARN~", info = "", debug = "2~" }
 
-local level = METRIBC
+local level = METRICS
 -- OAP Debug's table, found once when the settings load (OptionalDeps loads it first); nil without it.
 ---@type OAPDebugApi?
 local api
@@ -81,13 +81,13 @@ end
 ---Counts something that happens, from Normal + metrics.
 ---@param name string
 function BC:Count(name)
-    if api and level >= METRIBC then api.Count(SOURCE, name) end
+    if api and level >= METRICS then api.Count(SOURCE, name) end
 end
 
 ---Takes the profile's level.
 function BC:ApplyDebugLevel()
     Connect()
-    level = LEVELS[self.db.profile.oapDebug] or METRIBC
+    level = LEVELS[self.db.profile.oapDebug] or METRICS
 end
 
 ---Sets the level ("errors", "normal", "metrics" or "detailed") in the profile, in effect at once.

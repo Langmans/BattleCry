@@ -138,11 +138,11 @@ BC.classDefaults.MONK = {
             Line("closes {their} eyes and walks the pilgrim's path home.", C.emote, ROLEPLAY),
             Line("The masters are waiting.", C.say, ROLEPLAY),
         }),
-        D.SmartResRez(Trigger(115178, "Resuscitate", SELDOM, SELDOM_CD, {
+        Trigger(115178, "Resuscitate", SELDOM, SELDOM_CD, {
             Line("Breathe, {target}. Come back.", C.say, ROLEPLAY),
             Line("presses chi back into {target}'s still chest.", C.emote, ROLEPLAY),
             Line("Up you get, {target}.", C.say, ROLEPLAY),
-        })),
+        }),
 
         -- Brewmaster.
         Trigger(115069, "Stance of the Sturdy Ox", SELDOM, SELDOM_CD, {

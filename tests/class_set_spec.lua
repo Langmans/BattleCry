@@ -101,19 +101,17 @@ describe("the sayings", function()
             assert.are.equal(count, #sayings:ClassSet().triggers, "once")
         end)
 
-        it("takes the data's word on which addon speaks for a spell, also for a trigger it already had", function()
+        it("keeps no list of addons that speak for a spell: Speakers.lua knows them", function()
             local client = NewClient({ class = "PRIEST" }):login()
             local sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             local set = sayings:ClassSet()
-            set.triggers[indexOf(set, "Resurrection")].unlessLoaded = nil -- as saved before SmartRes2 support
+            local resurrection = set.triggers[indexOf(set, "Resurrection")] --[[@as table]]
+            resurrection.unlessLoaded = { "SmartRes2:Chat:singleResOutput" }
             client:logout()
             client = NewClient({ class = "PRIEST", saved = Saved() }):login()
             sayings = client.addon:GetModule("Sayings") --[[@as BattleCrySayings]]
             set = sayings:ClassSet()
-            assert.are.same(
-                { "SmartRes2:Chat:singleResOutput", "Lightwork:Rescues:announce" },
-                set.triggers[indexOf(set, "Resurrection")].unlessLoaded
-            )
+            assert.is_nil(set.triggers[indexOf(set, "Resurrection")].unlessLoaded)
         end)
 
         it("gives a saved line the data's dialect versions, unless the player changed its text", function()

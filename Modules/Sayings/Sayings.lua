@@ -136,7 +136,6 @@ local function RaceCopy(trigger)
         name = trigger.name,
         chance = trigger.chance,
         cooldown = trigger.cooldown,
-        unlessLoaded = Copy(trigger.unlessLoaded) --[[@as string[]? ]],
         stacks = trigger.stacks,
         heals = trigger.heals,
         byPet = trigger.byPet,
@@ -225,9 +224,8 @@ local checked = setmetatable({}, { __mode = "k" })
 ---Brings a saved set up to the data: adds the default triggers it has not seen yet, at the end, and
 ---tells the player (a new rune). One the player removed is in `seen` and stays out; so does one
 ---whose spell the set already has under another data name. A set saved before `seen` existed
----counts what it holds as seen. A trigger it has takes the data's unlessLoaded, which the player
----does not set (SmartRes2 support reaches a set saved before it), and its lines the data's dialect
----versions.
+---counts what it holds as seen. The lines of a trigger it has take the data's dialect versions. The
+---field unlessLoaded of an older set goes: Speakers.lua knows who speaks for a spell.
 ---@param set BattleCryClassSet
 local function AddNewDefaults(set)
     checked[set] = true
@@ -245,11 +243,9 @@ local function AddNewDefaults(set)
     local seen, have = set.seen, {}
     for _, trigger in ipairs(set.triggers) do
         have[M.TriggerName(trigger)] = true
+        rawset(trigger --[[@as table]], "unlessLoaded", nil)
         local data = byDataName[trigger.name]
-        if data then
-            trigger.unlessLoaded = Copy(data.unlessLoaded) --[[@as string[]? ]]
-            AddDialects(trigger, data)
-        end
+        if data then AddDialects(trigger, data) end
     end
     ---@type string[]
     local added = {}
@@ -302,39 +298,6 @@ function M.TriggerName(trigger)
     return C_Spell.GetSpellName(trigger.spell) or trigger.name
 end
 local TriggerName = M.TriggerName
-
----Whether one entry of unlessLoaded speaks now: an addon ("FeedPetEmotes") while it is loaded, an
----Ace3 addon's module ("Huntsworn:FeedEmotes") while that module is on, and with a third part
----("SmartRes2:Chat:singleResOutput") only while that setting of the module's profile is set and not
----"NONE": a boolean option counts while true, a missing one (an older version) as quiet.
----@param entry string
----@return boolean
-local function Speaks(entry)
-    local addon, module = entry:match("^([^:]+):(.+)$")
-    if not addon then return C_AddOns.IsAddOnLoaded(entry) == true end
-    if not C_AddOns.IsAddOnLoaded(addon) then return false end
-    local name, setting = module:match("^([^:]+):(.+)$")
-    local object = LibStub("AceAddon-3.0"):GetAddon(addon, true) ---@type AceAddon?
-    local found = object and object.modules[name or module] ---@type AceModule?
-    if found == nil or found:IsEnabled() ~= true then return false end
-    if not setting then return true end
-    local db = rawget(found --[[@as table]], "db") --[[@as { profile: table<string, any> }?]]
-    ---@type string|boolean|nil
-    local value = db and db.profile[setting]
-    return value ~= nil and value ~= false and value ~= "NONE"
-end
-
----Whether another addon already speaks for this trigger's spell (its unlessLoaded), so it stays
----quiet: Feed Pet while Huntsworn's Feed Emotes is on. Asked at every cast, so switching that
----module counts at once.
----@param trigger BattleCryTrigger
----@return boolean
-function M.SpokenForElsewhere(trigger)
-    for _, entry in ipairs(trigger.unlessLoaded or {}) do
-        if Speaks(entry) then return true end
-    end
-    return false
-end
 
 -- The player's events: the casts (a cast of the pet's that went through too), and UNIT_AURA while a
 -- trigger asks for a buff's stacks. Registered through a frame of its own, because AceEvent has no

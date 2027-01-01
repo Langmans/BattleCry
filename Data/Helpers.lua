@@ -215,7 +215,7 @@ function data.AlsoWrath(set, ids)
 end
 
 ---What a Classic client changed in a set, by trigger name, for it and the later ones: false for a
----spell it no longer has, else the spell's name or ID there, or the addons that speak for it there.
+---spell it no longer has, else the spell's name or ID there.
 ---@param set BattleCryClassSet
 ---@param changes table<string, BattleCryClientChange>
 ---@param client string the BC.clients value that changed them
@@ -229,7 +229,6 @@ local function Changes(set, changes, client, before)
         elseif change and here then
             trigger.name = change.name or trigger.name
             trigger.spell = change.spell or trigger.spell
-            trigger.unlessLoaded = change.unlessLoaded or trigger.unlessLoaded
         end
     end
 end
@@ -362,25 +361,6 @@ end
 function data.OnEvent(event, name, chance, cooldown, lines)
     local trigger = data.Trigger(0, name, chance, cooldown, lines)
     trigger.event = event
-    return trigger
-end
-
----A rez SmartRes2 announces itself (its spell list is LibResInfo's): quiet while SmartRes2's chat
----module sends something on a rez, whisper or group; speaking while its rez output is "None".
----@param trigger BattleCryTrigger
----@return BattleCryTrigger
-function data.SmartResRez(trigger)
-    trigger.unlessLoaded = { "SmartRes2:Chat:singleResOutput" }
-    return trigger
-end
-
----A rez out of a fight that Lightwork announces itself ("Resurrecting Bob."): quiet while the
----announce option of its Rescues module is on. Lightwork says nothing on a rez in a fight.
----@param trigger BattleCryTrigger
----@return BattleCryTrigger
-function data.LightworkRez(trigger)
-    trigger.unlessLoaded = trigger.unlessLoaded or {}
-    table.insert(trigger.unlessLoaded, "Lightwork:Rescues:announce")
     return trigger
 end
 

@@ -31,18 +31,21 @@ summaries, one open with its settings](docs/images/options-triggers.svg)
 
 - Cast a spell and BattleCry may say a line. The paladin's set covers every
   trainer and talent spell as Classic has them, the mounts and your
-  Hearthstone; the hunter's likewise, except Auto Shot and tracking. Feed
-  Pet speaks only while neither Huntsworn nor FeedPetEmotes, which have feed
-  emotes of their own, is loaded. A rez (Resurrection, Redemption, Ancestral
-  Spirit, Rebirth) or a soulstone stays quiet while SmartRes2 announces
-  rezzes itself, and speaks when SmartRes2's rez message is set to None. Resurrection,
-  Redemption, Ancestral Spirit and Revive also stay quiet while Lightwork's
-  "Say in the group's chat whom you resurrect" is on. The line
-  goes out on your next key press or click: both clients only let an addon
-  chat then. An instant spell speaks as it goes through; a spell with a cast
+  Hearthstone; the hunter's likewise, except Auto Shot and tracking. The
+  line goes out on your next key press or click: both clients only let an
+  addon chat then. An instant spell speaks as it goes through; a spell with a cast
   time two seconds before its end, so a key press while you still cast sends
   it (a Hearthstone's line comes before the teleport). A cast you stop before
   then says nothing; one of two seconds or less speaks as it starts.
+- Another addon that already speaks for a spell goes first, and BattleCry
+  stays quiet on it. A change in that addon's settings counts at once:
+  - a rez or a soulstone, while SmartRes2's rez message is not None;
+  - Resurrection, Redemption, Ancestral Spirit and Revive, while
+    Lightwork's "Say in the group's chat whom you resurrect" is on;
+  - Feed Pet, while Huntsworn's Feed Emotes is on or FeedPetEmotes is
+    loaded;
+  - Ritual of Summoning, Ritual of Souls and a mage's portals, while ElvUI
+    WindTools announces them.
 - `/battlecry options` (or `/battlecry config`) opens the options in a window of their own, which you
   can move and resize (and closes it again); the same pages are in the
   game's settings, AddOns tab. General: roleplay lines on or off, quiet
