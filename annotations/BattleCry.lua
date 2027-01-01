@@ -108,6 +108,9 @@
 ---@field enemy BattleCryCastOn
 ---@field duel BattleCryCastOn
 
+---What a Classic client changed in a trigger: false for a spell it no longer has.
+---@alias BattleCryClientChange false|{ name: string?, spell: number?, unlessLoaded: string[]? }
+
 ---What class data files build their sets with (Data\Helpers.lua).
 ---@class BattleCryDataHelpers
 ---@field Trigger fun(spell: number, name: string, chance: number, cooldown: number, lines: BattleCryLine[]): BattleCryTrigger
@@ -137,7 +140,7 @@
 ---@field SoDOnly fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as a Season of Discovery rune's only
 ---@field FromTbc fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Burning Crusade Classic's and the later Classic clients'
 ---@field AlsoWrath fun(set: BattleCryClassSet, ids: table<string, number>) marks the named triggers as Wrath Classic's too, under Wrath's IDs
----@field OnWrath fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Wrath Classic changed, by trigger name
+---@field OnWrath fun(set: BattleCryClassSet, changes: table<string, BattleCryClientChange>) what Wrath Classic changed, by trigger name
 ---@field FromWrath fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Wrath Classic's and the later Classic clients'
 ---@field FromMists fun(trigger: BattleCryTrigger): BattleCryTrigger marks a trigger as Mists Classic's
 ---@field Until fun(trigger: BattleCryTrigger, client: string): BattleCryTrigger drops a trigger from the Classic clients after this one
@@ -146,7 +149,7 @@
 ---@field SmartResRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez that stays quiet while SmartRes2 announces rezzes
 ---@field LightworkRez fun(trigger: BattleCryTrigger): BattleCryTrigger a rez out of a fight that stays quiet while Lightwork announces it
 ---@field ByClient fun(forever: any, classic: any, tbc: any?, wrath: any?, mists: any?): any the value for the client the addon runs on
----@field OnMists fun(set: BattleCryClassSet, changes: table<string, false|{ name: string?, spell: number? }>) what Mists Classic changed, by trigger name
+---@field OnMists fun(set: BattleCryClassSet, changes: table<string, BattleCryClientChange>) what Mists Classic changed, by trigger name
 ---@field DadJoke fun(line: BattleCryLine): BattleCryLine marks a dad joke
 ---@field Skyrim fun(line: BattleCryLine): BattleCryLine marks a Skyrim reference
 ---@field Comics fun(line: BattleCryLine): BattleCryLine marks a comic book hero's line

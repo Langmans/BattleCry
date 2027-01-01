@@ -336,13 +336,13 @@ BC.classDefaults.WARLOCK = {
             Line("Who wants to come along?", C.say, ROLEPLAY),
             Line("Summoning, click the portal", C.smart, CALLOUT),
         }),
-        Trigger(20707, "Soulstone Resurrection", SELDOM, SELDOM_CD, {
+        D.SmartResRez(Trigger(20707, "Soulstone Resurrection", SELDOM, SELDOM_CD, {
             Line("Your soul is safe with me, {target}.", C.say, ROLEPLAY, OTHER),
             Line("binds {target}'s soul to a stone.", C.emote, ROLEPLAY, OTHER),
             Line("Insurance.", C.say, ROLEPLAY),
             Line("keeps {their} own soul in a stone.", C.emote, ROLEPLAY, SELF),
             Line("Soulstone on {target}", C.smart, CALLOUT),
-        }),
+        })),
         -- The stones by a rank both clients name without "(Minor)" and the like; on Classic the
         -- other ranks match by that name too.
         Trigger(20022, "Create Soulstone", SOMETIMES, SOMETIMES_CD, {

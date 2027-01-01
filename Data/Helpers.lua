@@ -215,9 +215,9 @@ function data.AlsoWrath(set, ids)
 end
 
 ---What a Classic client changed in a set, by trigger name, for it and the later ones: false for a
----spell it no longer has, else the spell's name or ID there.
+---spell it no longer has, else the spell's name or ID there, or the addons that speak for it there.
 ---@param set BattleCryClassSet
----@param changes table<string, false|{ name: string?, spell: number? }>
+---@param changes table<string, BattleCryClientChange>
 ---@param client string the BC.clients value that changed them
 ---@param before string the one before it, the last that still has a spell it dropped
 local function Changes(set, changes, client, before)
@@ -229,6 +229,7 @@ local function Changes(set, changes, client, before)
         elseif change and here then
             trigger.name = change.name or trigger.name
             trigger.spell = change.spell or trigger.spell
+            trigger.unlessLoaded = change.unlessLoaded or trigger.unlessLoaded
         end
     end
 end
@@ -236,14 +237,14 @@ end
 ---What Wrath of the Lich King Classic changed in a set (and Mists keeps): the priest racials and
 ---Seal of the Crusader gone, Blessing of Freedom became Hand of Freedom, Shadowmeld moved to 58984.
 ---@param set BattleCryClassSet
----@param changes table<string, false|{ name: string?, spell: number? }>
+---@param changes table<string, BattleCryClientChange>
 function data.OnWrath(set, changes)
     Changes(set, changes, BC.clients.wrath, BC.clients.tbc)
 end
 
 ---What Mists of Pandaria Classic changed in a set, as OnWrath.
 ---@param set BattleCryClassSet
----@param changes table<string, false|{ name: string?, spell: number? }>
+---@param changes table<string, BattleCryClientChange>
 function data.OnMists(set, changes)
     Changes(set, changes, BC.clients.mists, BC.clients.wrath)
 end

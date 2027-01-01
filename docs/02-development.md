@@ -107,6 +107,7 @@ names an Ace3 addon's module, which counts only while it is on;
 "Addon:Module:setting" only while that setting of the module's profile is
 set and not "NONE": `false` or a missing setting counts as quiet
 (`D.SmartResRez(trigger)` sets `SmartRes2:Chat:singleResOutput`;
+only on a spell ID its LibResInfo knows, so not on Forever's Revive;
 `D.LightworkRez(trigger)` adds `Lightwork:Rescues:announce`, on the rezzes
 out of a fight only).
 The data owns this list: a saved set takes it again on every login.

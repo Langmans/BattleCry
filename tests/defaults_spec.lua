@@ -170,6 +170,14 @@ describe("the hunter", function()
 end)
 
 describe("a rez", function()
+    ---Whether the trigger makes way for this entry of unlessLoaded.
+    local function makesWayFor(trigger, entry)
+        for _, other in ipairs(trigger.unlessLoaded or {}) do
+            if other == entry then return true end
+        end
+        return false
+    end
+
     it("speaks only while SmartRes2 announces no rez itself", function()
         local RESURRECTION = 2006
         local client = NewClient({ class = "PRIEST", loaded = { "SmartRes2" } })
@@ -196,6 +204,19 @@ describe("a rez", function()
         end
     end)
 
+    it("makes way for SmartRes2 only under the spell IDs its library knows, a soulstone's too", function()
+        local function marked(client, class, name)
+            for _, t in ipairs(NewClient({ client = client }):login().addon.classDefaults[class].triggers) do
+                if t.name == name then return makesWayFor(t, "SmartRes2:Chat:singleResOutput") end
+            end
+        end
+        assert.is_true(marked("forever", "WARLOCK", "Soulstone Resurrection"))
+        assert.is_false(marked("forever", "DRUID", "Revive"), "437138: SmartRes2 does not announce it")
+        assert.is_false(marked("sod", "DRUID", "Revive"), "437138 too")
+        assert.is_true(marked("mists", "DRUID", "Revive"), "50769, which it knows")
+        assert.is_false(marked("forever", "HUNTER", "Revive Pet"), "its whisper reaches no pet")
+    end)
+
     it("speaks only while Lightwork does not tell the group whom it resurrects", function()
         local RESURRECTION = 2006
         local client = NewClient({ class = "PRIEST", loaded = { "Lightwork" } })
@@ -219,10 +240,7 @@ describe("a rez", function()
         local announced = { Resurrection = true, Redemption = true, ["Ancestral Spirit"] = true, Revive = true }
         for class, set in pairs(client.addon.classDefaults) do
             for _, t in ipairs(set.triggers) do
-                local lightwork = false
-                for _, entry in ipairs(t.unlessLoaded or {}) do
-                    lightwork = lightwork or entry == "Lightwork:Rescues:announce"
-                end
+                local lightwork = makesWayFor(t, "Lightwork:Rescues:announce")
                 assert.are.equal(announced[t.name] == true, lightwork, class .. ": " .. t.name)
             end
         end

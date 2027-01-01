@@ -528,7 +528,8 @@ D.OnMists(BC.classDefaults.DRUID, {
     ["Mangle (Cat)"] = false,
     ["Nature's Swiftness"] = false,
     ["Remove Curse"] = { name = "Remove Corruption", spell = 2782 },
-    Revive = { spell = 50769 },
+    -- The one Revive that SmartRes2 announces: its library does not know the other clients' IDs.
+    Revive = { spell = 50769, unlessLoaded = { "SmartRes2:Chat:singleResOutput" } },
     ["Soothe Animal"] = { name = "Soothe", spell = 2908 },
     ["Swipe (Bear)"] = { name = "Swipe", spell = 779 },
     Thorns = false,
